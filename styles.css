@@ -1259,6 +1259,17 @@ html.desktop-list .picker.room-sheet .picker-inner { max-height: calc(var(--shee
 .stars-lens { fill: #ffd45a; stroke: var(--pet-ink); stroke-width: 2.2; stroke-linejoin: round; }
 .stars-arm { fill: none; stroke: var(--pet-ink); stroke-width: 2.4; stroke-linecap: round; }
 .stars-shine { fill: none; stroke: #fff6cf; stroke-width: 1.8; stroke-linecap: round; }
+/* build 759: outfits cut like the dresses (frock() in wardrobe.js); fills are set on the shapes */
+.fr-edge { fill: none; stroke: var(--pet-ink); stroke-width: 1.8; stroke-linejoin: round; }
+.fr-part { stroke: var(--pet-ink); stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+.fr-thin { stroke: var(--pet-ink); stroke-width: 1; stroke-linejoin: round; }
+.fr-mark { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.pet[data-clothes="picnicdress"] .arm ellipse:not(.arm-hi) { fill: #f4a9ac; }
+.pet[data-clothes="sailordress"] .arm ellipse:not(.arm-hi) { fill: #5878b8; }
+.pet[data-clothes="raincoat"] .arm ellipse:not(.arm-hi) { fill: #ffd34d; }
+.pet[data-clothes="sweater"] .arm ellipse:not(.arm-hi) { fill: #f6e6cc; }
+.pet[data-clothes="tuxedo"] .arm ellipse:not(.arm-hi) { fill: #4a4352; }
+.pet[data-clothes="pyjamas"] .arm ellipse:not(.arm-hi) { fill: #a9c8f0; }
 .cb-shaft { fill: #c47a48; stroke: var(--pet-ink); stroke-width: 1.7; stroke-linejoin: round; }
 .cb-foot { fill: #9c5a32; stroke: var(--pet-ink); stroke-width: 1.7; stroke-linejoin: round; }
 .flag-red { fill: #d8423a; } .flag-white { fill: #fff; } .flag-blue { fill: #2f5fb3; }

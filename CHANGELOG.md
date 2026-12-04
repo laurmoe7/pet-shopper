@@ -2,6 +2,9 @@
 
 What changed in Fumufumu, newest first. Build numbers match the one in Options.
 
+## Build 759
+- Six new outfits: picnic dress, sailor dress, raincoat, cosy sweater, tuxedo, star pyjamas
+
 ## Build 758
 - Beanie and mushroom cap: lines stay inside the brim
 - Pirate hat: smooth lower edge
