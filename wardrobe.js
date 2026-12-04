@@ -449,10 +449,10 @@ function boa() {
         '<circle class="beanie-pom" cx="80" cy="17" r="8.4"/>' +
         '<path class="beanie-pom-line" d="M75.4 14 q1.6 -2.4 4 -2.6 M83 19.6 q2 -.6 2.6 -2.6 M76 20.4 q1.4 1.2 3 1"/>' +
         '<path class="beanie-dome" d="M38 53 C38 33 56 23 80 23 C104 23 122 33 122 53 Z"/>' +
-        '<path class="beanie-rib" d="M64 25.6 C58 33 56 41 56 50 M80 23.6 V48 M96 25.6 C102 33 104 41 104 50 M49 31.6 C45 38 43.6 44 43.6 51 M111 31.6 C115 38 116.4 44 116.4 51"/>' +
+        '<path class="beanie-rib" d="M63.6 28.6 C59 35 57 42 57 50 M80 26.4 V48 M96.4 28.6 C101 35 103 42 103 50 M50.6 35 C47 40 45.6 45 45.4 51 M109.4 35 C113 40 114.4 45 114.6 51"/>' +
         '<path class="beanie-shine" d="M46 39 C50 32.6 56 28.6 63 26.8"/>' +
         '<path class="beanie-cuff" d="M35 47.6 Q80 39 125 47.6 Q128 54 126 60.6 Q80 52 34 60.6 Q32 54 35 47.6 Z"/>' +
-        '<path class="beanie-cuff-rib" d="M44 47.4 L43.4 57 M54 45.6 L53.6 55.2 M64 44.4 L63.8 54 M74 43.8 L73.9 53.2 M86 43.8 L86.1 53.2 M96 44.4 L96.2 54 M106 45.6 L106.4 55.2 M116 47.4 L116.6 57"/>' +
+        '<path class="beanie-cuff-rib" d="M44 48.8 L43.6 56.2 M54 47.5 L53.7 54.9 M64 46.6 L63.8 54 M74 46.1 L73.9 53.6 M86 46.1 L86.1 53.6 M96 46.6 L96.2 54 M106 47.5 L106.3 54.9 M116 48.8 L116.4 56.2"/>' +
         '</g>'
     },
     {
@@ -460,7 +460,7 @@ function boa() {
       lines: ['fun guy!', 'forest friend', 'do not eat my hat'],
       svg: '<g class="hat-shroom" transform="rotate(-3 80 44)">' +
         '<path class="shroom-under" d="M29 51 C44 57 116 57 131 51 C131 58 110 63.6 80 63.6 C50 63.6 29 58 29 51 Z"/>' +
-        '<path class="shroom-gill" d="M44 57.4 L46.4 61 M56 59 L57.4 62.6 M68 59.8 L68.6 63.4 M80 60 V63.6 M92 59.8 L91.4 63.4 M104 59 L102.6 62.6 M116 57.4 L113.6 61"/>' +
+        '<path class="shroom-gill" d="M43 54 L44.6 57.4 M55.6 56 L56.8 59.6 M67.6 57 L68.2 60.6 M80 57 V61 M92.4 57 L91.8 60.6 M104.4 56 L103.2 59.6 M117 54 L115.4 57.4"/>' +
         '<path class="shroom-cap" d="M28 52 C24 30 50 17 80 17 C110 17 136 30 132 52 C118 58 42 58 28 52 Z"/>' +
         '<ellipse class="shroom-spot" cx="57" cy="32" rx="7" ry="5.6" transform="rotate(-24 57 32)"/>' +
         '<ellipse class="shroom-spot" cx="90" cy="26" rx="6" ry="4.4" transform="rotate(8 90 26)"/>' +
@@ -510,7 +510,7 @@ function boa() {
       id: 'piratehat', slot: 'hat', snug: true, label: 'Pirate hat', icon: '18 6 124 56',
       lines: ['arr!', 'to the snack island!', 'shiver me crumbs!'],
       svg: '<g class="hat-pirate" transform="rotate(-3 80 44)">' +
-        '<path class="pirate-felt" d="M24 51 C40 47 54 31 80 14 C106 31 120 47 136 51 C122 59 100 53 80 53 C60 53 38 59 24 51 Z"/>' +
+        '<path class="pirate-felt" d="M24 51 C40 47 54 31 80 14 C106 31 120 47 136 51 Q80 49 24 51 Z"/>' +
         '<path class="pirate-trim" d="M32.6 48.6 C46 43 58 30.6 80 18.6 C102 30.6 114 43 127.4 48.6"/>' +
         '<path class="pirate-bone-o" d="M70.6 31 L89.4 45 M89.4 31 L70.6 45"/><path class="pirate-bone" d="M70.6 31 L89.4 45 M89.4 31 L70.6 45"/>' +
         '<path class="pirate-skull" d="M73.6 36 C73.6 31.6 76.4 29.4 80 29.4 C83.6 29.4 86.4 31.6 86.4 36 C86.4 38.4 85.4 39.8 84 40.6 V43 H76 V40.6 C74.6 39.8 73.6 38.4 73.6 36 Z"/>' +
@@ -522,7 +522,7 @@ function boa() {
       lines: ['yaaawn…', 'five more minutes', 'sweet dreams!'],
       svg: '<g class="hat-nightcap" transform="rotate(-3 80 44)">' +
         '<path class="ncap-cloth" d="M46 48 C46 28 64 12 88 12 C110 12 126 26 130 45 C122 37 112 33 104 34 C110 38 114 43 114 48 Z"/>' +
-        '<path class="ncap-star" d="' + starPath(66, 32, 4.2, 1.9) + ' ' + starPath(90, 24, 3.6, 1.6) + ' ' + starPath(114, 31, 3, 1.4) + ' ' + starPath(84, 39, 2.6, 1.2) + '"/>' +
+        '<path class="ncap-star" d="' + starPath(66, 32, 4.2, 1.9) + ' ' + starPath(90, 24, 3.6, 1.6) + ' ' + starPath(111, 26.6, 3, 1.4) + ' ' + starPath(94, 34.4, 2.6, 1.2) + '"/>' +
         '<path class="ncap-shine" d="M54 33 C58 25 65 19.6 73 16.6"/>' +
         '<path class="ncap-cuff" d="M43 44 Q80 37 117 44 Q120 49 118 54.4 Q80 47.4 42 54.4 Q40 49 43 44 Z"/>' +
         '<circle class="ncap-pom" cx="130.6" cy="47.6" r="6.2"/>' +
