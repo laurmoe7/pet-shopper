@@ -1274,6 +1274,63 @@ html.desktop-list .picker.room-sheet .picker-inner { max-height: calc(var(--shee
 .rain-shine, .rain-brim-shine { fill: none; stroke: #ffe58f; stroke-width: 2; stroke-linecap: round; }
 .pet[data-clothes="tuxedo"] .arm ellipse:not(.arm-hi) { fill: #4a4352; }
 .pet[data-clothes="pyjamas"] .arm ellipse:not(.arm-hi) { fill: #a9c8f0; }
+/* build 762: more shoes (and their undersides for the sitting pose) and outfits */
+.sn-upper { fill: #e8545f; stroke: var(--pet-ink); stroke-width: 1.7; stroke-linejoin: round; }
+.sn-cap { fill: #fffaf2; stroke: var(--pet-ink); stroke-width: 1.3; stroke-linejoin: round; }
+.sn-sole { fill: #fffaf2; stroke: var(--pet-ink); stroke-width: 1.6; stroke-linejoin: round; }
+.sn-stripe { fill: none; stroke: #e8545f; stroke-width: 1; stroke-linecap: round; }
+.sn-lace { fill: none; stroke: #fffaf2; stroke-width: 1.3; stroke-linecap: round; }
+.ss-sn-in { fill: #e8545f; }
+.ss-sn-tread { fill: none; stroke: #b93a48; stroke-width: 1; stroke-linecap: round; stroke-linejoin: round; }
+.ss-sn-ring { fill: #f37480; stroke: #b93a48; stroke-width: 1; }
+.ss-sn-dot { fill: #b93a48; }
+.ss-sn-star { fill: #fffaf2; }
+.wl-boot { fill: #ffd34d; stroke: var(--pet-ink); stroke-width: 1.8; stroke-linejoin: round; }
+.wl-rim { fill: #ffc533; stroke: var(--pet-ink); stroke-width: 1.5; stroke-linejoin: round; }
+.wl-sole { fill: none; stroke: #c98a1c; stroke-width: 2; stroke-linecap: round; }
+.wl-shine { fill: none; stroke: #ffeeb0; stroke-width: 1.8; stroke-linecap: round; }
+.ss-wl { fill: #b98524; stroke: var(--pet-ink); stroke-width: 1.4; }
+.ss-wl-lug { fill: none; stroke: #7d5712; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.ss-wl-heel { fill: #94691a; stroke: var(--pet-ink); stroke-width: 1.2; stroke-linejoin: round; }
+.ss-wl-groove { fill: none; stroke: #6a4a10; stroke-width: 1; stroke-linecap: round; }
+.mj-sock { fill: #fffaf2; stroke: var(--pet-ink); stroke-width: 1.4; stroke-linejoin: round; }
+.mj-shoe { fill: #453d4d; stroke: var(--pet-ink); stroke-width: 1.7; stroke-linejoin: round; }
+.mj-strap { fill: none; stroke: #453d4d; stroke-width: 2.6; stroke-linecap: round; }
+.mj-button { fill: #f6c445; stroke: var(--pet-ink); stroke-width: .7; }
+.mj-shine { fill: none; stroke: #fff; stroke-width: 1.4; stroke-linecap: round; opacity: .85; }
+.ss-mj { fill: #e3b98a; stroke: var(--pet-ink); stroke-width: 1.2; }
+.ss-mj-stitch { fill: none; stroke: #b98a58; stroke-width: 1; stroke-dasharray: 1.6 1.5; stroke-linecap: round; }
+.ss-mj-heel { fill: #8a5f47; stroke: var(--pet-ink); stroke-width: 1.2; stroke-linejoin: round; }
+.ss-mj-heart { fill: #f79ab0; }
+.rs-boot { fill: #fffaf2; stroke: var(--pet-ink); stroke-width: 1.7; stroke-linejoin: round; }
+.rs-band { fill: #f79ab0; stroke: var(--pet-ink); stroke-width: 1.4; stroke-linejoin: round; }
+.rs-lace { fill: none; stroke: #f79ab0; stroke-width: 1.3; stroke-linecap: round; }
+.rs-wheel { fill: #ffd34d; stroke: var(--pet-ink); stroke-width: 1.3; stroke-linejoin: round; }
+.rs-hub { fill: #c98a1c; }
+.rs-stop { fill: #f79ab0; stroke: var(--pet-ink); stroke-width: 1.2; }
+.ss-rs-axle { fill: none; stroke: #8a909c; stroke-width: 1.8; stroke-linecap: round; }
+.ss-rs-plate { fill: #d5d9e2; stroke: var(--pet-ink); stroke-width: 1.2; stroke-linejoin: round; }
+.ss-rs-bolt { fill: #8a909c; }
+.ss-rs-shine { fill: none; stroke: #fff0b0; stroke-width: 1; stroke-linecap: round; }
+.sk-sock { fill: #fff6ea; }
+.sk-line { stroke: var(--pet-ink); stroke-width: 1.7; }
+.sk-edge { fill: none; stroke: var(--pet-ink); stroke-width: 1.7; stroke-linejoin: round; }
+.sk-stripe { fill: none; stroke: #8fd3c1; stroke-width: 1.5; }
+.sk-toe { fill: #f79ab0; }
+.sk-cuff { fill: #8fd3c1; stroke: var(--pet-ink); stroke-width: 1.4; stroke-linejoin: round; }
+.sk-rib { fill: none; stroke: #5fb29e; stroke-width: 1; stroke-linecap: round; }
+.sk-grip { fill: #8fd3c1; }
+.fl-blade { fill: #58c8d8; stroke: var(--pet-ink); stroke-width: 1.7; stroke-linejoin: round; }
+.fl-rib { fill: none; stroke: #bdeef4; stroke-width: 1.5; stroke-linecap: round; }
+.fl-pocket { fill: #35a9bd; stroke: var(--pet-ink); stroke-width: 1.6; stroke-linejoin: round; }
+.fl-shine { fill: none; stroke: #bdeef4; stroke-width: 1.3; stroke-linecap: round; }
+.ss-fl-strap { fill: none; stroke: #1f8799; stroke-width: 1.8; stroke-linecap: round; }
+.ss-fl-grip { fill: none; stroke: #1f8799; stroke-width: 1; stroke-linecap: round; }
+.pet[data-clothes="aloha"] .arm ellipse:not(.arm-hi) { fill: #3fb5a8; }
+.pet[data-clothes="beesuit"] .arm ellipse:not(.arm-hi) { fill: #5a4038; }
+.pet[data-clothes="kimono"] .arm ellipse:not(.arm-hi) { fill: #f7b9cb; }
+.pet[data-clothes="jersey"] .arm ellipse:not(.arm-hi) { fill: #ff8f33; }
+.pet[data-clothes="denimjacket"] .arm ellipse:not(.arm-hi) { fill: #6f9bd8; }
 .cb-shaft { fill: #c47a48; stroke: var(--pet-ink); stroke-width: 1.7; stroke-linejoin: round; }
 .cb-foot { fill: #9c5a32; stroke: var(--pet-ink); stroke-width: 1.7; stroke-linejoin: round; }
 .flag-red { fill: #d8423a; } .flag-white { fill: #fff; } .flag-blue { fill: #2f5fb3; }

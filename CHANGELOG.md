@@ -2,6 +2,10 @@
 
 What changed in Fumufumu, newest first. Build numbers match the one in Options.
 
+## Build 762
+- Six new shoes: sneakers, rain boots, Mary Janes, roller skates, stripy socks, flippers
+- Six new outfits: aloha shirt, bee suit, blossom kimono, football shirt, denim jacket, duck floatie
+
 ## Build 761
 - Cosy sweater: peach, stripes follow the tummy
 - Tuxedo: bow sits lower

@@ -42,7 +42,7 @@ test('older saves without pet details get the defaults', () => {
 
 test('wardrobe hats have unique ids and a drawing', () => {
   const hatIds = Wardrobe.map((w) => w.id);
-  assert.deepEqual(hatIds, ['tophat', 'butterflyclip', 'redribbon', 'goggles', 'catfriend', 'maid', 'sunhat', 'cap', 'hoodie', 'pighoodie', 'berrydress', 'lilacdress', 'overalls', 'picnicdress', 'sailordress', 'raincoat', 'sweater', 'tuxedo', 'pyjamas', 'hardhat', 'bandana', 'headphones', 'chefhat', 'knight', 'beret', 'bananapeel', 'trashlid', 'clownwig', 'jestercap', 'cowboyhat', 'sidecap', 'beanie', 'mushroom', 'eggshell', 'sprout', 'propeller', 'piratehat', 'nightcap', 'halo', 'daisycrown', 'rainhat', 'partyhat', 'santahat', 'witchhat', 'newyearhat', 'bunnyears', 'kingscrown', 'scarf', 'boa', 'toast', 'leaf', 'hay', 'necktie', 'uglytie', 'bowtie', 'bell', 'pearls', 'mustache', 'lollipop', 'rose', 'boots', 'featherslides', 'bunnyslippers', 'cowboyboots', 'clogs', 'clownshoes', 'shades', 'redspecs', 'eyepatch', 'nerdspecs', 'roundshades', 'bandage', 'clownnose', 'monocle', 'starshades']);
+  assert.deepEqual(hatIds, ['tophat', 'butterflyclip', 'redribbon', 'goggles', 'catfriend', 'maid', 'sunhat', 'cap', 'hoodie', 'pighoodie', 'berrydress', 'lilacdress', 'overalls', 'picnicdress', 'sailordress', 'raincoat', 'sweater', 'tuxedo', 'pyjamas', 'aloha', 'beesuit', 'kimono', 'jersey', 'denimjacket', 'duckfloat', 'hardhat', 'bandana', 'headphones', 'chefhat', 'knight', 'beret', 'bananapeel', 'trashlid', 'clownwig', 'jestercap', 'cowboyhat', 'sidecap', 'beanie', 'mushroom', 'eggshell', 'sprout', 'propeller', 'piratehat', 'nightcap', 'halo', 'daisycrown', 'rainhat', 'partyhat', 'santahat', 'witchhat', 'newyearhat', 'bunnyears', 'kingscrown', 'scarf', 'boa', 'toast', 'leaf', 'hay', 'necktie', 'uglytie', 'bowtie', 'bell', 'pearls', 'mustache', 'lollipop', 'rose', 'boots', 'featherslides', 'bunnyslippers', 'cowboyboots', 'clogs', 'clownshoes', 'sneakers', 'wellies', 'maryjanes', 'rollerskates', 'socks', 'flippers', 'shades', 'redspecs', 'eyepatch', 'nerdspecs', 'roundshades', 'bandage', 'clownnose', 'monocle', 'starshades']);
   assert.equal(new Set(hatIds).size, hatIds.length);
   for (const w of Wardrobe) {
     assert.ok(PetLogic.OUTFIT_SLOTS.includes(w.slot), w.id);
@@ -145,17 +145,17 @@ test('the new hat, bandana, headphones and sunglasses are free', () => {
 
 test('clothes, mouth, neck and feet are their own slots, worn alongside a hat and glasses', () => {
   assert.deepEqual(PetLogic.OUTFIT_SLOTS, ['hat', 'body', 'face', 'mouth', 'neck', 'feet']);
-  assert.deepEqual(Wardrobe.filter((w) => w.slot === 'body').map((w) => w.id), ['hoodie', 'pighoodie', 'berrydress', 'lilacdress', 'overalls', 'picnicdress', 'sailordress', 'raincoat', 'sweater', 'tuxedo', 'pyjamas']);
+  assert.deepEqual(Wardrobe.filter((w) => w.slot === 'body').map((w) => w.id), ['hoodie', 'pighoodie', 'berrydress', 'lilacdress', 'overalls', 'picnicdress', 'sailordress', 'raincoat', 'sweater', 'tuxedo', 'pyjamas', 'aloha', 'beesuit', 'kimono', 'jersey', 'denimjacket', 'duckfloat']);
   const bySlot = (slot) => Wardrobe.filter((w) => w.slot === slot).map((w) => w.id);
   assert.deepEqual(bySlot('mouth'), ['toast', 'leaf', 'hay', 'mustache', 'lollipop', 'rose']);
   assert.deepEqual(bySlot('neck'), ['scarf', 'boa', 'necktie', 'uglytie', 'bowtie', 'bell', 'pearls']);
-  assert.deepEqual(bySlot('feet'), ['boots', 'featherslides', 'bunnyslippers', 'cowboyboots', 'clogs', 'clownshoes']);
+  assert.deepEqual(bySlot('feet'), ['boots', 'featherslides', 'bunnyslippers', 'cowboyboots', 'clogs', 'clownshoes', 'sneakers', 'wellies', 'maryjanes', 'rollerskates', 'socks', 'flippers']);
   const s = PetLogic.parseState(null, ids());
   Object.assign(s.pet.outfit, { hat: 'chefhat', body: 'none', face: 'nerdspecs', mouth: 'mustache', neck: 'boa', feet: 'featherslides' });
   const back = PetLogic.parseState(JSON.stringify(s), ids());
   assert.deepEqual(back.pet.outfit, { hat: 'chefhat', body: 'none', face: 'nerdspecs', mouth: 'mustache', neck: 'boa', feet: 'featherslides' });
   const { FreeUnlocks } = require('./load');
-  for (const id of ['scarf', 'boa', 'boots', 'featherslides', 'bunnyslippers', 'bananapeel', 'trashlid', 'beret', 'roundshades', 'toast', 'necktie', 'uglytie', 'mustache', 'clownwig', 'jestercap', 'cowboyhat', 'sidecap', 'cowboyboots', 'clogs', 'clownshoes', 'clownnose', 'leaf', 'hay', 'butterflyclip', 'redribbon', 'goggles', 'catfriend', 'overalls', 'bandage', 'beanie', 'mushroom', 'eggshell', 'sprout', 'propeller', 'piratehat', 'nightcap', 'halo', 'daisycrown', 'bowtie', 'bell', 'pearls', 'lollipop', 'rose', 'monocle', 'starshades', 'picnicdress', 'sailordress', 'raincoat', 'sweater', 'tuxedo', 'pyjamas', 'rainhat']) assert.ok(FreeUnlocks.hat.includes(id), id);
+  for (const id of ['scarf', 'boa', 'boots', 'featherslides', 'bunnyslippers', 'bananapeel', 'trashlid', 'beret', 'roundshades', 'toast', 'necktie', 'uglytie', 'mustache', 'clownwig', 'jestercap', 'cowboyhat', 'sidecap', 'cowboyboots', 'clogs', 'clownshoes', 'sneakers', 'wellies', 'maryjanes', 'rollerskates', 'socks', 'flippers', 'clownnose', 'leaf', 'hay', 'butterflyclip', 'redribbon', 'goggles', 'catfriend', 'overalls', 'bandage', 'beanie', 'mushroom', 'eggshell', 'sprout', 'propeller', 'piratehat', 'nightcap', 'halo', 'daisycrown', 'bowtie', 'bell', 'pearls', 'lollipop', 'rose', 'monocle', 'starshades', 'picnicdress', 'sailordress', 'raincoat', 'sweater', 'tuxedo', 'pyjamas', 'aloha', 'beesuit', 'kimono', 'jersey', 'denimjacket', 'duckfloat', 'rainhat']) assert.ok(FreeUnlocks.hat.includes(id), id);
 });
 
 test('saves from before skins: the chick becomes a birdie, the penguin a birdie in a penguin skin', () => {

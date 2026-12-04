@@ -148,6 +148,12 @@ function boa() {
   function frBow(x, y, fill) {
     return '<g transform="translate(' + x + ' ' + y + ')"><path class="fr-thin" fill="' + fill + '" d="M0 0 c-3 -3.6 -8 -3.6 -7.4 -.6 c.4 2.2 4.4 2.2 7.4 .6 Z M0 0 c3 -3.6 8 -3.6 7.4 -.6 c-.4 2.2 -4.4 2.2 -7.4 .6 Z"/><circle class="fr-thin" fill="' + fill + '" r="1.6"/></g>';
   }
+  /** A little five-petal flower at (x, y); `eye` is its middle. */
+  function frFlower(x, y, fill, eye) {
+    var out = '';
+    for (var i = 0; i < 5; i++) { var a = -Math.PI / 2 + i * Math.PI * 2 / 5; out += '<circle cx="' + (x + Math.cos(a) * 2).toFixed(1) + '" cy="' + (y + Math.sin(a) * 2).toFixed(1) + '" r="1.7" fill="' + fill + '"/>'; }
+    return out + '<circle cx="' + x + '" cy="' + y + '" r="1.1" fill="' + (eye || '#ffd34d') + '"/>';
+  }
   function frStripes(x0, x1, step, w, fill, op) {
     var out = '';
     for (var x = x0; x <= x1; x += step) out += '<rect x="' + x + '" y="100" width="' + w + '" height="44" fill="' + fill + '" opacity="' + op + '"/>';
@@ -390,6 +396,78 @@ function boa() {
         '<path class="fr-mark" stroke="#fffaf2" stroke-width="1.8" d="M17 107.8 Q46 109.4 65.4 113 L80 123.4 L94.6 113 Q114 109.4 143 107.8"/>' +
         '<path class="fr-mark" stroke="var(--pet-ink)" stroke-width="1.1" d="M80 121.6 V135"/>' +
         '<circle class="fr-thin" fill="#fffaf2" cx="76" cy="126.4" r="1.6"/><circle class="fr-thin" fill="#fffaf2" cx="76" cy="132" r="1.6"/>')
+    },
+    // ---- build 762: six more outfits ----
+    {
+      id: 'aloha', slot: 'body', label: 'Aloha shirt', layer: 'body', sleeves: true, icon: '8 100 144 46',
+      lines: ['aloha!', 'holiday mode: on', 'where is my coconut?'],
+      // a teal holiday shirt with cream and pink flowers, a pointed collar and buttons
+      svg: frock('aloha', FR_V, '#3fb5a8', '',
+        '<path class="fr-mark" stroke="#2f9c90" stroke-width="1.6" d="M30 110 q3 3 1 7 M52 122 q4 1 5 5 M124 112 q-4 2 -3 6 M108 124 q-1 4 -5 5 M70 126 q3 2 2 6"/>' +
+        [[25, 115, 0], [42, 124, 1], [58, 117.6, 1], [64, 129.6, 0], [97, 130, 1], [103, 118, 0], [119, 125, 1], [136, 114.6, 0]].map(function (p) { return frFlower(p[0], p[1], p[2] ? '#ffb3c6' : '#fff6ea'); }).join(''),
+        '<path class="fr-mark" stroke="var(--pet-ink)" stroke-width="1.1" d="M80 121.6 V135"/>' +
+        frBoth('<path class="fr-part" fill="#63cabc" d="M80 122 L66 111.4 L50 108.6 Q50.6 116 60 120.6 Z"/>') +
+        '<circle class="fr-thin" fill="#fff6ea" cx="83.6" cy="126.4" r="1.5"/><circle class="fr-thin" fill="#fff6ea" cx="83.6" cy="131.6" r="1.5"/>')
+    },
+    {
+      id: 'beesuit', slot: 'body', label: 'Bee suit', layer: 'body', sleeves: true, icon: '8 100 144 46',
+      lines: ['bzzz bzzz!', 'bee-have yourself', 'un-bee-lievably cute'],
+      // yellow and brown stripes that follow the tummy, a fluffy cream collar and a tiny stinger
+      svg: frock('beesuit', FR_ROUND, '#ffd34d', '<path class="fr-part" fill="#5a4038" d="M77 139 L80 144.6 L83 139 Z"/>',
+        '<path class="fr-mark" stroke="#5a4038" stroke-width="5" d="M4 108.6 Q80 141 156 108.6 M4 119.6 Q80 152 156 119.6"/>' +
+        '<path class="fr-mark" stroke="#ffe58f" stroke-width="1.8" d="M22 116.4 Q24 119 27.4 121.2"/>',
+        '<g clip-path="url(#bodyClip)"><path class="fr-part" fill="#fff6ea" d="M12 103.4 Q80 115.6 148 103.4 L148 109.6 Q80 121.8 12 109.6 Z"/></g>')
+    },
+    {
+      id: 'kimono', slot: 'body', label: 'Blossom kimono', layer: 'body', sleeves: true, icon: '8 100 144 46',
+      lines: ['so graceful!', 'cherry blossom season', 'tea first, snacks after'],
+      // a pink kimono with white blossoms, a crossed cream collar and a plum sash tied with a bow
+      svg: frock('kimono', FR_V, '#f7b9cb', '',
+        [[24, 114], [40, 119.6], [56, 116.6], [104, 116.6], [121, 119.4], [137, 113.6]].map(function (p) { return frFlower(p[0], p[1], '#fffaf2', '#f08aa6'); }).join('') +
+        '<path class="fr-mark" stroke="#8d6fc0" stroke-width="6.4" d="M4 114.8 Q80 147.2 156 114.8"/>' +
+        '<path class="fr-mark" stroke="#a98ad6" stroke-width="1.2" d="M4 113.2 Q80 145.6 156 113.2"/>',
+        '<path class="fr-part" fill="#fffaf2" d="M144 106.2 Q114 107.8 94 111.4 L80.4 121 L82.6 124.6 L95.4 115.2 Q114 111.8 144.8 110.6 Z"/>' +
+        '<path class="fr-part" fill="#fffaf2" d="M16 106.2 Q46 107.8 66 111.4 L85 124.8 L82.4 128 L64.6 115.2 Q46 111.8 15.2 110.6 Z"/>' +
+        frBow(80, 131.6, '#b79be0'))
+    },
+    {
+      id: 'jersey', slot: 'body', label: 'Football shirt', layer: 'body', sleeves: true, icon: '8 100 144 46',
+      lines: ['goooal!', 'hup hup hup!', 'pass the snacks!'],
+      // an orange football shirt: dark collar with a white line, white side panels and a white number 10
+      svg: frock('jersey', FR_V, '#ff8f33', '',
+        frBoth('<path fill="#fffaf2" d="M10 104 H27 L33 134 H10 Z"/><path class="fr-mark" stroke="#3a3442" stroke-width="1.3" d="M27.6 107 L33 130"/>'),
+        '<path class="fr-mark" stroke="#3a3442" stroke-width="3.4" d="M17.4 107.6 Q46 109.2 65.4 112.9 L80 123.2 L94.6 112.9 Q114 109.2 142.6 107.6"/>' +
+        '<path class="fr-mark" stroke="#fffaf2" stroke-width="1" d="M17.4 107.6 Q46 109.2 65.4 112.9 L80 123.2 L94.6 112.9 Q114 109.2 142.6 107.6"/>' +
+        '<path class="fr-mark" stroke="#fffaf2" stroke-width="2.1" d="M74.4 127.4 L76.6 125.8 V132.6"/>' +
+        '<ellipse class="fr-mark" stroke="#fffaf2" stroke-width="2.1" cx="83.2" cy="129.2" rx="2.5" ry="3.4"/>')
+    },
+    {
+      id: 'denimjacket', slot: 'body', label: 'Denim jacket', layer: 'body', sleeves: true, icon: '8 100 144 46',
+      lines: ['effortlessly cool', 'pockets for crumbs', 'vintage, obviously'],
+      // a blue denim jacket: collar, gold stitching, two flap pockets with buttons and a waistband
+      svg: frock('denimjacket', FR_ROUND, '#6f9bd8', frHem('#5d88c6', 4, 1.04),
+        '<path class="fr-mark" stroke="#8fb4e6" stroke-width="2.4" d="M23 117 Q26.6 122 33 125.6 M131 124 q3 -2 5 -5"/>',
+        '<path class="fr-mark" stroke="var(--pet-ink)" stroke-width="1.2" d="M80 119 V139.6"/>' +
+        '<path class="fr-mark" stroke="#f3d08a" stroke-width=".9" stroke-dasharray="1.6 1.3" d="M77.6 121 V135 M82.4 121 V135"/>' +
+        frBoth('<path class="fr-part" fill="#8fb4e6" d="M80 113.4 Q62 112.6 45 108.6 Q43.4 113.6 46.6 117.4 Q62 120.6 77 120.4 Z"/>' +
+          '<path class="fr-thin" fill="#7fa8e0" d="M46 122.6 Q54 125.4 62.6 126.2 L62 131.6 Q57.6 133.6 53.4 130.4 Q48.6 130.6 45.6 126.8 Z"/>' +
+          '<path class="fr-mark" stroke="#f3d08a" stroke-width=".9" stroke-dasharray="1.6 1.3" d="M46.4 124.8 Q54 127.4 62.2 128.2"/>' +
+          '<circle class="fr-thin" fill="#f6c445" cx="54" cy="127.4" r="1.2"/>') +
+        '<circle class="fr-thin" fill="#f6c445" cx="80" cy="137.6" r="1.4"/>')
+    },
+    {
+      id: 'duckfloat', slot: 'body', label: 'Duck floatie', layer: 'body', icon: '4 100 152 46',
+      lines: ['quack!', 'cannonball!', 'I can totally swim'],
+      // a yellow swim ring round the tummy with a little duck's head at the front
+      svg: '<g class="cl fr-duckfloat">' +
+        '<path class="fr-part" fill="#ffd95a" stroke-width="1.8" d="M12 106.6 Q80 123 148 106.6 C157.6 108.6 157.6 123.6 148.6 127.6 Q80 152.4 11.4 127.6 C2.4 123.6 2.4 108.6 12 106.6 Z"/>' +
+        '<path class="fr-mark" stroke="#f2b93a" stroke-width="1.4" d="M36 113.4 Q33 124 37.6 134.6 M124 113.4 Q127 124 122.4 134.6"/>' +
+        '<path class="fr-mark" stroke="#fff3bf" stroke-width="2.6" d="M11 113.6 Q11.6 118.6 16 122.4 M46 119.6 Q54 122.4 62 123.4"/>' +
+        '<circle class="fr-part" fill="#ffe27a" cx="80" cy="126.4" r="9"/>' +
+        '<path class="fr-thin" fill="#ff9d3c" d="M74.2 128.6 Q80 126.2 85.8 128.6 Q84.8 132.6 80 132.6 Q75.2 132.6 74.2 128.6 Z"/>' +
+        '<circle fill="var(--pet-ink)" cx="75.8" cy="124.6" r="1.2"/><circle fill="var(--pet-ink)" cx="84.2" cy="124.6" r="1.2"/>' +
+        '<path class="fr-mark" stroke="#fff6cf" stroke-width="1.5" d="M74.2 121 Q76 119.2 78.6 119"/>' +
+        '</g>'
     },
     {
       id: 'hardhat', slot: 'hat', label: 'Hard hat',
@@ -945,6 +1023,83 @@ function boa() {
           '<circle class="clown-pom" cx="' + (c - out * 2) + '" cy="133" r="2.5"/>';
       }).join('') + '</g>'
     },
+    // ---- build 762: more shoes; each one has its underside in SOLES below ----
+    {
+      id: 'sneakers', slot: 'feet', label: 'Sneakers', icon: '40 126 80 24',
+      lines: ['gotta go fast!', 'fresh kicks!', 'laces tied… mostly'],
+      svg: '<g class="feet-sneakers">' + [58, 102].map(function (x) {
+        // a red canvas shoe: white rubber toe cap, a thick white sole and two laces
+        return '<path class="sn-upper" d="M' + (x - 8.4) + ' 134.8 Q' + x + ' 133.4 ' + (x + 8.4) + ' 134.8 L' + (x + 9) + ' 143.4 H' + (x - 9) + ' Z"/>' +
+          '<path class="sn-cap" d="M' + (x - 6) + ' 143.4 C' + (x - 6) + ' 138.4 ' + (x + 6) + ' 138.4 ' + (x + 6) + ' 143.4 Z"/>' +
+          '<path class="sn-sole" d="M' + (x - 9.6) + ' 142.6 H' + (x + 9.6) + ' V144.6 C' + (x + 9.6) + ' 146.5 ' + (x + 7) + ' 147 ' + x + ' 147 C' + (x - 7) + ' 147 ' + (x - 9.6) + ' 146.5 ' + (x - 9.6) + ' 144.6 Z"/>' +
+          '<path class="sn-stripe" d="M' + (x - 8.4) + ' 144.8 H' + (x + 8.4) + '"/>' +
+          '<path class="sn-lace" d="M' + (x - 3) + ' 135.6 h6 M' + (x - 2.6) + ' 137.6 h5.2"/>';
+      }).join('') + '</g>'
+    },
+    {
+      id: 'wellies', slot: 'feet', label: 'Rain boots', icon: '40 124 80 26',
+      lines: ['splish splash!', 'biggest puddle wins', 'dry toes, happy me'],
+      svg: '<g class="feet-wellies">' + [58, 102].map(function (x) {
+        // a tall yellow rubber boot with a rolled rim, a shine and a dark sole
+        return '<path class="wl-boot" d="M' + (x - 8.6) + ' 132 H' + (x + 8.6) + ' V140.6 C' + (x + 9.4) + ' 145.6 ' + (x + 5) + ' 146.8 ' + x + ' 146.8 C' + (x - 5) + ' 146.8 ' + (x - 9.4) + ' 145.6 ' + (x - 8.6) + ' 140.6 Z"/>' +
+          '<path class="wl-sole" d="M' + (x - 8.4) + ' 143.6 Q' + x + ' 146.4 ' + (x + 8.4) + ' 143.6"/>' +
+          '<path class="wl-shine" d="M' + (x - 5.2) + ' 136.4 V140.6"/>' +
+          '<path class="wl-rim" d="M' + (x - 9.6) + ' 130.6 H' + (x + 9.6) + ' Q' + (x + 10.6) + ' 132.2 ' + (x + 9.6) + ' 133.8 H' + (x - 9.6) + ' Q' + (x - 10.6) + ' 132.2 ' + (x - 9.6) + ' 130.6 Z"/>';
+      }).join('') + '</g>'
+    },
+    {
+      id: 'maryjanes', slot: 'feet', label: 'Mary Janes', icon: '40 124 80 26',
+      lines: ['shiny shiny!', 'tap tap tap', 'best shoes for sundays'],
+      svg: '<g class="feet-maryjanes">' + [58, 102].map(function (x) {
+        // a frilly white sock in a glossy black shoe with a strap and a gold button
+        var out = x < 80 ? -1 : 1;
+        return '<path class="mj-sock" d="M' + (x - 8) + ' 133.4 a2 2 0 0 1 4 0 a2 2 0 0 1 4 0 a2 2 0 0 1 4 0 a2 2 0 0 1 4 0 V141 H' + (x - 8) + ' Z"/>' +
+          '<path class="mj-shoe" d="M' + (x - 9.2) + ' 142 C' + (x - 9.2) + ' 138.2 ' + (x + 9.2) + ' 138.2 ' + (x + 9.2) + ' 142 C' + (x + 9.4) + ' 145.8 ' + (x + 5) + ' 146.8 ' + x + ' 146.8 C' + (x - 5) + ' 146.8 ' + (x - 9.4) + ' 145.8 ' + (x - 9.2) + ' 142 Z"/>' +
+          '<path class="mj-strap" d="M' + (x - 7.8) + ' 136.8 Q' + x + ' 138.2 ' + (x + 7.8) + ' 136.8"/>' +
+          '<circle class="mj-button" cx="' + (x + out * 5.6) + '" cy="137.2" r="1.3"/>' +
+          '<path class="mj-shine" d="M' + (x - 5) + ' 142 Q' + (x - 3.6) + ' 140.6 ' + (x - 1) + ' 140.4"/>';
+      }).join('') + '</g>'
+    },
+    {
+      id: 'rollerskates', slot: 'feet', label: 'Roller skates', icon: '40 124 80 26',
+      lines: ['wheee!', 'how do I stop?!', 'rolling to the shops'],
+      svg: '<g class="feet-skates">' + [58, 102].map(function (x) {
+        // a white boot with pink laces on a plate with two yellow wheels and a pink toe stop
+        return '<ellipse class="rs-wheel" cx="' + (x - 5.6) + '" cy="145" rx="3.2" ry="2.5"/>' +
+          '<ellipse class="rs-wheel" cx="' + (x + 5.6) + '" cy="145" rx="3.2" ry="2.5"/>' +
+          '<circle class="rs-hub" cx="' + (x - 5.6) + '" cy="145" r=".9"/><circle class="rs-hub" cx="' + (x + 5.6) + '" cy="145" r=".9"/>' +
+          '<circle class="rs-stop" cx="' + x + '" cy="145" r="2"/>' +
+          '<path class="rs-boot" d="M' + (x - 8.4) + ' 132.6 H' + (x + 8.4) + ' V139.6 C' + (x + 8.8) + ' 142.4 ' + (x + 6) + ' 143 ' + x + ' 143 C' + (x - 6) + ' 143 ' + (x - 8.8) + ' 142.4 ' + (x - 8.4) + ' 139.6 Z"/>' +
+          '<path class="rs-band" d="M' + (x - 8.4) + ' 132.6 H' + (x + 8.4) + ' V135 H' + (x - 8.4) + ' Z"/>' +
+          '<path class="rs-lace" d="M' + (x - 2.8) + ' 137 h5.6 M' + (x - 2.8) + ' 139.2 h5.6"/>';
+      }).join('') + '</g>'
+    },
+    {
+      id: 'socks', slot: 'feet', label: 'Stripy socks', icon: '40 124 80 26',
+      lines: ['sock slide!', 'toasty toes', 'one always goes missing'],
+      svg: '<g class="feet-socks">' + [58, 102].map(function (x) {
+        // a cream sock with mint stripes, a pink toe and a ribbed mint cuff
+        var body = 'M' + (x - 8) + ' 133 H' + (x + 8) + ' V141 C' + (x + 8.6) + ' 145.6 ' + (x + 5) + ' 146.4 ' + x + ' 146.4 C' + (x - 5) + ' 146.4 ' + (x - 8.6) + ' 145.6 ' + (x - 8) + ' 141 Z';
+        return '<path class="sk-sock" d="' + body + '"/>' +
+          '<path class="sk-stripe" d="M' + (x - 7.4) + ' 137.4 H' + (x + 7.4) + ' M' + (x - 7.4) + ' 140 H' + (x + 7.4) + '"/>' +
+          '<path class="sk-toe" d="M' + (x - 8.2) + ' 142.6 Q' + x + ' 141 ' + (x + 8.2) + ' 142.6 C' + (x + 7.6) + ' 145.8 ' + (x + 5) + ' 146.4 ' + x + ' 146.4 C' + (x - 5) + ' 146.4 ' + (x - 7.6) + ' 145.8 ' + (x - 8.2) + ' 142.6 Z"/>' +
+          '<path class="sk-edge" d="' + body + '"/>' +
+          '<path class="sk-cuff" d="M' + (x - 8.8) + ' 131.6 H' + (x + 8.8) + ' Q' + (x + 9.6) + ' 133.2 ' + (x + 8.8) + ' 134.8 H' + (x - 8.8) + ' Q' + (x - 9.6) + ' 133.2 ' + (x - 8.8) + ' 131.6 Z"/>' +
+          '<path class="sk-rib" d="M' + (x - 5) + ' 132.4 v1.6 M' + (x - 1.7) + ' 132.4 v1.6 M' + (x + 1.7) + ' 132.4 v1.6 M' + (x + 5) + ' 132.4 v1.6"/>';
+      }).join('') + '</g>'
+    },
+    {
+      id: 'flippers', slot: 'feet', label: 'Flippers', icon: '34 126 92 24',
+      lines: ['flap flap splash!', 'last one in is a crumb', 'is this the deep end?'],
+      svg: '<g class="feet-flippers">' + [58, 102].map(function (x) {
+        // an aqua swim fin fanning out towards you, with pale ribs and a darker pocket for the foot
+        var c = x + (x < 80 ? -3 : 3);
+        return '<path class="fl-blade" d="M' + (c - 6) + ' 137.6 C' + (c - 14) + ' 140 ' + (c - 14.6) + ' 147 ' + (c - 7) + ' 147.2 H' + (c + 7) + ' C' + (c + 14.6) + ' 147 ' + (c + 14) + ' 140 ' + (c + 6) + ' 137.6 Z"/>' +
+          '<path class="fl-rib" d="M' + (c - 3.6) + ' 140.6 L' + (c - 7.6) + ' 145.6 M' + c + ' 141 V146 M' + (c + 3.6) + ' 140.6 L' + (c + 7.6) + ' 145.6"/>' +
+          '<path class="fl-pocket" d="M' + (x - 6.6) + ' 139.6 C' + (x - 6.6) + ' 132.6 ' + (x + 6.6) + ' 132.6 ' + (x + 6.6) + ' 139.6 Q' + x + ' 141.6 ' + (x - 6.6) + ' 139.6 Z"/>' +
+          '<path class="fl-shine" d="M' + (x - 3.6) + ' 136.6 Q' + (x - 2.4) + ' 135 ' + (x - .4) + ' 134.8"/>';
+      }).join('') + '</g>'
+    },
     {
       id: 'shades', slot: 'face', label: 'Heart shades', icon: '28 74 104 36',
       lines: ['too cool for school!', 'the future is bright!', 'no paparazzi, please!'],
@@ -1072,6 +1227,7 @@ function boa() {
    * The same shoes seen from underneath, for the sitting pose (his soles show). Each draws one shoe around 0,0, toe up, about as big as
    * his own soles (17 x 19); `w.sole` holds the pair, placed where the soles are and tilted like them (styles.css shows it when seated).
    */
+  var SOLE = 'M0 -8.4 C5.2 -8.4 7.8 -4.6 7.6 -.4 C7.4 2.6 5.8 4.2 5.8 6.2 C5.8 8.4 3.2 9.4 0 9.4 C-3.2 9.4 -5.8 8.4 -5.8 6.2 C-5.8 4.2 -7.4 2.6 -7.6 -.4 C-7.8 -4.6 -5.2 -8.4 0 -8.4 Z';   // a shoe's outline from below
   var SOLES = {
     boots: function () {
       var cuff = '';
@@ -1118,6 +1274,55 @@ function boa() {
       return '<ellipse class="clown-shoe" cx="0" cy="0" rx="10.8" ry="11"/><ellipse class="clown-sole" cx="0" cy="0.4" rx="9" ry="9.4"/>' +
         '<circle class="clown-dot" cx="-3.6" cy="-3.4" r="1.9"/><circle class="clown-dot" cx="3.8" cy="-1.4" r="1.7"/><circle class="clown-dot" cx="-1" cy="4.4" r="1.9"/>' +
         '<circle class="clown-pom" cx="0" cy="-10.6" r="2.4"/>';
+    },
+    sneakers: function () {   // white rubber with a red waffle panel, a pivot ring under the ball of the foot and a star on the heel
+      return '<path class="sn-sole" d="' + SOLE + '"/>' +
+        '<path class="ss-sn-in" transform="scale(.76 .8)" d="' + SOLE + '"/>' +
+        '<path class="ss-sn-tread" d="M-4.6 -1 l1.5 -1.3 l1.5 1.3 l1.6 -1.3 l1.6 1.3 l1.5 -1.3 l1.5 1.3 M-4 1.4 l1.3 -1.2 l1.4 1.2 l1.3 -1.2 l1.3 1.2 l1.4 -1.2 l1.3 1.2"/>' +
+        '<circle class="ss-sn-ring" cx="0" cy="-3.9" r="2.1"/><circle class="ss-sn-dot" cx="0" cy="-3.9" r=".7"/>' +
+        '<path class="ss-sn-star" d="' + starPath(0, 5.3, 2.3, 1) + '"/>';
+    },
+    wellies: function () {   // the yellow boot round a dark rubber sole: chunky chevron lugs and a grooved heel block
+      return '<path class="wl-boot" transform="scale(1.1 1.06)" d="' + SOLE + '"/>' +
+        '<path class="ss-wl" transform="scale(.8)" d="' + SOLE + '"/>' +
+        '<path class="ss-wl-lug" d="M-3.4 -3.6 L0 -5.4 L3.4 -3.6 M-3.8 -1.2 L0 -3 L3.8 -1.2 M-3.3 1.2 L0 -.6 L3.3 1.2"/>' +
+        '<path class="ss-wl-heel" d="M-3.3 3.2 H3.3 Q4 5.2 3 6.6 H-3 Q-4 5.2 -3.3 3.2 Z"/>' +
+        '<path class="ss-wl-groove" d="M-2 4.4 h4 M-1.8 5.6 h3.6"/>';
+    },
+    maryjanes: function () {   // a tan leather sole with stitching all round, the black shoe showing at the edge, and a heel with a little heart
+      return '<path class="mj-shoe" transform="scale(1.06 1.04)" d="' + SOLE + '"/>' +
+        '<path class="ss-mj" transform="scale(.86 .88)" d="' + SOLE + '"/>' +
+        '<path class="ss-mj-stitch" transform="scale(.66 .7)" d="' + SOLE + '"/>' +
+        '<path class="ss-mj-heel" d="M-4 3.2 Q0 2 4 3.2 Q4.8 6.4 3.4 7.8 Q0 8.8 -3.4 7.8 Q-4.8 6.4 -4 3.2 Z"/>' +
+        '<path class="ss-mj-heart" d="M0 5 c-.8 -1.3 -2.8 -.5 -1.9 .9 l1.9 1.8 l1.9 -1.8 c.9 -1.4 -1.1 -2.2 -1.9 -.9 Z"/>';
+    },
+    rollerskates: function () {   // the white boot, a silver plate with two axles, four yellow wheels and the pink toe stop
+      function wheel(x, y) {
+        return '<path class="rs-wheel" d="M' + (x - 2) + ' ' + (y - 3) + ' h4 q1.2 0 1.2 1.2 v3.6 q0 1.2 -1.2 1.2 h-4 q-1.2 0 -1.2 -1.2 v-3.6 q0 -1.2 1.2 -1.2 Z"/>' +
+          '<path class="ss-rs-shine" d="M' + (x - 1.4) + ' ' + (y - 1.6) + ' v2.6"/>';
+      }
+      return '<path class="rs-boot" d="' + SOLE + '"/>' +
+        '<path class="ss-rs-axle" d="M-7 -3.6 H7 M-7 4.6 H7"/>' +
+        wheel(-7.6, -3.6) + wheel(7.6, -3.6) + wheel(-7.2, 4.6) + wheel(7.2, 4.6) +
+        '<path class="ss-rs-plate" d="M-2.6 -6.2 H2.6 Q3.6 -6.2 3.6 -5.2 V6.4 Q3.6 7.4 2.6 7.4 H-2.6 Q-3.6 7.4 -3.6 6.4 V-5.2 Q-3.6 -6.2 -2.6 -6.2 Z"/>' +
+        '<circle class="ss-rs-bolt" cx="0" cy="-3.6" r="1"/><circle class="ss-rs-bolt" cx="0" cy="4.6" r="1"/>' +
+        '<circle class="rs-stop" cx="0" cy="-8.4" r="2.5"/>';
+    },
+    socks: function () {   // a soft sock with a pink toe and heel and mint grip dots laid out like a paw print
+      return '<ellipse class="sk-sock sk-line" cx="0" cy="0" rx="7.9" ry="9.3"/>' +
+        '<path class="sk-toe" d="M-6.7 -5 Q0 -2.6 6.7 -5 C5.4 -10.6 -5.4 -10.6 -6.7 -5 Z"/>' +
+        '<ellipse class="sk-toe" cx="0" cy="5.6" rx="3.9" ry="2.8"/>' +
+        '<ellipse class="sk-grip" cx="0" cy="1.2" rx="2.5" ry="1.9"/>' +
+        '<circle class="sk-grip" cx="-3.6" cy="-1.4" r="1.05"/><circle class="sk-grip" cx="-1.3" cy="-2.9" r="1.05"/>' +
+        '<circle class="sk-grip" cx="1.3" cy="-2.9" r="1.05"/><circle class="sk-grip" cx="3.6" cy="-1.4" r="1.05"/>' +
+        '<ellipse class="sk-edge" cx="0" cy="0" rx="7.9" ry="9.3"/>';
+    },
+    flippers: function () {   // the fin from below: a ribbed blade fanning up from the darker foot pocket and its heel strap
+      return '<path class="fl-blade" d="M-4.4 2 C-4.6 -2.6 -9.8 -5.6 -8.4 -9.6 Q0 -12.8 8.4 -9.6 C9.8 -5.6 4.6 -2.6 4.4 2 Z"/>' +
+        '<path class="fl-rib" d="M-2.2 .6 L-5.4 -8.6 M0 .6 V-10 M2.2 .6 L5.4 -8.6"/>' +
+        '<path class="fl-pocket" d="M-5 1.4 Q0 -.4 5 1.4 C5.6 5 5.2 9.6 0 9.6 C-5.2 9.6 -5.6 5 -5 1.4 Z"/>' +
+        '<path class="ss-fl-strap" d="M-4.6 5.4 Q0 7.2 4.6 5.4"/>' +
+        '<path class="ss-fl-grip" d="M-2.4 2.6 h4.8 M-2 4 h4"/>';
     }
   };
   root.Wardrobe.forEach(function (w) {
