@@ -2,6 +2,12 @@
 
 What changed in Fumufumu, newest first. Build numbers match the one in Options.
 
+## Build 757
+- Nine new hats: pom beanie, mushroom cap, eggshell, little sprout, propeller cap, pirate hat, nightcap, halo, daisy crown
+- New glasses: monocle, star shades
+- New mouth things: lollipop, rose
+- New neckwear: bow tie, bell collar, pearl necklace
+
 ## Build 756
 - Simpler snowman
 

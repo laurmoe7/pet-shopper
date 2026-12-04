@@ -1176,6 +1176,89 @@ html.desktop-list .picker.room-sheet .picker-inner { max-height: calc(var(--shee
 .side-seam { fill: none; stroke: #d9741f; stroke-width: 1.3; stroke-linecap: round; }
 .side-band { fill: #e9792a; stroke: none; }
 .side-button { fill: #e9792a; stroke: var(--pet-ink); stroke-width: 1.4; }
+/* build 757: more hats, glasses, mouth and neck things */
+.beanie-dome { fill: #9ccbee; stroke: var(--pet-ink); stroke-width: 1.9; stroke-linejoin: round; }
+.beanie-rib { fill: none; stroke: #7fb2dc; stroke-width: 1.4; stroke-linecap: round; }
+.beanie-shine { fill: none; stroke: #d3eafb; stroke-width: 2; stroke-linecap: round; }
+.beanie-cuff, .beanie-pom { fill: #fff6ea; stroke: var(--pet-ink); stroke-width: 1.9; stroke-linejoin: round; }
+.beanie-cuff-rib, .beanie-pom-line { fill: none; stroke: #e6d3bd; stroke-width: 1.3; stroke-linecap: round; }
+.shroom-cap { fill: #ee5f62; stroke: var(--pet-ink); stroke-width: 1.9; stroke-linejoin: round; }
+.shroom-under { fill: #fff1dc; stroke: var(--pet-ink); stroke-width: 1.9; stroke-linejoin: round; }
+.shroom-gill { fill: none; stroke: #e3c9a6; stroke-width: 1.2; stroke-linecap: round; }
+.shroom-spot { fill: #fffaf0; }
+.shroom-shine { fill: none; stroke: #ff9c9c; stroke-width: 2.2; stroke-linecap: round; }
+.egg-shell { fill: #fffaf0; stroke: var(--pet-ink); stroke-width: 1.9; stroke-linejoin: round; }
+.egg-crack { fill: none; stroke: var(--pet-ink); stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round; }
+.egg-speck { fill: #e6d2b0; }
+.egg-shine { fill: none; stroke: #fff; stroke-width: 2.2; stroke-linecap: round; }
+.sprout-stem-o { fill: none; stroke: var(--pet-ink); stroke-width: 5.4; stroke-linecap: round; }
+.sprout-stem { fill: none; stroke: #6fbf63; stroke-width: 2.4; stroke-linecap: round; }
+.sprout-leaf { fill: #8fd67f; stroke: var(--pet-ink); stroke-width: 1.8; stroke-linejoin: round; }
+.sprout-vein { fill: none; stroke: #5fae58; stroke-width: 1.3; stroke-linecap: round; }
+.prop-mid { fill: #ffd36b; stroke: var(--pet-ink); stroke-width: 1.9; stroke-linejoin: round; }
+.prop-left { fill: #f0707f; stroke: var(--pet-ink); stroke-width: 1.5; stroke-linejoin: round; }
+.prop-right { fill: #74b8ea; stroke: var(--pet-ink); stroke-width: 1.5; stroke-linejoin: round; }
+.prop-bill { fill: #8fd6a4; stroke: var(--pet-ink); stroke-width: 1.9; stroke-linejoin: round; }
+.prop-shine { fill: none; stroke: #ffb3bc; stroke-width: 1.8; stroke-linecap: round; }
+.prop-stalk { fill: none; stroke: var(--pet-ink); stroke-width: 2.6; stroke-linecap: round; }
+.prop-hub { fill: #ffd36b; stroke: var(--pet-ink); stroke-width: 1.5; }
+.prop-blade-a { fill: #f0707f; stroke: var(--pet-ink); stroke-width: 1.6; }
+.prop-blade-b { fill: #74b8ea; stroke: var(--pet-ink); stroke-width: 1.6; }
+.prop-blades { transform-box: fill-box; transform-origin: 50% 50%; animation: prop-spin .9s linear infinite; }
+@keyframes prop-spin { 0%, 100% { transform: scaleX(1); } 50% { transform: scaleX(-1); } }
+@media (prefers-reduced-motion: reduce) { .prop-blades { animation: none; } }
+.pirate-felt { fill: #4a4352; stroke: var(--pet-ink); stroke-width: 1.9; stroke-linejoin: round; }
+.pirate-trim { fill: none; stroke: #f2c84b; stroke-width: 1.7; stroke-linecap: round; }
+.pirate-bone-o { fill: none; stroke: var(--pet-ink); stroke-width: 4.6; stroke-linecap: round; }
+.pirate-bone { fill: none; stroke: #fff6ea; stroke-width: 2.4; stroke-linecap: round; }
+.pirate-skull { fill: #fff6ea; stroke: var(--pet-ink); stroke-width: 1.2; stroke-linejoin: round; }
+.pirate-eye { fill: none; stroke: var(--pet-ink); stroke-width: 2.4; stroke-linecap: round; }
+.pirate-tooth { fill: none; stroke: var(--pet-ink); stroke-width: .9; }
+.ncap-cloth { fill: #b7a6ea; stroke: var(--pet-ink); stroke-width: 1.9; stroke-linejoin: round; }
+.ncap-star { fill: #ffe9a3; }
+.ncap-shine { fill: none; stroke: #d8cdf7; stroke-width: 2; stroke-linecap: round; }
+.ncap-cuff, .ncap-pom { fill: #fff6ea; stroke: var(--pet-ink); stroke-width: 1.9; stroke-linejoin: round; }
+.halo-o { fill: none; stroke: var(--pet-ink); stroke-width: 6.6; }
+.halo-ring { fill: none; stroke: #ffd86b; stroke-width: 3.4; }
+.halo-shine { fill: none; stroke: #fff6cf; stroke-width: 1.5; stroke-linecap: round; }
+.halo-spark { fill: #ffe9a3; stroke: var(--pet-ink); stroke-width: .9; stroke-linejoin: round; }
+.daisy-vine { fill: none; stroke: #6fbf63; stroke-width: 2.6; stroke-linecap: round; }
+.daisy-leaf { fill: #8fd67f; stroke: var(--pet-ink); stroke-width: 1.3; stroke-linejoin: round; }
+.daisy-edge { fill: var(--pet-ink); stroke: var(--pet-ink); stroke-width: 2.6; }
+.daisy-petal { fill: #fffaf0; }
+.daisy-petal.p { fill: #ffc2d6; }
+.daisy-petal.y { fill: #ffeaa0; }
+.daisy-eye { fill: #ffc845; stroke: var(--pet-ink); stroke-width: 1; }
+.bow-wing, .bow-knot { fill: #55b9a8; stroke: var(--pet-ink); stroke-width: 1.8; stroke-linejoin: round; }
+.bow-knot { fill: #3f9d8d; }
+.bow-dot { fill: none; stroke: #fff6ea; stroke-width: 2; stroke-linecap: round; }
+.bow-fold { fill: none; stroke: #3f9d8d; stroke-width: 1.3; stroke-linecap: round; }
+.bell-band { fill: #ee5f6f; stroke: var(--pet-ink); stroke-width: 1.7; }
+.bell-ring { fill: none; stroke: var(--pet-ink); stroke-width: 3; stroke-linecap: round; }
+.bell-ball { fill: #ffd052; stroke: var(--pet-ink); stroke-width: 1.7; }
+.bell-slit { fill: none; stroke: var(--pet-ink); stroke-width: 1.2; stroke-linecap: round; }
+.bell-hole { fill: var(--pet-ink); }
+.bell-shine { fill: none; stroke: #fff3c2; stroke-width: 1.6; stroke-linecap: round; }
+.pearl { fill: #fffaf5; stroke: var(--pet-ink); stroke-width: 1.2; }
+.pearl-shine { fill: none; stroke: #ffd9e4; stroke-width: 1.5; stroke-linecap: round; }
+.lolly-stick-o { fill: none; stroke: var(--pet-ink); stroke-width: 4.2; stroke-linecap: round; }
+.lolly-stick { fill: none; stroke: #fffaf0; stroke-width: 2; stroke-linecap: round; }
+.lolly-candy { fill: #ff9ec1; stroke: var(--pet-ink); stroke-width: 1.8; }
+.lolly-swirl { fill: none; stroke: #fffaf0; stroke-width: 1.7; stroke-linecap: round; }
+.lolly-shine { fill: none; stroke: #ffd3e3; stroke-width: 1.5; stroke-linecap: round; }
+.rose-stem-o { fill: none; stroke: var(--pet-ink); stroke-width: 4.6; stroke-linecap: round; }
+.rose-stem { fill: none; stroke: #5fae58; stroke-width: 2.2; stroke-linecap: round; }
+.rose-leaf, .rose-sepal { fill: #86d17f; stroke: var(--pet-ink); stroke-width: 1.4; stroke-linejoin: round; }
+.rose-leaf-vein { fill: none; stroke: #4f9a52; stroke-width: 1; stroke-linecap: round; }
+.rose-bloom { fill: #ee5568; stroke: var(--pet-ink); stroke-width: 1.7; stroke-linejoin: round; }
+.rose-petal { fill: none; stroke: #b9364b; stroke-width: 1.3; stroke-linecap: round; }
+.mono-lens { fill: rgba(205, 232, 255, .38); stroke: var(--pet-ink); stroke-width: 4.2; }
+.mono-rim { fill: none; stroke: #f0c14f; stroke-width: 2.2; }
+.mono-chain { fill: none; stroke: #e0a93a; stroke-width: 1.8; stroke-linecap: round; stroke-dasharray: .2 3; }
+.mono-shine { fill: none; stroke: #fff; stroke-width: 1.8; stroke-linecap: round; }
+.stars-lens { fill: #ffd45a; stroke: var(--pet-ink); stroke-width: 2.2; stroke-linejoin: round; }
+.stars-arm { fill: none; stroke: var(--pet-ink); stroke-width: 2.4; stroke-linecap: round; }
+.stars-shine { fill: none; stroke: #fff6cf; stroke-width: 1.8; stroke-linecap: round; }
 .cb-shaft { fill: #c47a48; stroke: var(--pet-ink); stroke-width: 1.7; stroke-linejoin: round; }
 .cb-foot { fill: #9c5a32; stroke: var(--pet-ink); stroke-width: 1.7; stroke-linejoin: round; }
 .flag-red { fill: #d8423a; } .flag-white { fill: #fff; } .flag-blue { fill: #2f5fb3; }

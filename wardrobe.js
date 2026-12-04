@@ -95,6 +95,29 @@ function boa() {
       '<path class="boa-shine" d="' + shine + '"/>';
   }
 
+  /**
+   * A five-pointed star with soft corners (the outline's round joins do the softening).
+   * @param {number} cx @param {number} cy @param {number} R Outer radius. @param {number} r Inner radius.
+   * @returns {string} A path's d.
+   */
+  function starPath(cx, cy, R, r) {
+    var d = '';
+    for (var i = 0; i < 10; i++) {
+      var a = -Math.PI / 2 + i * Math.PI / 5, q = i % 2 ? r : R;
+      d += (i ? ' L' : 'M') + (cx + Math.cos(a) * q).toFixed(1) + ' ' + (cy + Math.sin(a) * q).toFixed(1);
+    }
+    return d + ' Z';
+  }
+  /** @returns {string} A little daisy at 0,0: petals drawn twice (outline under, fill on top) so they read as one flower. */
+  function daisy(tone) {
+    var petals = '';
+    for (var i = 0; i < 6; i++) {
+      var a = i * Math.PI / 3 + .5;
+      petals += '<circle cx="' + (Math.cos(a) * 3.3).toFixed(1) + '" cy="' + (Math.sin(a) * 3.3).toFixed(1) + '" r="2.5"/>';
+    }
+    return '<g class="daisy-edge">' + petals + '</g><g class="daisy-petal ' + tone + '">' + petals + '<circle r="3"/></g><circle class="daisy-eye" r="2.1"/>';
+  }
+
   root.Wardrobe = [
     {
       id: 'tophat', slot: 'hat', label: 'Top hat',
@@ -418,6 +441,114 @@ function boa() {
         '<path class="flag-blue" d="M52 37.2 H66 V41 H52 Z"/><rect class="flag-edge" x="52" y="29.6" width="14" height="11.4" rx="1.6"/></g>' +
         '</g>'
     },
+    // ---- build 757: more everyday hats ----
+    {
+      id: 'beanie', slot: 'hat', snug: true, label: 'Pom beanie', icon: '28 4 104 62',
+      lines: ['snug as a bug!', 'pom pom!', 'knitted with love'],
+      svg: '<g class="hat-beanie" transform="rotate(-4 80 44)">' +
+        '<circle class="beanie-pom" cx="80" cy="17" r="8.4"/>' +
+        '<path class="beanie-pom-line" d="M75.4 14 q1.6 -2.4 4 -2.6 M83 19.6 q2 -.6 2.6 -2.6 M76 20.4 q1.4 1.2 3 1"/>' +
+        '<path class="beanie-dome" d="M38 53 C38 33 56 23 80 23 C104 23 122 33 122 53 Z"/>' +
+        '<path class="beanie-rib" d="M64 25.6 C58 33 56 41 56 50 M80 23.6 V48 M96 25.6 C102 33 104 41 104 50 M49 31.6 C45 38 43.6 44 43.6 51 M111 31.6 C115 38 116.4 44 116.4 51"/>' +
+        '<path class="beanie-shine" d="M46 39 C50 32.6 56 28.6 63 26.8"/>' +
+        '<path class="beanie-cuff" d="M35 47.6 Q80 39 125 47.6 Q128 54 126 60.6 Q80 52 34 60.6 Q32 54 35 47.6 Z"/>' +
+        '<path class="beanie-cuff-rib" d="M44 47.4 L43.4 57 M54 45.6 L53.6 55.2 M64 44.4 L63.8 54 M74 43.8 L73.9 53.2 M86 43.8 L86.1 53.2 M96 44.4 L96.2 54 M106 45.6 L106.4 55.2 M116 47.4 L116.6 57"/>' +
+        '</g>'
+    },
+    {
+      id: 'mushroom', slot: 'hat', snug: true, label: 'Mushroom cap', icon: '22 8 116 60',
+      lines: ['fun guy!', 'forest friend', 'do not eat my hat'],
+      svg: '<g class="hat-shroom" transform="rotate(-3 80 44)">' +
+        '<path class="shroom-under" d="M29 51 C44 57 116 57 131 51 C131 58 110 63.6 80 63.6 C50 63.6 29 58 29 51 Z"/>' +
+        '<path class="shroom-gill" d="M44 57.4 L46.4 61 M56 59 L57.4 62.6 M68 59.8 L68.6 63.4 M80 60 V63.6 M92 59.8 L91.4 63.4 M104 59 L102.6 62.6 M116 57.4 L113.6 61"/>' +
+        '<path class="shroom-cap" d="M28 52 C24 30 50 17 80 17 C110 17 136 30 132 52 C118 58 42 58 28 52 Z"/>' +
+        '<ellipse class="shroom-spot" cx="57" cy="32" rx="7" ry="5.6" transform="rotate(-24 57 32)"/>' +
+        '<ellipse class="shroom-spot" cx="90" cy="26" rx="6" ry="4.4" transform="rotate(8 90 26)"/>' +
+        '<ellipse class="shroom-spot" cx="113" cy="41" rx="6.6" ry="5.4" transform="rotate(28 113 41)"/>' +
+        '<ellipse class="shroom-spot" cx="79" cy="45" rx="5.4" ry="4.4"/>' +
+        '<ellipse class="shroom-spot" cx="40" cy="46" rx="4.4" ry="3.6" transform="rotate(-30 40 46)"/>' +
+        '<path class="shroom-shine" d="M38 36 C42 29 49 24.6 57 22.4"/>' +
+        '</g>'
+    },
+    {
+      id: 'eggshell', slot: 'hat', snug: true, label: 'Eggshell', icon: '30 10 100 56',
+      lines: ['just hatched!', 'peep?', 'still a bit eggy'],
+      svg: '<g class="hat-egg" transform="rotate(5 80 44)">' +
+        '<path class="egg-shell" d="M37 55 C34 35 54 20 80 20 C106 20 126 35 123 55 L113.6 47.6 L104.6 56.6 L96 47.6 L88 56.6 L80 47.6 L72 56.6 L64 47.6 L55.4 56.6 L46.4 47.6 Z"/>' +
+        '<path class="egg-crack" d="M94 21.6 l-3.4 6 l5.4 3.6 l-2.6 5"/>' +
+        '<ellipse class="egg-speck" cx="58" cy="34" rx="2.4" ry="1.8"/><ellipse class="egg-speck" cx="72" cy="27" rx="1.6" ry="1.2"/>' +
+        '<ellipse class="egg-speck" cx="106" cy="36" rx="2.2" ry="1.7"/><ellipse class="egg-speck" cx="84" cy="38" rx="1.6" ry="1.2"/><ellipse class="egg-speck" cx="48" cy="43" rx="1.4" ry="1.1"/>' +
+        '<path class="egg-shine" d="M44 39 C47 32 53 27.6 60 25.4"/>' +
+        '</g>'
+    },
+    {
+      id: 'sprout', slot: 'hat', snug: true, label: 'Little sprout', icon: '46 0 68 46',
+      lines: ['I am growing!', 'water me, please', 'photosynthesis time'],
+      svg: '<g class="hat-sprout">' +
+        '<path class="sprout-stem-o" d="M80 37.6 C80.6 32 79 28 80 23.6"/><path class="sprout-stem" d="M80 37.6 C80.6 32 79 28 80 23.6"/>' +
+        '<path class="sprout-leaf" d="M80 24.6 C73 11 58 8 51 14 C55 26 70 29.6 80 24.6 Z"/>' +
+        '<path class="sprout-leaf" d="M80 24.6 C85 9 100 4 109 9.6 C106 22.6 91 29 80 24.6 Z"/>' +
+        '<path class="sprout-vein" d="M78 23 C72 18 65 15.4 57 14.6 M82 23 C88 17 95 13 104 10.8"/>' +
+        '</g>'
+    },
+    {
+      id: 'propeller', slot: 'hat', snug: true, label: 'Propeller cap', icon: '40 0 80 54',
+      lines: ['wheee!', 'cleared for take-off', 'bzzzzz!'],
+      svg: '<g class="hat-prop" transform="rotate(-4 80 44)">' +
+        '<path class="prop-stalk" d="M80 20 V11.6"/>' +
+        '<g class="prop-blades"><ellipse class="prop-blade-a" cx="70" cy="10.6" rx="10" ry="3.6" transform="rotate(-8 70 10.6)"/>' +
+        '<ellipse class="prop-blade-b" cx="90" cy="10.6" rx="10" ry="3.6" transform="rotate(8 90 10.6)"/></g>' +
+        '<circle class="prop-hub" cx="80" cy="11" r="2.8"/>' +
+        '<path class="prop-mid" d="M48 47 C47 29 62 20 80 20 C98 20 113 29 112 47 C96 50 64 50 48 47 Z"/>' +
+        '<path class="prop-left" d="M48 47 C47 29 62 20 80 20 C71 27 67 37 67 49 C60 48.6 54 48 48 47 Z"/>' +
+        '<path class="prop-right" d="M112 47 C113 29 98 20 80 20 C89 27 93 37 93 49 C100 48.6 106 48 112 47 Z"/>' +
+        '<path class="prop-shine" d="M53 37 C55 31 59 27 64 24.6"/>' +
+        '<path class="prop-bill" d="M56 47.6 C64 45.6 96 45.6 104 47.6 C102 54 92 56.6 80 56.6 C68 56.6 58 54 56 47.6 Z"/>' +
+        '</g>'
+    },
+    {
+      id: 'piratehat', slot: 'hat', snug: true, label: 'Pirate hat', icon: '18 6 124 56',
+      lines: ['arr!', 'to the snack island!', 'shiver me crumbs!'],
+      svg: '<g class="hat-pirate" transform="rotate(-3 80 44)">' +
+        '<path class="pirate-felt" d="M24 51 C40 47 54 31 80 14 C106 31 120 47 136 51 C122 59 100 53 80 53 C60 53 38 59 24 51 Z"/>' +
+        '<path class="pirate-trim" d="M32.6 48.6 C46 43 58 30.6 80 18.6 C102 30.6 114 43 127.4 48.6"/>' +
+        '<path class="pirate-bone-o" d="M70.6 31 L89.4 45 M89.4 31 L70.6 45"/><path class="pirate-bone" d="M70.6 31 L89.4 45 M89.4 31 L70.6 45"/>' +
+        '<path class="pirate-skull" d="M73.6 36 C73.6 31.6 76.4 29.4 80 29.4 C83.6 29.4 86.4 31.6 86.4 36 C86.4 38.4 85.4 39.8 84 40.6 V43 H76 V40.6 C74.6 39.8 73.6 38.4 73.6 36 Z"/>' +
+        '<path class="pirate-eye" d="M77.4 36 h.1 M82.6 36 h.1"/><path class="pirate-tooth" d="M80 41 V43"/>' +
+        '</g>'
+    },
+    {
+      id: 'nightcap', slot: 'hat', snug: true, label: 'Nightcap', icon: '34 4 106 58',
+      lines: ['yaaawn…', 'five more minutes', 'sweet dreams!'],
+      svg: '<g class="hat-nightcap" transform="rotate(-3 80 44)">' +
+        '<path class="ncap-cloth" d="M46 48 C46 28 64 12 88 12 C110 12 126 26 130 45 C122 37 112 33 104 34 C110 38 114 43 114 48 Z"/>' +
+        '<path class="ncap-star" d="' + starPath(66, 32, 4.2, 1.9) + ' ' + starPath(90, 24, 3.6, 1.6) + ' ' + starPath(114, 31, 3, 1.4) + ' ' + starPath(84, 39, 2.6, 1.2) + '"/>' +
+        '<path class="ncap-shine" d="M54 33 C58 25 65 19.6 73 16.6"/>' +
+        '<path class="ncap-cuff" d="M43 44 Q80 37 117 44 Q120 49 118 54.4 Q80 47.4 42 54.4 Q40 49 43 44 Z"/>' +
+        '<circle class="ncap-pom" cx="130.6" cy="47.6" r="6.2"/>' +
+        '</g>'
+    },
+    {
+      id: 'halo', slot: 'hat', label: 'Halo', icon: '50 6 60 34',
+      lines: ['I am an angel', 'who, me?', 'never did a thing wrong'],
+      svg: '<g class="hat-halo">' +
+        '<ellipse class="halo-o" cx="80" cy="22" rx="19" ry="5.4"/><ellipse class="halo-ring" cx="80" cy="22" rx="19" ry="5.4"/>' +
+        '<path class="halo-shine" d="M64.6 20.4 Q70 17.6 77 17.2"/>' +
+        '<path class="halo-spark" d="M105 11 l1.1 2.6 l2.6 1.1 l-2.6 1.1 l-1.1 2.6 l-1.1 -2.6 l-2.6 -1.1 l2.6 -1.1 Z"/>' +
+        '</g>'
+    },
+    {
+      id: 'daisycrown', slot: 'hat', snug: true, label: 'Daisy crown', icon: '34 20 92 40',
+      lines: ['fresh from the meadow', 'he loves me…', 'smells like spring!'],
+      svg: '<g class="hat-daisy">' +
+        '<path class="daisy-vine" d="M43 50 Q80 27 117 50"/>' +
+        '<path class="daisy-leaf" d="M50.4 43 q-5 -4.4 -9 -1.4 q3.6 4.6 9 1.4 Z M109.6 43 q5 -4.4 9 -1.4 q-3.6 4.6 -9 1.4 Z M70 34 q-1.6 -5.6 -6.4 -5.6 q.4 5.4 6.4 5.6 Z M90 34 q1.6 -5.6 6.4 -5.6 q-.4 5.4 -6.4 5.6 Z"/>' +
+        [0, 1, 2, 3, 4, 5, 6].map(function (i) {
+          var t = i / 6, x = 43 * (1 - t) * (1 - t) + 160 * t * (1 - t) + 117 * t * t, y = 50 * (1 - t) * (1 - t) + 54 * t * (1 - t) + 50 * t * t;
+          return '<g transform="translate(' + x.toFixed(1) + ' ' + y.toFixed(1) + ') scale(' + (i % 2 ? .82 : 1) + ')">' + daisy(['w', 'p', 'w', 'y', 'w', 'p', 'w'][i]) + '</g>';
+        }).join('') +
+        '</g>'
+    },
     // ---- the hats Fumu wears in the holiday celebrations (they come in the gift box of that day: `gift: true`, see bonuses.js) ----
     {
       id: 'partyhat', slot: 'hat', gift: true, label: 'Party hat', icon: '58 -6 52 54',
@@ -557,11 +688,71 @@ function boa() {
         '</g>'
     },
     {
+      id: 'bowtie', slot: 'neck', label: 'Bow tie', icon: '48 106 64 30',
+      lines: ['bow ties are cool', 'fancy dinner?', 'looking dapper!'],
+      svg: '<g class="neck-bow">' +
+        '<path class="bow-wing" d="M79 121 C71 112.6 62 111.4 59.6 114 C57.6 118 57.6 124 59.6 128 C62 130.6 71 129.4 79 121 Z"/>' +
+        '<path class="bow-wing" d="M81 121 C89 112.6 98 111.4 100.4 114 C102.4 118 102.4 124 100.4 128 C98 130.6 89 129.4 81 121 Z"/>' +
+        '<path class="bow-dot" d="M64.6 117.6 h.1 M67.6 123.6 h.1 M63.4 124.6 h.1 M70.6 119 h.1 M95.4 117.6 h.1 M92.4 123.6 h.1 M96.6 124.6 h.1 M89.4 119 h.1"/>' +
+        '<path class="bow-fold" d="M73.4 119 Q70 121 73.4 123 M86.6 119 Q90 121 86.6 123"/>' +
+        '<rect class="bow-knot" x="75" y="116.2" width="10" height="9.6" rx="3.2"/>' +
+        '</g>'
+    },
+    {
+      id: 'bell', slot: 'neck', label: 'Bell collar', icon: '40 104 80 36',
+      lines: ['jingle jingle!', 'you can hear me coming', 'ding!'],
+      svg: '<g class="neck-bell">' +
+        '<path class="bell-band" clip-path="url(#bodyClip)" d="M8 105 Q80 126.6 152 105 L152 111.6 Q80 133.2 8 111.6 Z"/>' +
+        '<path class="bell-ring" d="M80 121.4 v3"/>' +
+        '<circle class="bell-ball" cx="80" cy="129.6" r="6.4"/>' +
+        '<path class="bell-slit" d="M75 130.6 H85 M80 130.6 V135"/><circle class="bell-hole" cx="80" cy="130.6" r="1.3"/>' +
+        '<path class="bell-shine" d="M76 127.6 Q77 125.4 79.4 125"/>' +
+        '</g>'
+    },
+    {
+      id: 'pearls', slot: 'neck', label: 'Pearl necklace', icon: '30 104 100 36',
+      lines: ['how elegant!', 'pearls before snacks', 'simply divine, darling'],
+      svg: '<g class="neck-pearls"><g clip-path="url(#bodyClip)">' +
+        (function () {
+          var out = '', hi = '';
+          for (var i = 0; i <= 22; i++) {
+            var t = i / 22, x = 14 * (1 - t) * (1 - t) + 160 * t * (1 - t) + 146 * t * t, y = 107 * (1 - t) * (1 - t) + 2 * 135 * t * (1 - t) + 107 * t * t;
+            var r = 2.7 + Math.sin(t * Math.PI) * .9;
+            out += '<circle class="pearl" cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="' + r.toFixed(1) + '"/>';
+            hi += 'M' + (x - 1).toFixed(1) + ' ' + (y - 1).toFixed(1) + ' h.1 ';
+          }
+          return out + '<path class="pearl-shine" d="' + hi + '"/>';
+        })() +
+        '</g></g>'
+    },
+    {
       id: 'mustache', slot: 'mouth', label: 'Fake mustache', icon: '44 90 72 26',
       lines: ['ahem, good day!', 'very distinguished', 'is it on straight?'],
       svg: '<g class="neck-mustache">' +
         '<path class="stache" d="M80 102.4 C86 100.4 95 100 101 102 C106 103.6 109.6 101 112.4 96.8 C113.6 102.4 111.6 108.6 104.6 110 C97.4 111.4 88.6 109.6 80 109.6 C71.4 109.6 62.6 111.4 55.4 110 C48.4 108.6 46.4 102.4 47.6 96.8 C50.4 101 54 103.6 59 102 C65 100 74 100.4 80 102.4 Z"/>' +
         '<path class="stache-line" d="M80 103.4 V108.4 M72 104 Q66 106 60 107.4 M88 104 Q94 106 100 107.4 M64 102.4 Q57 104.6 52 104.2 M96 102.4 Q103 104.6 108 104.2"/>' +
+        '</g>'
+    },
+    {
+      id: 'lollipop', slot: 'mouth', label: 'Lollipop', icon: '70 96 46 34',
+      lines: ['sweet tooth!', 'mmm, strawberry', 'one lick at a time'],
+      svg: '<g class="mouth-lolly">' +
+        '<path class="lolly-stick-o" d="M80 105.6 L96 113.6"/><path class="lolly-stick" d="M80 105.6 L96 113.6"/>' +
+        '<g transform="translate(-3.6 3.4)"><circle class="lolly-candy" cx="105" cy="114.6" r="7.8"/>' +
+        '<path class="lolly-swirl" d="M105 114.6 c1.2 -1.4 3.2 -.4 2.8 1.4 c-.4 2.3 -3.4 3 -5.2 1.2 c-2.1 -2.1 -1.2 -5.9 1.8 -6.8 c3.4 -1.1 6.6 1.8 6.2 5.4"/>' +
+        '<path class="lolly-shine" d="M99.8 111 Q100.9 109 103 108.3"/></g>' +
+        '</g>'
+    },
+    {
+      id: 'rose', slot: 'mouth', label: 'Rose in mouth', icon: '48 90 68 30',
+      lines: ['shall we dance?', 'olé!', 'so romantic'],
+      svg: '<g class="mouth-rose">' +
+        '<path class="rose-stem-o" d="M56 109.6 Q78 104 99 104.6"/><path class="rose-stem" d="M56 109.6 Q78 104 99 104.6"/>' +
+        '<path class="rose-leaf" d="M66 107.4 C62 101 55.6 100 52.6 102.4 C54.6 107.6 60 109.6 66 107.4 Z"/>' +
+        '<path class="rose-leaf-vein" d="M64 106.6 Q59.6 103.6 55 103"/>' +
+        '<path class="rose-sepal" d="M97.6 104.4 l-3.6 -4.2 l5 1.6 Z M97.6 104.8 l-3.4 4.4 l5 -1.8 Z"/>' +
+        '<path class="rose-bloom" d="M98 104.6 C96.6 99 100.6 95.4 105.6 96 C110.6 95.4 114.6 99.6 113.6 104.6 C114.6 109.6 110.6 113.4 105.6 112.8 C100.6 113.6 96.8 109.8 98 104.6 Z"/>' +
+        '<path class="rose-petal" d="M105.8 104.4 c1 -1.4 3 -.4 2.6 1.4 c-.4 2 -3.2 2.6 -4.8 1 c-2 -2 -1 -5.4 1.8 -6.2 c3 -.9 5.8 1.4 5.6 4.6 M101.4 108.6 Q99.6 105 101.4 101"/>' +
         '</g>'
     },
     {
@@ -720,6 +911,26 @@ function boa() {
       svg: '<g class="face-clownnose">' +
         '<circle class="cnose" cx="80" cy="98.4" r="5.4"/>' +
         '<ellipse class="cnose-shine" cx="78" cy="96.2" rx="1.7" ry="1.2"/>' +
+        '</g>'
+    },
+    {
+      id: 'monocle', slot: 'face', label: 'Monocle', icon: '80 74 52 58',
+      lines: ['indubitably!', 'I say, old bean', 'most curious…'],
+      svg: '<g class="face-monocle">' +
+        '<path class="mono-chain" d="M111.6 100 C118 105 119.6 114 115.6 126"/>' +
+        '<circle class="mono-lens" cx="102" cy="93.4" r="11.6"/>' +
+        '<circle class="mono-rim" cx="102" cy="93.4" r="11.6"/>' +
+        '<path class="mono-shine" d="M94.6 89.4 Q96.4 85.8 100.4 84.8"/>' +
+        '</g>'
+    },
+    {
+      id: 'starshades', slot: 'face', label: 'Star shades', icon: '28 72 104 38',
+      lines: ['a star is born!', 'autographs later', 'superstar shopper!'],
+      svg: '<g class="face-stars">' +
+        '<path class="stars-arm" d="M46 89 L31 85.6 M114 89 L129 85.6 M70 91 Q80 87 90 91"/>' +
+        '<path class="stars-lens" d="' + starPath(58, 92.6, 14.6, 8) + '"/>' +
+        '<path class="stars-lens" d="' + starPath(102, 92.6, 14.6, 8) + '"/>' +
+        '<path class="stars-shine" d="M52 89.6 Q53.4 87 56 86.4 M96 89.6 Q97.4 87 100 86.4"/>' +
         '</g>'
     }
   ];
