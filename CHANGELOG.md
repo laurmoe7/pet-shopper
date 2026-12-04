@@ -2,6 +2,13 @@
 
 What changed in Fumufumu, newest first. Build numbers match the one in Options.
 
+## Build 761
+- Cosy sweater: peach, stripes follow the tummy
+- Tuxedo: bow sits lower
+- Sailor dress: white stripe above the hem
+- Overalls dress: round gold buttons
+- New hat: rain hat
+
 ## Build 760
 - Overalls dress: both straps shaded the same
 
