@@ -2,6 +2,10 @@
 
 What changed in Fumufumu, newest first. Build numbers match the one in Options.
 
+## Build 763
+- Flippers and rain boots redrawn from the front
+- Touch-ups: sneakers, kimono bow, aloha collar, bee wings
+
 ## Build 762
 - Six new shoes: sneakers, rain boots, Mary Janes, roller skates, stripy socks, flippers
 - Six new outfits: aloha shirt, bee suit, blossom kimono, football shirt, denim jacket, duck floatie
