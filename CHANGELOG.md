@@ -2,6 +2,9 @@
 
 What changed in Fumufumu, newest first. Build numbers match the one in Options.
 
+## Build 766
+- Gold medal: a shorter ribbon over clothes
+
 ## Build 765
 - Neckerchief redrawn: a red bandana with a stitched edge
 - Glasses and straps go behind hanging ears (dog, floppy bunny)

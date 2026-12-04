@@ -945,8 +945,11 @@ function boa() {
       id: 'medal', slot: 'neck', label: 'Gold medal', icon: '40 100 80 42',
       lines: ['first place!', 'champion shopper!', 'I trained for this'],
       svg: '<g class="neck-medal">' +
-        '<g clip-path="url(#bodyClip)"><path class="nmedal-ribbon" d="M33 105 L45 101.4 L84.6 122 L77.4 127.6 Z M127 105 L115 101.4 L75.4 122 L82.6 127.6 Z"/>' +
+        // two ribbons: bare, it comes from under the cheeks; over clothes (.outfit-neck-over) a shorter one hangs from the neckline
+        '<g class="nmedal-under"><path class="nmedal-ribbon" d="M33 105 L45 101.4 L84.6 122 L77.4 127.6 Z M127 105 L115 101.4 L75.4 122 L82.6 127.6 Z"/>' +
         '<path class="nmedal-stripe" d="M39 103.2 L81 124.8 M121 103.2 L79 124.8"/></g>' +
+        '<g class="nmedal-over"><path class="nmedal-ribbon" d="M55.6 110.4 L67 112.6 L84.6 122.4 L77.4 127.6 Z M104.4 110.4 L93 112.6 L75.4 122.4 L82.6 127.6 Z"/>' +
+        '<path class="nmedal-stripe" d="M61.4 111.6 L81 124.8 M98.6 111.6 L79 124.8"/></g>' +
         '<rect class="nmedal-loop" x="76" y="121" width="8" height="4.6" rx="1.6"/>' +
         '<circle class="nmedal-disc" cx="80" cy="130.4" r="8.4"/>' +
         '<circle class="nmedal-rim" cx="80" cy="130.4" r="6"/>' +
