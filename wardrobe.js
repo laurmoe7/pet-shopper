@@ -108,6 +108,16 @@ function boa() {
     }
     return d + ' Z';
   }
+  /** @returns {string} A heart's d, centred on cx, cy and about 2 * s wide. */
+  function heartPath(cx, cy, s) {
+    function f(n) { return n.toFixed(1); }
+    return 'M' + f(cx) + ' ' + f(cy + s * .95) + ' C' + f(cx - s * 1.55) + ' ' + f(cy - s * .05) + ' ' + f(cx - s * .9) + ' ' + f(cy - s * 1.25) + ' ' + f(cx) + ' ' + f(cy - s * .42) +
+      ' C' + f(cx + s * .9) + ' ' + f(cy - s * 1.25) + ' ' + f(cx + s * 1.55) + ' ' + f(cy - s * .05) + ' ' + f(cx) + ' ' + f(cy + s * .95) + ' Z';
+  }
+  /** @returns {number[]} The point at t (0 to 1) on the curve neckwear follows across the bottom of the body. */
+  function neckAt(t) {
+    return [14 * (1 - t) * (1 - t) + 160 * t * (1 - t) + 146 * t * t, 107 * (1 - t) * (1 - t) + 270 * t * (1 - t) + 107 * t * t];
+  }
   /** @returns {string} A little daisy at 0,0: petals drawn twice (outline under, fill on top) so they read as one flower. */
   function daisy(tone) {
     var petals = '';
@@ -914,6 +924,67 @@ function boa() {
         '</g></g>'
     },
     {
+      id: 'lei', slot: 'neck', label: 'Flower lei', icon: '10 100 140 40',
+      lines: ['aloha!', 'smells like holiday', 'flower power!'],
+      svg: '<g class="neck-lei"><g clip-path="url(#bodyClip)"><path class="daisy-vine" d="M14 107 Q80 135 146 107"/>' +
+        (function () {
+          var out = '';
+          for (var i = 0; i <= 8; i++) {
+            var q = neckAt(.07 + i / 8 * .86);
+            out += '<g transform="translate(' + q[0].toFixed(1) + ' ' + q[1].toFixed(1) + ') rotate(' + (i * 37 % 60) + ') scale(1.3)">' + daisy(['p', 'y', ''][i % 3]) + '</g>';
+          }
+          return out;
+        })() +
+        '</g></g>'
+    },
+    {
+      id: 'medal', slot: 'neck', label: 'Gold medal', icon: '48 104 64 36',
+      lines: ['first place!', 'champion shopper!', 'I trained for this'],
+      svg: '<g class="neck-medal">' +
+        '<path class="nmedal-ribbon" d="M50 110.6 L59 109 L83.4 122.6 L78 127 Z M110 110.6 L101 109 L76.6 122.6 L82 127 Z"/>' +
+        '<path class="nmedal-stripe" d="M54.6 110.2 L79.4 124.2 M105.4 110.2 L80.6 124.2"/>' +
+        '<rect class="nmedal-loop" x="76.6" y="121.4" width="6.8" height="4" rx="1.4"/>' +
+        '<circle class="nmedal-disc" cx="80" cy="130.6" r="7.4"/>' +
+        '<circle class="nmedal-rim" cx="80" cy="130.6" r="5.2"/>' +
+        '<path class="nmedal-star" d="' + starPath(80, 130.8, 3.7, 1.7) + '"/>' +
+        '<path class="nmedal-shine" d="M75 127.6 Q76 125.6 78.2 125"/>' +
+        '</g>'
+    },
+    {
+      id: 'ruff', slot: 'neck', label: 'Frilly collar', icon: '10 98 140 44',
+      lines: ['ta-da!', 'so much frill', 'very theatrical'],
+      svg: '<g class="neck-ruff"><g clip-path="url(#bodyClip)">' +
+        (function () {
+          var lumps = '', folds = '';
+          for (var i = 0; i <= 12; i++) {
+            var q = neckAt(i / 12), x = q[0], y = q[1] + 3.4;
+            lumps += '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="7.2"/>';
+            folds += 'M' + x.toFixed(1) + ' ' + (y + .6).toFixed(1) + ' v4 ';
+          }
+          return '<g class="ruff-edge">' + lumps + '</g><g class="ruff-fill">' + lumps + '</g><path class="ruff-fold" d="' + folds + '"/>';
+        })() +
+        '<path class="ruff-band-o" d="M10 104.4 Q80 132.4 150 104.4"/><path class="ruff-band" d="M10 104.4 Q80 132.4 150 104.4"/>' +
+        '</g></g>'
+    },
+    {
+      id: 'neckerchief', slot: 'neck', label: 'Neckerchief', icon: '40 102 80 44',
+      lines: ['good boy look', 'scout’s honour!', 'tied it myself'],
+      svg: '<g class="neck-kerchief">' +
+        '<path class="kerchief" clip-path="url(#bodyClip)" d="M8 104 Q80 125.6 152 104 L152 110.6 Q80 132.2 8 110.6 Z"/>' +
+        '<path class="kerchief" d="M54 117 Q80 125.4 106 117 L83 140 Q80 142.6 77 140 Z"/>' +
+        '<path class="kerchief-dot" d="M66 123.6 h.1 M75 126.6 h.1 M85 126.6 h.1 M94 123.6 h.1 M71 131 h.1 M80 132.4 h.1 M89 131 h.1 M80 138 h.1"/>' +
+        '</g>'
+    },
+    {
+      id: 'locket', slot: 'neck', label: 'Heart locket', icon: '44 106 72 36',
+      lines: ['a secret inside', 'close to my heart', 'who’s in it? you!'],
+      svg: '<g class="neck-locket">' +
+        '<path class="locket-chain" clip-path="url(#bodyClip)" d="M16 107 Q80 133 144 107"/>' +
+        '<path class="locket-heart" d="' + heartPath(80, 127, 8.4) + '"/>' +
+        '<path class="locket-shine" d="M74 124.6 Q74.4 121.6 77 121"/>' +
+        '</g>'
+    },
+    {
       id: 'mustache', slot: 'mouth', label: 'Fake mustache', icon: '44 90 72 26',
       lines: ['ahem, good day!', 'very distinguished', 'is it on straight?'],
       svg: '<g class="neck-mustache">' +
@@ -1106,6 +1177,55 @@ function boa() {
       }).join('') + '</g>'
     },
     {
+      id: 'pacifier', slot: 'mouth', label: 'Dummy', icon: '62 94 36 30',
+      lines: ['goo goo', 'baby mode', 'so soothing…'],
+      svg: '<g class="mouth-paci">' +
+        '<ellipse class="paci-shield" cx="80" cy="106" rx="10.6" ry="6.6"/>' +
+        '<path class="paci-shine" d="M72.4 104.6 Q73.6 102 76.6 101.4"/>' +
+        '<circle class="paci-ring-o" cx="80" cy="113" r="5"/><circle class="paci-ring" cx="80" cy="113" r="5"/>' +
+        '<circle class="paci-knob" cx="80" cy="106.6" r="2.8"/>' +
+        '</g>'
+    },
+    {
+      id: 'bubblegum', slot: 'mouth', label: 'Bubble gum', icon: '62 96 36 32',
+      lines: ['don’t pop it!', 'biggest bubble yet', 'pop!'],
+      svg: '<g class="mouth-gum">' +
+        '<circle class="gum-bubble" cx="80" cy="112" r="10.6"/>' +
+        '<path class="gum-shine" d="M73 108.4 Q74.4 105.2 78 104.2"/>' +
+        '<circle class="gum-glint" cx="85.4" cy="117.4" r="1.3"/>' +
+        '</g>'
+    },
+    {
+      id: 'fish', slot: 'mouth', label: 'Fish', icon: '48 90 64 32',
+      lines: ['caught it myself!', 'fresh catch!', 'not sharing'],
+      svg: '<g class="mouth-fish" transform="rotate(-6 80 106)">' +
+        '<path class="fish-fin" d="M64.6 106 L54 99 Q57.4 106 54 113 Z M75 100.8 Q80 94.6 87 99.4 Z"/>' +
+        '<path class="fish-body" d="M63 106 C68 98.4 90 97.4 103 105 C104.6 106 104.6 107 103 108 C90 114.6 68 113.6 63 106 Z"/>' +
+        '<path class="fish-scale" d="M71 104.2 q1.8 1.8 0 3.6 M77 103.2 q2 2.2 0 4.6 M83 103.4 q1.8 2 0 4.2"/>' +
+        '<path class="fish-gill" d="M92.4 101.6 Q89.8 106 92.4 110.6"/>' +
+        '<path class="fish-eye" d="M96 103.2 l2.6 2.6 M98.6 103.2 l-2.6 2.6"/>' +
+        '</g>'
+    },
+    {
+      id: 'bone', slot: 'mouth', label: 'Bone', icon: '54 92 52 28',
+      lines: ['mine!', 'best stick ever', 'chew chew chew'],
+      svg: (function () {
+        var parts = '<rect x="65" y="103.6" width="30" height="6" rx="1"/>' +
+          '<circle cx="64" cy="103.4" r="3.8"/><circle cx="64" cy="109.8" r="3.8"/><circle cx="96" cy="103.4" r="3.8"/><circle cx="96" cy="109.8" r="3.8"/>';
+        return '<g class="mouth-bone" transform="rotate(-7 80 106)"><g class="bone-edge">' + parts + '</g><g class="bone-fill">' + parts + '</g>' +
+          '<path class="bone-shine" d="M70 105 H84"/></g>';
+      })()
+    },
+    {
+      id: 'letter', slot: 'mouth', label: 'Love letter', icon: '60 96 40 32',
+      lines: ['special delivery!', 'you’ve got mail', 'sealed with a kiss'],
+      svg: '<g class="mouth-letter" transform="rotate(-7 80 106)">' +
+        '<rect class="letter-paper" x="66" y="103" width="28" height="18.6" rx="2"/>' +
+        '<path class="letter-flap" d="M66.8 104 L80 114.4 L93.2 104"/>' +
+        '<path class="letter-heart" d="' + heartPath(80, 113.8, 3.4) + '"/>' +
+        '</g>'
+    },
+    {
       id: 'shades', slot: 'face', label: 'Heart shades', icon: '28 74 104 36',
       lines: ['too cool for school!', 'the future is bright!', 'no paparazzi, please!'],
       svg: '<g class="face-shades">' +
@@ -1200,6 +1320,58 @@ function boa() {
         '<path class="stars-lens" d="' + starPath(58, 92.6, 14.6, 8) + '"/>' +
         '<path class="stars-lens" d="' + starPath(102, 92.6, 14.6, 8) + '"/>' +
         '<path class="stars-shine" d="M52 89.6 Q53.4 87 56 86.4 M96 89.6 Q97.4 87 100 86.4"/>' +
+        '</g>'
+    },
+    {
+      id: 'heartshades', slot: 'face', label: 'Heart shades', icon: '28 74 104 36',
+      lines: ['love is in the air', 'heart eyes!', 'smitten with snacks'],
+      svg: '<g class="face-hearts">' +
+        '<path class="stars-arm" d="M46 88 L31 85.6 M114 88 L129 85.6 M70 90 Q80 86 90 90"/>' +
+        '<path class="hearts-lens" d="' + heartPath(58, 92.4, 12.4) + '"/>' +
+        '<path class="hearts-lens" d="' + heartPath(102, 92.4, 12.4) + '"/>' +
+        '<path class="hearts-shine" d="M48.6 88.6 Q49.6 85.4 52.6 84.6 M92.6 88.6 Q93.6 85.4 96.6 84.6"/>' +
+        '</g>'
+    },
+    {
+      id: 'sleepmask', slot: 'face', label: 'Sleep mask', icon: '30 72 100 40',
+      lines: ['five more minutes…', 'do not disturb', 'beauty sleep'],
+      svg: '<g class="face-smask">' +
+        '<path class="smask-strap" clip-path="url(#bodyClip)" d="M25 87.4 Q32 85.4 41 87 M119 87 Q128 85.4 135 87.4"/>' +
+        '<path class="smask" d="M40 87 C40 80.6 46 79.6 58 79.6 C68 79.6 74 82.4 80 82.4 C86 82.4 92 79.6 102 79.6 C114 79.6 120 80.6 120 87 L120 95 C120 102 114 105 104 105 C94 105 88 101 80 99.6 C72 101 66 105 56 105 C46 105 40 102 40 95 Z"/>' +
+        '<path class="smask-lid" d="M51 91.6 Q58 97.6 65 91.6 M95 91.6 Q102 97.6 109 91.6"/>' +
+        '<path class="smask-lash" d="M52.8 94.6 l-1.6 2 M58 96 v2.6 M63.2 94.6 l1.6 2 M96.8 94.6 l-1.6 2 M102 96 v2.6 M107.2 94.6 l1.6 2"/>' +
+        '<path class="smask-shine" d="M45 85.6 Q46.6 83.2 50 82.8"/>' +
+        '</g>'
+    },
+    {
+      id: 'glasses3d', slot: 'face', label: '3D glasses', icon: '24 76 112 32',
+      lines: ['it’s coming at me!', 'popcorn, please', 'whoa, so deep'],
+      svg: '<g class="face-3d">' +
+        '<path class="stars-arm" d="M38 88 L29 85.6 M122 88 L131 85.6"/>' +
+        '<path class="g3d-card" d="M41 81.6 H119 Q123 81.6 123 85.6 V98 Q123 102.4 119 102.4 H93 Q88.6 102.4 86.6 98 Q80 93 73.4 98 Q71.4 102.4 67 102.4 H41 Q37 102.4 37 98 V85.6 Q37 81.6 41 81.6 Z"/>' +
+        '<rect class="g3d-lens r" x="43" y="85.4" width="26" height="13.2" rx="3.4"/>' +
+        '<rect class="g3d-lens c" x="91" y="85.4" width="26" height="13.2" rx="3.4"/>' +
+        '<path class="g3d-shine" d="M47 91 Q47.6 88.6 50 88 M95 91 Q95.6 88.6 98 88"/>' +
+        '</g>'
+    },
+    {
+      id: 'cheekstickers', slot: 'face', label: 'Cheek stickers', icon: '32 93 96 20',
+      lines: ['sparkly!', 'stuck on you', 'festival face'],
+      svg: '<g class="face-stickers">' +
+        '<path class="csticker star" transform="rotate(-10 41 103)" d="' + starPath(41, 103, 6.8, 3.4) + '"/>' +
+        '<path class="csticker heart" transform="rotate(12 119 103)" d="' + heartPath(119, 103, 5.8) + '"/>' +
+        '</g>'
+    },
+    {
+      id: 'snorkel', slot: 'face', label: 'Snorkel mask', icon: '30 52 120 58',
+      lines: ['blub blub', 'diving for snacks', 'I see fishies!'],
+      svg: '<g class="face-snorkel">' +
+        '<path class="snork-strap" clip-path="url(#bodyClip)" d="M25 90 Q31 88.4 39 90 M121 90 Q129 88.4 135 90"/>' +
+        '<path class="snork-tube-o" d="M121 98 C132 98 136 93 136 84 V60"/><path class="snork-tube" d="M121 98 C132 98 136 93 136 84 V60"/>' +
+        '<path class="snork-tip" d="M136 66 V60"/>' +
+        '<path class="snork-lens" d="M48 79 H112 Q122 79 122 89 V95 Q122 105 112 105 H97 Q90 105 86 99.6 Q80 95 74 99.6 Q70 105 63 105 H48 Q38 105 38 95 V89 Q38 79 48 79 Z"/>' +
+        '<path class="snork-rim" d="M48 79 H112 Q122 79 122 89 V95 Q122 105 112 105 H97 Q90 105 86 99.6 Q80 95 74 99.6 Q70 105 63 105 H48 Q38 105 38 95 V89 Q38 79 48 79 Z"/>' +
+        '<path class="snork-shine" d="M45 90 Q45.6 85.6 50 84.4 M54 84 h3"/>' +
         '</g>'
     }
   ];

@@ -2,6 +2,11 @@
 
 What changed in Fumufumu, newest first. Build numbers match the one in Options.
 
+## Build 764
+- Five neck things: flower lei, gold medal, frilly collar, neckerchief, heart locket
+- Five mouth things: dummy, bubble gum, fish, bone, love letter
+- Five for the face: heart shades, sleep mask, 3D glasses, cheek stickers, snorkel mask
+
 ## Build 763
 - Flippers and rain boots redrawn from the front
 - Touch-ups: sneakers, kimono bow, aloha collar, bee wings
