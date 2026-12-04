@@ -37,6 +37,7 @@ function dressUp(el, outfit) {
   var neck = el.querySelector('.outfit-neck'), over = el.querySelector('.outfit-neck-over');
   if (clothes.length && over) { over.innerHTML = neck.innerHTML; neck.innerHTML = ''; } else if (over) over.innerHTML = '';
   el.classList.toggle('hooded', !!hood);
+  el.classList.toggle('eyewear', worn('face').length > 0); // hanging ears are drawn again over glasses (.ears-over)
   el.classList.toggle('snug', hats.some(function (h) { return h.snug; }));
   el.classList.toggle('shod', worn('feet').length > 0); // shoes replace the pet's own feet
   // a copy of the left shoe drawn behind the body: the hand dance slides that foot across behind him and his other foot (styles.css), and swaps to this copy while it goes

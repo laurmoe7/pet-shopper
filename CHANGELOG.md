@@ -2,6 +2,12 @@
 
 What changed in Fumufumu, newest first. Build numbers match the one in Options.
 
+## Build 765
+- Neckerchief redrawn: a red bandana with a stitched edge
+- Glasses and straps go behind hanging ears (dog, floppy bunny)
+- Touch-ups: medal, lei leaves, locket, fish, bone, cheek stickers
+- Fish and bone sit below a bird's eyes
+
 ## Build 764
 - Five neck things: flower lei, gold medal, frilly collar, neckerchief, heart locket
 - Five mouth things: dummy, bubble gum, fish, bone, love letter

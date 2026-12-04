@@ -929,6 +929,10 @@ function boa() {
       svg: '<g class="neck-lei"><g clip-path="url(#bodyClip)"><path class="daisy-vine" d="M14 107 Q80 135 146 107"/>' +
         (function () {
           var out = '';
+          for (var k = 0; k < 8; k++) {
+            var m = neckAt(.07 + (k + .5) / 8 * .86);
+            out += '<ellipse class="daisy-leaf" transform="translate(' + m[0].toFixed(1) + ' ' + (m[1] + (k % 2 ? 4.6 : -4.6)).toFixed(1) + ') rotate(' + (k % 2 ? 70 : -70) + ')" rx="4.6" ry="2.6"/>';
+          }
           for (var i = 0; i <= 8; i++) {
             var q = neckAt(.07 + i / 8 * .86);
             out += '<g transform="translate(' + q[0].toFixed(1) + ' ' + q[1].toFixed(1) + ') rotate(' + (i * 37 % 60) + ') scale(1.3)">' + daisy(['p', 'y', ''][i % 3]) + '</g>';
@@ -938,16 +942,16 @@ function boa() {
         '</g></g>'
     },
     {
-      id: 'medal', slot: 'neck', label: 'Gold medal', icon: '48 104 64 36',
+      id: 'medal', slot: 'neck', label: 'Gold medal', icon: '40 100 80 42',
       lines: ['first place!', 'champion shopper!', 'I trained for this'],
       svg: '<g class="neck-medal">' +
-        '<path class="nmedal-ribbon" d="M50 110.6 L59 109 L83.4 122.6 L78 127 Z M110 110.6 L101 109 L76.6 122.6 L82 127 Z"/>' +
-        '<path class="nmedal-stripe" d="M54.6 110.2 L79.4 124.2 M105.4 110.2 L80.6 124.2"/>' +
-        '<rect class="nmedal-loop" x="76.6" y="121.4" width="6.8" height="4" rx="1.4"/>' +
-        '<circle class="nmedal-disc" cx="80" cy="130.6" r="7.4"/>' +
-        '<circle class="nmedal-rim" cx="80" cy="130.6" r="5.2"/>' +
-        '<path class="nmedal-star" d="' + starPath(80, 130.8, 3.7, 1.7) + '"/>' +
-        '<path class="nmedal-shine" d="M75 127.6 Q76 125.6 78.2 125"/>' +
+        '<g clip-path="url(#bodyClip)"><path class="nmedal-ribbon" d="M33 105 L45 101.4 L84.6 122 L77.4 127.6 Z M127 105 L115 101.4 L75.4 122 L82.6 127.6 Z"/>' +
+        '<path class="nmedal-stripe" d="M39 103.2 L81 124.8 M121 103.2 L79 124.8"/></g>' +
+        '<rect class="nmedal-loop" x="76" y="121" width="8" height="4.6" rx="1.6"/>' +
+        '<circle class="nmedal-disc" cx="80" cy="130.4" r="8.4"/>' +
+        '<circle class="nmedal-rim" cx="80" cy="130.4" r="6"/>' +
+        '<path class="nmedal-star" d="' + starPath(80, 130.6, 4.3, 2) + '"/>' +
+        '<path class="nmedal-shine" d="M74.2 127.4 Q75.2 125 77.8 124.2"/>' +
         '</g>'
     },
     {
@@ -967,19 +971,25 @@ function boa() {
         '</g></g>'
     },
     {
-      id: 'neckerchief', slot: 'neck', label: 'Neckerchief', icon: '40 102 80 44',
+      id: 'neckerchief', slot: 'neck', label: 'Neckerchief', icon: '22 98 116 46',
       lines: ['good boy look', 'scout’s honour!', 'tied it myself'],
-      svg: '<g class="neck-kerchief">' +
-        '<path class="kerchief" clip-path="url(#bodyClip)" d="M8 104 Q80 125.6 152 104 L152 110.6 Q80 132.2 8 110.6 Z"/>' +
-        '<path class="kerchief" d="M54 117 Q80 125.4 106 117 L83 140 Q80 142.6 77 140 Z"/>' +
-        '<path class="kerchief-dot" d="M66 123.6 h.1 M75 126.6 h.1 M85 126.6 h.1 M94 123.6 h.1 M71 131 h.1 M80 132.4 h.1 M89 131 h.1 M80 138 h.1"/>' +
-        '</g>'
+      // a bandana worn like a dog's: a rolled band round the neck and a wide cloth with soft sides draped over the tummy
+      svg: '<g class="neck-kerchief"><g clip-path="url(#bodyClip)">' +
+        '<path class="kerchief" d="M29 110 Q80 127 131 110 C123 123 104 134 84.6 138.4 Q80 139.8 75.4 138.4 C56 134 37 123 29 110 Z"/>' +
+        '<path class="kerchief-shade" d="M36 114.6 Q80 128.6 124 114.6 Q80 136 36 114.6 Z"/>' +
+        '<path class="kerchief-edge" d="M40.6 119.6 C50 127.4 64 132.6 76.6 135 Q80 135.8 83.4 135 C96 132.6 110 127.4 119.4 119.6"/>' +
+        '<path class="kerchief-dot" d="M55 122.4 h.1 M67 126.6 h.1 M80 128.4 h.1 M93 126.6 h.1 M105 122.4 h.1 M73.4 131.4 h.1 M86.6 131.4 h.1"/>' +
+        '<path class="kerchief kerchief-roll" d="M8 103 Q80 124.6 152 103 L152 110 Q80 131.6 8 110 Z"/>' +
+        '<path class="kerchief-crease" d="M34 113.2 q1.4 2.6 .4 5.6 M57 118.6 q1.2 2.6 .2 5.4 M80 120.6 v5.4 M103 118.6 q-1.2 2.6 -.2 5.4 M126 113.2 q-1.4 2.6 -.4 5.6"/>' +
+        '<path class="kerchief-shine" d="M44 113.4 Q58 117.6 72 119.4"/>' +
+        '</g></g>'
     },
     {
       id: 'locket', slot: 'neck', label: 'Heart locket', icon: '44 106 72 36',
       lines: ['a secret inside', 'close to my heart', 'who’s in it? you!'],
       svg: '<g class="neck-locket">' +
         '<path class="locket-chain" clip-path="url(#bodyClip)" d="M16 107 Q80 133 144 107"/>' +
+        '<circle class="locket-ring" cx="80" cy="119.6" r="1.9"/>' +
         '<path class="locket-heart" d="' + heartPath(80, 127, 8.4) + '"/>' +
         '<path class="locket-shine" d="M74 124.6 Q74.4 121.6 77 121"/>' +
         '</g>'
@@ -1196,24 +1206,26 @@ function boa() {
         '</g>'
     },
     {
-      id: 'fish', slot: 'mouth', label: 'Fish', icon: '48 90 64 32',
+      id: 'fish', slot: 'mouth', label: 'Fish', icon: '50 92 60 34',
       lines: ['caught it myself!', 'fresh catch!', 'not sharing'],
-      svg: '<g class="mouth-fish" transform="rotate(-6 80 106)">' +
-        '<path class="fish-fin" d="M64.6 106 L54 99 Q57.4 106 54 113 Z M75 100.8 Q80 94.6 87 99.4 Z"/>' +
-        '<path class="fish-body" d="M63 106 C68 98.4 90 97.4 103 105 C104.6 106 104.6 107 103 108 C90 114.6 68 113.6 63 106 Z"/>' +
-        '<path class="fish-scale" d="M71 104.2 q1.8 1.8 0 3.6 M77 103.2 q2 2.2 0 4.6 M83 103.4 q1.8 2 0 4.2"/>' +
-        '<path class="fish-gill" d="M92.4 101.6 Q89.8 106 92.4 110.6"/>' +
-        '<path class="fish-eye" d="M96 103.2 l2.6 2.6 M98.6 103.2 l-2.6 2.6"/>' +
-        '</g>'
+      svg: '<g class="mouth-fish mouth-wide"><g transform="rotate(-6 80 108)">' +
+        '<path class="fish-fin" d="M66.6 108.6 L56 101 Q59.6 108.6 56 116.2 Z M75 102.4 Q80.6 95.6 88.6 101.4 Z"/>' +
+        '<path class="fish-body" d="M64.6 108.6 C69 98.6 91 97.8 102 107.4 C103.4 108.4 103.4 109.4 102 110.4 C91 119.6 69 118.6 64.6 108.6 Z"/>' +
+        '<path class="fish-belly" d="M69 112.6 C76 117.4 90 117.6 99.6 111.4 C90 114.6 78 114.8 69 112.6 Z"/>' +
+        '<path class="fish-scale" d="M72 105.6 q2 2.4 0 5 M78.4 104.4 q2.2 2.8 0 5.8 M84.8 104.6 q2 2.6 0 5.4"/>' +
+        '<path class="fish-gill" d="M91.6 102.6 Q88.6 108.4 91.6 114"/>' +
+        '<path class="fish-eye" d="M95 105 l2.8 2.8 M97.8 105 l-2.8 2.8"/>' +
+        '<path class="fish-shine" d="M73 102.6 Q79 100.4 85 101"/>' +
+        '</g></g>'
     },
     {
-      id: 'bone', slot: 'mouth', label: 'Bone', icon: '54 92 52 28',
+      id: 'bone', slot: 'mouth', label: 'Bone', icon: '54 94 52 28',
       lines: ['mine!', 'best stick ever', 'chew chew chew'],
       svg: (function () {
-        var parts = '<rect x="65" y="103.6" width="30" height="6" rx="1"/>' +
-          '<circle cx="64" cy="103.4" r="3.8"/><circle cx="64" cy="109.8" r="3.8"/><circle cx="96" cy="103.4" r="3.8"/><circle cx="96" cy="109.8" r="3.8"/>';
-        return '<g class="mouth-bone" transform="rotate(-7 80 106)"><g class="bone-edge">' + parts + '</g><g class="bone-fill">' + parts + '</g>' +
-          '<path class="bone-shine" d="M70 105 H84"/></g>';
+        var parts = '<rect x="65" y="105.4" width="30" height="6.4" rx="1"/>' +
+          '<circle cx="64" cy="105.2" r="4"/><circle cx="64" cy="112" r="4"/><circle cx="96" cy="105.2" r="4"/><circle cx="96" cy="112" r="4"/>';
+        return '<g class="mouth-bone mouth-wide"><g transform="rotate(-7 80 108)"><g class="bone-edge">' + parts + '</g><g class="bone-fill">' + parts + '</g>' +
+          '<path class="bone-shade" d="M66 111.4 H94"/><path class="bone-shine" d="M69 106.8 H83"/></g></g>';
       })()
     },
     {
@@ -1336,7 +1348,7 @@ function boa() {
       id: 'sleepmask', slot: 'face', label: 'Sleep mask', icon: '30 72 100 40',
       lines: ['five more minutes…', 'do not disturb', 'beauty sleep'],
       svg: '<g class="face-smask">' +
-        '<path class="smask-strap" clip-path="url(#bodyClip)" d="M25 87.4 Q32 85.4 41 87 M119 87 Q128 85.4 135 87.4"/>' +
+        '<path class="smask-strap" clip-path="url(#bodyClip)" d="M27 87.4 Q33 85.6 41 87 M119 87 Q127 85.6 133 87.4"/>' +
         '<path class="smask" d="M40 87 C40 80.6 46 79.6 58 79.6 C68 79.6 74 82.4 80 82.4 C86 82.4 92 79.6 102 79.6 C114 79.6 120 80.6 120 87 L120 95 C120 102 114 105 104 105 C94 105 88 101 80 99.6 C72 101 66 105 56 105 C46 105 40 102 40 95 Z"/>' +
         '<path class="smask-lid" d="M51 91.6 Q58 97.6 65 91.6 M95 91.6 Q102 97.6 109 91.6"/>' +
         '<path class="smask-lash" d="M52.8 94.6 l-1.6 2 M58 96 v2.6 M63.2 94.6 l1.6 2 M96.8 94.6 l-1.6 2 M102 96 v2.6 M107.2 94.6 l1.6 2"/>' +
@@ -1358,8 +1370,8 @@ function boa() {
       id: 'cheekstickers', slot: 'face', label: 'Cheek stickers', icon: '32 93 96 20',
       lines: ['sparkly!', 'stuck on you', 'festival face'],
       svg: '<g class="face-stickers">' +
-        '<path class="csticker star" transform="rotate(-10 41 103)" d="' + starPath(41, 103, 6.8, 3.4) + '"/>' +
-        '<path class="csticker heart" transform="rotate(12 119 103)" d="' + heartPath(119, 103, 5.8) + '"/>' +
+        '<path class="csticker star" transform="rotate(-10 44 102)" d="' + starPath(44, 102, 6.8, 3.4) + '"/>' +
+        '<path class="csticker heart" transform="rotate(12 116 102)" d="' + heartPath(116, 102, 5.8) + '"/>' +
         '</g>'
     },
     {
