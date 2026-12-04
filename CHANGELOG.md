@@ -2,6 +2,9 @@
 
 What changed in Fumufumu, newest first. Build numbers match the one in Options.
 
+## Build 760
+- Overalls dress: both straps shaded the same
+
 ## Build 759
 - Six new outfits: picnic dress, sailor dress, raincoat, cosy sweater, tuxedo, star pyjamas
 
