@@ -37,6 +37,66 @@ function allowed(u) {
   return true;
 }
 
+const MAX_HOPS = 5;
+const HEADERS = { 'User-Agent': 'Mozilla/5.0 (compatible; PetShopperRecipeHelper/1.0)', 'Accept': 'text/html,application/xhtml+xml' };
+
+/**
+ * Fetches the page, following redirects by hand so every hop is checked with the same rules (a public page must not be able to send
+ * the helper on to a local or numeric address). @returns {Promise<Response|string>} The final answer, or why it stopped.
+ */
+async function fetchChecked(target) {
+  let at = target;
+  for (let hop = 0; hop <= MAX_HOPS; hop++) {
+    let res;
+    try { res = await fetch(at.href, { redirect: 'manual', headers: HEADERS, cf: { cacheTtl: 600 } }); } catch (e) { return 'unreachable'; }
+    if (res.status < 300 || res.status > 399) return res;
+    const where = res.headers.get('Location');
+    if (!where) return res;
+    try { at = new URL(where, at); } catch (e) { return 'not allowed'; }
+    if (!allowed(at)) return 'not allowed';
+  }
+  return 'too many redirects';
+}
+
+/** Reads at most MAX_BYTES of the body and stops reading there (a huge page is never read whole). @returns {Promise<string>} */
+async function readCapped(res) {
+  if (!res.body) return '';
+  const reader = res.body.getReader(), dec = new TextDecoder();
+  let text = '', bytes = 0;
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    const room = MAX_BYTES - bytes;
+    const chunk = value.byteLength > room ? value.subarray(0, room) : value;
+    bytes += chunk.byteLength;
+    text += dec.decode(chunk, { stream: true });
+    if (bytes >= MAX_BYTES) { try { await reader.cancel(); } catch (e) { /* already closed */ } break; }
+  }
+  return text + dec.decode();
+}
+
+/**
+ * The page's JSON-LD script blocks, found by a plain scan (no regular expression over the whole page: one with `[^>]+` took ages on a page
+ * full of `<script ` without a `>`).
+ * @param {string} html @returns {string[]}
+ */
+function ldBlocks(html) {
+  const low = html.toLowerCase(), out = [];
+  let from = 0;
+  for (;;) {
+    const open = low.indexOf('<script', from);
+    if (open < 0) break;
+    const end = low.indexOf('>', open + 7);
+    if (end < 0) break;
+    const close = low.indexOf('</script', end);
+    if (close < 0) break;
+    const tag = low.slice(open + 7, Math.min(end, open + 2000));
+    if (/type\s*=\s*["']?application\/ld\+json/.test(tag)) out.push(html.slice(open, close) + '</script>');
+    from = close + 8;
+  }
+  return out;
+}
+
 export default {
   async fetch(request, env) {
     if (request.method === 'OPTIONS') return reply(null, 204);
@@ -46,16 +106,15 @@ export default {
     let target;
     try { target = new URL(new URL(request.url).searchParams.get('url') || ''); } catch (e) { return reply('Give a recipe address: ?url=https://…', 400); }
     if (!allowed(target)) return reply('That address is not allowed', 400);
-    let res;
-    try {
-      res = await fetch(target.href, { redirect: 'follow', headers: { 'User-Agent': 'Mozilla/5.0 (compatible; PetShopperRecipeHelper/1.0)', 'Accept': 'text/html,application/xhtml+xml' }, cf: { cacheTtl: 600 } });
-    } catch (e) { return reply('Could not reach that page', 502); }
+    const res = await fetchChecked(target);
+    if (res === 'unreachable') return reply('Could not reach that page', 502);
+    if (res === 'not allowed') return reply('That address is not allowed', 400);
+    if (typeof res === 'string') return reply('That page sends you round in circles', 502);
     if (!res.ok) return reply('That page answered ' + res.status, 502);
-    if (!allowed(new URL(res.url))) return reply('That address is not allowed', 400);
     const type = res.headers.get('Content-Type') || '';
     if (!/html|xml|json/i.test(type)) return reply('That is not a web page', 415);
-    const html = (await res.text()).slice(0, MAX_BYTES);
-    const blocks = html.match(/<script[^>]+type\s*=\s*["']?application\/ld\+json["']?[^>]*>[\s\S]*?<\/script>/gi) || [];
+    const blocks = ldBlocks(await readCapped(res));
     return reply(blocks.join('\n') || '<!-- no recipe data -->', 200, 'text/plain; charset=utf-8');
   },
 };
+
