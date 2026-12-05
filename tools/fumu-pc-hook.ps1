@@ -19,7 +19,8 @@ $utf8 = New-Object System.Text.UTF8Encoding($false)   # no BOM: Claude Code cann
 New-Item -ItemType Directory -Force -Path $dir | Out-Null
 
 # settings.json without our old entries (so running this twice never makes two pings)
-$settings = if (Test-Path $settingsFile) { Get-Content -Raw $settingsFile | ConvertFrom-Json } else { $null }
+# read as UTF-8 (Windows PowerShell 5.1 reads a file without a BOM as ANSI, and writing it back would garble accents and emoji)
+$settings = if (Test-Path $settingsFile) { Get-Content -Raw -Encoding UTF8 $settingsFile | ConvertFrom-Json } else { $null }
 if (-not $settings) { $settings = New-Object PSObject }
 if (-not $settings.hooks) { $settings | Add-Member -NotePropertyName hooks -NotePropertyValue (New-Object PSObject) -Force }
 foreach ($ev in 'Stop', 'Notification') {
@@ -40,6 +41,7 @@ try { Invoke-RestMethod -Uri "$url/v1/doc" -Headers @{ Authorization = "Bearer $
 catch { Write-Host "That code did not work ($($_.Exception.Message)). Nothing was changed."; return }
 [IO.File]::WriteAllText($codeFile, (ConvertTo-SecureString $code -AsPlainText -Force | ConvertFrom-SecureString), $utf8)
 
+# the script below must stay plain ASCII: it is saved without a BOM, which Windows PowerShell 5.1 reads as ANSI
 [IO.File]::WriteAllText($hook, @'
 # Made by pet-shopper's tools/fumu-pc-hook.ps1: tells Mini Fumu "Claude replied" or "Claude needs you".
 param([string]$kind = 'done')

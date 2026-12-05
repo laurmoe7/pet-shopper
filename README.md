@@ -2,7 +2,7 @@
 
 A grocery list with a little pet, Fumu, who eats each item as you check it off.
 
-This is the first playable prototype. It answers one question: do people smile when Fumu eats, and do they still smile on the fifth trip?
+It asks one question: do people smile when Fumu eats, and do they still smile on the fifth trip?
 
 ## Try it
 
@@ -45,7 +45,7 @@ Also in it: backup and sync of your lists and pet between your own devices with 
 - `skins.js`: skins that change how a species looks.
 - `personalities.js`: personalities, what they like and suggest, how they talk (`voice`), and how to earn them.
 - `decor.js`: furniture and decor for the room behind the pet.
-- `wardrobe.js`: the dressing-room items (hats), drawn as SVG on the pet's head.
+- `wardrobe.js`: the dressing-room items (hats, clothes, glasses, neck and mouth things, shoes), drawn as SVG on the pet.
 - `sounds.js`: the eating and menu sounds, made with the Web Audio API. Each play is pitch-shifted a little, and menu sounds have several variants that take turns, so they rarely sound the same twice.
 - `emoji/`: the OpenMoji SVGs the app uses. Regenerate with `node tools/copy-emoji.js <openmoji package>/color/svg` after adding emojis to `foods.js`.
 - `sw.js`, `manifest.webmanifest`, `icon*`: offline support and home-screen install.

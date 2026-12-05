@@ -2,6 +2,19 @@
 
 What changed in Fumufumu, newest first. Build numbers match the one in Options.
 
+## Build 768
+- Recipes: 1,5 l and 2 à 3 read right
+- Monthly and yearly to-dos keep their day
+- Sort by aisle and 24-hour time apply at once
+- Calendar no longer reopens over another sheet
+- He says the time the way you chose
+- A to-do due just before midnight is still announced
+- Photo names use your own date
+- A new build waits for Update instead of reloading
+- Items, tasks and plans open with the keyboard
+- PC hook keeps accents in settings.json
+- A tab in the background no longer overwrites another
+
 ## Build 767
 - Fix: an item called "constructor" no longer stops the app from starting
 - Broken items in a save or from sync get their picture back

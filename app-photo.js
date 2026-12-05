@@ -147,7 +147,7 @@ function showPhoto(blob) {
   $('photoResult').hidden = false;
 }
 /** @returns {string} A file name like nibble-2026-10-10.jpg (the pet's own name, safe for a file). */
-function photoName() { return (petName().toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'pet') + '-' + new Date().toISOString().slice(0, 10) + '.jpg'; }
+function photoName() { return (petName().toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'pet') + '-' + L.dayKey(new Date()) + '.jpg'; }
 function closePhoto() { $('photoResult').hidden = true; $('photoNote').hidden = true; photoData = null; }
 
 // the self-timer: Photo then counts 3, 2, 1 (handy with the camera, to get yourself in the picture); tapping Photo again stops it

@@ -75,6 +75,30 @@ test('repeating tasks come back on their next day, never in the past', () => {
   assert.equal(L.addMonths('2026-12-15', 1), '2027-01-15');
 });
 
+test('monthly and yearly repeats keep their day after a short month', () => {
+  // ticking each copy on its due day, carrying the anchor like repeatTask does
+  let item = { due: '2026-01-31', repeat: 'monthly' };
+  const seen = [];
+  for (let n = 0; n < 4; n++) {
+    const due = L.nextDue(item.due, item.repeat, item.due, null, item.anchor), anchor = L.repeatAnchor(item);
+    item = { due, repeat: 'monthly', anchor: anchor !== due ? anchor : undefined };
+    seen.push(due);
+  }
+  assert.deepEqual(seen, ['2026-02-28', '2026-03-31', '2026-04-30', '2026-05-31']);
+  let leap = { due: '2024-02-29', repeat: 'yearly' };
+  const years = [];
+  for (let n = 0; n < 4; n++) {
+    const due = L.nextDue(leap.due, leap.repeat, leap.due, null, leap.anchor), anchor = L.repeatAnchor(leap);
+    leap = { due, repeat: 'yearly', anchor: anchor !== due ? anchor : undefined };
+    years.push(due);
+  }
+  assert.deepEqual(years, ['2025-02-28', '2026-02-28', '2027-02-28', '2028-02-29']);
+  // a copy moved to another day steps from that day; old tasks without an anchor work as before
+  assert.equal(L.nextDue('2026-03-15', 'monthly', '2026-03-15', null, '2026-01-31'), '2026-04-15');
+  assert.equal(L.nextDue('2026-02-28', 'monthly', '2026-02-28'), '2026-03-28');
+  assert.equal(L.repeatAnchor({ due: '2026-02-28', repeat: 'weekly', anchor: '2026-01-31' }), '');
+});
+
 test('damaged due days and repeats are dropped when loading', () => {
   const raw = JSON.stringify({ items: [{ id: '1', text: 'a', emoji: '📌', cat: 'other', done: false, due: 'soon', repeat: 'daily' }, { id: '2', text: 'b', emoji: '📌', cat: 'other', done: false, due: '2026-10-05', repeat: 'hourly' }, { id: '3', text: 'c', emoji: '📌', cat: 'other', done: false, due: '2026-10-05', repeat: 'weekly' }] });
   const items = L.parseState(raw, () => '1').items;

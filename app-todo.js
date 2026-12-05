@@ -407,6 +407,7 @@ function dueTagOf(item) {
   var tag = document.createElement('span');
   tag.className = 'due-tag due-' + (item.due ? infoOf(item).state : 'add');
   tag.textContent = text;
+  if (!item.done) keyTap(tag, item.due ? 'Change when: ' + text : 'Add a date or time');
   return tag;
 }
 var alerted = {};   // task id -> its time has been announced (while the app is open)
@@ -477,7 +478,7 @@ var DOW_ORDER = [1, 2, 3, 4, 5, 6, 0], DOW_NAMES = ['Sun', 'Mon', 'Tue', 'Wed', 
 /** Draws the repeat drop-downs (how it repeats, which weekdays, for how long) for a task. */
 /** @returns {boolean} Whether a repeat that ends on this day happens at least twice (one repeat after the first day). */
 function untilFits(item, until) {
-  return !until || !item.repeat || L.nextDue(item.due, item.repeat, item.due, item.days) <= until;
+  return !until || !item.repeat || L.nextDue(item.due, item.repeat, item.due, item.days, item.anchor) <= until;
 }
 /** Drops an end day that no longer fits the repeat (every year for 1 week), and says so. */
 function fixUntil(item) {
@@ -603,7 +604,7 @@ function setTaskTime(time) {
   save();
   render();
   renderTaskSheet();
-  if (time && !busy && baseState() !== 'sleepy') say(pick(['I will tell you at ' + time + '!', 'ding at ' + time + '!', 'on my clock!']), 1300);
+  if (time && !busy && baseState() !== 'sleepy') say(pick(['I will tell you at ' + fmtTime(time) + '!', 'ding at ' + fmtTime(time) + '!', 'on my clock!']), 1300);
 }
 function pad2(n) { return (n < 10 ? '0' : '') + n; }
 function opt(value, text) { var o = document.createElement('option'); o.value = value; o.textContent = text; return o; }
@@ -664,7 +665,10 @@ $('taskName').addEventListener('input', function () {
 $('taskName').addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); $('taskName').blur(); } });
 taskSheet.addEventListener('close', function () {
   taskFor = null; taskBackup = '';
-  if (taskFromCal) { taskFromCal = false; renderCalendar(); openDialog(calSheet); }   // back to the calendar
+  if (!taskFromCal) return;
+  taskFromCal = false;
+  if (document.querySelector('dialog[open]:not(#picker):not(#taskSheet)')) return;   // closed because another sheet opened: leave that one
+  renderCalendar(); openDialog(calSheet);   // closed by itself: back to the calendar
 });
 
 // a task you tick off that repeats puts its next one back on the list (and un-ticking takes that one away again)
@@ -673,13 +677,15 @@ var repeatNote = {};   // task id -> when its next one is due, for Fumu to menti
  * @param {Item} item  The task that was just ticked or un-ticked.
  */
 function repeatTask(item) {
-  if (item.done && item.repeat && !(item.until && L.nextDue(item.due, item.repeat, todayKey(), item.days) > item.until)) {   // a repeat with an end stops after its last day
-    var due = L.nextDue(item.due, item.repeat, todayKey(), item.days);
+  var due = item.done && item.repeat ? L.nextDue(item.due, item.repeat, todayKey(), item.days, item.anchor) : '';
+  if (due && !(item.until && due > item.until)) {   // a repeat with an end stops after its last day
     var copy = L.createItem(item.text, state.overrides, newId(), Date.now(), 'todo');
     copy.emoji = item.emoji; copy.cat = item.cat; copy.due = due; copy.repeat = item.repeat;
     if (item.until) copy.until = item.until;
     if (item.days) copy.days = item.days.slice();
     if (item.time) copy.time = item.time;
+    var anchor = L.repeatAnchor(item);
+    if (anchor && anchor !== due) copy.anchor = anchor;   // the 31st comes back after a short month
     item.spawned = copy.id;
     L.addToList(state.items, copy);
     state.items = L.sortByDue(state.items, todayKey());
@@ -722,14 +728,17 @@ function dueNag(idle) {
  * the app opens are only marked, as the start-up reminder covers them.
  * @param {boolean} [quiet]  Only mark them.
  */
-var tagSig = '';
+var tagSig = '', LATE_ALERT_MS = 15 * 60000;
+/** @returns {number} When a timed task is due, in ms by the local clock. */
+function dueAt(item) { return new Date(+item.due.slice(0, 4), +item.due.slice(5, 7) - 1, +item.due.slice(8, 10), +item.time.slice(0, 2), +item.time.slice(3, 5)).getTime(); }
 function timeCheck(quiet) {
   // a tag turns pink when its time passes, or says "today" after midnight: redraw when any tag changes
   var sig = state.items.map(dueTagKey).join(';') + '|' + state.items.filter(function (i) { return L.isFarOff(i, todayKey()); }).length;   // a plan 10 days away joins the list
   if (sig !== tagSig) { var first = tagSig === ''; tagSig = sig; if (!first && !busy) render(); }
-  var today = todayKey(), now = clockKey(), hit = [];
+  var today = todayKey(), now = clockKey(), nowMs = petNow().getTime(), hit = [];
   state.items.concat(state.stash).forEach(function (i) {
-    if (i.done || !i.time || i.due !== today || i.time > now || alerted[i.id]) return;
+    if (i.done || !i.time || !i.due || alerted[i.id]) return;
+    if (i.due === today ? i.time > now : !(i.due < today && nowMs - dueAt(i) < LATE_ALERT_MS)) return;   // one due just before midnight still counts after it
     alerted[i.id] = true;
     hit.push(i);
   });

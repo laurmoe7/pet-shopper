@@ -62,6 +62,7 @@ function renderCalDay() {
     text.className = 'cal-text';
     text.dataset.id = t.id;
     text.title = 'Tap to edit';
+    keyTap(text, 'Edit ' + t.text);
     var del = document.createElement('button');
     del.type = 'button'; del.className = 'text-btn cal-del'; del.dataset.id = t.id;
     del.setAttribute('aria-label', 'Remove ' + t.text); del.textContent = '✕';

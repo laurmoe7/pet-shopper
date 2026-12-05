@@ -264,3 +264,12 @@ test('an amount given twice, in both systems ("300g/10oz")', () => {
   assert.strictEqual(R.parseIngredient('250ml/9fl oz milk').name, 'Milk');
   assert.strictEqual(R.convertQty('300 g', 'us', 'Plain flour'), '10½ oz');
 });
+
+test('a comma between digits is a decimal, and "à" makes a range', () => {
+  assert.deepStrictEqual(R.parseIngredient('1,5 l melk'), { name: 'Melk', qty: '1,5 l' });
+  assert.deepStrictEqual(R.parseIngredient('0,5 kg gehakt'), { name: 'Gehakt', qty: '0,5 kg' });
+  assert.deepStrictEqual(R.parseIngredient('2,5 dl slagroom'), { name: 'Slagroom', qty: '2,5 dl' });
+  assert.deepStrictEqual(R.parseIngredient('2 à 3 tomaten'), { name: 'Tomaten', qty: '2 à 3' });
+  assert.deepStrictEqual(R.parseIngredient('2 tot 3 tomaten'), { name: 'Tomaten', qty: '2 tot 3' });
+  assert.deepStrictEqual(R.parseIngredient('2 eggs, beaten'), { name: 'Eggs', qty: '2' });
+});

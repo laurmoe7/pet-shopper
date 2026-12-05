@@ -49,8 +49,13 @@ if ('serviceWorker' in navigator && location.protocol === 'https:') {
   var hadWorker = !!navigator.serviceWorker.controller, reloaded = false;
   navigator.serviceWorker.addEventListener('controllerchange', function () {
     if (!hadWorker || reloaded) { hadWorker = true; revealApp(); return; }   // (the first install: nothing to reload)
+    if (bootRevealed && !updBusy) {   // the app is in use: never reload by itself, offer the new build on the card instead
+      updTakenOver = true;
+      if (!window.nibbleDesktop) updateCheck().then(function (newer) { if (newer) showUpdateReady(); });   // (the Windows app takes it at its next start)
+      return;
+    }
     reloaded = true;
-    location.reload();   // (the loading card stays up until the new page has started)
+    location.reload();   // (the loading card stays up until the new page has started, or Update was pressed)
   });
   bootTimer = setTimeout(revealApp, 6000);   // never wait long for the network
   // register() does not look for a newer build when this one is already registered (the browser does that later, in the background, after the page

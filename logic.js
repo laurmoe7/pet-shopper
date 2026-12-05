@@ -522,9 +522,14 @@
    * @param {?string} due  Its due day, if it had one.
    * @param {string} repeat  A REPEATS id.
    * @param {string} today
+   * @param {number[]} [days]  The weekdays, for 'days'.
+   * @param {string} [anchor]  The day a monthly or yearly repeat started on (item.anchor), so a task on the 31st
+   *   that had to fall on the 28th of February goes back to the 31st when the month has one (and 29 February to
+   *   29 February in a leap year). It is only used while the due day still matches it; a task moved to another
+   *   day steps from that day instead.
    * @returns {string}
    */
-  function nextDue(due, repeat, today, days) {
+  function nextDue(due, repeat, today, days, anchor) {
     var r = REPEATS.filter(function (x) { return x.id === repeat; })[0];
     var base = isDayKey(due) ? due : today;
     if (!r || !r.id) return base;
@@ -535,12 +540,29 @@
       for (var n = 0; n < 7 && set.indexOf(dayDate(d).getDay()) === -1; n++) d = addDays(d, 1);
       return d;
     }
-    var k = 1, next;
+    var k = 1, next, from = r.months && anchorFits(anchor, base, r.months) ? anchor : base;
     do {
-      next = r.months ? addMonths(base, r.months * k) : addDays(base, r.days * k);
+      next = r.months ? addMonths(from, r.months * k) : addDays(base, r.days * k);
       k++;
-    } while (next <= today && k < 4000);
+    } while ((next <= today || next <= base) && k < 4000);
     return next;
+  }
+  /** @returns {boolean} Whether `due` is where a repeat every `months` months that began on `anchor` would fall. */
+  function anchorFits(anchor, due, months) {
+    if (!isDayKey(anchor) || anchor >= due) return false;
+    if (months % 12 === 0 && anchor.slice(5, 7) !== due.slice(5, 7)) return false;
+    var d = dayDate(due), last = new Date(d.getFullYear(), d.getMonth() + 1, 0).getDate();
+    return d.getDate() === Math.min(+anchor.slice(8, 10), last);
+  }
+  /**
+   * The anchor a repeat's next copy carries (item.anchor): the day a monthly or yearly repeat keeps coming back to.
+   * @param {Item} item  The task that was ticked.
+   * @returns {string} A day key, or '' for other repeats.
+   */
+  function repeatAnchor(item) {
+    var r = REPEATS.filter(function (x) { return x.id === item.repeat; })[0];
+    if (!r || !r.months || !isDayKey(item.due)) return '';
+    return anchorFits(item.anchor, item.due, r.months) ? item.anchor : item.due;
   }
   /** How many alerts the phone app keeps waiting at once, and how far ahead (Android has a limit per app). */
   var ALERT_MAX = 40, ALERT_DAYS = 30, ALERT_SNOOZE = 0x20000000, ALERT_MORNING = 0x40000000, MORNING_DAYS = 7;
@@ -2481,7 +2503,7 @@
     isUnlocked: isUnlocked,
     gateFor: gateFor,
     emojiFor: emojiFor,
-    splitSpoken: splitSpoken, wornIds: wornIds, toggleWorn: toggleWorn, faceStack: faceStack, isFarOff: isFarOff, PLAN_AHEAD_DAYS: PLAN_AHEAD_DAYS, monthGrid: monthGrid, tasksOn: tasksOn, addStamp: addStamp, stampTotal: stampTotal, AISLES: AISLES, aisleOf: aisleOf, groupByAisle: groupByAisle, cleanTask: cleanTask, firstOnDays: firstOnDays, repeatDays: repeatDays, REPEATS: REPEATS, REPEAT_SPANS: REPEAT_SPANS, untilFor: untilFor, isDayKey: isDayKey, isTimeKey: isTimeKey, addDays: addDays, addMonths: addMonths, daysUntil: daysUntil, dueInfo: dueInfo, nextDue: nextDue, sortByDue: sortByDue, alertPlan: alertPlan, alertId: alertId, morningPlan: morningPlan, ALERT_SNOOZE: ALERT_SNOOZE, ALERT_MORNING: ALERT_MORNING,
+    splitSpoken: splitSpoken, wornIds: wornIds, toggleWorn: toggleWorn, faceStack: faceStack, isFarOff: isFarOff, PLAN_AHEAD_DAYS: PLAN_AHEAD_DAYS, monthGrid: monthGrid, tasksOn: tasksOn, addStamp: addStamp, stampTotal: stampTotal, AISLES: AISLES, aisleOf: aisleOf, groupByAisle: groupByAisle, cleanTask: cleanTask, firstOnDays: firstOnDays, repeatDays: repeatDays, REPEATS: REPEATS, REPEAT_SPANS: REPEAT_SPANS, untilFor: untilFor, isDayKey: isDayKey, isTimeKey: isTimeKey, addDays: addDays, addMonths: addMonths, daysUntil: daysUntil, dueInfo: dueInfo, nextDue: nextDue, repeatAnchor: repeatAnchor, sortByDue: sortByDue, alertPlan: alertPlan, alertId: alertId, morningPlan: morningPlan, ALERT_SNOOZE: ALERT_SNOOZE, ALERT_MORNING: ALERT_MORNING,
     createItem: createItem,
     petProfile: petProfile,
     parsePlayer: parsePlayer,

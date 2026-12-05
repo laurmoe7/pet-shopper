@@ -6,6 +6,7 @@
 'use strict';
 
 var UPDATE_EVERY_MS = 5 * 60 * 1000, updLast = 0, updNewest = '', updSkipped = '', updBusy = false;
+var updTakenOver = false;   // a new build's worker took over after the app was showing (app-start.js): Update only has to reload
 
 /** @returns {Promise<string>} The newest build on the site ('' when it could not be asked). */
 function newestBuild() {
@@ -29,7 +30,7 @@ function updateNow(say) {
   updBusy = true;
   say('Updating…');
   var sw = 'serviceWorker' in navigator && location.protocol === 'https:' && navigator.serviceWorker.controller;
-  if (!sw) { location.reload(); return; }
+  if (!sw || updTakenOver) { location.reload(); return; }
   navigator.serviceWorker.getRegistration().then(function (reg) { return reg && reg.update(); }).catch(function () {});
   // the site's servers can take a few minutes to hand out a build that has just gone up
   setTimeout(function () { updBusy = false; say('Still on its way. Try again in a few minutes.'); }, 20000);
