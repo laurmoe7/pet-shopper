@@ -20,6 +20,8 @@ jobs:
     runs-on: ubuntu-24.04   # Playwright 1.56 has no Chromium for ubuntu 26.04 (ubuntu-latest since December 2026)
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: 20
@@ -27,20 +29,59 @@ jobs:
       - run: npm i --no-save playwright@1.56.1 && npx playwright install --with-deps chromium
       - run: npm test
 
+  # The site holds both branches (stable under /stable/), so a push to one also publishes the other one. That other branch is tested
+  # here too, at the exact commit that will be published: a push to stable never puts a main that fails its tests online, nor the reverse.
+  other:
+    if: github.event_name != 'pull_request' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/stable')
+    runs-on: ubuntu-24.04
+    outputs:
+      main: ${{ steps.pick.outputs.main }}
+      stable: ${{ steps.pick.outputs.stable }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Pick the commits to publish
+        id: pick
+        run: |
+          if [ "$GITHUB_REF" = refs/heads/main ]; then
+            main="$GITHUB_SHA"; stable=$(git rev-parse -q --verify origin/stable || true); other="$stable"
+          else
+            stable="$GITHUB_SHA"; main=$(git rev-parse origin/main); other="$main"
+          fi
+          echo "main=$main" >> "$GITHUB_OUTPUT"; echo "stable=$stable" >> "$GITHUB_OUTPUT"; echo "other=$other" >> "$GITHUB_OUTPUT"
+          echo "main $main, stable ${stable:-none}"
+      - if: steps.pick.outputs.other != ''
+        run: git checkout --detach "${{ steps.pick.outputs.other }}"
+      - if: steps.pick.outputs.other != ''
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - if: steps.pick.outputs.other != ''
+        run: npm i --no-save playwright@1.56.1 && npx playwright install --with-deps chromium
+      - if: steps.pick.outputs.other != ''
+        run: npm test
+
   deploy:
     # main and stable go live (stable under /stable/); pull requests just run the tests
-    if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/stable'
-    needs: test
+    if: github.event_name != 'pull_request' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/stable')
+    needs: [test, other]
     runs-on: ubuntu-latest
+    # one deploy at a time across both branches, in the order they started
+    concurrency:
+      group: pages-deploy
+      cancel-in-progress: false
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      # the site is always built from the heads of both branches, so a push to either one gives the complete site
+      # the site is built from both branches at the commits tested above (the `other` job), so a push to either one gives the complete site
       - uses: actions/checkout@v4
         with:
-          ref: main
+          ref: ${{ needs.other.outputs.main }}
           fetch-depth: 0
+          persist-credentials: false
       - name: Collect the app files
         run: |
           # a file kind with no files in it (no .svg at the top now) must not stop the copy
@@ -49,10 +90,10 @@ jobs:
           cp *.html *.js *.css *.webmanifest *.svg *.png _site/
           cp -r emoji fonts _site/
           # the stable channel: the same files from the stable branch, under /stable/ (people with the stable installer load that page)
-          if git ls-remote --exit-code --heads origin stable >/dev/null 2>&1; then
-            git fetch origin stable
+          STABLE="${{ needs.other.outputs.stable }}"
+          if [ -n "$STABLE" ]; then
             mkdir _stable _site/stable
-            git archive origin/stable | tar -x -C _stable
+            git archive "$STABLE" | tar -x -C _stable
             (cd _stable && cp *.html *.js *.css *.webmanifest *.svg *.png ../_site/stable/ && cp -r emoji ../_site/stable/ && { [ -d fonts ] && cp -r fonts ../_site/stable/ || true; })
           fi
       - uses: actions/upload-pages-artifact@v3

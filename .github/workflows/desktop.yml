@@ -14,40 +14,68 @@ on:
       - 'desktop/**'
       - '.github/workflows/desktop.yml'
 
+# the build reads only; the small publish job below is the one that may write (make the release)
 permissions:
-  contents: write
+  contents: read
 
 jobs:
   windows:
     runs-on: windows-latest
     # no approval step: Lauren chose (October 2026) that Windows installers release by themselves (the Android APK too)
+    outputs:
+      version: ${{ steps.ver.outputs.version }}
     defaults:
       run:
         working-directory: desktop
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false   # (no token left in .git/config while npm and the build run)
       - uses: actions/setup-node@v4
         with:
           node-version: 20
       - run: npm ci
       # each run gets a higher version, which is how installed copies know there is something newer
       - run: npm version "0.1.${{ github.run_number }}" --no-git-tag-version
-      - run: npm run dist
-      # one step makes the release and attaches everything (the installer, its block map and latest.yml, which installed copies read
-      # to find updates). Letting electron-builder upload by itself raced two uploads against each other and failed.
-      - name: Publish the release
+      - id: ver
         shell: bash
+        run: echo "version=$(node -p "require('./package.json').version")" >> "$GITHUB_OUTPUT"
+      - run: npm run dist
+      # the installer, its block map and latest.yml (which installed copies read to find updates), for the publish job
+      - uses: actions/upload-artifact@v4
+        with:
+          name: release-files
+          path: |
+            desktop/dist/Fumufumu-Setup-*.exe
+            desktop/dist/*.blockmap
+            desktop/dist/latest.yml
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Fumufumu-Windows-installer
+          path: desktop/dist/*.exe
+
+  publish:
+    needs: windows
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: release-files
+          path: dist
+      # one step makes the release and attaches everything. Letting electron-builder upload by itself raced two uploads against each
+      # other and failed.
+      - name: Publish the release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+          VER: ${{ needs.windows.outputs.version }}
         run: |
-          VER=$(node -p "require('./package.json').version")
           ls dist
           if gh release view "v$VER" >/dev/null 2>&1; then
             gh release upload "v$VER" dist/Fumufumu-Setup-*.exe dist/*.blockmap dist/latest.yml --clobber
           else
             gh release create "v$VER" dist/Fumufumu-Setup-*.exe dist/*.blockmap dist/latest.yml --target "$GITHUB_SHA" --title "$VER" --notes "Fumufumu for Windows $VER"
           fi
-      - uses: actions/upload-artifact@v4
-        with:
-          name: Fumufumu-Windows-installer
-          path: desktop/dist/*.exe
