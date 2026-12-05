@@ -12,6 +12,7 @@ const keys = require('./keys.js');
 const privacy = require('./privacy.js');
 const programs = require('./programs.js');
 const createPanel = require('./panel-main.js');
+const urls = require('./urls.js');
 
 const CHANNEL = require('./channel.js').pick(require('./package.json'));   // dev (follows main) or stable (follows only what was promoted)
 const APP_URL = process.env.NIBBLE_URL || CHANNEL.url;
@@ -61,7 +62,11 @@ function start() {
   }
   prefs.moveNormal = privacy.cleanMove(prefs.moveNormal, 'normal'); prefs.moveFull = privacy.cleanMove(prefs.moveFull, 'still');
   if (!prefs.myGames || typeof prefs.myGames !== 'object' || Array.isArray(prefs.myGames)) prefs.myGames = {};
-  const savePrefs = () => { try { fs.writeFileSync(prefsFile(), JSON.stringify(prefs)); } catch (e) { /* ignore */ } };
+  // written to a side file and then renamed over window.json, so a crash or power cut mid-write never leaves half a file (which would lose every setting)
+  const savePrefs = () => {
+    const file = prefsFile(), tmp = file + '.tmp';
+    try { fs.writeFileSync(tmp, JSON.stringify(prefs)); fs.renameSync(tmp, file); } catch (e) { try { fs.unlinkSync(tmp); } catch (e2) { /* ignore */ } }
+  };
   const areas = () => screen.getAllDisplays().map((d) => d.workArea);
   const here = () => screen.getDisplayMatching(win.getBounds()).workArea;
   // Fumu's size is a zoom of the page (the window grows with it), so the drawing is never scaled by hand
@@ -594,6 +599,42 @@ function start() {
   }
   function refreshMenus() { if (tray) tray.setContextMenu(menu()); }
 
+  // links the page hands out (the Privacy page, a link from a note) open in the browser: https only, and a few at a time, so a page gone wrong cannot open tab after tab
+  const openOk = urls.limiter(4, 10000);
+  function openOutside(url) { if (urls.externalOk(url) && openOk()) shell.openExternal(url); }
+
+  // When the page fails to load (no internet at start-up) or the renderer crashes or hangs, the window would stay empty, and the rectangles
+  // the old page published would keep catching clicks on an invisible patch. So the hit test is cleared at once (clicks pass through) and the
+  // page is loaded again after a wait that grows (2 s, 5 s, 15 s, 30 s, then every minute); the loading card shows meanwhile. No error window.
+  let loadTries = 0, loadTimer = null, hangTimer = null;
+  function loadApp() { if (win && !win.isDestroyed()) win.loadURL(APP_URL).catch(() => { /* did-fail-load (below) tries again */ }); }
+  function letClicksThrough() {
+    rects = null; holdSolid = false; solidState = null; solidNow = false; sweepOn = false;
+    if (win && !win.isDestroyed() && THROUGH && mode === 'pet') win.setIgnoreMouseEvents(true, { forward: true });
+  }
+  function loadAgain(why) {
+    letClicksThrough();
+    if (loadTimer || !win || win.isDestroyed() || quitting) return;
+    loadTries++;
+    const wait = urls.retryDelay(loadTries);
+    log('page lost (' + why + '): loading again in', wait, 'ms');
+    if (!win.webContents.isCrashed()) win.loadFile(path.join(__dirname, 'loading.html')).catch(() => {});
+    loadTimer = setTimeout(() => { loadTimer = null; if (win && !win.isDestroyed() && !quitting) loadApp(); }, wait);
+  }
+  function watchLoad(w) {
+    w.webContents.on('did-fail-load', (_e, code, _desc, url, isMain) => {
+      if (!isMain || code === -3 || !urls.ours(url, APP_URL)) return;   // (-3: the load was replaced by another one, not a failure)
+      loadAgain('load failed ' + code);
+    });
+    w.webContents.on('render-process-gone', (_e, d) => { if (!quitting) loadAgain('renderer ' + (d && d.reason)); });
+    // a page that stops answering for half a minute is ended; render-process-gone then loads it again
+    w.on('unresponsive', () => {
+      if (hangTimer) return;
+      hangTimer = setTimeout(() => { hangTimer = null; if (win && !win.isDestroyed() && !quitting) { letClicksThrough(); try { win.webContents.forcefullyCrashRenderer(); } catch (e) { loadAgain('hung'); } } }, 30000);
+    });
+    w.on('responsive', () => { if (hangTimer) { clearTimeout(hangTimer); hangTimer = null; } });
+  }
+
   function createWindow() {
     const bounds = place.startBounds(prefs.x === null ? null : prefs, petSize(), areas(), screen.getPrimaryDisplay().workArea);
     win = new BrowserWindow(Object.assign({}, bounds, {
@@ -604,10 +645,13 @@ function start() {
     applyTop();
     if (THROUGH) win.setIgnoreMouseEvents(true, { forward: true });
     win.removeMenu && win.removeMenu();
-    win.webContents.setWindowOpenHandler(({ url }) => { if (/^https:\/\//i.test(url)) shell.openExternal(url); return { action: 'deny' }; });
-    win.webContents.on('will-navigate', (e, url) => {
-      if (new URL(url).origin !== new URL(APP_URL).origin) { e.preventDefault(); if (/^https:\/\//i.test(url)) shell.openExternal(url); }
-    });
+    win.webContents.setWindowOpenHandler(({ url }) => { openOutside(url); return { action: 'deny' }; });
+    // only the app's own pages may load in his window (they get the nibbleDesktop bridge and the camera): another site, even another Pages
+    // site on the same account, goes to the browser instead
+    const keepOut = (e, url) => { if (!urls.ours(url, APP_URL) && !/^file:/i.test(url)) { e.preventDefault(); openOutside(url); } };
+    win.webContents.on('will-navigate', keepOut);
+    win.webContents.on('will-redirect', keepOut);
+    watchLoad(win);
     win.webContents.on('dom-ready', applyZoom);
     // closing the whole app (Alt+F4, the taskbar's Close window) goes back to the small pet, as the app's own way back does; only a real quit
     // (the tray's Quit, an update's restart, Windows shutting down) closes the window
@@ -617,8 +661,9 @@ function start() {
     win.webContents.on('input-event', (_e, ev) => { if (ev && (ev.type === 'mouseDown' || ev.type === 'mouseUp')) clipGate.clickAt = Date.now(); });
     win.on('closed', () => { win = null; });
     // the loading card shows at once (it is a local file), then the page loads over it: the page wears the same card until the app is built
-    win.loadFile(path.join(__dirname, 'loading.html')).catch(() => {}).then(() => { if (win) { if (!shown) { shown = true; win.showInactive(); } win.loadURL(APP_URL); } });
+    win.loadFile(path.join(__dirname, 'loading.html')).catch(() => {}).then(() => { if (win) { if (!shown) { shown = true; win.showInactive(); } loadApp(); } });
     win.webContents.on('did-finish-load', () => {
+      if (urls.ours(win.webContents.getURL(), APP_URL)) loadTries = 0;   // (the page is up: the next failure starts the waits from the beginning)
       if (updateReady) win.webContents.send('desk:updateReady');
       visibleSent = '';   // a fresh page knows nothing yet: tell it which part of the window shows
       if (dragFrom) ipcMain.emit('desk:dragEnd');   // the page reloaded while he was carried: nobody is left to let go, so he is put down
@@ -925,8 +970,9 @@ function start() {
     if (!win || mode !== 'pet' || typeof kind !== 'string') return false;
     try {
       o = o && typeof o === 'object' ? o : {};
-      const wb = win.getBounds(), db = screen.getDisplayMatching(wb).bounds, r = o.rect && typeof o.rect === 'object' ? o.rect : {};
-      return celebrate.start(kind, { name: o.name, ms: o.ms, total: o.total, lang: o.lang, rect: { x: wb.x - db.x + (+r.x || 0), y: wb.y - db.y + (+r.y || 0), w: +r.w || 100, h: +r.h || 100 } });
+      // (the page measures in its own pixels, which Mini Fumu's size zooms: times the zoom gives screen pixels)
+      const wb = win.getBounds(), db = screen.getDisplayMatching(wb).bounds, r = o.rect && typeof o.rect === 'object' ? o.rect : {}, z = zoom();
+      return celebrate.start(kind, { name: o.name, ms: o.ms, total: o.total, lang: o.lang, rect: { x: wb.x - db.x + (+r.x || 0) * z, y: wb.y - db.y + (+r.y || 0) * z, w: (+r.w || 100) * z, h: (+r.h || 100) * z } });
     } catch (e) { celebrate.stop(); return false; }
   });
   ipcMain.on('desk:celebrateStop', () => celebrate.stop());
@@ -942,7 +988,7 @@ function start() {
     if (n !== prefs.petName) { prefs.petName = n; savePrefs(); refreshMenus(); panel.push(); }
   });
   ipcMain.on('desk:camSettings', () => shell.openExternal('ms-settings:privacy-webcam'));   // Windows' own camera privacy page (the photoshoot's Open settings)
-  ipcMain.on('desk:open', (_e, url) => { if (typeof url === 'string' && /^https?:\/\/[^\s]+$/i.test(url)) shell.openExternal(url); });
+  ipcMain.on('desk:open', (_e, url) => openOutside(url));
   ipcMain.on('desk:copy', (_e, text) => { if (typeof text === 'string') clipboard.writeText(text.slice(0, 20000)); });
 
   // The page (the app itself) updates by itself because it is loaded from the web. This is for the shell: the
@@ -1084,12 +1130,14 @@ function start() {
     // the page may only write to the clipboard and use the camera (the photoshoot; video only, never the microphone, and only the
     // app's own page); no location, notifications. Both handlers: Electron grants permission *checks* (which is how
     // navigator.clipboard.readText asks) when no check handler is set, so the request handler alone was not enough
-    const ours = (url) => { try { return new URL(url).origin === new URL(APP_URL).origin; } catch (e) { return false; } };
+    // (the app's own folder, not just its origin: another Pages site on the same account shares the origin)
+    const ours = (url) => urls.ours(url, APP_URL);
+    const pageOf = (wc, details) => (details && details.requestingUrl) || (wc && !wc.isDestroyed() ? wc.getURL() : '');
     const camOnly = (types) => Array.isArray(types) && types.length > 0 && types.every((t) => t === 'video');
-    session.defaultSession.setPermissionRequestHandler((_wc, permission, cb, details) => cb(permission === 'clipboard-sanitized-write'
-      || (permission === 'media' && camOnly(details && details.mediaTypes) && ours(details.requestingUrl))));
-    session.defaultSession.setPermissionCheckHandler((_wc, permission, origin, details) => permission === 'clipboard-sanitized-write'
-      || (permission === 'media' && (details && details.mediaType) === 'video' && ours(origin)));
+    session.defaultSession.setPermissionRequestHandler((wc, permission, cb, details) => cb(permission === 'clipboard-sanitized-write'
+      || (permission === 'media' && camOnly(details && details.mediaTypes) && ours(pageOf(wc, details)))));
+    session.defaultSession.setPermissionCheckHandler((wc, permission, _origin, details) => permission === 'clipboard-sanitized-write'
+      || (permission === 'media' && (details && details.mediaType) === 'video' && ours(pageOf(wc, details))));
     createWindow();
     watchCursor();
     setupKeys();

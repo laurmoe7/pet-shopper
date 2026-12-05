@@ -2,6 +2,13 @@
 
 What changed in Fumufumu, newest first. Build numbers match the one in Options.
 
+## Build 769
+- Mini Fumu: loads the page again after a failed start or a crash
+- Mini Fumu: settings file saved safely
+- Mini Fumu: celebration effects placed right at every size
+- Mini Fumu: only the app's own pages get his powers; links open in the browser over https only
+- Mini Fumu: Electron 44.12.1
+
 ## Build 768
 - Recipes: 1,5 l and 2 à 3 read right
 - Monthly and yearly to-dos keep their day

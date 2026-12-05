@@ -490,3 +490,38 @@ test('the shell gates the clipboard read, and closing the whole app goes back to
   assert.match(main, /prefs = Object\.assign\(\{\}, DEFAULTS, keep, \{ keys: keys\.clean\(null\), moveSaved: true \}\)/, 'a reset keeps the movement choices from being redone at the next start');
   assert.equal(main.split('autoUpdater.quitAndInstall()').length, 2, 'the update restart goes through installNow, which sets quitting first');
 });
+
+test('only the app\'s own folder is trusted, only https goes to the browser, and failed loads are retried with growing waits', () => {
+  const U = require('../desktop/urls.js');
+  const dev = 'https://laurmoe7.github.io/pet-shopper/', stable = dev + 'stable/';
+  assert.equal(U.ours(dev, dev), true);
+  assert.equal(U.ours(dev + 'index.html?x=1#y', dev), true);
+  assert.equal(U.ours('https://laurmoe7.github.io/pet-shopper', dev), true);
+  assert.equal(U.ours(stable + 'celebrate.html', stable), true);
+  assert.equal(U.ours(dev, stable), false, 'the stable program does not trust the dev page');
+  assert.equal(U.ours('https://laurmoe7.github.io/varken-sketchpad/', dev), false, 'another Pages site on the same account');
+  assert.equal(U.ours('https://laurmoe7.github.io/pet-shopper-evil/', dev), false);
+  assert.equal(U.ours('https://evil.example/pet-shopper/', dev), false);
+  assert.equal(U.ours('http://localhost:8080/', 'http://localhost:8080/'), true);
+  assert.equal(U.ours('not a url', dev), false);
+  assert.equal(U.externalOk('https://example.com/a'), true);
+  ['http://example.com', 'file:///C:/x', 'javascript:alert(1)', 'ms-settings:x', 'https://a b', 42, 'https://x/' + 'a'.repeat(3000)].forEach((u) => assert.equal(U.externalOk(u), false, String(u).slice(0, 30)));
+  let t = 0;
+  const ok = U.limiter(4, 10000, () => t);
+  assert.deepEqual([ok(), ok(), ok(), ok(), ok()], [true, true, true, true, false]);
+  t = 10001; assert.equal(ok(), true);
+  assert.deepEqual([1, 2, 3, 4, 5, 9].map(U.retryDelay), [2000, 5000, 15000, 30000, 60000, 60000]);
+});
+
+test('the shell recovers from a failed load or a crash, saves settings safely and sizes the celebration by the zoom', () => {
+  const main = fs.readFileSync(path.join(__dirname, '../desktop/main.js'), 'utf8');
+  assert.match(main, /'render-process-gone'/);
+  assert.match(main, /'did-fail-load'/);
+  assert.match(main, /'unresponsive'/);
+  assert.match(main, /function letClicksThrough\(\) \{\s*rects = null; holdSolid = false;/);
+  assert.match(main, /fs\.writeFileSync\(tmp, JSON\.stringify\(prefs\)\); fs\.renameSync\(tmp, file\)/);
+  assert.doesNotMatch(main, /new URL\(APP_URL\)\.origin/, 'no origin-only checks left');
+  assert.match(main, /\(\+r\.w \|\| 100\) \* z/);
+  const pkg = require('../desktop/package.json');
+  assert.ok(pkg.build.files.includes('urls.js'));
+});

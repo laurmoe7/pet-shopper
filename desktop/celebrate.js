@@ -32,7 +32,8 @@ function makeCelebrate(deps) {
     o = o || {};
     const d = deps.display(), b = d.bounds, r = o.rect || {}, total = num(o.total, 3000, MAX_MS - 4000);
     const q = new URLSearchParams({ kind, name: String(o.name || '').slice(0, 24), ms: String(num(o.ms, 1000, 30000)), total: String(total), lang: o.lang === 'nl' ? 'nl' : 'en',
-      x: String(num(r.x, -5000, 20000)), y: String(num(r.y, -5000, 20000)), w: String(num(r.w, 10, 2000)), h: String(num(r.h, 10, 2000)) });
+      x: String(num(r.x, -5000, 20000)), y: String(num(r.y, -5000, 20000)), w: String(num(r.w, 10, 2000)), h: String(num(r.h, 10, 2000)),
+      sw: String(b.width) });   // (sw: the screen's width in screen pixels; the overlay may wear the pet window's zoom, which is kept per site, so the page rescales by it)
     ov = new deps.BrowserWindow({ x: b.x, y: b.y, width: b.width, height: b.height, frame: false, transparent: true, resizable: false, movable: false, skipTaskbar: true, focusable: false, hasShadow: false, show: false, alwaysOnTop: true, webPreferences: { sandbox: true, contextIsolation: true, nodeIntegration: false } });
     ov.setIgnoreMouseEvents(true);
     ov.setAlwaysOnTop(true, 'screen-saver');

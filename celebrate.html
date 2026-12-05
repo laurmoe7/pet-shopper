@@ -19,6 +19,12 @@ html, body { margin: 0; height: 100%; background: transparent; overflow: hidden;
 var P = new URLSearchParams(location.search);
 var CELEB = { kind: P.get('kind') || '', name: (P.get('name') || '').slice(0, 24), ms: +P.get('ms') || 9000, total: +P.get('total') || 15000, lang: P.get('lang') === 'nl' ? 'nl' : 'en',
   front: P.get('front') === '1', x: +P.get('x') || 0, y: +P.get('y') || 0, w: +P.get('w') || 320, h: +P.get('h') || 250 };
+// Fumu's place comes in screen pixels. This window can wear the pet window's zoom (Chromium keeps a zoom per site, and Mini Fumu's size
+// is a zoom), and then a page pixel is not a screen pixel: sw (the screen's width) tells how many page pixels one screen pixel is.
+(function () {
+  var sw = +P.get('sw'), k = sw > 0 && innerWidth > 0 ? innerWidth / sw : 1;
+  if (k > 0.2 && k < 5 && Math.abs(k - 1) > 0.01) { CELEB.x *= k; CELEB.y *= k; CELEB.w *= k; CELEB.h *= k; }
+})();
 var reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 var Lang = { get: function () { return CELEB.lang; } };
 var state = { player: { name: CELEB.name, birthday: '' }, pet: {}, settings: {} };

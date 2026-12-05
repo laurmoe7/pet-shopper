@@ -11,7 +11,7 @@
     "release": "electron-builder --win --publish always"
   },
   "devDependencies": {
-    "electron": "^44.7.0",
+    "electron": "^44.12.1",
     "electron-builder": "^26.0.0"
   },
   "build": {
@@ -28,6 +28,7 @@
       "wreck.html",
       "loading.html",
       "channel.js",
+      "urls.js",
       "privacy.js",
       "programs.js",
       "keys.js",
