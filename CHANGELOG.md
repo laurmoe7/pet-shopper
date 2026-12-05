@@ -2,6 +2,16 @@
 
 What changed in Fumufumu, newest first. Build numbers match the one in Options.
 
+## Build 767
+- Fix: an item called "constructor" no longer stops the app from starting
+- Broken items in a save or from sync get their picture back
+- Privacy page: weather, Windows updates, notes and address wording
+- Sync server: old notes really deleted each night
+- Household: removing someone makes a new invite code
+- Mini Fumu: closing the whole app goes back to the small pet
+- Mini Fumu: the ring's Send reads the clipboard only right after a click
+- Mini Fumu: Reset all settings keeps your movement choice
+
 ## Build 766
 - Gold medal: a shorter ribbon over clothes
 

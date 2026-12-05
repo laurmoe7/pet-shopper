@@ -720,3 +720,15 @@ test('a document from before take-backs loads as it always did', () => {
   round(s, oldDoc, T + 3000);
   assert.deepEqual(s.pet.stamps, { chore: 1 });
 });
+
+test('an item without an emoji from another device gets one instead of being lost or breaking the list', () => {
+  const { a, b } = pair();
+  a.items.push(L.createItem('Eggs', {}, 'ea', T));
+  const doc = clone(round(a, null, T + 1000));
+  Object.keys(doc.items).forEach((id) => { if (doc.items[id].item && doc.items[id].item.text === 'Eggs') { doc.items[id].item.text = 'constructor'; delete doc.items[id].item.emoji; } });
+  round(b, doc, T + 2000);
+  const got = b.items.find((i) => i.text === 'constructor');
+  assert.ok(got);
+  assert.equal(typeof got.emoji, 'string');
+  assert.ok(got.emoji);
+});

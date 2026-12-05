@@ -136,7 +136,7 @@
    */
   function emojiFor(text, overrides, mode) {
     var todo = mode === 'todo';
-    var picked = overrides && overrides[Foods.normalize(text)];
+    var picked = ownString(overrides, Foods.normalize(text));
     if (picked) return { emoji: picked, cat: todo ? Tasks.categoryOf(picked) : Foods.categoryOf(picked) };
     var m = todo ? Tasks.match(text) : Foods.match(text);
     return { emoji: m.emoji, cat: m.cat };
@@ -151,6 +151,24 @@
    * @param {string} [mode]  'todo' for a to-do item.
    * @returns {Item}
    */
+  /**
+   * A typed word used as a key: only the object's own value counts, never something it inherits
+   * (an item called "constructor" or "toString" must not find a function).
+   * @param {Object} obj
+   * @param {string} key
+   * @returns {*} The own value, or undefined.
+   */
+  function own(obj, key) {
+    return obj && typeof obj === 'object' && Object.prototype.hasOwnProperty.call(obj, key) ? obj[key] : undefined;
+  }
+  /** Like own(), but only a non-empty string. @returns {string} The value, or ''. */
+  function ownString(obj, key) {
+    var v = own(obj, key);
+    return typeof v === 'string' && v ? v : '';
+  }
+  /** A key that must never be written into a plain object (it would change the object's prototype). */
+  function badKey(key) { return key === '__proto__'; }
+
   function createItem(text, overrides, id, added, mode) {
     var found = emojiFor(text, overrides, mode);
     var item = { id: id, text: text, emoji: found.emoji, cat: found.cat, done: false };
@@ -214,9 +232,40 @@
    * @returns {{name: string, birthday: string}} birthday is "MM-DD" or empty.
    */
   /** The picked emoji per item text: only text-to-text pairs, whatever a saved or synced copy holds. @param {*} saved @returns {Object<string, string>} */
+  /**
+   * Drops list entries that are not items and gives a usable emoji back to any item without one.
+   * @param {Array} list
+   * @param {Object<string,string>} overrides
+   * @param {string} mode  'todo' or 'shop', for matching.
+   * @param {function(): string} [nextId]  For an item with no id.
+   * @returns {Item[]} A new array.
+   */
+  function repairItems(list, overrides, mode, nextId) {
+    return (Array.isArray(list) ? list : []).filter(function (i) { return i && typeof i === 'object' && !Array.isArray(i); })
+      .map(function (i) { return repairItem(i, overrides, mode, nextId); });
+  }
+  /**
+   * Gives one item usable words, id and emoji (re-matched from its words when the saved one is not a non-empty string).
+   * @param {Item} i  Changed in place.
+   * @param {Object<string,string>} overrides
+   * @param {string} mode  'todo' or 'shop'.
+   * @param {function(): string} [nextId]
+   * @returns {Item} The same item.
+   */
+  function repairItem(i, overrides, mode, nextId) {
+    if (typeof i.text !== 'string') i.text = i.text == null ? '' : String(i.text);
+    if (typeof i.id !== 'string' || !i.id) i.id = nextId ? nextId() : 'r' + Math.random().toString(36).slice(2);
+    if (typeof i.emoji !== 'string' || !i.emoji) {
+      var found = emojiFor(i.text, overrides, mode);
+      i.emoji = found.emoji;
+      i.cat = found.cat;
+    } else if (typeof i.cat !== 'string') i.cat = (mode === 'todo' ? Tasks.categoryOf : Foods.categoryOf)(i.emoji);
+    return i;
+  }
+
   function cleanOverrides(saved) {
     var out = {};
-    if (saved && typeof saved === 'object' && !Array.isArray(saved)) Object.keys(saved).forEach(function (k) { if (typeof saved[k] === 'string' && saved[k].length <= 40) out[k] = saved[k]; });
+    if (saved && typeof saved === 'object' && !Array.isArray(saved)) Object.keys(saved).forEach(function (k) { if (!badKey(k) && typeof saved[k] === 'string' && saved[k] && saved[k].length <= 40) out[k] = saved[k]; });
     return out;
   }
   function parsePlayer(saved, oldBirthday) {
@@ -254,6 +303,10 @@
     // in a household there are two shopping lists: state.shopList says which one is in the shopping list's place, the other waits in state.otherShop
     data.shopList = data.shopList === 'shared' ? 'shared' : 'shop';
     if (!Array.isArray(data.otherShop)) data.otherShop = [];
+    // an item whose emoji is not a usable string (an older build could save one called "constructor" with a function) gets one again from its words
+    data.items = repairItems(data.items, data.overrides, data.mode, nextId);
+    data.stash = repairItems(data.stash, data.overrides, data.mode === 'todo' ? 'shop' : 'todo', nextId);
+    data.otherShop = repairItems(data.otherShop, data.overrides, 'shop', nextId);
     data.items.forEach(cleanTask);
     data.stash.forEach(cleanTask);
     data.otherShop.forEach(cleanTask);
@@ -716,7 +769,7 @@
     state.items.forEach(function (i) { if (i.id === id) target = i; });
     if (!target) return false;
     var key = Foods.normalize(target.text);
-    state.overrides[key] = emoji;
+    if (!badKey(key)) state.overrides[key] = emoji;
     var catOf = state.mode === 'todo' ? Tasks.categoryOf : Foods.categoryOf;
     state.items.forEach(function (i) {
       if (Foods.normalize(i.text) === key) { i.emoji = emoji; i.cat = catOf(emoji); }
@@ -1332,9 +1385,9 @@
   function recordFavourite(profile, item, now) {
     if (!clockOk(profile, now) || !isFresh(item, now)) return null;
     var key = wordOf(item);
-    if (!key) return null;
+    if (!key || badKey(key)) return null;
     var today = dayKey(now);
-    var fav = profile.favourites[key];
+    var fav = own(profile.favourites, key);
     if (fav && fav.day === today) return null;
     var prev = fav ? fav.day : '';
     if (!fav) fav = profile.favourites[key] = { label: '', emoji: item.emoji, count: 0, day: '' };
@@ -1354,7 +1407,7 @@
    * @param {Date} now
    */
   function refundFavourite(profile, mark, now) {
-    var fav = mark && profile.favourites[mark.key];
+    var fav = mark && own(profile.favourites, mark.key);
     if (!fav || mark.day !== dayKey(now) || fav.day !== mark.day) return;
     fav.count--;
     fav.day = mark.prev;
@@ -1400,7 +1453,7 @@
    */
   function memoryLine(profile, text) {
     var word = Foods.normalize(text || '');
-    var fav = word && profile.favourites[word];
+    var fav = word && own(profile.favourites, word);
     if (!fav || fav.count < 3) return null;
     var rank = topFavourites(profile, 10).map(function (f) { return f.key; }).indexOf(word) + 1;
     var vars = { item: fav.label.toLowerCase(), n: fav.count, rank: rank };
@@ -2433,6 +2486,8 @@
     petProfile: petProfile,
     parsePlayer: parsePlayer,
     cleanOverrides: cleanOverrides,
+    repairItem: repairItem,
+    repairItems: repairItems,
     CLOSET_MAX: CLOSET_MAX,
     cleanOutfitName: cleanOutfitName,
     parseCloset: parseCloset,

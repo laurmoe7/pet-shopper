@@ -274,7 +274,27 @@ function laserPhase(st, inp) {
   return st.phase;
 }
 
+/** How long after a real click on him the page may ask the shell to read the clipboard (the ring's Send button), and how often. */
+const CLIP_AFTER_CLICK = 3000, CLIP_GAP = 2000, CLIP_PER_MINUTE = 6;
+/**
+ * Whether the page may have the clipboard read now: only right after a real click the shell saw on his window, with the pointer still over
+ * him, one read per click, and not too often. Changes `st` when it answers yes.
+ * @param {{clickAt: number, usedClick: number, reads: number[]}} st
+ * @param {number} now
+ * @param {boolean} over  The pointer is over his solid parts (or the whole app).
+ * @returns {boolean}
+ */
+function clipboardOk(st, now, over) {
+  st.reads = (st.reads || []).filter((t) => now - t < 60000);
+  if (!over || !st.clickAt || now - st.clickAt > CLIP_AFTER_CLICK || st.clickAt === st.usedClick) return false;
+  if (st.reads.length >= CLIP_PER_MINUTE || (st.reads.length && now - st.reads[st.reads.length - 1] < CLIP_GAP)) return false;
+  st.usedClick = st.clickAt;
+  st.reads.push(now);
+  return true;
+}
+
 module.exports = {
+  clipboardOk: clipboardOk, CLIP_AFTER_CLICK: CLIP_AFTER_CLICK,
   chaseStep: chaseStep, laserPhase: laserPhase,
   hitTest: hitTest,  afterScreensChange: afterScreensChange, homeOnScreens: homeOnScreens, idleStep: idleStep, perches: perches, perchBounds: perchBounds, perchUnder: perchUnder, perchesNear: perchesNear, floorBounds: floorBounds, arcAt: arcAt, PERCH_BODY: PERCH_BODY,
   SIZES: SIZES, sizeFactor: sizeFactor, resizeKeepingBottom: resizeKeepingBottom, within: within, nudge: nudge, corner: corner, walkEnd: walkEnd, keepPartlyOn: keepPartlyOn, peekSpot: peekSpot, tweenAt: tweenAt, MARGIN: MARGIN, visibleFraction: visibleFraction, defaultBounds: defaultBounds, startBounds: startBounds, listBounds: listBounds, dragBounds: dragBounds };

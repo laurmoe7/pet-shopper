@@ -26,7 +26,7 @@ const log = (...a) => { if (LOG) console.log('[desk]', ...a); };
 if (!app.requestSingleInstanceLock()) { app.quit(); } else { start(); }
 
 function start() {
-  let peekRest = null, displaced = false, perch = null, perchTimer = null, updateReady = false, win = null, tray = null, mode = 'pet', petBounds = null, dragFrom = null, shown = false;
+  let peekRest = null, displaced = false, perch = null, perchTimer = null, updateReady = false, win = null, tray = null, quitting = false, mode = 'pet', petBounds = null, dragFrom = null, shown = false;
   const prefsFile = () => path.join(app.getPath('userData'), 'window.json');
   let prefs = { alertStyle: 'auto', x: null, y: null, onTop: true, aboveFull: false, clickThrough: false, size: 'normal', roam: true, remind: true, hotkeys: true, idle: true, perch: false, hideToy: false, hideCushion: false, awareness: 2, petName: 'Fumu', bubbles: true, clouds: true, sparkles: true, backdrop: false, deskMode: 'room', toyRoam: true, mute: false, volume: 100, ambient: true, swipeLeft: 'done', swipeRight: 'away', swipeUp: 'snooze', swipeDown: 'snooze', moveNormal: 'normal', moveFull: 'still', chatNormal: 'normal', chatFull: 'normal', talkNormal: 'normal', talkFull: 'rare', standStill: false, standStillFull: true, celebBirthday: true, celebChristmas: true, celebHalloween: true, celebNewYear: true, celebEaster: true, celebKingsDay: true, celebScreen: true, myGames: {}, keys: null };
   prefs.weather = null;   // the weather setting ({on, lat, lon, place}); null until the player or the page sets it (the page then hands over what Options already had)
@@ -414,7 +414,7 @@ function start() {
     const accel = (id) => (prefs.hotkeys && registered[id] ? registered[id] : undefined);
     const pet = prefs.petName;   // the name the player gave him
     return Menu.buildFromTemplate([
-      ...(updateReady ? [{ label: 'Restart to update Fumufumu', click: () => autoUpdater.quitAndInstall() }, { type: 'separator' }] : []),
+      ...(updateReady ? [{ label: 'Restart to update Fumufumu', click: installNow }, { type: 'separator' }] : []),
       mode === 'list' ? { label: 'Back to ' + pet, accelerator: accel('swapSize'), registerAccelerator: false, click: () => applyMode('pet') } : { label: 'Open my list', accelerator: accel('swapSize'), registerAccelerator: false, click: () => { showFumu(); applyMode('list'); } },
       { label: 'Add an item…', accelerator: accel('quickAdd'), registerAccelerator: false, click: () => quickAdd() },
       { label: 'Send copied text to my other device', accelerator: accel('sendCopied'), registerAccelerator: false, click: () => sendCopied() },
@@ -430,7 +430,7 @@ function start() {
       { label: updateReady ? 'Updates (ready ✓)' : 'Updates', submenu: [
         { label: updateStatus(), enabled: false },
         { label: 'Check for updates', enabled: app.isPackaged && !['checking', 'downloading', 'ready'].includes(updateState.state), click: () => checkUpdates() },
-        { label: 'Restart to update', enabled: updateReady, click: () => autoUpdater && autoUpdater.quitAndInstall() },
+        { label: 'Restart to update', enabled: updateReady, click: installNow },
         { label: 'Reload (get the latest page)', click: () => win && win.webContents.reloadIgnoringCache() }
       ] },
       { label: 'Fumufumu ' + app.getVersion() + (CHANNEL.name === 'stable' ? ' (stable)' : ''), enabled: false },
@@ -474,7 +474,12 @@ function start() {
       if (win && typeof text === 'string') win.webContents.send('desk:sendCopied', text.slice(0, 4100));
     }).catch((e) => log('clipboard read failed', e && e.message));
   }
-  ipcMain.on('desk:sendCopiedNow', () => sendCopied());   // the ring's Send button: the same as the shortcut
+  // the ring's Send button: the same as the shortcut, but the page may only ask right after a real click on him that the shell itself saw
+  // (a mouse button in his window, never a click made by the page's own code), with the pointer still over him, once per click and not often
+  const clipGate = { clickAt: 0, usedClick: 0, reads: [] };
+  ipcMain.on('desk:sendCopiedNow', () => {
+    if (place.clipboardOk(clipGate, Date.now(), hoverOver())) sendCopied(); else log('clipboard read refused (no click on him just now)');
+  });
   ipcMain.on('desk:typing', (_e, yes) => { if (win && yes && Date.now() < typingUntil) win.focus(); });
   // in a full-screen game he lets the mouse through; this key makes him catch it for a while (to move him or clear an alert), and again lets go
   function grabMouse() { if (!win) return; setPref('clickThrough', !prefs.clickThrough); solidState = null; win.webContents.send('desk:grab', !prefs.clickThrough); }
@@ -604,6 +609,12 @@ function start() {
       if (new URL(url).origin !== new URL(APP_URL).origin) { e.preventDefault(); if (/^https:\/\//i.test(url)) shell.openExternal(url); }
     });
     win.webContents.on('dom-ready', applyZoom);
+    // closing the whole app (Alt+F4, the taskbar's Close window) goes back to the small pet, as the app's own way back does; only a real quit
+    // (the tray's Quit, an update's restart, Windows shutting down) closes the window
+    win.on('close', (e) => { if (!quitting && mode === 'list') { e.preventDefault(); applyMode('pet'); } });
+    win.on('session-end', () => { quitting = true; });
+    // a real mouse button pressed or let go in his window (only the shell sees these): the ring's Send button may read the clipboard just after
+    win.webContents.on('input-event', (_e, ev) => { if (ev && (ev.type === 'mouseDown' || ev.type === 'mouseUp')) clipGate.clickAt = Date.now(); });
     win.on('closed', () => { win = null; });
     // the loading card shows at once (it is a local file), then the page loads over it: the page wears the same card until the app is built
     win.loadFile(path.join(__dirname, 'loading.html')).catch(() => {}).then(() => { if (win) { if (!shown) { shown = true; win.showInactive(); } win.loadURL(APP_URL); } });
@@ -919,8 +930,8 @@ function start() {
     } catch (e) { celebrate.stop(); return false; }
   });
   ipcMain.on('desk:celebrateStop', () => celebrate.stop());
-  app.on('before-quit', () => { wreck.stop(); celebrate.stop(); if (toyWin && !toyWin.isDestroyed()) toyWin.destroy(); });
-  ipcMain.on('desk:installUpdate', () => { if (updateReady && autoUpdater) autoUpdater.quitAndInstall(); });
+  app.on('before-quit', () => { quitting = true; wreck.stop(); celebrate.stop(); if (toyWin && !toyWin.isDestroyed()) toyWin.destroy(); });
+  ipcMain.on('desk:installUpdate', installNow);
   setInterval(() => { if (updateReady && win && win.isVisible()) win.webContents.send('desk:updateReady'); }, 3 * 3600 * 1000);   // still waiting: a gentle reminder now and then
   // a reminder: bring Fumu back if he was hidden (without taking the keyboard from what you are doing)
   ipcMain.on('desk:reveal', () => { if (win && !win.isVisible()) { win.showInactive(); refreshMenus(); } });
@@ -940,6 +951,8 @@ function start() {
   // what the updater is doing, for the menu and the settings window: idle, checking, downloading (with a percent), ready, none (up to date) or error
   let updateState = { state: 'idle', percent: 0, checkedAt: 0 };
   function setUpdate(state, extra) { updateState = Object.assign({ state, percent: 0, checkedAt: updateState.checkedAt }, extra || {}); refreshMenus(); panel.push(); }
+  /** Restarts into the downloaded update (the window must really close, not go back to the small pet). */
+  function installNow() { if (!updateReady || !autoUpdater) return; quitting = true; autoUpdater.quitAndInstall(); }
   function checkUpdates() {
     if (!autoUpdater || updateReady) return;
     setUpdate('checking');
@@ -1034,10 +1047,10 @@ function start() {
       case 'copyDiag': { const d = diag(); delete d.lastUnknownProgram; clipboard.writeText(JSON.stringify(d, null, 2)); return true; }
       case 'openData': shell.openPath(app.getPath('userData')); return true;
       case 'checkUpdates': checkUpdates(); return true;
-      case 'installUpdate': if (updateReady && autoUpdater) autoUpdater.quitAndInstall(); return true;
+      case 'installUpdate': installNow(); return true;
       case 'resetSettings': {
         const keep = { x: prefs.x, y: prefs.y, screen: prefs.screen, floor: prefs.floor };
-        prefs = Object.assign({}, DEFAULTS, keep, { keys: keys.clean(null) });
+        prefs = Object.assign({}, DEFAULTS, keep, { keys: keys.clean(null), moveSaved: true });   // (moveSaved: the old-switch change at start must not run again over a later movement choice)
         savePrefs(); app.setLoginItemSettings({ openAtLogin: false });
         setupKeys(); applyTop(); setSize('normal'); sendPrefs(); refreshMenus();
         return true;

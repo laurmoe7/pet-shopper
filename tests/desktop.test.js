@@ -463,3 +463,30 @@ test('the laser game: a slow drag takes him along while he holds it, and a dot t
   t = 500; assert.equal(P.laserPhase(s2, { now: t, x: 0, y: 0, speed: 0, gap: 20 }), 'stalk');
   t = 700; assert.equal(P.laserPhase(s2, { now: t, x: 40, y: 0, speed: 120, gap: 30 }), 'chase');
 });
+
+test('the page may have the clipboard read only just after a real click on him, once per click and not often', () => {
+  const st = { clickAt: 0, usedClick: 0, reads: [] };
+  const T = 1e12;
+  assert.equal(P.clipboardOk(st, T, true), false, 'no click yet');
+  st.clickAt = T;
+  assert.equal(P.clipboardOk(st, T + 100, false), false, 'the pointer is not over him');
+  assert.equal(P.clipboardOk(st, T + 200, true), true);
+  assert.equal(P.clipboardOk(st, T + 300, true), false, 'one read per click');
+  st.clickAt = T + 1000;
+  assert.equal(P.clipboardOk(st, T + 1100, true), false, 'too soon after the last read');
+  st.clickAt = T + 10000;
+  assert.equal(P.clipboardOk(st, T + 10000 + P.CLIP_AFTER_CLICK + 1, true), false, 'the click was too long ago');
+  // at most a few a minute
+  let yes = 0;
+  for (let i = 0; i < 20; i++) { st.clickAt = T + 20000 + i * 2500; if (P.clipboardOk(st, st.clickAt + 10, true)) yes++; }
+  assert.ok(yes <= 6, String(yes));
+});
+
+test('the shell gates the clipboard read, and closing the whole app goes back to the small pet unless quitting', () => {
+  const main = fs.readFileSync(path.join(__dirname, '../desktop/main.js'), 'utf8');
+  assert.match(main, /ipcMain\.on\('desk:sendCopiedNow', \(\) => \{\s*if \(place\.clipboardOk\(/);
+  assert.match(main, /win\.on\('close', \(e\) => \{ if \(!quitting && mode === 'list'\) \{ e\.preventDefault\(\); applyMode\('pet'\);/);
+  assert.match(main, /app\.on\('before-quit', \(\) => \{ quitting = true;/);
+  assert.match(main, /prefs = Object\.assign\(\{\}, DEFAULTS, keep, \{ keys: keys\.clean\(null\), moveSaved: true \}\)/, 'a reset keeps the movement choices from being redone at the next start');
+  assert.equal(main.split('autoUpdater.quitAndInstall()').length, 2, 'the update restart goes through installNow, which sets quitting first');
+});

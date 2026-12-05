@@ -599,6 +599,7 @@
         return;
       }
       var item = copy(rec.item);
+      if (isObj(item) && typeof item.text === 'string' && L && L.repairItem) L.repairItem(item, state.overrides, rec.list === 'todo' ? 'todo' : 'shop');   // an item without a usable emoji (another device on an older build) gets one from its words
       if (!validItem(item) || item.id !== id) return;
       if (L && L.cleanTask) L.cleanTask(item);
       var h = itemPrint(item, rec.list);
@@ -990,8 +991,11 @@
     var them = people.filter(function (m) { return m.id === asked.member; })[0];
     if (!them) return fail(404, 'No such member');
     if (them.acct === acct) return fail(400, path === '/v1/household/remove' ? 'Use leave to take yourself out' : 'You are the owner already');
-    if (path === '/v1/household/remove') await store.memberRemove(them.acct);
-    else if (!(await store.houseOwner(mine.house, them.acct))) return fail(404, 'No such member');   // (they left meanwhile)
+    if (path === '/v1/household/remove') {
+      await store.memberRemove(them.acct);
+      // a new invite code too, so the one who was removed can't come back with the old one (one try more if the random code is taken)
+      if (!(await store.houseInvite(mine.house, cleanCode(newCode())))) await store.houseInvite(mine.house, cleanCode(newCode()));
+    } else if (!(await store.houseOwner(mine.house, them.acct))) return fail(404, 'No such member');   // (they left meanwhile)
     return houseAnswer(store, acct, mine.house);
   }
 
@@ -1048,11 +1052,19 @@
         await db.prepare('UPDATE docs SET updated = ? WHERE id = ?').bind(now, id).run();
       },
       /**
-       * Deletes backups not changed since `staleBefore` and sign-ups never used (no document) made before `emptyBefore`, with their inbox.
+       * Deletes backups not changed since `staleBefore` and sign-ups never used (no document) made before `emptyBefore`, with their inbox;
+       * also every inbox note sent before `old.inboxBefore` (a day: privacy.html promises it) and the sign-up counts of hours before `old.hour`.
+       * @param {number} staleBefore
+       * @param {number} emptyBefore
+       * @param {{inboxBefore: number, hour: number}} [old]
        * @returns {Promise<number>} How many backups went.
        */
-      async purge(staleBefore, emptyBefore) {
+      async purge(staleBefore, emptyBefore, old) {
         try { await db.prepare('DELETE FROM inbox WHERE acct IN (SELECT id FROM docs WHERE updated < ? OR (body IS NULL AND created < ?))').bind(staleBefore, emptyBefore).run(); } catch (e) { /* no inbox table on an older database */ }
+        if (old) {
+          try { await db.prepare('DELETE FROM inbox WHERE at < ?').bind(old.inboxBefore).run(); } catch (e) { /* no inbox table on an older database */ }
+          try { await db.prepare('DELETE FROM limits WHERE hour < ?').bind(old.hour).run(); } catch (e) { /* no limits table on an older database */ }
+        }
         var r = await db.prepare('DELETE FROM docs WHERE updated < ? OR (body IS NULL AND created < ?)').bind(staleBefore, emptyBefore).run();
         try {   // households: not changed for a year, then members whose backup went; empty ones go, and an owner who went hands over to the first to join
           await db.prepare('DELETE FROM households WHERE updated < ?').bind(staleBefore).run();
@@ -1173,8 +1185,11 @@
     };
   }
 
-  /** The nightly clean-up: backups not changed for a year and sign-ups never used go, with their inbox. @returns {Promise<number>} */
-  function purge(store, now) { return store.purge(now - RETENTION_MS, now - DAY_MS); }
+  /**
+   * The nightly clean-up: backups not changed for a year and sign-ups never used go, with their inbox; notes older than a day and the
+   * sign-up counts per connection of earlier hours go too. @returns {Promise<number>}
+   */
+  function purge(store, now) { return store.purge(now - RETENTION_MS, now - DAY_MS, { inboxBefore: now - INBOX_TTL_MS, hour: Math.floor(now / 3600000) }); }
 
   /** The rate-limit binding LIMIT (wrangler.toml): a connection gets so many requests a minute. Without the binding there is no limit. */
   async function tooOften(request, env) {

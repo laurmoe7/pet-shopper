@@ -24,10 +24,10 @@
 <body>
 <main>
   <h1>Fumufumu and your data</h1>
-  <p class="small">Last updated 20 October 2026. This page says in plain words what the app keeps, where, and how to delete it.</p>
+  <p class="small">Last updated 5 December 2026. This page says in plain words what the app keeps, where, and how to delete it.</p>
 
   <h2>On your device</h2>
-  <p>Fumufumu keeps your shopping list, your to-do list, your pet (its name, looks, room, outfits and progress), your options, and your name and birthday if you type them in. All of it stays on your phone or computer. Nothing is sent anywhere unless you turn on Backup &amp; sync.</p>
+  <p>Fumufumu keeps your shopping list, your to-do list, your pet (its name, looks, room, outfits and progress), your options, and your name and birthday if you type them in. All of it stays on your phone or computer. Your lists and pet are sent nowhere unless you turn on Backup &amp; sync. The few other things that can leave your device are listed below.</p>
   <p>There are no ads, no analytics and no tracking. The app loads no fonts, scripts or pictures from other companies.</p>
 
   <h2>Backup &amp; sync (only if you turn it on)</h2>
@@ -37,10 +37,13 @@
     <li>The code is the only key. Anyone who has it can see and change your lists and pet, so keep it to yourself.</li>
     <li>A household (Options &gt; Devices &gt; Household) shares one shopping list with the people you invite. They see that list, who added and ticked its items, and each other's names from Profile, never your own lists, to-dos or pet. Its owner can remove people. A household not used for a year is deleted.</li>
     <li>Notes and links you send between your own devices wait on the server for at most a day, then they are deleted.</li>
-    <li>When you start a backup, the server keeps a scrambled form of your connection address for one hour, only to stop someone from making thousands of backups at once.</li>
+    <li>When you start a backup or a household, the server keeps a scrambled form of your connection address for at most a day, only to stop someone from making thousands of them at once.</li>
     <li>Delete: Options &gt; Devices &gt; Backup &amp; sync &gt; Delete my backup removes your backup from the server at once and takes you out of your household. What you put on a household's shared list stays there for the others until they remove it. A backup that has not changed for a year is deleted by itself.</li>
     <li>Download: Options &gt; Devices &gt; Backup &amp; sync &gt; Download my data gives you a file with everything the app has.</li>
   </ul>
+
+  <h2>Weather (only if you turn it on)</h2>
+  <p>With a place set in Options &gt; Weather, the app asks open-meteo.com for the weather about every half hour. It sends only the city you typed, or your position rounded to about 10 km. open-meteo.com sees your connection address, under its own terms. Turn Weather off to stop it.</p>
 
   <h2>Recipe links</h2>
   <p>When you paste a recipe link, the app sends that link to a small helper on Cloudflare, which reads the page and passes back only the recipe data. It keeps nothing; Cloudflare may hold a copy of the page for ten minutes to answer faster.</p>
@@ -49,7 +52,7 @@
   <p>The microphone button uses your browser's own speech recognition. In Chrome that means the audio is sent to Google to be turned into words, under Google's terms. Nothing is recorded by Fumufumu.</p>
 
   <h2>Updates</h2>
-  <p>Now and then the app asks this site which version is newest. The Android app also asks GitHub, at most every few hours, whether a newer Android app is out; GitHub sees your connection address, under GitHub's terms. Nothing else is sent.</p>
+  <p>Now and then the app asks this site which version is newest. The Android app (at most every few hours) and the Windows app (now and then) also ask GitHub whether a newer version is out; GitHub sees your connection address, under GitHub's terms. Nothing else is sent.</p>
 
   <h2>Phone alerts (Android app)</h2>
   <p>A to-do with a time gets an alert on your phone. The phone itself schedules it; nothing is sent to a server. Turn it off in Options &gt; Phone alerts.</p>

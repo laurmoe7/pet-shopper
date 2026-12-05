@@ -207,3 +207,37 @@ test('a new pet is Fumu the pigeon, an older save keeps the species it has', () 
   assert.equal(mochi.species, 'mochi');
   assert.equal(mochi.skin, '');
 });
+
+test('an item called "constructor", "toString" or "__proto__" gets a real emoji and survives a reload', () => {
+  const s = PetLogic.parseState(null, ids());
+  ['constructor', 'toString', '__proto__', 'hasOwnProperty'].forEach((t, n) => {
+    const item = PetLogic.createItem(t, s.overrides, 'odd' + n);
+    assert.equal(typeof item.emoji, 'string');
+    assert.ok(item.emoji.length > 0);
+    s.items.push(item);
+  });
+  const back = PetLogic.parseState(JSON.stringify(s), ids());
+  back.items.forEach((i) => { assert.equal(typeof i.emoji, 'string'); assert.ok(i.emoji); });
+  assert.ok(back.items.some((i) => i.text === 'constructor'));
+});
+
+test('a saved item without a usable emoji is matched again from its words, in every list', () => {
+  const s = JSON.parse(JSON.stringify(PetLogic.parseState(null, ids())));
+  s.items.push({ id: 'b1', text: 'constructor', done: false });   // what an older build saved (a function is dropped by JSON)
+  s.items.push({ id: 'b2', text: 'Bananas', emoji: '', cat: 'fruit', done: false });
+  s.stash = [{ id: 'b3', text: 'Call mum', emoji: 7, done: false }];
+  s.otherShop = [{ id: 'b4', text: 'Milk', done: false }, null, 'junk'];
+  const back = PetLogic.parseState(JSON.stringify(s), ids());
+  back.items.concat(back.stash, back.otherShop).forEach((i) => { assert.equal(typeof i.emoji, 'string'); assert.ok(i.emoji); assert.equal(typeof i.cat, 'string'); });
+  assert.equal(back.items.find((i) => i.id === 'b2').emoji, '🍌');
+  assert.equal(back.otherShop.length, 1);
+});
+
+test('a picked emoji or favourite never comes from an inherited property', () => {
+  const s = PetLogic.parseState(null, ids());
+  assert.equal(PetLogic.emojiFor('constructor', {}).emoji.constructor, String);
+  const over = PetLogic.cleanOverrides(JSON.parse('{"__proto__": "🍌", "milk": "🥛", "x": ""}'));
+  assert.deepEqual(Object.keys(over), ['milk']);
+  assert.equal(PetLogic.memoryLine(s.pet, 'constructor'), null);
+  assert.equal(PetLogic.memoryLine(s.pet, 'toString'), null);
+});

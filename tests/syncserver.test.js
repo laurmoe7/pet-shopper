@@ -54,10 +54,10 @@ function memoryStore() {
     async create(id, now) { if (rows.has(id)) return false; rows.set(id, { body: null, rev: 0, created: now, updated: now }); return true; },
     async put(id, body, rev, now) { const r = rows.get(id); if (!r || r.rev !== rev) return false; r.body = body; r.rev++; r.updated = now; return true; },
     async touch(id, now) { const r = rows.get(id); if (r) r.updated = now; },
-    async purge(staleBefore, emptyBefore) {
+    async purge(staleBefore, emptyBefore, old) {
       const gone = [...rows].filter(([, r]) => r.updated < staleBefore || (r.body === null && r.created < emptyBefore)).map(([id]) => id);
       gone.forEach((id) => rows.delete(id));
-      inbox = inbox.filter((m) => !gone.includes(m.acct));
+      inbox = inbox.filter((m) => !gone.includes(m.acct) && !(old && m.at < old.inboxBefore));
       [...houses].forEach(([id, h]) => { if (h.updated < staleBefore) houses.delete(id); });
       [...members].forEach(([acct, m]) => { if (!rows.has(acct) || !houses.has(m.house)) members.delete(acct); });
       [...houses].forEach(([id, h]) => {
@@ -565,6 +565,9 @@ for (const [where, make] of STORES) {
     assert.deepEqual(names(after), ['Sam', 'Kim']);
     assert.equal((await house(store, lou, '/sync', { doc: {} })).status, 404);
     assert.deepEqual((await house(store, lou, '')).json, { household: null });
+    // removing also makes a new invite code, so Lou can't come back with the old one; the owner gets the new code at once
+    assert.ok(after.json.invite && after.json.invite !== invite);
+    assert.equal((await house(store, lou, '/join', { invite, name: 'Lou' })).status, 404);
     // a new invite code: the old one stops working
     const fresh = (await house(store, sam, '/invite', {})).json.invite;
     assert.notEqual(fresh, invite);
@@ -733,4 +736,22 @@ test('the personal backup keeps a shared record as it is, and applying it never 
   Sync.apply(a, r.json.doc);
   assert.equal(a.items.length, before);
   assert.ok(!a.sync.items.t);
+});
+
+test('the nightly purge really deletes notes older than a day and the sign-up counts of earlier hours', { skip: !sqlite }, async () => {
+  const db = new sqlite.DatabaseSync(':memory:');
+  db.exec(fs.readFileSync(path.join(__dirname, '../worker/sync/schema.sql'), 'utf8'));
+  const store = S.d1Store({ prepare(sql) { const st = db.prepare(sql); return { bind(...a) { return {
+    async first() { return st.get(...a) || null; },
+    async all() { return { results: st.all(...a) }; },
+    async run() { return { meta: { changes: Number(st.run(...a).changes) } }; } }; } }; } });
+  const code = await signUp(store);
+  await call(store, 'POST', '/v1/sync', code, { doc: Sync.snapshot(phone('p1', ['Milk']), T) }, T + S.INBOX_TTL_MS);   // in use, so the backup itself stays
+  await send(store, code, { to: 'pc', kind: 'text', text: 'old news' }, T);
+  await send(store, code, { to: 'pc', kind: 'text', text: 'fresh' }, T + S.INBOX_TTL_MS);
+  assert.equal(db.prepare('SELECT COUNT(*) AS n FROM inbox').get().n, 2);
+  assert.ok(db.prepare('SELECT COUNT(*) AS n FROM limits').get().n > 0);
+  await S.purge(store, T + S.INBOX_TTL_MS + 1000);
+  assert.deepEqual(db.prepare('SELECT body FROM inbox').all().map((r) => r.body), ['fresh']);
+  assert.equal(db.prepare('SELECT COUNT(*) AS n FROM limits').get().n, 0);
 });

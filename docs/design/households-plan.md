@@ -142,6 +142,6 @@ All with `Authorization: Bearer <personal code>`; the household document is `{v,
 - `POST /v1/household` `{name}`: create (you are the owner), 201 with the same answer. 409 when already in one.
 - `POST /v1/household/join` `{invite, name}`: join. 404 for an unknown invite, 409 when already in one, 403 when full.
 - `POST /v1/household/sync` `{doc, name?}`: merge, like `/v1/sync`; also notes your name and when you last synced.
-- `POST /v1/household/leave`, `POST /v1/household/remove` `{member}` (owner), `POST /v1/household/owner` `{member}`
+- `POST /v1/household/leave`, `POST /v1/household/remove` `{member}` (owner; also makes a new invite code, build 767, so the removed person cannot rejoin with the old one), `POST /v1/household/owner` `{member}`
   (owner), `POST /v1/household/invite` (owner, a new invite code).
 - Deleting the personal account leaves its household. The nightly purge deletes households not changed for a year.

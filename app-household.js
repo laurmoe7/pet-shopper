@@ -138,7 +138,7 @@ function houseRender() {
       });
       out.addEventListener('click', function () {
         sound('tap');
-        if (houseArm('remove' + m.id, out, 'Remove', 'They lose the shared list. Their own lists and pet stay.')) houseAsk('/remove', { member: m.id }, 'Removed.');
+        if (houseArm('remove' + m.id, out, 'Remove', 'They lose the shared list. Their own lists and pet stay.')) houseAsk('/remove', { member: m.id }, 'Removed. The invite code is new too.');
       });
       li.append(boss, out);
     }

@@ -597,6 +597,7 @@
         return;
       }
       var item = copy(rec.item);
+      if (isObj(item) && typeof item.text === 'string' && L && L.repairItem) L.repairItem(item, state.overrides, rec.list === 'todo' ? 'todo' : 'shop');   // an item without a usable emoji (another device on an older build) gets one from its words
       if (!validItem(item) || item.id !== id) return;
       if (L && L.cleanTask) L.cleanTask(item);
       var h = itemPrint(item, rec.list);
