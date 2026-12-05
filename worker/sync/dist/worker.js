@@ -46,17 +46,21 @@
   var MARKS = ['counted', 'countedDay', 'tasted', 'fav'];
   /** The single things merged by "latest change wins", with how to read and write each one in the state. */
   var FIELDS = {
-    'pet.name': { get: function (s) { return s.pet.name; }, set: function (s, v) { s.pet.name = v; } },
+    // (each set takes only the right kind of value: a wrong one from a device on a broken build is left out, never a crash on every device)
+    'pet.name': { get: function (s) { return s.pet.name; }, set: function (s, v) { if (typeof v === 'string') s.pet.name = v; } },
     // species, skin and outfit change together, so they are one thing (a frog skin must not land on a cat)
     'pet.look': {
       get: function (s) { return { species: s.pet.species, skin: s.pet.skin, outfit: s.pet.outfit }; },
-      set: function (s, v) { s.pet.species = v.species; s.pet.skin = v.skin; s.pet.outfit = v.outfit; }
+      set: function (s, v) {
+        if (!isObj(v) || typeof v.species !== 'string') return;
+        s.pet.species = v.species; s.pet.skin = typeof v.skin === 'string' ? v.skin : ''; s.pet.outfit = isObj(v.outfit) ? v.outfit : {};
+      }
     },
-    'pet.personality': { get: function (s) { return s.pet.personality; }, set: function (s, v) { s.pet.personality = v; } },
-    'pet.room': { get: function (s) { return s.pet.room; }, set: function (s, v) { s.pet.room = v; } },
-    'pet.closet': { get: function (s) { return s.pet.closet; }, set: function (s, v) { s.pet.closet = v; } },
-    'player': { get: function (s) { return s.player; }, set: function (s, v) { s.player = v; } },
-    'overrides': { get: function (s) { return s.overrides; }, set: function (s, v) { s.overrides = v; } }
+    'pet.personality': { get: function (s) { return s.pet.personality; }, set: function (s, v) { if (typeof v === 'string' && v) s.pet.personality = v; } },
+    'pet.room': { get: function (s) { return s.pet.room; }, set: function (s, v) { if (isObj(v)) s.pet.room = v; } },
+    'pet.closet': { get: function (s) { return s.pet.closet; }, set: function (s, v) { if (Array.isArray(v)) s.pet.closet = v; } },
+    'player': { get: function (s) { return s.player; }, set: function (s, v) { if (isObj(v)) s.player = v; } },
+    'overrides': { get: function (s) { return s.overrides; }, set: function (s, v) { if (isObj(v)) s.overrides = v; } }
   };
   var FIELD_NAMES = Object.keys(FIELDS);
   /** The pet's counters, each merged by its own rule (see `mergeCounter`). */
@@ -729,14 +733,21 @@
 (function (root) {
   'use strict';
 
-  var MAX_BODY = 1024 * 1024;       // bytes of one request
+  var MAX_BODY = 1024 * 1024;       // bytes of one request (and the most a backup stored before build 770 may keep)
+  // bytes a stored document may grow to. A heavy real one (700 shopping items, most of them bought, 300 to-dos with notes,
+  // 300 removed markers) is about 220 KB (tests/syncserver.test.js), so this leaves more than twice that; a backup already
+  // bigger (from before this cap) keeps what it has and can shrink, but not grow
+  var STORE_MAX = 512 * 1024;
   var MAX_ITEMS = 5000;             // records in one document (the stored one too)
   var MAX_TEXT = 200;               // characters of one item's name or amount
   var FUTURE_MS = 24 * 3600 * 1000; // changes dated further ahead than this are pulled back (a clock set wrong)
   var ALPHABET = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';   // no 0/O or 1/I/L, which look alike
   var CODE_LENGTH = 25;             // 25 of 31 symbols: about 124 bits, shown as five groups of five
-  var SIGNUPS_PER_HOUR = 10;        // new accounts from one connection per hour (a household can share one address)
-  var INBOX_MAX = 50;               // messages waiting for a device (the oldest go first)
+  var SIGNUPS_PER_HOUR = 10;        // new accounts from one connection per hour (a household can share one address; an IPv6 connection counts per /64)
+  var SIGNUPS_PER_DAY = 100;        // new accounts from everybody together in 24 hours (the same again for new households), so no script can fill the database
+  var INBOX_MAX = 50;               // notes from people waiting for a device (the oldest go first)
+  var CLAUDE_MAX = 5;               // "Claude replied" alerts waiting, kept apart so they never push out a real note
+  var CLAUDE_FROM = 'claude';       // the sender name of those alerts (.claude/hooks/fumu-notify.sh, tools/fumu-pc-hook.ps1)
   var INBOX_TEXT_MAX = 4000;        // characters in one message
   var INBOX_TTL_MS = 24 * 3600 * 1000;   // an unread message is deleted after a day
   var INBOX_TO = ['any', 'pc', 'phone'];   // 'any' = whichever other device picks it up; 'pc' and 'phone' are from earlier builds
@@ -809,11 +820,8 @@
     if (path === '/v1/health' && method === 'GET') return reply({ ok: true });
 
     if (path === '/v1/account' && method === 'POST') {
-      if (store.hit) {   // a simple limit: a few new accounts an hour per connection (only a hash of the address is kept, for that hour)
-        var who = request.headers.get('CF-Connecting-IP') || request.headers.get('X-Forwarded-For') || 'unknown';
-        var count = await store.hit(await accountId('ip:' + who), Math.floor(now / 3600000));
-        if (count > SIGNUPS_PER_HOUR) return fail(429, 'Too many new backups from this connection. Try again in an hour.');
-      }
+      var tooMany = await signupLimit(request, store, 'ip:', 'all', now);
+      if (tooMany) return fail(429, tooMany === 'day' ? 'Too many new backups today. Try again tomorrow.' : 'Too many new backups from this connection. Try again in an hour.');
       var code = newCode(), id = await accountId(cleanCode(code));
       if (!(await store.create(id, now))) return fail(500, 'Could not make an account, try again');
       return reply({ code: code }, 201);
@@ -867,12 +875,48 @@
         return reply({ doc: merged, rev: row.rev });
       }
       // what is stored must fit too (D1 keeps a row under 2 MB): otherwise every later sync would fail and the account would be stuck
-      if (body.length > MAX_BODY || Object.keys(merged.items || {}).length > MAX_ITEMS) return fail(413, 'The list is too big to store');
+      if (!fits(body, row.body) || Object.keys(merged.items || {}).length > MAX_ITEMS) return fail(413, 'The list is too big to store');
       if (await store.put(acct, body, row.rev, now)) return reply({ doc: merged, rev: row.rev + 1 });
       row = await store.get(acct);   // someone wrote in between: join with theirs and try again
       if (!row) return fail(401, 'Missing or wrong recovery code');
     }
     return fail(409, 'Busy, try again');
+  }
+
+  /**
+   * Whether a merged document may be stored: up to STORE_MAX, or, for a backup that was already bigger before that cap, up to the size it
+   * has now (so it is never locked out or cut, and can only shrink), never over MAX_BODY.
+   * @param {string} body The new document. @param {string|null} before The stored one.
+   */
+  function fits(body, before) {
+    return body.length <= Math.min(MAX_BODY, Math.max(STORE_MAX, before ? before.length : 0));
+  }
+
+  /**
+   * The connection's address as the limits count it: an IPv4 address whole, an IPv6 one by its first 64 bits (one home or phone
+   * usually gets a whole /64, so counting each address would let it sign up without end).
+   * @param {string} ip
+   */
+  function connection(ip) {
+    ip = String(ip || '').trim().toLowerCase();
+    if (ip.indexOf(':') < 0) return ip || 'unknown';
+    if (ip.indexOf('.') >= 0) return ip;   // (an IPv4 address written as IPv6: whole)
+    var halves = ip.split('::'), head = halves[0] ? halves[0].split(':') : [], tail = halves.length > 1 && halves[1] ? halves[1].split(':') : [];
+    var groups = halves.length > 1 ? head.concat(new Array(Math.max(0, 8 - head.length - tail.length)).fill('0'), tail) : head;
+    return groups.slice(0, 4).map(function (g) { return (parseInt(g, 16) || 0).toString(16); }).join(':') + '::/64';
+  }
+
+  /**
+   * Counts one sign-up (an account or a household). @returns {Promise<string>} '' when it may go ahead, 'hour' when this connection
+   * made too many this hour, 'day' when everybody together made too many in the last 24 hours. Only a hash of the address is kept.
+   */
+  async function signupLimit(request, store, prefix, allKey, now) {
+    if (!store.hit) return '';
+    var hour = Math.floor(now / 3600000);
+    var who = connection(request.headers.get('CF-Connecting-IP') || request.headers.get('X-Forwarded-For') || 'unknown');
+    if (await store.hit(await accountId(prefix + who), hour) > SIGNUPS_PER_HOUR) return 'hour';
+    if (store.hitSpan && await store.hitSpan(allKey, hour, 24) > SIGNUPS_PER_DAY) return 'day';
+    return '';
   }
 
   /** The request's JSON object ({} for a GET or an empty body); throws a ready answer when it is too big or not an object. */
@@ -936,8 +980,8 @@
       var name = cleanName(asked.name);
       if (path === '/v1/household') {
         if (store.hit) {   // the same limit as new accounts, counted apart
-          var who = request.headers.get('CF-Connecting-IP') || request.headers.get('X-Forwarded-For') || 'unknown';
-          if (await store.hit(await accountId('house:' + who), Math.floor(now / 3600000)) > SIGNUPS_PER_HOUR) return fail(429, 'Too many new households from this connection. Try again in an hour.');
+          var houseLimit = await signupLimit(request, store, 'house:', 'all-house', now);
+          if (houseLimit) return fail(429, houseLimit === 'day' ? 'Too many new households today. Try again tomorrow.' : 'Too many new households from this connection. Try again in an hour.');
         }
         var house = randomId();
         if (!(await store.houseCreate(house, cleanCode(newCode()), acct, randomId(), name, now))) return fail(500, 'Could not make a household, try again');
@@ -967,7 +1011,7 @@
         var merged = houseDoc(root.Sync.trim(root.Sync.merge(row.body ? JSON.parse(row.body) : null, incoming), now));
         var body = JSON.stringify(merged), wrote = row.body === body;
         if (!wrote) {
-          if (body.length > MAX_BODY || Object.keys(merged.items).length > MAX_ITEMS) return fail(413, 'The list is too big to store');
+          if (!fits(body, row.body) || Object.keys(merged.items).length > MAX_ITEMS) return fail(413, 'The list is too big to store');
           wrote = await store.housePut(mine.house, body, row.rev, now);
         } else if (!(row.updated > now - TOUCH_MS)) await store.houseTouch(mine.house, now);
         if (wrote) {
@@ -1154,14 +1198,16 @@
        */
       async inboxList(acct, to, now, device) {
         var since = now - INBOX_TTL_MS, r;
-        if (device) r = await db.prepare('SELECT id, at, kind, body, src FROM inbox WHERE acct = ? AND at >= ? AND src != ? ORDER BY at ASC LIMIT ?').bind(acct, since, device, INBOX_MAX).all();
-        else r = await db.prepare('SELECT id, at, kind, body, src FROM inbox WHERE acct = ? AND at >= ? AND dest = ? ORDER BY at ASC LIMIT ?').bind(acct, since, to, INBOX_MAX).all();
+        if (device) r = await db.prepare('SELECT id, at, kind, body, src FROM inbox WHERE acct = ? AND at >= ? AND src != ? ORDER BY at ASC LIMIT ?').bind(acct, since, device, INBOX_MAX + CLAUDE_MAX).all();
+        else r = await db.prepare('SELECT id, at, kind, body, src FROM inbox WHERE acct = ? AND at >= ? AND dest = ? ORDER BY at ASC LIMIT ?').bind(acct, since, to, INBOX_MAX + CLAUDE_MAX).all();
         return (r.results || []).map(function (m) { return { id: m.id, at: m.at, kind: m.kind, text: m.body, from: m.src }; });
       },
-      /** Leaves a message and keeps the newest INBOX_MAX. */
+      /** Leaves a message and keeps the newest INBOX_MAX from people and, apart from those, the newest CLAUDE_MAX of Claude's alerts. */
       async inboxAdd(acct, m, now) {
         var add = db.prepare('INSERT INTO inbox (id, acct, dest, at, kind, body, src) VALUES (?, ?, ?, ?, ?, ?, ?)').bind(m.id, acct, m.to, m.at, m.kind, m.text, m.from);
-        var tidy = db.prepare('DELETE FROM inbox WHERE acct = ? AND (at < ? OR id NOT IN (SELECT id FROM inbox WHERE acct = ? ORDER BY at DESC LIMIT ?))').bind(acct, now - INBOX_TTL_MS, acct, INBOX_MAX);
+        var claude = m.from === CLAUDE_FROM, same = claude ? 'src = ?' : 'src != ?';   // (only the kind just added can have gone over its limit)
+        var tidy = db.prepare('DELETE FROM inbox WHERE acct = ? AND (at < ? OR (' + same + ' AND id NOT IN (SELECT id FROM inbox WHERE acct = ? AND ' + same + ' ORDER BY at DESC LIMIT ?)))')
+          .bind(acct, now - INBOX_TTL_MS, CLAUDE_FROM, acct, CLAUDE_FROM, claude ? CLAUDE_MAX : INBOX_MAX);
         if (typeof db.batch === 'function') await db.batch([add, tidy]);   // one round trip to the database instead of two
         else { await add.run(); await tidy.run(); }
       },
@@ -1177,9 +1223,17 @@
        */
       async hit(key, hour) {
         try {
-          await db.prepare('DELETE FROM limits WHERE hour < ?').bind(hour).run();
+          await db.prepare('DELETE FROM limits WHERE hour < ?').bind(hour - 24).run();   // (a day is kept, for hitSpan)
           var r = await db.prepare('INSERT INTO limits (key, hour, n) VALUES (?, ?, 1) ON CONFLICT (key, hour) DO UPDATE SET n = n + 1 RETURNING n').bind(key, hour).first();
           return r ? r.n : 0;
+        } catch (e) { return 0; }
+      },
+      /** Counts one more for `key` this hour and returns the count of the last `span` hours together (0 without a limits table). */
+      async hitSpan(key, hour, span) {
+        try {
+          await this.hit(key, hour);
+          var r = await db.prepare('SELECT SUM(n) AS n FROM limits WHERE key = ? AND hour > ?').bind(key, hour - span).first();
+          return r && r.n ? r.n : 0;
         } catch (e) { return 0; }
       }
     };
@@ -1189,7 +1243,7 @@
    * The nightly clean-up: backups not changed for a year and sign-ups never used go, with their inbox; notes older than a day and the
    * sign-up counts per connection of earlier hours go too. @returns {Promise<number>}
    */
-  function purge(store, now) { return store.purge(now - RETENTION_MS, now - DAY_MS, { inboxBefore: now - INBOX_TTL_MS, hour: Math.floor(now / 3600000) }); }
+  function purge(store, now) { return store.purge(now - RETENTION_MS, now - DAY_MS, { inboxBefore: now - INBOX_TTL_MS, hour: Math.floor(now / 3600000) - 24 }); }
 
   /** The rate-limit binding LIMIT (wrangler.toml): a connection gets so many requests a minute. Without the binding there is no limit. */
   async function tooOften(request, env) {
@@ -1198,7 +1252,7 @@
   }
 
   root.SyncServer = {
-    MAX_BODY: MAX_BODY, MAX_ITEMS: MAX_ITEMS, INBOX_MAX: INBOX_MAX, INBOX_TEXT_MAX: INBOX_TEXT_MAX, INBOX_TTL_MS: INBOX_TTL_MS, SIGNUPS_PER_HOUR: SIGNUPS_PER_HOUR, FUTURE_MS: FUTURE_MS,
+    MAX_BODY: MAX_BODY, STORE_MAX: STORE_MAX, SIGNUPS_PER_DAY: SIGNUPS_PER_DAY, CLAUDE_MAX: CLAUDE_MAX, connection: connection, fits: fits, MAX_ITEMS: MAX_ITEMS, INBOX_MAX: INBOX_MAX, INBOX_TEXT_MAX: INBOX_TEXT_MAX, INBOX_TTL_MS: INBOX_TTL_MS, SIGNUPS_PER_HOUR: SIGNUPS_PER_HOUR, FUTURE_MS: FUTURE_MS,
     RETENTION_MS: RETENTION_MS, TOUCH_MS: TOUCH_MS, HOUSE_MAX: HOUSE_MAX, NAME_MAX: NAME_MAX,
     newCode: newCode, cleanName: cleanName, houseDoc: houseDoc, cleanCode: cleanCode, accountId: accountId, clamp: clamp, handle: handle, d1Store: d1Store, purge: purge, tooOften: tooOften,
     /** The Worker entry: the D1 database is bound as `DB`, the rate limit as `LIMIT`; `scheduled` runs on the cron in wrangler.toml. */

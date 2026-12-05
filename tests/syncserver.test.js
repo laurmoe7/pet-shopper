@@ -46,7 +46,8 @@ function memoryStore() {
     },
     async inboxAdd(acct, m) {
       inbox.push({ ...m, acct });
-      const drop = new Set(inbox.filter((x) => x.acct === acct).sort((a, b) => b.at - a.at).slice(S.INBOX_MAX).map((x) => x.id));
+      const claude = m.from === 'claude';
+      const drop = new Set(inbox.filter((x) => x.acct === acct && (x.from === 'claude') === claude).sort((a, b) => b.at - a.at).slice(claude ? S.CLAUDE_MAX : S.INBOX_MAX).map((x) => x.id));
       inbox = inbox.filter((x) => !drop.has(x.id));
     },
     async inboxRemove(acct, ids) { const n = inbox.length; inbox = inbox.filter((m) => !(m.acct === acct && ids.includes(m.id))); return n - inbox.length; },
@@ -68,7 +69,8 @@ function memoryStore() {
     },
     async remove(id) { rows.delete(id); inbox = inbox.filter((m) => m.acct !== id); },
     hits: new Map(),
-    async hit(key, hour) { const k = key + hour; this.hits.set(k, (this.hits.get(k) || 0) + 1); return this.hits.get(k); }
+    async hit(key, hour) { const k = key + '@' + hour; this.hits.set(k, (this.hits.get(k) || 0) + 1); return this.hits.get(k); },
+    async hitSpan(key, hour, span) { await this.hit(key, hour); let n = 0; for (const [k, v] of this.hits) { const at = k.lastIndexOf('@'); if (k.slice(0, at) === key && +k.slice(at + 1) > hour - span) n += v; } return n; }
   };
 }
 async function call(store, method, p, code, body, now) {
@@ -287,7 +289,11 @@ test('the limit counts in the real SQL table too, and a missing table does not b
   const store = S.d1Store(wrap(db));
   assert.deepEqual([await store.hit('k', 5), await store.hit('k', 5), await store.hit('other', 5)], [1, 2, 1]);
   assert.equal(await store.hit('k', 6), 1);                         // a new hour starts again
-  assert.equal(db.prepare('SELECT COUNT(*) AS c FROM limits').get().c, 1);   // the old hour was forgotten
+  assert.equal(await store.hitSpan('all', 6, 24), 1);
+  assert.equal(await store.hitSpan('all', 20, 24), 2, 'the last 24 hours together');
+  assert.equal(await store.hitSpan('all', 31, 24), 2, 'hour 6 is more than a day ago (20 and 31 count)');
+  await store.hit('k', 40);
+  assert.equal(db.prepare('SELECT COUNT(*) AS c FROM limits WHERE hour < 16').get().c, 0, 'hours more than a day old are forgotten');
   const old = new sqlite.DatabaseSync(':memory:');                  // a database from before the limit existed
   old.exec('CREATE TABLE docs (id TEXT PRIMARY KEY, body TEXT, rev INTEGER NOT NULL DEFAULT 0, created INTEGER NOT NULL, updated INTEGER NOT NULL)');
   const oldStore = S.d1Store(wrap(old));
@@ -417,17 +423,17 @@ test('the stored document must fit too: a sync that would grow it past the limit
   const store = memoryStore();
   const code = await signUp(store);
   const big = { items: {}, fields: {}, counters: {} };
-  for (let i = 0; i < 1500; i++) big.items['b' + i] = { at: T, by: 'dev', list: 'shop', item: { id: 'b' + i, text: 'x'.repeat(150), emoji: '\u{1F34E}', cat: 'fruit', done: false, qty: 'y'.repeat(150) } };
+  for (let i = 0; i < 800; i++) big.items['b' + i] = { at: T, by: 'dev', list: 'shop', item: { id: 'b' + i, text: 'x'.repeat(150), emoji: '\u{1F34E}', cat: 'fruit', done: false, qty: 'y'.repeat(150) } };
   let res = await call(store, 'POST', '/v1/sync', code, { doc: big });
   assert.equal(res.status, 200);
   const acct = [...store.rows.keys()][0], stored = JSON.parse((await store.get(acct)).body);
   assert.equal(stored.items.b0.item.text.length, 150);
   // the same again from another device, with other ids: the two together would not fit
   const more = { items: {}, fields: {}, counters: {} };
-  for (let i = 0; i < 1500; i++) more.items['c' + i] = { at: T + 1, by: 'two', list: 'shop', item: { id: 'c' + i, text: 'x'.repeat(150), emoji: '\u{1F34E}', cat: 'fruit', done: false, qty: 'y'.repeat(150) } };
+  for (let i = 0; i < 800; i++) more.items['c' + i] = { at: T + 1, by: 'two', list: 'shop', item: { id: 'c' + i, text: 'x'.repeat(150), emoji: '\u{1F34E}', cat: 'fruit', done: false, qty: 'y'.repeat(150) } };
   res = await call(store, 'POST', '/v1/sync', code, { doc: more });
   assert.equal(res.status, 413);
-  assert.equal(Object.keys(JSON.parse((await store.get(acct)).body).items).length, 1500, 'the stored document is unchanged');
+  assert.equal(Object.keys(JSON.parse((await store.get(acct)).body).items).length, 800, 'the stored document is unchanged');
   // a very long name is cut to 200 characters
   const long = { items: { l1: { at: T + 2, by: 'dev', list: 'shop', item: { id: 'l1', text: 'z'.repeat(5000), emoji: '\u{1F34E}', cat: 'fruit', done: false } } }, fields: {}, counters: {} };
   res = await call(store, 'POST', '/v1/sync', code, { doc: long });
@@ -738,7 +744,7 @@ test('the personal backup keeps a shared record as it is, and applying it never 
   assert.ok(!a.sync.items.t);
 });
 
-test('the nightly purge really deletes notes older than a day and the sign-up counts of earlier hours', { skip: !sqlite }, async () => {
+test('the nightly purge really deletes notes older than a day and the sign-up counts of more than a day ago', { skip: !sqlite }, async () => {
   const db = new sqlite.DatabaseSync(':memory:');
   db.exec(fs.readFileSync(path.join(__dirname, '../worker/sync/schema.sql'), 'utf8'));
   const store = S.d1Store({ prepare(sql) { const st = db.prepare(sql); return { bind(...a) { return {
@@ -751,7 +757,68 @@ test('the nightly purge really deletes notes older than a day and the sign-up co
   await send(store, code, { to: 'pc', kind: 'text', text: 'fresh' }, T + S.INBOX_TTL_MS);
   assert.equal(db.prepare('SELECT COUNT(*) AS n FROM inbox').get().n, 2);
   assert.ok(db.prepare('SELECT COUNT(*) AS n FROM limits').get().n > 0);
-  await S.purge(store, T + S.INBOX_TTL_MS + 1000);
+  await S.purge(store, T + S.INBOX_TTL_MS + 3600 * 1000 + 1000);   // (sign-up counts are kept a day, for the daily limit)
   assert.deepEqual(db.prepare('SELECT body FROM inbox').all().map((r) => r.body), ['fresh']);
   assert.equal(db.prepare('SELECT COUNT(*) AS n FROM limits').get().n, 0);
+});
+
+test('a heavy real backup fits the storage cap with room to spare, and a backup already bigger than the cap is kept and can shrink but not grow', async () => {
+  // heavy but real: 700 shopping items (most of them bought, some with amounts), 300 to-dos with notes, 300 removed markers
+  let n = 0;
+  const a = L.parseState(null, () => 'id' + (n++));
+  a.sync.device = 'devicea';
+  const words = ['Milk', 'Bread', 'Organic free-range eggs', 'Bananas', 'Greek yoghurt 0%', 'Toilet paper', 'Chicken thighs', 'Cherry tomatoes'];
+  a.items = Array.from({ length: 700 }, (_, i) => Object.assign(L.createItem(words[i % 8] + ' ' + i, {}, 'it' + i, T), { done: i % 3 > 0 }, i % 4 ? {} : { qty: '2 x 500 g' }));
+  a.stash = Array.from({ length: 300 }, (_, i) => Object.assign(L.createItem('Call the garage about the car ' + i, {}, 'td' + i, T, 'todo'), { note: 'Ask about the warranty and bring the receipt' }));
+  const doc = Sync.snapshot(a, T);
+  for (let i = 0; i < 300; i++) doc.items['gone' + i] = { at: T, by: 'devicea', list: 'shop', del: 1 };
+  const size = JSON.stringify(doc).length;
+  assert.ok(size * 2 < S.STORE_MAX, 'a heavy document (' + size + ' bytes) leaves plenty of room');
+  const store = memoryStore(), code = await signUp(store);
+  assert.equal((await call(store, 'POST', '/v1/sync', code, { doc })).status, 200);
+
+  // an account from before the cap, already bigger than it
+  const old = memoryStore(), oldCode = await signUp(old), id = [...old.rows.keys()][0];
+  const big = { v: 1, items: {}, fields: {}, counters: {} };
+  for (let i = 0; i < 2000; i++) big.items['b' + i] = { at: T, by: 'dev', list: 'shop', item: { id: 'b' + i, text: 'x'.repeat(150), emoji: '\u{1F34E}', cat: 'fruit', done: false, qty: 'y'.repeat(100) } };
+  const merged = Sync.trim(Sync.merge(null, big), T);
+  await old.put(id, JSON.stringify(merged), 0, T);
+  assert.ok(JSON.stringify(merged).length > S.STORE_MAX);
+  assert.equal((await call(old, 'POST', '/v1/sync', oldCode, { doc: big })).status, 200, 'nothing new: still fine');
+  assert.equal((await call(old, 'GET', '/v1/doc', oldCode)).json.doc.items.b5.item.text.length, 150, 'nothing cut');
+  const grow = { items: { extra: { at: T + 5, by: 'dev', list: 'shop', item: { id: 'extra', text: 'one more', emoji: '\u{1F34E}', cat: 'fruit', done: false } } } };
+  assert.equal((await call(old, 'POST', '/v1/sync', oldCode, { doc: grow })).status, 413, 'it may not grow');
+  const shrink = { items: { b1: { at: T + 5, by: 'dev', list: 'shop', del: 1 }, b2: { at: T + 5, by: 'dev', list: 'shop', del: 1 } } };
+  assert.equal((await call(old, 'POST', '/v1/sync', oldCode, { doc: shrink })).status, 200, 'it may shrink');
+  assert.equal(S.fits('x'.repeat(S.MAX_BODY + 1), 'y'.repeat(S.MAX_BODY + 5)), false, 'never past the old limit');
+});
+
+test('sign-ups are limited for everybody together per day, and IPv6 connections count per /64', async () => {
+  assert.equal(S.connection('2001:db8:1:2:aaaa::1'), '2001:db8:1:2::/64');
+  assert.equal(S.connection('2001:DB8:1:2:bbbb:cccc:dddd:eeee'), '2001:db8:1:2::/64');
+  assert.equal(S.connection('2001:db8::1'), '2001:db8:0:0::/64');
+  assert.equal(S.connection('::1'), '0:0:0:0::/64');
+  assert.equal(S.connection('203.0.113.7'), '203.0.113.7');
+  const store = memoryStore();
+  const from = (ip, now) => S.handle(new Request('https://x.test/v1/account', { method: 'POST', headers: { 'CF-Connecting-IP': ip } }), store, now || T);
+  // one /64 is one connection, whichever address in it
+  for (let i = 0; i < S.SIGNUPS_PER_HOUR; i++) assert.equal((await from('2001:db8:5:6::' + (i + 1).toString(16))).status, 201);
+  assert.equal((await from('2001:db8:5:6:ffff::9')).status, 429);
+  // everybody together: at most SIGNUPS_PER_DAY in 24 hours
+  const many = memoryStore();
+  const fromMany = (i, now) => S.handle(new Request('https://x.test/v1/account', { method: 'POST', headers: { 'CF-Connecting-IP': '10.' + (i >> 16 & 255) + '.' + (i >> 8 & 255) + '.' + (i & 255) } }), many, now);
+  for (let i = 0; i < S.SIGNUPS_PER_DAY; i++) assert.equal((await fromMany(i, T + i * 1000)).status, 201);
+  const refused = await fromMany(99999, T + 3600000);
+  assert.equal(refused.status, 429);
+  assert.match((await refused.json()).error, /today/);
+  assert.equal((await fromMany(99998, T + 25 * 3600000)).status, 201, 'a day later it opens again');
+});
+
+test('Claude\'s alerts are kept apart from people\'s notes, so they never push a real note out', async () => {
+  const store = memoryStore(), code = await signUp(store);
+  await send(store, code, { kind: 'text', text: 'Buy a birthday card', from: 'phone1' }, T);
+  for (let i = 0; i < S.INBOX_MAX + 10; i++) await send(store, code, { kind: 'text', text: 'Claude replied', from: 'claude' }, T + 1000 + i);
+  const list = await waitingFor(store, code, 'pc1', T + 100000);
+  assert.ok(list.some((m) => m.text === 'Buy a birthday card'), 'the real note is still there');
+  assert.equal(list.filter((m) => m.from === 'claude').length, S.CLAUDE_MAX);
 });

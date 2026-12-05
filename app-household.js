@@ -14,6 +14,7 @@ var house = (function () {
   return { in: !!h.in, me: typeof h.me === 'string' ? h.me : '', owner: !!h.owner, members: Array.isArray(h.members) ? h.members : [], invite: typeof h.invite === 'string' ? h.invite : '', server: h.server === 'yes' || h.server === 'no' ? h.server : '' };
 })();
 var houseBusy = false, houseArmed = {}, houseSheet = $('houseSheet');
+var houseGen = 0;   // goes up each time this device leaves a household: a sync answer from before that is thrown away, or it would put you back in
 var houseWaiting = '';   // an invite opened before Backup & sync was on: the sheet comes back with it once the backup sheet closes
 
 function houseSave() {
@@ -45,6 +46,7 @@ function houseTake(json) {
 /** Not in a household (left, removed, or the household is gone): the shared list leaves this device, your own stays. */
 function houseGone() {
   var was = house.in || state.shopList === 'shared' || (state.otherShop && state.otherShop.length);
+  houseGen++;
   house.in = false; house.me = ''; house.owner = false; house.members = []; house.invite = '';
   houseSave();
   if (was) { Sync.leaveHouse(state); refreshAll(); applyListMode(); }
@@ -55,12 +57,12 @@ function houseGone() {
 function houseSyncNow() {
   if (!account.code || houseBusy) return Promise.resolve();
   houseBusy = true;
-  var code = account.code, ask = house.in
+  var code = account.code, gen = houseGen, ask = house.in
     ? accountApi('/v1/household/sync', 'POST', code, { doc: Sync.snapshot(state, Date.now(), { house: true }), name: houseName(), me: house.me })   // (me: which membership this list is from)
     : accountApi('/v1/household', 'GET', code);
   return ask.then(function (r) {
     houseBusy = false;
-    if (account.code !== code) return;
+    if (account.code !== code || gen !== houseGen) return;   // (signed out, or left the household while this was on its way)
     if (r.ok && r.json) { house.server = 'yes'; houseTake(r.json); return; }
     // a server from before households answers 404 to everything here; 503 is a passing database hiccup (or tables not made yet), which changes nothing
     if (r.status === 404 && !house.in) { house.server = 'no'; houseSave(); houseRender(); return; }
@@ -190,6 +192,7 @@ $('houseNewCode').addEventListener('click', function () {
 $('houseLeave').addEventListener('click', function () {
   sound('tap');
   if (!houseArm('leave', $('houseLeave'), 'Leave household', 'The shared list leaves your devices. Your own list stays.')) return;
+  houseGen++;   // (a sync already on its way must not bring the household back)
   accountApi('/v1/household/leave', 'POST', account.code, {}).then(function (r) {
     if (r.ok || r.status === 404) { houseGone(); houseSay('You left the household.'); }
     else houseSay(r.status ? 'The server said no (' + r.status + ').' : 'Could not reach the server. Check your connection.');

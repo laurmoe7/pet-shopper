@@ -111,7 +111,7 @@ function syncNow(why) {
       syncLogAdd('The server does not know this code. Syncing is paused.', 'error');
     } else {
       syncState.failures++;
-      syncState.error = res.status ? 'server problem (' + res.status + ')' : 'no connection';
+      syncState.error = res.status === 413 ? 'the list is too big to back up (clear some bought items)' : res.status ? 'server problem (' + res.status + ')' : 'no connection';
       if (syncState.failures <= 1 || syncState.failures % 5 === 0) syncLogAdd('Sync failed (' + why + '): ' + syncState.error + ', trying again later', 'error');
       syncSoon(Math.min(SYNC_RETRY_MAX_MS, 30000 * Math.pow(2, syncState.failures - 1)));
     }

@@ -418,13 +418,15 @@ function inboxPoll() {
     var list = r.ok && r.json && r.json.messages;
     list = list && list.filter(function (m) { return m.from !== inboxDevice(); });
     // never show the same message twice (it can still be on the server a moment after it was acked), and only one Claude alert at a time
+    var drop = [];
     if (list) list = list.filter(function (m) {
       if (m.from === 'claude' && !claudeHere()) return false;   // (left on the server for the PC: this device must not take it)
       var seen = shownIds[m.id], soon = m.from === 'claude' && Date.now() - lastClaudeAt < 20000;
-      if (seen || soon) { shownIds[m.id] = 1; if (!m.test) accountApi('/v1/inbox/ack', 'POST', account.code, { ids: [m.id] }); return false; }
+      if (seen || soon) { shownIds[m.id] = 1; if (!m.test) drop.push(m.id); return false; }
       if (m.from === 'claude') lastClaudeAt = Date.now();
       return true;
     });
+    if (drop.length) accountApi('/v1/inbox/ack', 'POST', account.code, { ids: drop });   // (one request for all of them)
     if (!list || !list.length || inboxCard) return;
     syncLogAdd('Got a ' + (list[0].kind === 'link' ? 'link' : 'note') + ' from your other device', 'sync');
     receiveMessage(list[0], list.length - 1);

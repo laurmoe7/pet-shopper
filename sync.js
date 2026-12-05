@@ -44,17 +44,21 @@
   var MARKS = ['counted', 'countedDay', 'tasted', 'fav'];
   /** The single things merged by "latest change wins", with how to read and write each one in the state. */
   var FIELDS = {
-    'pet.name': { get: function (s) { return s.pet.name; }, set: function (s, v) { s.pet.name = v; } },
+    // (each set takes only the right kind of value: a wrong one from a device on a broken build is left out, never a crash on every device)
+    'pet.name': { get: function (s) { return s.pet.name; }, set: function (s, v) { if (typeof v === 'string') s.pet.name = v; } },
     // species, skin and outfit change together, so they are one thing (a frog skin must not land on a cat)
     'pet.look': {
       get: function (s) { return { species: s.pet.species, skin: s.pet.skin, outfit: s.pet.outfit }; },
-      set: function (s, v) { s.pet.species = v.species; s.pet.skin = v.skin; s.pet.outfit = v.outfit; }
+      set: function (s, v) {
+        if (!isObj(v) || typeof v.species !== 'string') return;
+        s.pet.species = v.species; s.pet.skin = typeof v.skin === 'string' ? v.skin : ''; s.pet.outfit = isObj(v.outfit) ? v.outfit : {};
+      }
     },
-    'pet.personality': { get: function (s) { return s.pet.personality; }, set: function (s, v) { s.pet.personality = v; } },
-    'pet.room': { get: function (s) { return s.pet.room; }, set: function (s, v) { s.pet.room = v; } },
-    'pet.closet': { get: function (s) { return s.pet.closet; }, set: function (s, v) { s.pet.closet = v; } },
-    'player': { get: function (s) { return s.player; }, set: function (s, v) { s.player = v; } },
-    'overrides': { get: function (s) { return s.overrides; }, set: function (s, v) { s.overrides = v; } }
+    'pet.personality': { get: function (s) { return s.pet.personality; }, set: function (s, v) { if (typeof v === 'string' && v) s.pet.personality = v; } },
+    'pet.room': { get: function (s) { return s.pet.room; }, set: function (s, v) { if (isObj(v)) s.pet.room = v; } },
+    'pet.closet': { get: function (s) { return s.pet.closet; }, set: function (s, v) { if (Array.isArray(v)) s.pet.closet = v; } },
+    'player': { get: function (s) { return s.player; }, set: function (s, v) { if (isObj(v)) s.player = v; } },
+    'overrides': { get: function (s) { return s.overrides; }, set: function (s, v) { if (isObj(v)) s.overrides = v; } }
   };
   var FIELD_NAMES = Object.keys(FIELDS);
   /** The pet's counters, each merged by its own rule (see `mergeCounter`). */

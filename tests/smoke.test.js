@@ -96,6 +96,21 @@ test('the page boots and works in Chromium', { skip: !pw && 'Playwright is not i
     assert.equal(await page.evaluate(() => Errors.list().length), 0);
     errors.splice(errors.findIndex((e) => /smokeTestMissingFunction/.test(e)), 1);   // (that one was meant)
 
+    // leaving a household while its sync is on the way: the late answer must not put you back in
+    assert.equal(await page.evaluate(async () => {
+      const realApi = accountApi, oldCode = account.code;
+      let answer;
+      window.accountApi = () => new Promise((ok) => { answer = ok; });
+      account.code = 'TESTC-ODETE-STCOD-ETEST-CODEX'; house.in = true; house.me = 'm1';
+      const busy = houseSyncNow();
+      houseGone();
+      answer({ ok: true, status: 200, json: { members: [{ id: 'm1', name: 'Me', me: true, owner: true }], owner: true, invite: 'X', doc: null } });
+      await busy;
+      const inAgain = house.in;
+      window.accountApi = realApi; account.code = oldCode;
+      return inAgain;
+    }), false);
+
     assert.deepEqual(errors, []);
   } finally {
     await browser.close();

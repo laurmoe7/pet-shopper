@@ -732,3 +732,31 @@ test('an item without an emoji from another device gets one instead of being los
   assert.equal(typeof got.emoji, 'string');
   assert.ok(got.emoji);
 });
+
+test('a field with a null or wrong-typed value from a broken device is left out instead of crashing apply on every device', () => {
+  const { a, b } = pair();
+  a.pet.species = 'cat'; a.pet.personality = 'chef';
+  const doc = Sync.snapshot(b, T + 1000);
+  const bad = [null, 5, 'x', [], { species: { evil: 1 } }];
+  for (const v of bad) {
+    const d = JSON.parse(JSON.stringify(doc));
+    for (const name of Object.keys(d.fields)) if (!name.startsWith('back.')) d.fields[name] = { at: T + 5000, by: 'deviceb', value: v };
+    d.fields['pet.personality'] = { at: T + 5000, by: 'deviceb', value: { not: 'a string' } };
+    assert.doesNotThrow(() => Sync.apply(a, d), JSON.stringify(v));
+    assert.equal(typeof a.pet.species, 'string');
+    assert.equal(typeof a.pet.personality, 'string');
+    assert.equal(typeof a.pet.name, 'string');
+    assert.ok(a.pet.room && typeof a.pet.room === 'object');
+    assert.ok(Array.isArray(a.pet.closet));
+  }
+  assert.equal(a.pet.species, 'cat', 'his look is kept');
+  assert.equal(a.pet.personality, 'chef');
+  // a whole round of syncing with such a document works too
+  const d = Sync.snapshot(b, T + 6000);
+  d.fields['pet.look'] = { at: T + 9000, by: 'deviceb', value: null };
+  assert.doesNotThrow(() => Sync.sync(a, d, T + 10000));
+  // and the cleaning that loading does refuses an object for species or personality
+  const p = L.petProfile({ species: { x: 1 }, personality: { y: 2 } });
+  assert.equal(p.species, 'birdie');
+  assert.equal(p.personality, 'foodie');
+});

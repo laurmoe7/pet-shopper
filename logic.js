@@ -186,7 +186,7 @@
   function petProfile(saved) {
     saved = saved || {};
     // the chick and penguin became one species, the birdie, with the penguin as a skin
-    var species = saved.species || 'birdie';   // a new pet is Fumu the pigeon (older saves keep the species they have)
+    var species = typeof saved.species === 'string' && saved.species ? saved.species : 'birdie';   // a new pet is Fumu the pigeon (older saves keep the species they have)
     var skin = typeof saved.skin === 'string' ? saved.skin : (saved.species ? '' : 'pigeon');
     if (skin === 'syrian') skin = 'longhair';
     if (skin === 'yak' || skin === 'lionhead' || skin === 'tabby') skin = '';   // removed skins (the tabby became the plain cat in build 121)
@@ -202,7 +202,7 @@
       room: saved.room && typeof saved.room === 'object' ? saved.room : {},
       // outfits saved in the closet (dressing room)
       closet: parseCloset(saved.closet),
-      personality: saved.personality || 'foodie',
+      personality: typeof saved.personality === 'string' && saved.personality ? saved.personality : 'foodie',
       tastes: saved.tastes && typeof saved.tastes === 'object' ? saved.tastes : {},
       // check-mark stamps from ticked tasks, by task kind (the stamp book)
       stamps: saved.stamps && typeof saved.stamps === 'object' ? saved.stamps : {},

@@ -2,6 +2,14 @@
 
 What changed in Fumufumu, newest first. Build numbers match the one in Options.
 
+## Build 770
+- Sync: a backup may grow to 512 KB (bigger old ones are kept)
+- Sync: at most 100 new backups a day in all; IPv6 counted per home
+- Notes: Claude's alerts no longer push out your own notes
+- Sync: a broken pet look from another device no longer stops syncing
+- Household: leaving while it syncs no longer puts you back in
+- Sync: a clear message when the list is too big to back up
+
 ## Build 769
 - Mini Fumu: loads the page again after a failed start or a crash
 - Mini Fumu: settings file saved safely
