@@ -485,7 +485,7 @@ test('the page may have the clipboard read only just after a real click on him, 
 test('the shell gates the clipboard read, and closing the whole app goes back to the small pet unless quitting', () => {
   const main = fs.readFileSync(path.join(__dirname, '../desktop/main.js'), 'utf8');
   assert.match(main, /ipcMain\.on\('desk:sendCopiedNow', \(\) => \{\s*if \(place\.clipboardOk\(/);
-  assert.match(main, /win\.on\('close', \(e\) => \{ if \(!quitting && mode === 'list'\) \{ e\.preventDefault\(\); applyMode\('pet'\);/);
+  assert.match(main, /win\.on\('close', \(e\) => \{ if \(!quitting\) \{ e\.preventDefault\(\); if \(mode === 'list'\) applyMode\('pet'\);/);
   assert.match(main, /app\.on\('before-quit', \(\) => \{ quitting = true;/);
   assert.match(main, /prefs = Object\.assign\(\{\}, DEFAULTS, keep, \{ keys: keys\.clean\(null\), moveSaved: true \}\)/, 'a reset keeps the movement choices from being redone at the next start');
   assert.equal(main.split('autoUpdater.quitAndInstall()').length, 2, 'the update restart goes through installNow, which sets quitting first');

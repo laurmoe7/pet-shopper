@@ -655,7 +655,7 @@ function start() {
     win.webContents.on('dom-ready', applyZoom);
     // closing the whole app (Alt+F4, the taskbar's Close window) goes back to the small pet, as the app's own way back does; only a real quit
     // (the tray's Quit, an update's restart, Windows shutting down) closes the window
-    win.on('close', (e) => { if (!quitting && mode === 'list') { e.preventDefault(); applyMode('pet'); } });
+    win.on('close', (e) => { if (!quitting) { e.preventDefault(); if (mode === 'list') applyMode('pet'); } });   // (Alt+F4 on the small pet does nothing: he would be gone with only the tray left)
     win.on('session-end', () => { quitting = true; });
     // a real mouse button pressed or let go in his window (only the shell sees these): the ring's Send button may read the clipboard just after
     win.webContents.on('input-event', (_e, ev) => { if (ev && (ev.type === 'mouseDown' || ev.type === 'mouseUp')) clipGate.clickAt = Date.now(); });
