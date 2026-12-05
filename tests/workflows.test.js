@@ -29,12 +29,17 @@ for (const [file, build] of [['desktop.yml', 'windows'], ['desktop-stable.yml', 
   });
 }
 
-test('the Android build installs exactly what its lockfile says (Capacitor 6)', () => {
+test('the Android build installs exactly what its lockfile says (Capacitor 9, Node 24, JDK 21)', () => {
   assert.match(wf('android.yml'), /npm ci/);
   assert.doesNotMatch(wf('android.yml'), /npm install/);
   const lock = require('../android/package-lock.json');
-  assert.match(lock.packages['node_modules/@capacitor/core'].version, /^6\./);
-  assert.match(lock.packages['node_modules/@capacitor/android'].version, /^6\./);
+  const pkg = require('../android/package.json');
+  for (const name of Object.keys(pkg.dependencies)) {
+    const v = lock.packages['node_modules/' + name].version;
+    if (name.startsWith('@capacitor/')) assert.match(v, /^9\./, name + ' ' + v);
+  }
+  assert.match(wf('android.yml'), /node-version: 24/);
+  assert.match(wf('android.yml'), /java-version: 21/);
 });
 
 test('the stable release gets the new installer before the old ones are deleted, and stays a pre-release', () => {

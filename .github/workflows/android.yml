@@ -22,14 +22,15 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false   # (no token left in .git/config while npm and the build run)
+      # Capacitor 9 (build 772): its CLI needs Node 24; Android Gradle Plugin 9.4 / Gradle 9.8 build with JDK 21 (compile and target SDK 37, min 26)
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 24
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: 17
-      # the versions in package-lock.json exactly (Capacitor 6), never whatever is newest that day
+          java-version: 21
+      # the versions in package-lock.json exactly (Capacitor 9), never whatever is newest that day
       - run: npm ci --no-audit --no-fund
       - run: npx cap add android
       - name: Permissions (microphone, camera, location, alerts on time, saving pictures on Android 9 and older)
@@ -60,7 +61,7 @@ jobs:
           K="$RUNNER_TEMP/fumu.keystore"
           echo "$KEYSTORE" | base64 -d > "$K"
           echo "FUMU_KEYSTORE=$K" >> "$GITHUB_ENV"
-          printf '\nandroid {\n    signingConfigs {\n        debug {\n            storeFile file(System.getenv("FUMU_KEYSTORE"))\n            storePassword "android"\n            keyAlias "androiddebugkey"\n            keyPassword "android"\n        }\n    }\n}\n' >> android/app/build.gradle
+          printf '\nandroid {\n    signingConfigs {\n        debug {\n            storeFile = file(System.getenv("FUMU_KEYSTORE"))\n            storePassword = "android"\n            keyAlias = "androiddebugkey"\n            keyPassword = "android"\n        }\n    }\n}\n' >> android/app/build.gradle
           tail -11 android/app/build.gradle
           keytool -list -keystore "$K" -storepass android -alias androiddebugkey | tail -1
       - name: Build the debug APK

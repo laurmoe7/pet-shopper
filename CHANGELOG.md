@@ -2,6 +2,9 @@
 
 What changed in Fumufumu, newest first. Build numbers match the one in Options.
 
+## Build 772
+- Android app: Capacitor 9 (needs a new APK)
+
 ## Build 771
 - Recipe helper: safer with redirects and huge pages
 - Tidied unused bits of the page
