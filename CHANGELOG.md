@@ -2,6 +2,10 @@
 
 What changed in Fumufumu, newest first. Build numbers match the one in Options.
 
+## Build 771
+- Recipe helper: safer with redirects and huge pages
+- Tidied unused bits of the page
+
 ## Build 770
 - Sync: a backup may grow to 512 KB (bigger old ones are kept)
 - Sync: at most 100 new backups a day in all; IPv6 counted per home

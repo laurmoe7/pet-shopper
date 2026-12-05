@@ -61,6 +61,10 @@ also offers it). It works both ways, phone to PC and PC to phone, and only the o
 
 ## Releases need a click
 
+Each release workflow builds with read-only access and without the GitHub token left in `.git/config` (`persist-credentials:
+false`); a small `publish` job, which runs none of the repository's code, is the only one allowed to make the release. The stable
+release gets the new installer and `latest.yml` first and only then drops the older installers.
+
 No build waits for approval any more: the Windows installers (`desktop.yml`, `desktop-stable.yml`) release by themselves since
 October 2026, and the Android APK (`android.yml`, built only when you ask) too, as you chose. To make one wait again, put
 `environment: release` back on its job, with a required reviewer on that environment (GitHub: Settings, Environments, `release`,
@@ -83,6 +87,14 @@ Windows, or let the workflow do it).
 
 - The page only gets a small bridge (`preload.js`): move/hide/mode and pointer hints. No files, no commands.
 - The window position is remembered; if its screen is gone it comes back to the bottom right.
+- Settings (`window.json` in the program's folder under AppData) are written to `window.json.tmp` and then renamed over the old
+  file, so a crash or power cut mid-save never loses them (build 769).
+- If the page cannot load (no internet at start-up) or the page crashes or hangs for 30 s, the shell lets every click through
+  at once (no invisible patch), shows the loading card and loads the page again after 2 s, 5 s, 15 s, 30 s, then every minute.
+  No error window (build 769, `watchLoad` in `main.js`, waits in `urls.js`).
+- Only the app's own folder is trusted (`urls.ours`: the dev page `/pet-shopper/` or the stable one `/pet-shopper/stable/`,
+  not just the `laurmoe7.github.io` origin, which other Pages sites share): only there does the page stay in his window with
+  the bridge and the camera. Other addresses go to the browser, and only `https://` ones, at most 4 in 10 seconds.
 - Not done yet: sending links, text and images from the phone, recipes on the PC, pausing when a game or full-screen app
   is open, comments about what you're doing (level 1 and 2 only, never window titles), a size option, an app icon
   made for the desktop, code signing, automatic updates of the shell itself (the page updates itself).

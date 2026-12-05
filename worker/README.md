@@ -20,5 +20,8 @@ Only the app may use it: a request without the app's origin gets 403, so test it
 ## Notes
 
 - It only passes on the recipe data a page gives to search engines, not the whole page.
-- It refuses local and numeric addresses.
+- It refuses local and numeric addresses, also when a page redirects there: redirects are followed one by one (at most 5) and
+  each address is checked.
+- It reads at most 3 MB of a page and stops there.
+- After changing `recipe-proxy.js` it must be deployed again by hand (the dashboard's Edit code, or `npx wrangler deploy`).
 - Some sites block automated visits. The app then says it couldn't read the page, and you can paste the ingredients instead.

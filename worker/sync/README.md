@@ -21,7 +21,8 @@ recovered.
 5. The Worker's **Settings** → **Bindings** → **Add** → **D1 database**: variable name `DB`, pick `pet-shopper-sync`. **Deploy**.
 6. Copy the Worker's address (like `https://pet-shopper-sync.yourname.workers.dev`).
 7. Check it: open `<address>/v1/health` in a browser. It should show `{"ok":true}`.
-8. Sign-up is limited inside the Worker (10 new accounts an hour per connection, answered with "429"). It needs the
+8. Sign-up is limited inside the Worker (10 new accounts an hour per connection, an IPv6 connection counted per /64, and 100
+   new accounts a day from everybody together; the same again for new households; answered with "429"). It needs the
    second line of `schema.sql` (the `limits` table). Without it everything still works, just unlimited. You can
    also add a Cloudflare rate-limiting rule on `POST /v1/account` if you like.
 
@@ -44,7 +45,8 @@ wrangler. It needs two repository secrets (GitHub > Settings > Secrets and varia
 
 A link or a note from one device waits here for the others (phone to PC or PC to phone; the sender never gets its own back: `GET /v1/inbox?device=<id>`). It needs two more lines of `schema.sql` (the `inbox`
 table and its index): in D1 → Console paste each line and Execute, then paste the new `dist/worker.js` over the Worker's code. Without the
-table everything else works and sending says "the inbox is not set up". Messages are deleted when read, after a day, or past 50 waiting.
+table everything else works and sending says "the inbox is not set up". Messages are deleted when read, after a day, or past 50 waiting (Claude's "Claude replied" alerts are counted apart: past 5 of them
+the oldest goes, so they never push out a note from a person). `POST /v1/inbox/ack {ids}` removes several at once.
 
 ## Addresses (all JSON, `Authorization: Bearer <code>` except the first)
 
@@ -74,7 +76,9 @@ manages the members, and the invite code is only for joining. It needs the last 
 
 ## Notes
 
-- One document per account, up to 1 MB and 5000 records. Changes dated more than a day ahead are pulled back, so a
+- One document per account (and per household), up to 512 KB (`STORE_MAX`; a heavy real one is about 220 KB) and 5000
+  records; a backup that was already bigger before build 770 keeps what it has (up to the old 1 MB) and can shrink but not grow.
+  A request may still be 1 MB. Changes dated more than a day ahead are pulled back, so a
   device with a wrong clock can't make every other change lose.
 - Two devices writing at the same moment: the server writes only if nothing changed since it read, otherwise joins
   again and retries.

@@ -22,8 +22,10 @@ anyway, so the account is split in two:
 - Server (`worker/sync/server.js`, Cloudflare Worker + D1): table `docs` (`id` = SHA-256 of the code, `body` = the merged
   document, `rev` for compare-and-swap writes). Endpoints: `POST /v1/account` (new code), `GET /v1/doc`, `POST /v1/sync`
   (the server merges what the device sends with the stored copy using `Sync.merge` and returns the result),
-  `DELETE /v1/account`, `/v1/inbox` and `/v1/inbox/ack` (Send to another device). Limits: `MAX_BODY` 1 MB, `MAX_ITEMS`
-  5000 records, `MAX_TEXT` 200 characters, 120 requests a minute per connection (`LIMIT` binding), 10 sign-ups an hour,
+  `DELETE /v1/account`, `/v1/inbox` and `/v1/inbox/ack` (Send to another device). Limits: a request up to `MAX_BODY` 1 MB, a stored
+  document up to `STORE_MAX` 512 KB (build 770; one already bigger keeps its size and can only shrink), `MAX_ITEMS`
+  5000 records, `MAX_TEXT` 200 characters, 120 requests a minute per connection (`LIMIT` binding), 10 sign-ups an hour
+  per connection (IPv6 per /64) and 100 a day in all (households counted the same, apart),
   nightly `purge` of backups not changed for a year (`RETENTION_MS`, promised in `privacy.html`).
 - Deploying: `npm run build:worker` rebuilds `dist/worker.js` (a test checks it is current); pushing to `main` (a big
   push) deploys it through `.github/workflows/worker.yml`, which also creates missing tables from `schema.sql`.
@@ -145,3 +147,5 @@ All with `Authorization: Bearer <personal code>`; the household document is `{v,
 - `POST /v1/household/leave`, `POST /v1/household/remove` `{member}` (owner; also makes a new invite code, build 767, so the removed person cannot rejoin with the old one), `POST /v1/household/owner` `{member}`
   (owner), `POST /v1/household/invite` (owner, a new invite code).
 - Deleting the personal account leaves its household. The nightly purge deletes households not changed for a year.
+- Leaving while a household sync is on its way: the late answer is thrown away (`houseGen` in `app-household.js`, build 770),
+  so it cannot put you back in for a cycle.

@@ -96,7 +96,7 @@ html.desk-boot.booting,html.desk-boot.booting body{background:transparent!import
   <header class="scene" id="scene">
     <div class="scene-bar">
       <!-- tap the title to swap between the shopping list and the to-do list (app-todo.js) -->
-      <h1 class="brand" id="brand" role="button" tabindex="0" aria-label="Switch between the shopping list and the to-do list"><span class="pet-name" id="brandName">Fumu</span><span class="brand-sub" id="brandSub">'s <span class="brand-kind" id="brandKind">shopping list</span></span><svg class="brand-swap" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6h9.5M9.5 3 12.5 6 9.5 9M13 11H3.5M6.5 8 3.5 11l3 3"/></svg><span class="brand-due" id="brandDue" hidden></span></h1>
+      <h1 class="brand" id="brand" role="button" tabindex="0" aria-label="Switch between the shopping list and the to-do list"><span class="pet-name" id="brandName">Fumu</span><span class="brand-sub">'s <span class="brand-kind" id="brandKind">shopping list</span></span><svg class="brand-swap" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6h9.5M9.5 3 12.5 6 9.5 9M13 11H3.5M6.5 8 3.5 11l3 3"/></svg><span class="brand-due" id="brandDue" hidden></span></h1>
       <!-- two tabs replace the title text and make the shopping / to-do switch easy to spot (app-todo.js) -->
       <div class="list-tabs" id="listTabs" role="tablist" aria-label="Lists">
         <button type="button" role="tab" class="list-tab" id="tabShop" data-list="shop" aria-selected="true"><span aria-hidden="true">🛒</span> Shopping</button>
@@ -786,7 +786,6 @@ html.desk-boot.booting,html.desk-boot.booting body{background:transparent!import
           <g data-extra="sweat" class="sweat"><path d="M131 62 q-6 10 0 14 q6 -4 0 -14z"/></g>
           <g data-extra="shock" class="shock line"><path d="M30 44 l6 8 M24 56 l9 3 M130 44 l-6 8 M136 56 l-9 3"/></g>
         </svg></div>
-        <div class="tummy" id="tummy" aria-hidden="true"></div>
       </div>
       <div class="cushion" aria-hidden="true"></div>
       <div class="bed-front" aria-hidden="true"><svg viewBox="0 0 250 46">
@@ -1012,7 +1011,7 @@ html.desk-boot.booting,html.desk-boot.booting body{background:transparent!import
   <video class="shoot-cam" id="shootCam" playsinline muted autoplay hidden></video>
   <div class="shoot-sparkles" id="shootSparkles" aria-hidden="true"></div>
   <div class="shoot-pet" id="shootPet"></div>
-  <div class="shoot-frame" id="shootFrame" aria-hidden="true"><span class="shoot-caption" id="shootCaption"></span></div>
+  <div class="shoot-frame" aria-hidden="true"><span class="shoot-caption" id="shootCaption"></span></div>
   <div class="shoot-flash" id="shootFlash" aria-hidden="true"></div>
   <div class="shoot-count" id="shootCount" aria-live="polite" hidden></div>
   <div class="photo-result" id="photoResult" hidden>
@@ -1027,7 +1026,7 @@ html.desk-boot.booting,html.desk-boot.booting body{background:transparent!import
   </div>
   <button type="button" class="shoot-x" id="shootClose" aria-label="Close the photoshoot">✕</button>
   <button type="button" class="shoot-x shoot-flip" id="shootFlip" aria-label="Turn the camera round" hidden>⟲</button>
-  <div class="shoot-ui" id="shootUi">
+  <div class="shoot-ui">
     <p class="shoot-camnote" id="shootCamNote" hidden></p>
     <button type="button" class="shoot-chip shoot-camfix" id="shootCamFix" hidden>Open settings</button>
     <div class="shoot-row" id="shootChips" role="group"></div>
@@ -1177,7 +1176,7 @@ html.desk-boot.booting,html.desk-boot.booting body{background:transparent!import
       <div class="sc-grid" id="scGrid"></div>
       <div class="sc-legend"><span><i class="sc-dot sc-party"></i><span id="scLegParty">celebration</span></span><span><i class="sc-dot sc-gift"></i><span id="scLegGift">extra gifts</span></span></div>
       <div class="sc-detail" id="scDetail" aria-live="polite"></div>
-      <h3 class="shop-head" id="scUpTitle">Coming up</h3>
+      <h3 class="shop-head">Coming up</h3>
       <div class="sc-up" id="scUp"></div>
     </div>
     <div class="shop-panel" id="shopStore" role="tabpanel">
@@ -1301,7 +1300,7 @@ html.desk-boot.booting,html.desk-boot.booting body{background:transparent!import
   </form>
 </dialog>
 <dialog class="picker pet-sheet account-sheet" id="accountSheet" aria-labelledby="accountTitle">
-  <form method="dialog" class="picker-inner" id="accountForm">
+  <form method="dialog" class="picker-inner">
     <h2 id="accountTitle">Backup &amp; sync</h2>
     <div id="accountOut">
       <p class="option-text">Syncs your lists and <span class="pet-name">Fumu</span> between your own devices. No password: you get a code. Don't share it.</p>
