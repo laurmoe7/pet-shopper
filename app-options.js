@@ -215,6 +215,7 @@ optionsList.addEventListener('change', function (e) {
   if (!key) return;
   if (key === 'quiet') state.quiet = !e.target.checked; else state.settings[key] = e.target.checked;
   save();
+  if (key === 'aisles' || key === 'time24' || key === 'suggestions') render();   // the list shows these at once
   if (!state.quiet) sound(e.target.checked ? 'on' : 'off');   // (switching sounds on plays the click; switching them off is silent)
 });
 $('optionsBtn').addEventListener('click', function () {

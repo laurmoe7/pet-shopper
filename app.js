@@ -3,7 +3,7 @@
 'use strict';
 
 // keep in step with CACHE in sw.js (a test checks); shown in Options so you can tell which build you are on
-var BUILD = '766';
+var BUILD = '767';
 
 var STORE_KEY = 'nibble.v1';
 var reduceMotion = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -24,9 +24,19 @@ function load() {
 }
 /** Called after each save with what changed since the last one, for the sync log (app-sync.js sets it). */
 var syncHook = null, resetting = false;   // resetting: Developer tools > Reset all saved data is reloading the page
+// Two tabs (or the app and a tab) share one saved state. A tab in the background whose state another tab has changed
+// stops saving (so it never writes its old copy over the new one) and starts again from the saved state when it comes
+// to the front. A tab in front is left alone: it is the one being used.
+var staleTab = false;
+window.addEventListener('storage', function (e) {
+  if (e.key === STORE_KEY && document.hidden) staleTab = true;
+});
+document.addEventListener('visibilitychange', function () {
+  if (staleTab && !document.hidden) location.reload();
+});
 /** Saves the whole state on the phone. Fails quietly if storage is blocked. */
 function save() {
-  if (resetting) return;
+  if (resetting || staleTab) return;
   if (typeof houseMark === 'function') houseMark();   // who added a new item to the shared list (app-household.js)
   var found = Sync.stamp(state, Date.now());   // notes what changed, for syncing devices later (sync.js)
   if (syncHook && (found.items || found.deleted || found.fields.length)) syncHook(found);
@@ -135,6 +145,22 @@ function openDialog(d) {
   sound('open');
   if (d.show) d.show(); else d.setAttribute('open', '');
 }
+/**
+ * Makes a span that opens something with a tap reachable by keyboard and screen readers too, without changing its look:
+ * a button role, a place in the tab order and a label (Enter and Space click it, below).
+ * @param {HTMLElement} el
+ * @param {string} label
+ */
+function keyTap(el, label) {
+  el.setAttribute('role', 'button');
+  el.tabIndex = 0;
+  el.setAttribute('aria-label', label);
+}
+document.addEventListener('keydown', function (e) {
+  if ((e.key !== 'Enter' && e.key !== ' ') || !e.target.matches || !e.target.matches('span[role="button"]')) return;
+  e.preventDefault();
+  e.target.click();
+});
 /** Closes every open sheet except the emoji picker. */
 function closeSheets() {
   document.querySelectorAll('dialog[open]:not(#picker)').forEach(function (d) { d.close(); });
@@ -443,6 +469,7 @@ function row(item) {
   var text = document.createElement('span');
   text.className = 'item-text';
   text.textContent = item.text;
+  if (!item.done) keyTap(text, (state.mode === 'todo' ? 'Edit task ' : 'Edit item ') + item.text);
 
   li.append(check, eb, text);
   if (item.qty && !item.done) {   // the amount to buy, from a recipe

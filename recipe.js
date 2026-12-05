@@ -78,7 +78,8 @@
     s = s.replace(/^(\d+)\s+(?:and|&|en)\s+(\d+\/\d+)/i, '$1 $2');                    // "1 and 1/2 cups" -> "1 1/2 cups"
     s = s.replace(/^([\d\/\s\u00bd\u00bc\u00be.]*\d|[\u00bd\u00bc\u00be])\s*C\.?\s+(?=[a-z])/, '$1 cup ');       // "3/4 C. broth" (a capital C is a cup)
     s = s.replace(/^(?:half|een halve|halve)\s+(?:an?\s+|een\s+)?/i, '1/2 ');           // "half a lemon"
-    var segs = s.split(/\s*[,;]\s*/);                                                   // ", plus extra" / ", to taste"
+    s = s.replace(/(\d),(?=\d)/g, '$1\u0001');                                          // "1,5 l melk": a comma between digits is a decimal, not a break
+    var segs = s.split(/\s*[,;]\s*/).map(function (g) { return g.replace(/\u0001/g, ','); });   // ", plus extra" / ", to taste"
     s = segs.shift();
     // a comma after a describing word or a unit is not the end of the name: "boneless, skinless chicken", "1 cup, packed brown sugar"
     while (segs.length) {
@@ -104,7 +105,7 @@
     var jz = s.match(/^(?:juice|zest|rind|peel|sap|rasp|schil)(?:\s+(?:and|&|en)\s+(?:juice|zest|rind|peel|sap|rasp|schil))?\s+(?:of|van|from)\s+(.+)$/i);
     if (jz) s = jz[1].replace(/^(?:an?|the|another|een)\s+(?:second\s+)?/i, '');                                                                  // "Juice of 1 lemon" is a lemon
     // leading amounts: 2, 1.5, 1/2, 1 1/2, 2-3, 2 to 3, and vulgar fractions like ½
-    var amount = new RegExp('^(?:[\\d.,]+|[' + VULGAR_CLASS + '])(?:\\s*[\\u2013\\-/]\\s*[\\d.,]+)?(?:\\s*(?:to|tot)\\s*[\\d.,]+)?(?:\\s*[' + VULGAR_CLASS + '])?(?:\\s*\\d+\\/\\d+)?\\s*', 'i');
+    var amount = new RegExp('^(?:[\\d.,]+|[' + VULGAR_CLASS + '])(?:\\s*[\\u2013\\-/]\\s*[\\d.,]+)?(?:\\s*(?:to|tot|\u00e0|\u00e1)\\s*[\\d.,]+)?(?:\\s*[' + VULGAR_CLASS + '])?(?:\\s*\\d+\\/\\d+)?\\s*', 'i');
     var qty = [], words, prev;
     function takeAmount() { var m = s.match(amount); if (m && m[0].trim()) { qty.push(m[0].trim()); s = s.slice(m[0].length); } }
     s = s.replace(/^(\d+)\s+(?=\d+(?:\.\d+)?\s*(?:ounces?|oz|g|grams?|ml|lbs?|pounds?)\b)/i, '$1 x ');          // "1 12 ounce can" is one 12 ounce can

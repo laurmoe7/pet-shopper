@@ -697,6 +697,7 @@ html:root[data-skin="quest"]:is([data-quest="osrs"], [data-quest="bonfire"]) .sk
 .option input:checked { background: var(--accent); }
 .option input:checked::after { transform: translateX(19px); }
 .option input:focus-visible { outline: 3px dashed var(--accent); outline-offset: 2px; }
+.item-text:focus-visible, .due-tag:focus-visible, .cal-text:focus-visible { outline: 3px dashed var(--accent); outline-offset: 2px; }   /* (keyboard only: a tap shows nothing) */
 
 /* ---------- developer tools ---------- */
 .build-label { margin: 8px 0 0; font-size: .75rem; color: var(--muted); text-align: center; }
