@@ -315,6 +315,28 @@ function fly(emoji, from, to, opts) {
 }
 
 /**
+ * Fades a flying bit out where it is now and removes it (for stopping an animation midway, smoothly).
+ * @param {Element} el
+ */
+function fadeAway(el) {
+  if (!el.isConnected || el.dataset.fading) return;
+  el.dataset.fading = '1';
+  el.getAnimations().forEach(function (a) { a.pause(); });   // (it stays where it is and only fades)
+  if (reduceMotion) { el.remove(); return; }
+  var o = getComputedStyle(el).opacity;
+  el.animate([{ opacity: o }, { opacity: 0 }], { duration: 220, easing: 'ease-out', fill: 'forwards' })
+    .finished.then(el.remove.bind(el), el.remove.bind(el));
+}
+/** Fades the speech bubble out now. */
+function hushBubble() {
+  clearTimeout(bubbleTimer);
+  if (bubble.hidden) return;
+  if (reduceMotion) { bubble.hidden = true; return; }
+  var was = bubble.textContent, gone = function () { if (bubble.textContent === was) bubble.hidden = true; };   // (unless he has said something new meanwhile)
+  bubble.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 180, easing: 'ease-out' }).finished.then(gone, gone);
+}
+
+/**
  * Sprinkles a few crumbs around a point after a bite.
  * @param {{x: number, y: number}} at
  * @param {string} color

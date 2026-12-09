@@ -75,7 +75,7 @@ function showToast(icon, text, win, ms) {
  */
 function cheerUnlocks(list) {
   return list.reduce(function (p, ach) {
-    return p.then(function () {
+    return p.then(live(function () {   // (live: skipped when switching lists stops the eating, app-actions.js)
       var u = ach.unlocks;
       setFace(FACES.tada);
       pulse('hop', 500);
@@ -87,7 +87,7 @@ function cheerUnlocks(list) {
       refreshLocks();
       renderPersonalities();
       return wait(2200);
-    });
+    }));
   }, Promise.resolve());
 }
 

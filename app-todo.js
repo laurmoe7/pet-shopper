@@ -49,10 +49,12 @@ function applyListMode(animate) {
  * @param {string} [to]  'shop', 'shared' or 'todo'; anything else (a click event, nothing) goes to the next one in turn.
  */
 function switchList(to) {
-  if (pending > 0) { pulse('rocksmall', 500); return; }   // still eating or cheering: wait for it
   var from = shownList(), order = listOrder();
   if (typeof to !== 'string') to = order[(order.indexOf(from) + 1) % order.length];
   if (to === from || order.indexOf(to) < 0) return;
+  // still eating, cheering or sneaking a snack: that stops (smoothly), and he notices the new list once it has
+  var stopped = stopEating();
+  if (stopSteal()) stopped = true;
   if ((to === 'todo') !== (from === 'todo')) {
     var shown = state.items;
     state.items = state.stash;
@@ -69,6 +71,11 @@ function switchList(to) {
   render();
   buzz(10);
   sound('pick');
+  if (stopped) setTimeout(function () { listNoticed(to); }, 260);   // (after the stopped animation has let go of him)
+  else listNoticed(to);
+}
+/** Fumu notices the list that is now showing: a hop and a word. @param {string} to */
+function listNoticed(to) {
   if (busy || baseState() === 'sleepy') return;
   var todo = isTodo(), at = mouthPoint();
   pulse('hop', 460);
@@ -185,7 +192,7 @@ function doTask(item, fromRect) {
     stopWalk();
     var sp = speed(), r = taskReactionOf(item), tired = isTired(), at = holdPoint();
     setFace(FACES.catching);
-    return fly(item.emoji, fromRect ? center(fromRect) : { x: innerWidth / 2, y: innerHeight - 60 }, at, { duration: 560 * sp, scaleTo: 1, spin: 40 }).then(function () {
+    return fly(item.emoji, fromRect ? center(fromRect) : { x: innerWidth / 2, y: innerHeight - 60 }, at, { duration: 560 * sp, scaleTo: 1, spin: 40 }).then(live(function () {
       // held up over its head, then stamped as done
       var held = emojiImg(item.emoji, '');
       held.className = 'flyer';
@@ -194,7 +201,7 @@ function doTask(item, fromRect) {
       if (!reduceMotion) held.animate([{ opacity: 1 }, { opacity: 1, offset: 0.7 }, { opacity: 0 }], { duration: 1150, fill: 'forwards' }).finished.then(held.remove.bind(held), held.remove.bind(held)); else setTimeout(held.remove.bind(held), 600);
       stampAt(at);
       sound('stamp');
-      setTimeout(function () { sound(r.sound); }, 110);
+      later(function () { sound(r.sound); }, 110);
       setFace(tiredFace(r.face));
       crumbs(at, r.color, 10);
       drift(r.bits, { x: at.x, y: at.y - 24 }, 4);
@@ -207,20 +214,20 @@ function doTask(item, fromRect) {
       else talk('task' + item.cat, r.lines, 1500);
       buzz(14);
       return wait(1000 * sp);
-    }).then(function () {
+    })).then(live(function () {
       var again = repeatNote[item.id];
       delete repeatNote[item.id];
       if (again) { say(pick(['see you ' + again + '!', 'back ' + again + '!', 'again ' + again + '!']), 1300); return wait(1100 * sp); }
-    }).then(function () {
+    })).then(live(function () {
       if (pending === 1 && L.mood(state.items) === 'stuffed') return celebrate();
-    }).then(function () {
+    })).then(live(function () {
       // woken up by a task (it stays 'dozing'): a happy word, then right back to sleep
       if (baseState() === 'sleepy') {
         setFace(FACES.sleepy);
         say(pick(['proud of you… zzz', 'back to sleep… ♡', 'nn… good job… zzz', 'sweet dreams… yay you…']), 1500);
         return wait(1400);
       }
-    });
+    }));
   });
 }
 
@@ -238,11 +245,11 @@ function undoTask(item) {
     if (btn) btn.classList.add('gone');
     var to = rect ? center(rect) : { x: innerWidth / 2, y: innerHeight - 40 };
     var p = fly(item.emoji, holdPoint(), to, { duration: 480, scaleFrom: 1, scaleTo: 1, spin: -120, lift: 40 });
-    setTimeout(function () { talk('taskUndo', ['oh, not done yet?', 'back on the list!', 'ok, later then!', 'un-ticked!'], 1400); }, 150);
-    return p.then(function () {
+    later(function () { talk('taskUndo', ['oh, not done yet?', 'back on the list!', 'ok, later then!', 'un-ticked!'], 1400); }, 150);
+    return p.then(live(function () {
       if (btn) btn.classList.remove('gone');
       return wait(600);
-    });
+    }));
   });
 }
 

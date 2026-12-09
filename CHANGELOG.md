@@ -2,6 +2,10 @@
 
 What changed in Fumufumu, newest first. Build numbers match the one in Options.
 
+## Build 773
+- Switching lists stops the eating animation smoothly
+- Switching lists stops a snack theft smoothly
+
 ## Build 772
 - Android app: Capacitor 9 (needs a new APK)
 

@@ -13,6 +13,7 @@ function caughtToday() { try { return localStorage.getItem(STEAL_KEY) === todayK
 function stealRare() { return STEAL_RARE_MIN_MS + Math.random() * (STEAL_RARE_MAX_MS - STEAL_RARE_MIN_MS); }
 var stolen = null;   // the emoji he has: { id, src, phase: 'sneak' | 'eaten' | 'spit' }
 var stealTimer = 0, guiltTimer = 0;
+var stealAbort = null, stealRelease = null, stealFlying = [];   // (for stopSteal: the walk under way, taking him off busy, the emojis in the air)
 
 /** @returns {HTMLElement[]} The list rows (still to buy) whose emoji is on show right now. */
 function stealable() {
@@ -69,7 +70,12 @@ function flyEmoji(src, from, to, ms, rise, shrink) {
     var k = shrink ? 0.5 : 1, k0 = shrink ? 1 : 0.5;
     function at(p, sc) { return 'translate(' + (p.x - s / 2).toFixed(1) + 'px,' + (p.y - s / 2).toFixed(1) + 'px) scale(' + sc + ')'; }
     var mid = { x: (from.x + to.x) / 2, y: Math.min(from.y, to.y) - rise };
-    el.animate([{ transform: at(from, k0 === 0.5 ? 1 : 1) }, { transform: at(mid, 1.15), offset: .5 }, { transform: at(to, k) }], { duration: ms, easing: 'ease-in-out', fill: 'forwards' }).onfinish = function () { el.remove(); resolve(); };
+    var f = { el: el, resolve: resolve };
+    stealFlying.push(f);
+    el.animate([{ transform: at(from, k0 === 0.5 ? 1 : 1) }, { transform: at(mid, 1.15), offset: .5 }, { transform: at(to, k) }], { duration: ms, easing: 'ease-in-out', fill: 'forwards' }).onfinish = function () {
+      stealFlying = stealFlying.filter(function (x) { return x !== f; });
+      el.remove(); resolve();
+    };
   });
 }
 /** Hides or shows the stolen emoji's picture on its row (the list is drawn again now and then: it is put back on every time). */
@@ -102,10 +108,19 @@ function stealTrip(li, src, from) {
     var ar = arm.getBoundingClientRect(), paw = { x: side === 'r' ? ar.right - ar.width * .2 : ar.left + ar.width * .2, y: ar.bottom - ar.height * .1, size: Math.max(24, from.size) };
     var tx = from.x - paw.x, ty = from.y - paw.y, dist = Math.hypot(tx, ty), ms = Math.max(800, Math.min(1700, dist * 3.6));
     pet.style.visibility = 'hidden';
+    var over = false;
+    stealAbort = function () {   // (stopped midway: the copy fades where it is and the real him fades back in at home)
+      over = true; stealAbort = null;
+      fadeAway(gs);
+      pet.style.visibility = '';
+      if (!reduceMotion) pet.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 260, easing: 'ease-out' });
+      resolve(null);
+    };
     gp.style.setProperty('--look-x', (tx > 0 ? 3.2 : -3.2) + 'px');
     function at(x, y) { return 'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px)'; }
     var walk = gs.animate([{ transform: at(0, 0) }, { transform: at(tx, ty) }], { duration: ms, easing: 'ease-in-out', fill: 'forwards' });
     walk.onfinish = function () {
+      if (over) return;
       gp.classList.remove('walking');
       // the paw closes on it: the emoji leaves the row and sits in his paw
       li.classList.add('stolen');
@@ -117,13 +132,14 @@ function stealTrip(li, src, from) {
       e.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.25)', offset: .4 }, { transform: 'scale(.9)' }], { duration: 260 });
       // it is in his paw: he freezes and looks around to see whether anyone saw (eyes wide open, glancing one way, the other, and back)
       gp.dataset.eyes = 'open';
-      [[150, -1], [560, 1], [980, -1]].forEach(function (g) { setTimeout(function () { gp.style.setProperty('--look-x', (g[1] * 3.6) + 'px'); gp.style.setProperty('--look-y', '-1px'); }, g[0]); });
+      [[150, -1], [560, 1], [980, -1]].forEach(function (g) { setTimeout(function () { if (over) return; gp.style.setProperty('--look-x', (g[1] * 3.6) + 'px'); gp.style.setProperty('--look-y', '-1px'); }, g[0]); });
       setTimeout(function () {   // and he runs back, fast
+        if (over) return;
         gp.style.removeProperty('--look-y');
         gp.classList.add('walking', 'running'); gp.dataset.eyes = 'happy';
         gp.style.setProperty('--look-x', (tx > 0 ? -3.2 : 3.2) + 'px');
         var back = gs.animate([{ transform: at(tx, ty) }, { transform: at(0, 0) }], { duration: Math.max(380, ms * .4), easing: 'ease-in-out', fill: 'forwards' });
-        back.onfinish = function () { gs.remove(); pet.style.visibility = ''; resolve(paw); };
+        back.onfinish = function () { if (over) return; over = true; stealAbort = null; gs.remove(); pet.style.visibility = ''; resolve(paw); };
       }, 1450);
     };
   });
@@ -141,6 +157,7 @@ function stealNow(force) {
   var src = img.src;
   stolen = { id: li.dataset.id, src: src, phase: 'sneak' };
   busy++;
+  var release = stealRelease = stealReleaser();
   setFace({ eyes: 'squint', mouth: 'smile', arms: 'idle', x: [] });   // (a sly look)
   say(pick(['…', 'psst…', '*tiptoe*']), 1000, true);
   // he walks down over the page to the emoji, takes it with a paw and runs back (a copy of him does the walking: see stealTrip)
@@ -167,7 +184,7 @@ function stealNow(force) {
     say(pick(['…what?', '*gulp* nothing happened', 'hehe… yum', 'I didn\'t see anything~']), 2000, true);
     stolen.phase = 'eaten';
     return wait(1200);
-  }).then(function () { busy--; if (!busy) settle(); });
+  }).then(release);
   return true;
 }
 /** He is poked while he has one: embarrassed, he spits it back out onto its row. */
@@ -175,6 +192,7 @@ function stealSpit() {
   var s = stolen;
   s.phase = 'spit';
   busy++;
+  var release = stealRelease = stealReleaser();
   setFace(FACES.sheepish);
   say(pick(['eep!', 'a-ah! it wasn\'t me!', 's-sorry! ♡', 'I was only keeping it safe!']), 2000, true);
   pulse('hop', 450);
@@ -188,9 +206,41 @@ function stealSpit() {
     try { localStorage.setItem(STEAL_KEY, todayKey()); } catch (e) { /* storage blocked */ }
     stealNotBefore = Date.now() + stealRare();   // (caught him: it is rare from now on, today)
     if (li) li.classList.remove('stolen');
+    if (s.stopped) return;   // (switched to another list meanwhile: no tink on a row that is gone)
     if (to) { sound('tink'); drift(['✦'], { x: to.x, y: to.y }, 2); }
     return wait(1500);
-  }).then(function () { busy--; if (!busy) settle(); });
+  }).then(release);
+}
+/** @returns {function()} Takes him off busy, once (at the end of the steal, or sooner when stopSteal cuts it short). */
+function stealReleaser() {
+  var done = false;
+  return function me() {
+    if (done) return;
+    done = true;
+    if (stealRelease === me) stealRelease = null;
+    busy--;
+    if (!busy) settle();
+  };
+}
+/**
+ * Switching away from the list stops a steal under way, smoothly: the copy of him and the emoji in the air fade where they are,
+ * the picture goes back on its row and he settles. Once he has eaten it and is only looking innocent, there is nothing to stop
+ * (the other list does not have the row, so applyStolen lets it go).
+ * @returns {boolean} Whether a steal was stopped.
+ */
+function stopSteal() {
+  if (!stolen || stolen.phase === 'eaten') return false;
+  var id = stolen.id;
+  stolen.stopped = true;
+  stolen = null;   // (every later step of stealNow and stealSpit checks this)
+  if (stealAbort) stealAbort();
+  stealFlying.forEach(function (f) { fadeAway(f.el); f.resolve(); });
+  stealFlying = [];
+  var li = document.querySelector('#todo .item[data-id="' + id + '"]');
+  if (li) li.classList.remove('stolen');
+  hushBubble();
+  if (stealRelease) stealRelease();
+  return true;
 }
 // poking him while he has it
 pet.addEventListener('click', function (e) {

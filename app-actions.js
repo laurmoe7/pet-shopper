@@ -44,11 +44,42 @@ var pending = 0;
 function enqueue(job) {
   pending++;
   busy++;
-  queue = queue.then(job).catch(function (e) { console.error(e); }).then(function () {
+  var g = eatGen;
+  queue = queue.then(function () {
+    if (g !== eatGen) return;   // (stopped before it began)
+    return Promise.race([Promise.resolve(job()).catch(function (e) { if (e !== EAT_STOP) throw e; }), eatStopped]);
+  }).catch(function (e) { if (e !== EAT_STOP) console.error(e); }).then(function () {
     pending--;
     busy--;
     if (!busy) { settle(); walkHome(); }
   });
+}
+// Switching away from the list stops the eating (or to-do) animations: stopEating bumps eatGen, the running job is dropped
+// (eatStopped resolves), the waiting ones are skipped, and its later steps, wrapped in live() or started with later(), do nothing.
+var eatGen = 0, EAT_STOP = { stopped: true }, eatStop = null;
+var eatStopped = new Promise(function (r) { eatStop = r; });
+/** Wraps a step of a queued animation: it only runs if the queue was not stopped meanwhile. @param {function(*): *} fn */
+function live(fn) {
+  var g = eatGen;
+  return function (v) { if (g !== eatGen) throw EAT_STOP; return fn(v); };
+}
+/** setTimeout for a queued animation's little extras: skipped if the queue was stopped meanwhile. */
+function later(fn, ms) { var g = eatGen; return setTimeout(function () { if (g === eatGen) fn(); }, ms); }
+/**
+ * Stops the eating animations smoothly: what is in the air fades where it is, the bubble fades, and he settles.
+ * The list itself was already updated when the items were tapped, so nothing is lost.
+ * @returns {boolean} Whether there was anything to stop.
+ */
+function stopEating() {
+  if (!pending) return false;
+  eatGen++;
+  var done = eatStop;
+  eatStopped = new Promise(function (r) { eatStop = r; });
+  done();
+  document.querySelectorAll('.flyer, .task-stamp, .trip-stamp, .confetti, .petal, .crumb, .note').forEach(fadeAway);
+  document.querySelectorAll('.emoji-btn.gone').forEach(function (b) { b.classList.remove('gone'); });
+  hushBubble();
+  return true;
 }
 /** @returns {number} An animation speed factor; faster when several items are waiting. */
 function speed() { return pending > 4 ? 0.4 : pending > 2 ? 0.6 : 1; }
@@ -68,7 +99,7 @@ function eat(item, fromRect, goals) {
     var key = reactionOf(item);
     setFace(FACES.catching);
     var to = nonfood ? bagPoint() : mouthPoint();
-    return fly(item.emoji, center(fromRect), to, { duration: 600 * sp, scaleTo: nonfood ? 0.15 : 0.5 }).then(function () {
+    return fly(item.emoji, center(fromRect), to, { duration: 600 * sp, scaleTo: nonfood ? 0.15 : 0.5 }).then(live(function () {
       var r = REACTIONS[key] || REACTIONS[item.cat] || REACTIONS.pantry;
       var tired = isTired();   // up at night: happy but tired
       setFace(tiredFace(r.face));
@@ -77,7 +108,7 @@ function eat(item, fromRect, goals) {
         crumbs(mouthPoint(), CRUMB_COLORS[item.cat] || '#e8b04a', r.crumbs || 7);
         drift(['✦', '♥', '✧'], mouthPoint(), 3);
       }
-      if (r.move) setTimeout(function () { var m = tiredMove(r.move); pulse(m[0], m[1]); }, nonfood ? 0 : 320);
+      if (r.move) later(function () { var m = tiredMove(r.move); pulse(m[0], m[1]); }, nonfood ? 0 : 320);
       if (r.look && !tired) eyesDo(r.look);
       sound(L.soundFor(item));
       // shop items that aren't food get a comment in the personality's voice
@@ -86,9 +117,9 @@ function eat(item, fromRect, goals) {
       else say(pick(r.lines), 1400);
       if (goals) goalToast(goals);
       var hold = 750 * sp;
-      if (r.then) return wait(hold / 2).then(function () { setFace(tiredFace(r.then)); return wait(hold / 2); });
+      if (r.then) return wait(hold / 2).then(live(function () { setFace(tiredFace(r.then)); return wait(hold / 2); }));
       return wait(hold);
-    }).then(function () {
+    })).then(live(function () {
       if (!nonfood && isFavourite(item)) {
         // its favourite kind of food: hearts and a happy wiggle
         setFace(tiredFace(FACES.love));
@@ -96,18 +127,18 @@ function eat(item, fromRect, goals) {
         say(L.styleLine(personality(), pick(personality().lines), null, true), 1300);
         return wait(800 * sp);
       }
-    }).then(function () {
+    })).then(live(function () {
       if (goals && goals.blocked === 'too-fast' && state.settings.fairPlayTips) {
         // a playful nudge rather than a telling-off
         setFace(FACES.suspicious);
         talk('quick', ['did you really buy that?', 'hmm, that was quick…', 'straight from the list?'], 1600);
         return wait(1100 * sp);
       }
-    }).then(function () {
+    })).then(live(function () {
       if (goals && goals.unlocked.length) return cheerUnlocks(goals.unlocked);
-    }).then(function () {
+    })).then(live(function () {
       if (!item.treat && pending === 1 && L.mood(state.items) === 'stuffed') return celebrate(goals && goals.trip);
-    });
+    }));
   });
 }
 
@@ -126,11 +157,11 @@ function spitBack(item) {
     if (btn) btn.classList.add('gone');
     var to = rect ? center(rect) : { x: innerWidth / 2, y: innerHeight - 40 };
     var p = fly(item.emoji, mouthPoint(), to, { duration: 520, scaleFrom: 0.5, scaleTo: 1, spin: -160, lift: 40 });
-    setTimeout(function () { setFace(FACES.sheepish); talk('spit', ['oops, sorry', 'spit! my bad', 'not yet? ok', 'ptoo!'], 1400); }, 200);
-    return p.then(function () {
+    later(function () { setFace(FACES.sheepish); talk('spit', ['oops, sorry', 'spit! my bad', 'not yet? ok', 'ptoo!'], 1400); }, 200);
+    return p.then(live(function () {
       if (btn) btn.classList.remove('gone');
       return wait(700);
-    });
+    }));
   });
 }
 
@@ -180,7 +211,7 @@ function celebrate(trip) {
   pulse(isTired() ? 'rocksmall' : 'nod', 700);
   buzz(18);
   showToast('🛒', 'Trip #' + trip.count + ' stamped!', true, 3400);
-  return wait(650).then(function () { return party(trip.count); });
+  return wait(650).then(live(function () { return party(trip.count); }));
 }
 /**
  * The party part of the all-done moment.

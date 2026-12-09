@@ -102,7 +102,7 @@ function thankForTreat() {
     pulse(m[0], m[1]);
     sound('excited');
     say(pick(tired ? ['thank you… *yawn*', 'thanks… so sweet ♡'] : ['thank you! ♡', 'yummy, thank you!', 'you\'re the best!', 'arigatou~!', 'that was perfect ♡']), 1800);
-    return wait(m[1] + 200).then(function () { if (!busy) settle(); });
+    return wait(m[1] + 200).then(live(function () { if (!busy) settle(); }));
   });
 }
 
