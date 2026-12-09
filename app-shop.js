@@ -49,7 +49,7 @@ function shopCard(o) {
   var items = shopEl('div', 'shop-items'), wear = shopEl('button', 'pill-btn shop-try', 'Try on');
   o.items.map(wardrobeItem).forEach(function (w) {
     var tile = shopEl('span', 'shop-item'); tile.title = w.label; tile.setAttribute('aria-label', w.label); tile.setAttribute('role', 'img');
-    tile.appendChild(svgIcon(w.icon || '32 2 96 60', w.svg));
+    tile.appendChild(svgIcon(w.mini || w.icon || '32 2 96 60', w.svg));
     items.appendChild(tile);
   });
   wear.type = 'button'; wear.dataset.pack = o.id;

@@ -8,7 +8,7 @@
  * `snug: true` sits close on the head, so the mochi twist and chick tuft tuck under it.
  * Face items are drawn at normal size over the eyes (around y 92); neck items across
  * the bottom of the body under the face (around y 118); feet items over the feet (y 137).
- * `icon` is the viewBox for the dressing-room button.
+ * `icon` is the viewBox for the dressing-room button; `mini` a closer one for the Shop's small pictures.
  * Add a new item here and it shows up in the dressing room.
  */
 (function (root) {
@@ -1393,12 +1393,13 @@ function boa() {
     {
       id: 'bathrobe', slot: 'body', label: 'Fluffy robe', layer: 'body', sleeves: true, icon: '8 100 144 46',
       lines: ['fresh from the bath', 'so fluffy!', 'spa day!'],
-      // a pink towelling robe with a cream shawl collar, a rose belt tied in a bow and a few soft loops of towelling
-      svg: frock('bathrobe', FR_V, '#f7c3cc', frHem('#fff6ea', 4, 1.02),
+      // a pink towelling robe with a cream shawl collar that tapers away, a rose belt tied in a bow, a pocket and a few soft loops of towelling
+      svg: frock('bathrobe', FR_V, '#f7c3cc', frHem('#f2a7b5', 4, 1.02),
         '<path class="fr-mark" stroke="#fbdde2" stroke-width="2" d="M24 114 h.1 M33 121 h.1 M46 118 h.1 M57 126 h.1 M103 126 h.1 M114 118 h.1 M127 121 h.1 M136 114 h.1 M68 131 h.1 M92 131 h.1"/>' +
         '<path class="fr-mark" stroke="var(--pet-ink)" stroke-width="6.4" d="M6 112 Q80 142 154 112"/><path class="fr-mark" stroke="#ee8fa6" stroke-width="3.8" d="M6 112 Q80 142 154 112"/>',
-        frBoth('<path class="fr-part" fill="#fff6ea" d="M15 106 Q46 107.6 66 111.4 L80 121 L77.4 126.4 L62.6 116.6 Q44 112.8 16.6 111.8 Z"/>') +
-        '<path class="fr-part" fill="#ee8fa6" d="M77.6 128 C75.4 131.6 74.6 134.6 74.6 138.6 L78.6 137.4 L79.6 129 Z M82.4 128 C84.6 131.6 85.4 134.6 85.4 138.6 L81.4 137.4 L80.4 129 Z"/>' + frBow(80, 127.4, '#ee8fa6'))
+        frBoth('<path class="fr-part" fill="#fff6ea" d="M33 106.8 Q51 108.4 66 111.4 L80 121 L77 126.8 L61 116.6 Q47 112.6 33 106.8 Z"/>') +
+        '<path class="fr-part" fill="#ee8fa6" d="M77.6 128 C75.4 131.6 74.6 134.6 74.6 138.6 L78.6 137.4 L79.6 129 Z M82.4 128 C84.6 131.6 85.4 134.6 85.4 138.6 L81.4 137.4 L80.4 129 Z"/>' + frBow(80, 127.4, '#ee8fa6') +
+        '<path class="fr-part" fill="#f9d0d6" d="M108 120.4 l10.4 -3 l1.6 6.4 q-5 3.4 -10.6 3.4 Z"/><path class="fr-mark" stroke="#fff6ea" stroke-width="1.6" d="M108.6 121.6 l9.6 -2.8"/>')
     },
     {
       id: 'teddyfriend', slot: 'hat', label: 'Teddy friend', icon: '54 -2 52 48',
@@ -1420,7 +1421,7 @@ function boa() {
         '</g>'
     },
     {
-      id: 'moonnecklace', slot: 'neck', label: 'Moon charm', icon: '44 106 72 36',
+      id: 'moonnecklace', slot: 'neck', label: 'Moon charm', icon: '44 106 72 36', mini: '66 114 28 24',
       lines: ['goodnight, moon', 'a slice of the sky', 'sweet dreams'],
       svg: '<g class="neck-moon">' +
         '<path class="locket-chain" clip-path="url(#bodyClip)" d="M16 107 Q80 133 144 107"/>' +
@@ -1431,7 +1432,7 @@ function boa() {
         '</g>'
     },
     {
-      id: 'toothbrush', slot: 'mouth', label: 'Toothbrush', icon: '66 94 48 30',
+      id: 'toothbrush', slot: 'mouth', label: 'Toothbrush', icon: '66 94 48 30', mini: '70 98 38 22',
       lines: ['brush brush brush', 'minty fresh!', 'two whole minutes'],
       svg: '<g class="mouth-brush">' +
         '<path class="fr-mark" stroke="var(--pet-ink)" stroke-width="5.6" d="M82 106.4 L103 114.4"/><path class="fr-mark" stroke="#7fd3c0" stroke-width="3" d="M82 106.4 L103 114.4"/>' +
@@ -1441,7 +1442,7 @@ function boa() {
         '</g>'
     },
     {
-      id: 'bearslippers', slot: 'feet', label: 'Bear slippers', icon: '40 124 80 26',
+      id: 'bearslippers', slot: 'feet', label: 'Bear slippers', icon: '40 124 80 26', mini: '46 130 24 20',
       lines: ['grr! cosy grr', 'bear feet', 'pad pad pad'],
       svg: '<g class="feet-bear">' + [58, 102].map(function (x) {
         // a round brown slipper with two ears and a sleepy bear face
@@ -1456,19 +1457,20 @@ function boa() {
     {
       id: 'apron', slot: 'body', label: 'Tea apron', layer: 'body', sleeves: true, icon: '8 100 144 46',
       lines: ['one lump or two?', 'tea is served!', 'mind the crumbs'],
-      // a rose dress under a white pinafore with a frilled hem and a heart pocket
+      // a rose dress under a white pinafore with a frilled hem, stitched sides, two buttons and a heart pocket
       svg: frock('apron', FR_ROUND, '#ef9fb2', frRuffle('#fffaf2', '#e6d3bd'),
-        '<path class="fr-part" fill="#fffaf2" d="M55 100 L47 142 H113 L105 100 Z"/>' +
-        '<path class="fr-mark" stroke="#f3d9df" stroke-width="1.2" d="M62 118 v14 M98 118 v14"/>',
+        '<path class="fr-part" fill="#fffaf2" d="M56 100 Q51 122 46 142 H114 Q109 122 104 100 Z"/>' +
+        '<path class="fr-mark" stroke="#f2b3c2" stroke-width="1.1" stroke-dasharray="1.6 2.2" d="M59.6 104 Q55.4 122 51.6 139 M100.4 104 Q104.6 122 108.4 139"/>',
         '<path class="fr-mark" stroke="#fffaf2" stroke-width="2.2" d="M17.4 108.4 Q80 120.4 142.6 108.4"/>' +
-        '<path class="fr-thin" fill="#ff8fb0" d="' + heartPath(80, 126.6, 4.4) + '"/>')
+        '<path class="fr-thin" fill="#ff8fb0" d="' + heartPath(80, 127.4, 4.4) + '"/>' +
+        '<circle class="fr-thin" fill="#ff8fb0" cx="68.6" cy="119" r="1.5"/><circle class="fr-thin" fill="#ff8fb0" cx="91.4" cy="119" r="1.5"/>')
     },
     {
       id: 'teacup', slot: 'hat', label: 'Teacup', icon: '50 0 64 46',
       lines: ['do not spill!', 'steady… steady…', 'a cup of calm'],
       // a full cup on its saucer, balanced on his head, with a curl of steam
       svg: '<g class="hat-teacup" transform="rotate(-4 80 38)">' +
-        '<path class="fr-mark" stroke="#fffaf2" stroke-width="2" opacity=".95" d="M75 13.4 q-2.6 -3 0 -6 q2.6 -3 0 -6 M85 13.4 q-2.6 -3 0 -6"/>' +
+        '<path class="fr-mark" stroke="#c9a58f" stroke-width="3.6" opacity=".45" d="M75 13.4 q-2.6 -3 0 -6 q2.6 -3 0 -6 M85 13.4 q-2.6 -3 0 -6"/><path class="fr-mark" stroke="#fffaf2" stroke-width="2" d="M75 13.4 q-2.6 -3 0 -6 q2.6 -3 0 -6 M85 13.4 q-2.6 -3 0 -6"/>' +
         '<ellipse class="fr-part" fill="#fffaf2" cx="80" cy="38.4" rx="23" ry="5.2"/>' +
         '<path class="fr-mark" stroke="#f2a9bd" stroke-width="1.4" d="M61 39.6 Q80 44 99 39.6"/>' +
         '<path class="fr-mark" stroke="var(--pet-ink)" stroke-width="5.6" d="M95 23.4 Q104.6 22.6 103.6 28.4 Q102.6 33.4 93 32.4"/><path class="fr-mark" stroke="#fffaf2" stroke-width="2.8" d="M95 23.4 Q104.6 22.6 103.6 28.4 Q102.6 33.4 93 32.4"/>' +
@@ -1489,16 +1491,27 @@ function boa() {
         '</g>'
     },
     {
-      id: 'lacecollar', slot: 'neck', label: 'Lace collar', icon: '10 100 140 40',
+      id: 'lacecollar', slot: 'neck', label: 'Lace collar', icon: '10 100 140 40', mini: '44 110 72 28',
       lines: ['prim and proper', 'so neat!', 'sunday best'],
-      // a round white collar in two halves with a dotted lace edge and a small bow where they meet
+      // a round white collar in two halves with a scalloped lace edge and a small bow where they meet
       svg: '<g class="neck-lace"><g clip-path="url(#bodyClip)">' +
-        frBoth('<path class="fr-part" fill="#fffaf5" d="M12 104 Q46 119.6 79.2 120.8 L77.6 131 Q70.6 134 61 131.4 Q36 126.6 19.4 116 Q12.6 111.6 12 104 Z"/>' +
-          '<path class="fr-mark" stroke="#e9c9d6" stroke-width="1.5" stroke-dasharray=".2 3.6" d="M21 113.4 Q38 123.4 61.6 128 Q69.6 129.8 74.4 128.2"/>') +
+        (function () {
+          // scallops along the lower edge: outlined under the collar, filled again on top so the collar's own lower line is hidden
+          var pts = [[16, 111.6], [22.4, 116.4], [29.6, 120.4], [37.4, 123.8], [45.6, 126.6], [54, 128.8], [62.4, 130.4], [70.4, 130.8]], edge = '', fill = '', holes = '';
+          pts.forEach(function (p) {
+            edge += '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="4.2"/>'; fill += '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="3.5"/>';
+            holes += 'M' + p[0] + ' ' + (p[1] + .8).toFixed(1) + ' h.1 ';
+          });
+          return frBoth('<g fill="var(--pet-ink)">' + edge + '</g>' +
+            '<path class="fr-part" fill="#fffaf5" d="M12 104 Q46 119.6 79.2 120.8 L77.6 130.4 Q70.6 132.4 61 130 Q36 125 19.4 114.6 Q12.6 110.6 12 104 Z"/>' +
+            '<g fill="#fffaf5">' + fill + '</g>' +
+            '<path class="fr-mark" stroke="#f2b3c2" stroke-width="1.7" d="' + holes + '"/>' +
+            '<path class="fr-mark" stroke="#f3dbe3" stroke-width="1.1" d="M18 109.6 Q46 122.6 77.6 124.4"/>');
+        })() +
         '</g>' + frBow(80, 123.2, '#f47f95') + '</g>'
     },
     {
-      id: 'balletflats', slot: 'feet', label: 'Ribbon flats', icon: '40 128 80 22',
+      id: 'balletflats', slot: 'feet', label: 'Ribbon flats', icon: '40 128 80 22', mini: '47 134 22 16',
       lines: ['on my tippy toes', 'a little twirl', 'light as a feather'],
       svg: '<g class="feet-flats">' + [58, 102].map(function (x) {
         return '<path class="fr-part" fill="#f8a9c0" d="M' + (x - 9.2) + ' 142 C' + (x - 9.2) + ' 137.6 ' + (x + 9.2) + ' 137.6 ' + (x + 9.2) + ' 142 C' + (x + 9.4) + ' 145.8 ' + (x + 5) + ' 146.8 ' + x + ' 146.8 C' + (x - 5) + ' 146.8 ' + (x - 9.4) + ' 145.8 ' + (x - 9.2) + ' 142 Z"/>' +
@@ -1544,7 +1557,7 @@ function boa() {
         '</g>'
     },
     {
-      id: 'gemnecklace', slot: 'neck', label: 'Gem necklace', icon: '44 106 72 36',
+      id: 'gemnecklace', slot: 'neck', label: 'Gem necklace', icon: '44 106 72 36', mini: '67 115 26 24',
       lines: ['it sparkles!', 'a family jewel', 'ooh, shiny'],
       svg: '<g class="neck-gem">' +
         '<path class="locket-chain" clip-path="url(#bodyClip)" d="M16 107 Q80 133 144 107"/>' +
@@ -1555,12 +1568,12 @@ function boa() {
         '</g>'
     },
     {
-      id: 'masquerade', slot: 'face', label: 'Masquerade mask', icon: '28 56 114 54',
+      id: 'masquerade', slot: 'face', label: 'Masquerade mask', icon: '28 48 114 60',
       lines: ['who could it be?', 'a mystery guest', 'you will never guess'],
-      // a lilac half mask with gold round the eyes, a gem between them and a pink plume at one corner
+      // a lilac half mask with gold round the eyes, a gem between them and a curled pink feather at one corner
       svg: '<g class="face-masq" transform="translate(0 2)">' +
-        '<path class="fr-part" fill="#ff9fbd" d="M116 82 C116 68 125 58 136 60 C139 63 136 66 133 66 C129 70 127 78 122 87 Z"/>' +
-        '<path class="fr-mark" stroke="#ffd0de" stroke-width="1.2" d="M119 82 C121 72 126 65.4 132.6 63"/>' +
+        '<path class="fr-part" fill="#ff9fbd" d="M109 82 C104 67 110 51 126 47.6 C133 49.6 131.6 56.6 127 57.4 C122.6 62 123 72 121.6 85 Z"/>' +
+        '<path class="fr-mark" stroke="#ffd0de" stroke-width="1.2" d="M114 80 C111.6 68 115.6 58 125 52.6 M113.6 71 l4.6 -2 M114.6 63.6 l4.4 -1"/>' +
         '<path class="fr-part" fill="#b99be8" fill-rule="evenodd" d="M37 85 C42 76.4 60 76.6 70 81.6 Q80 85.6 90 81.6 C100 76.6 118 76.4 123 85 C127 93.6 118 104.6 104 104.6 C94 104.6 88 99 80 95.4 C72 99 66 104.6 56 104.6 C42 104.6 33 93.6 37 85 Z ' +
         'M49.4 91.4 a8.6 7 0 1 0 17.2 0 a8.6 7 0 1 0 -17.2 0 Z M93.4 91.4 a8.6 7 0 1 0 17.2 0 a8.6 7 0 1 0 -17.2 0 Z"/>' +
         '<ellipse class="fr-mark" stroke="#ffd87a" stroke-width="1.5" cx="58" cy="91.4" rx="10.6" ry="9"/><ellipse class="fr-mark" stroke="#ffd87a" stroke-width="1.5" cx="102" cy="91.4" rx="10.6" ry="9"/>' +
@@ -1569,7 +1582,7 @@ function boa() {
         '</g>'
     },
     {
-      id: 'glassslippers', slot: 'feet', label: 'Glass slippers', icon: '40 128 80 22',
+      id: 'glassslippers', slot: 'feet', label: 'Glass slippers', icon: '40 128 80 22', mini: '47 134 22 16',
       lines: ['a perfect fit!', 'do not lose one', 'clink clink'],
       svg: '<g class="feet-glass">' + [58, 102].map(function (x) {
         return '<path class="fr-part" fill="#cfeafb" d="M' + (x - 9.2) + ' 142 C' + (x - 9.2) + ' 137.4 ' + (x + 9.2) + ' 137.4 ' + (x + 9.2) + ' 142 C' + (x + 9.4) + ' 145.8 ' + (x + 5) + ' 146.8 ' + x + ' 146.8 C' + (x - 5) + ' 146.8 ' + (x - 9.4) + ' 145.8 ' + (x - 9.2) + ' 142 Z"/>' +

@@ -2,6 +2,10 @@
 
 What changed in Fumufumu, newest first. Build numbers match the one in Options.
 
+## Build 775
+- Packs polished: robe, lace collar, apron, mask feather, teacup steam
+- Shop: clearer small pictures of pack items
+
 ## Build 774
 - Sixteen new cosmetics in three packs: Cosy Night, Tea Time, Dress-up
 - Shop: each pack shows its items, with Try on
