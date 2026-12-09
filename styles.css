@@ -3698,6 +3698,11 @@ html.desktop-pet.ring-open .stage .bubble.ring-moved { left: var(--rl, 4px) !imp
 .shop-body b { color: var(--ink); }
 .shop-body span { font-size: .8rem; font-weight: 700; color: var(--muted); }
 .shop-buy { background: var(--surface); white-space: nowrap; }
+/* a pack's items (build 774): small pictures of what is in it, then Try on */
+.shop-items { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.shop-item { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 12px; background: var(--surface); box-shadow: inset 0 0 0 1.5px var(--line); }
+.shop-item > svg { width: 28px; height: 28px; overflow: visible; }
+.shop-try { margin-left: auto; white-space: nowrap; }
 /* the Fumufumu Plus card: a soft glow at the top, sparkles, ticked perks and a yearly / monthly pick */
 .plus-card { position: relative; display: flex; flex-direction: column; gap: 12px; padding: 14px 14px 12px; border-radius: 24px; border: 2px solid var(--outline); box-shadow: 0 3px 0 var(--shadow); overflow: hidden;
   background: radial-gradient(120% 70% at 85% -10%, var(--hl-glow), transparent 60%), linear-gradient(color-mix(in srgb, var(--hl) 26%, var(--paper)), var(--paper) 62%); }

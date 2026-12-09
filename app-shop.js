@@ -5,7 +5,7 @@
 
 var shopSheet = $('shopSheet'), shopNote = $('shopNote');
 
-/** The premium sub (a yearly and a monthly plan) and the cosmetic packs (placeholder names, art and prices). */
+/** The premium sub (a yearly and a monthly plan) and the cosmetic packs (real items from the wardrobe, placeholder prices). */
 var SHOP_PREMIUM = {
   name: 'Fumufumu Plus', emoji: '🌙', tag: 'Little extras for you and Fumu',
   perks: ['Mini Fumu on your desktop', 'Syncing between your phone and computer', 'Household syncing', 'Extra goals and rewards'],
@@ -14,11 +14,7 @@ var SHOP_PREMIUM = {
     { id: 'month', label: 'Monthly', price: '€2.99', per: '/ month', sub: 'Pay as you go', ribbon: '' }
   ]
 };
-var SHOP_PACKS = [
-  { name: 'Cosy Night pack', emoji: '🧸', price: '€1.99', text: 'Pyjamas, a night cap and a teddy' },
-  { name: 'Tea Time pack', emoji: '☕', price: '€1.99', text: 'Cup, apron and a little hat' },
-  { name: 'Dress-up pack', emoji: '🎩', price: '€2.49', text: 'Fancy hats and bows' }
-];
+var SHOP_PACKS = WardrobePacks;   // wardrobe.js: each pack lists its wardrobe items
 var shopPlan = 'year';   // the plan picked on the Plus card (yearly to start with)
 
 /** @returns {HTMLElement} A new element with a class and some text. */
@@ -44,14 +40,38 @@ function plusCard(o) {
   card.append(head, perks, plans, cta);
   return card;
 }
-/** @returns {HTMLElement} A tile for a cosmetic pack: a sticker on a soft round, a name, a line of text and a price button. */
+/** @returns {HTMLElement} A tile for a cosmetic pack: a sticker on a soft round, a name, a line of text and a price button, then its items and Try on. */
 function shopCard(o) {
   var card = shopEl('div', 'shop-card'), body = shopEl('div', 'shop-body'), buy = shopEl('button', 'pill-btn shop-buy', o.price), pic = shopEl('span', 'shop-pic');
   buy.type = 'button'; buy.dataset.name = o.name;
   body.append(shopEl('b', '', o.name), shopEl('span', '', o.text));
   pic.appendChild(emojiImg(o.emoji, ''));
-  card.append(pic, body, buy);
+  var items = shopEl('div', 'shop-items'), wear = shopEl('button', 'pill-btn shop-try', 'Try on');
+  o.items.map(wardrobeItem).forEach(function (w) {
+    var tile = shopEl('span', 'shop-item'); tile.title = w.label; tile.setAttribute('aria-label', w.label); tile.setAttribute('role', 'img');
+    tile.appendChild(svgIcon(w.icon || '32 2 96 60', w.svg));
+    items.appendChild(tile);
+  });
+  wear.type = 'button'; wear.dataset.pack = o.id;
+  items.appendChild(wear);
+  card.append(pic, body, buy, items);
   return card;
+}
+/**
+ * Dresses the pet in a pack (one thing per slot, the first the pack lists; whatever it wore comes off) and opens the dressing room on it.
+ * @param {string} id A pack's id.
+ */
+function tryPack(id) {
+  var pack = SHOP_PACKS.filter(function (p) { return p.id === id; })[0];
+  if (!pack) return;
+  var outfit = state.pet.outfit;
+  L.OUTFIT_SLOTS.forEach(function (slot) { L.toggleWorn(outfit, slot, 'none'); });
+  pack.items.map(wardrobeItem).forEach(function (w) { if (!L.wornIds(outfit, w.slot).length) L.toggleWorn(outfit, w.slot, w.id); });
+  save();
+  dressUp(pet, outfit);
+  sound('excited');
+  shopSheet.close();
+  $('dressBtn').click();
 }
 /** Draws the page. */
 function renderShop() {
@@ -69,6 +89,8 @@ $('shopList').addEventListener('click', function (e) {
     [].forEach.call($('shopList').querySelectorAll('.plus-plan'), function (x) { var on = x === pl; x.classList.toggle('on', on); x.setAttribute('aria-checked', String(on)); });
     return;
   }
+  var t = e.target.closest('.shop-try');
+  if (t) { tryPack(t.dataset.pack); return; }
   var b = e.target.closest('.shop-buy');
   if (!b) return;
   sound('tap');

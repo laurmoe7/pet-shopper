@@ -2,6 +2,11 @@
 
 What changed in Fumufumu, newest first. Build numbers match the one in Options.
 
+## Build 774
+- Sixteen new cosmetics in three packs: Cosy Night, Tea Time, Dress-up
+- Shop: each pack shows its items, with Try on
+- Dressing room search finds a pack by name
+
 ## Build 773
 - Switching lists stops the eating animation smoothly
 - Switching lists stops a snack theft smoothly

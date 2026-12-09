@@ -201,7 +201,8 @@ dressSearch.addEventListener('input', function () {
   if (current) tabBeforeSearch = current.dataset.tab;
   dressTabs.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-selected', 'false'); });
   dressPanels.querySelectorAll('.dress-panel').forEach(function (p) { p.hidden = p.dataset.tab !== 'search'; });
-  var found = Wardrobe.filter(function (w) { return w.label.toLowerCase().indexOf(q) !== -1 || (SLOT_WORDS[w.slot] || '').indexOf(q) !== -1; });
+  var packs = WardrobePacks.filter(function (p) { return p.name.toLowerCase().indexOf(q) !== -1; }).map(function (p) { return p.id; });   // a pack's name finds its items
+  var found = Wardrobe.filter(function (w) { return w.label.toLowerCase().indexOf(q) !== -1 || (SLOT_WORDS[w.slot] || '').indexOf(q) !== -1 || packs.indexOf(w.pack) !== -1; });
   searchStrip.replaceChildren.apply(searchStrip, found.map(function (w) { return wearTile(w, w.slot); }));
   $('searchNone').hidden = found.length > 0;
   dressPanels.scrollTop = 0;
