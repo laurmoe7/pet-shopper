@@ -2,6 +2,12 @@
 
 What changed in Fumufumu, newest first. Build numbers match the one in Options.
 
+## Build 776
+- Masquerade mask: a fan of feathers above it, clear of ears
+- Glass slippers look like glass
+- Birds hold the biscuit so the beak shows
+- Fluffy robe: rounder pocket
+
 ## Build 775
 - Packs polished: robe, lace collar, apron, mask feather, teacup steam
 - Shop: clearer small pictures of pack items

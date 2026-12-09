@@ -1337,6 +1337,8 @@ html.desktop-list .picker.room-sheet .picker-inner { max-height: calc(var(--shee
 .fr-part { stroke: var(--pet-ink); stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
 .fr-thin { stroke: var(--pet-ink); stroke-width: 1; stroke-linejoin: round; }
 .fr-mark { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.fr-glass { stroke: #6aaedb; stroke-width: 1.5; stroke-linejoin: round; }   /* glass slippers: a blue line, so they read as glass */
+.pet.beaked .mouth-biscuit { translate: 5px 7px; }   /* a bird holds it by the edge, so the beak shows */
 .pet[data-clothes="picnicdress"] .arm ellipse:not(.arm-hi) { fill: #f4a9ac; }
 .pet[data-clothes="sailordress"] .arm ellipse:not(.arm-hi) { fill: #5878b8; }
 .pet[data-clothes="raincoat"] .arm ellipse:not(.arm-hi) { fill: #ffd34d; }

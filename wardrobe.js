@@ -1399,7 +1399,7 @@ function boa() {
         '<path class="fr-mark" stroke="var(--pet-ink)" stroke-width="6.4" d="M6 112 Q80 142 154 112"/><path class="fr-mark" stroke="#ee8fa6" stroke-width="3.8" d="M6 112 Q80 142 154 112"/>',
         frBoth('<path class="fr-part" fill="#fff6ea" d="M33 106.8 Q51 108.4 66 111.4 L80 121 L77 126.8 L61 116.6 Q47 112.6 33 106.8 Z"/>') +
         '<path class="fr-part" fill="#ee8fa6" d="M77.6 128 C75.4 131.6 74.6 134.6 74.6 138.6 L78.6 137.4 L79.6 129 Z M82.4 128 C84.6 131.6 85.4 134.6 85.4 138.6 L81.4 137.4 L80.4 129 Z"/>' + frBow(80, 127.4, '#ee8fa6') +
-        '<path class="fr-part" fill="#f9d0d6" d="M108 120.4 l10.4 -3 l1.6 6.4 q-5 3.4 -10.6 3.4 Z"/><path class="fr-mark" stroke="#fff6ea" stroke-width="1.6" d="M108.6 121.6 l9.6 -2.8"/>')
+        '<path class="fr-part" fill="#f9d0d6" d="M105.4 119 L117.6 115.4 L119.8 122.4 Q119.2 126.2 114 127.2 Q108.6 128 107 124.8 Z"/><path class="fr-mark" stroke="#fff6ea" stroke-width="2" d="M107 120.6 L117.2 117.6"/>')
     },
     {
       id: 'teddyfriend', slot: 'hat', label: 'Teddy friend', icon: '54 -2 52 48',
@@ -1568,12 +1568,14 @@ function boa() {
         '</g>'
     },
     {
-      id: 'masquerade', slot: 'face', label: 'Masquerade mask', icon: '28 48 114 60',
+      id: 'masquerade', slot: 'face', label: 'Masquerade mask', icon: '28 54 104 56',
       lines: ['who could it be?', 'a mystery guest', 'you will never guess'],
-      // a lilac half mask with gold round the eyes, a gem between them and a curled pink feather at one corner
+      // a lilac half mask with gold round the eyes, a gem between them and a fan of three feathers above it
       svg: '<g class="face-masq" transform="translate(0 2)">' +
-        '<path class="fr-part" fill="#ff9fbd" d="M109 82 C104 67 110 51 126 47.6 C133 49.6 131.6 56.6 127 57.4 C122.6 62 123 72 121.6 85 Z"/>' +
-        '<path class="fr-mark" stroke="#ffd0de" stroke-width="1.2" d="M114 80 C111.6 68 115.6 58 125 52.6 M113.6 71 l4.6 -2 M114.6 63.6 l4.4 -1"/>' +
+        '<g transform="rotate(-30 80 86)"><path class="fr-part" fill="#fffaf2" d="M80 86 C74.6 78 75 69 80 64 C85 69 85.4 78 80 86 Z"/><path class="fr-mark" stroke="#e6d8cb" stroke-width="1" d="M80 84 V68"/></g>' +
+        '<g transform="rotate(30 80 86)"><path class="fr-part" fill="#fffaf2" d="M80 86 C74.6 78 75 69 80 64 C85 69 85.4 78 80 86 Z"/><path class="fr-mark" stroke="#e6d8cb" stroke-width="1" d="M80 84 V68"/></g>' +
+        '<path class="fr-part" fill="#ff9fbd" d="M80 87 C73.4 77 74 65 80 58.6 C86 65 86.6 77 80 87 Z"/>' +
+        '<path class="fr-mark" stroke="#ffd0de" stroke-width="1.1" d="M80 84 V63 M80 72 l-2.6 -2.4 M80 72 l2.6 -2.4 M80 78 l-2.8 -2.4 M80 78 l2.8 -2.4"/>' +
         '<path class="fr-part" fill="#b99be8" fill-rule="evenodd" d="M37 85 C42 76.4 60 76.6 70 81.6 Q80 85.6 90 81.6 C100 76.6 118 76.4 123 85 C127 93.6 118 104.6 104 104.6 C94 104.6 88 99 80 95.4 C72 99 66 104.6 56 104.6 C42 104.6 33 93.6 37 85 Z ' +
         'M49.4 91.4 a8.6 7 0 1 0 17.2 0 a8.6 7 0 1 0 -17.2 0 Z M93.4 91.4 a8.6 7 0 1 0 17.2 0 a8.6 7 0 1 0 -17.2 0 Z"/>' +
         '<ellipse class="fr-mark" stroke="#ffd87a" stroke-width="1.5" cx="58" cy="91.4" rx="10.6" ry="9"/><ellipse class="fr-mark" stroke="#ffd87a" stroke-width="1.5" cx="102" cy="91.4" rx="10.6" ry="9"/>' +
@@ -1585,10 +1587,11 @@ function boa() {
       id: 'glassslippers', slot: 'feet', label: 'Glass slippers', icon: '40 128 80 22', mini: '47 134 22 16',
       lines: ['a perfect fit!', 'do not lose one', 'clink clink'],
       svg: '<g class="feet-glass">' + [58, 102].map(function (x) {
-        return '<path class="fr-part" fill="#cfeafb" d="M' + (x - 9.2) + ' 142 C' + (x - 9.2) + ' 137.4 ' + (x + 9.2) + ' 137.4 ' + (x + 9.2) + ' 142 C' + (x + 9.4) + ' 145.8 ' + (x + 5) + ' 146.8 ' + x + ' 146.8 C' + (x - 5) + ' 146.8 ' + (x - 9.4) + ' 145.8 ' + (x - 9.2) + ' 142 Z"/>' +
-          '<ellipse class="fr-thin" fill="#eef8ff" cx="' + x + '" cy="140" rx="5.6" ry="1.7"/>' +
-          '<path class="fr-mark" stroke="#fff" stroke-width="1.5" d="M' + (x - 6.8) + ' 143.2 Q' + (x - 6) + ' 145 ' + (x - 3.4) + ' 145.4 M' + (x + 5.4) + ' 143.4 h.1"/>' +
-          '<path fill="#fff" d="' + starPath(x + 1.6, 143.4, 2.4, .9) + '"/>';
+        return '<path class="fr-glass" fill="#e2f3fd" d="M' + (x - 9.2) + ' 142 C' + (x - 9.2) + ' 137.4 ' + (x + 9.2) + ' 137.4 ' + (x + 9.2) + ' 142 C' + (x + 9.4) + ' 145.8 ' + (x + 5) + ' 146.8 ' + x + ' 146.8 C' + (x - 5) + ' 146.8 ' + (x - 9.4) + ' 145.8 ' + (x - 9.2) + ' 142 Z"/>' +
+          '<ellipse class="fr-glass" fill="#f6fbff" cx="' + x + '" cy="140" rx="5.6" ry="1.7"/>' +
+          '<path class="fr-mark" stroke="#a9d8f4" stroke-width="1.2" d="M' + (x - 4) + ' 145.2 Q' + x + ' 146.2 ' + (x + 4) + ' 145.2"/>' +
+          '<path class="fr-mark" stroke="#fff" stroke-width="1.6" d="M' + (x - 7) + ' 142.6 Q' + (x - 6.4) + ' 144.4 ' + (x - 4.4) + ' 145"/>' +
+          '<path class="fr-glass" fill="#fff" d="' + heartPath(x + 1.4, 143, 2) + '"/>';
       }).join('') + '</g>'
     }
   ];
@@ -1740,7 +1743,7 @@ function boa() {
         '<ellipse fill="#e3bd92" cx="0" cy="5" rx="3" ry="2.4"/>';
     },
     glassslippers: function () {   // clear blue glass with a white glint and a star on the heel
-      return '<path class="fr-part" fill="#cfeafb" d="' + SOLE + '"/>' +
+      return '<path class="fr-glass" fill="#e2f3fd" d="' + SOLE + '"/>' +
         '<path class="fr-mark" stroke="#fff" stroke-width="1.4" d="M-4.6 -2 C-4.4 -4.6 -2.8 -6 -.6 -6.2"/>' +
         '<path fill="#fff" d="' + starPath(0, 4.6, 2.4, 1) + '"/>';
     }
