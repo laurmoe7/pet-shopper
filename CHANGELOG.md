@@ -2,6 +2,11 @@
 
 What changed in Fumufumu, newest first. Build numbers match the one in Options.
 
+## Build 800
+- 70s: a disco cane instead of the soda can
+- Gyaru pack: Tropical Gal and a new Kogal set (snap clips, slouchy cardigan, school ribbon, school bag)
+- Tropical Gal gets platform sandals
+
 ## Build 799
 - Candy beads: a short U-shaped strand of seven big beads
 - Leopard snapback: boxy crown, wide flat brim, bigger spots

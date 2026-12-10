@@ -2314,20 +2314,17 @@ function boa() {
         '</g>'
     },
     {
-      id: 'sodacan', slot: 'hand', label: 'Soda can', icon: '122.5 93.4 34.6 34.6',
-      lines: ['fizz fizz!', 'pssht, pop!', 'bubbles up my nose'],
-      // a stubby 70s fizzy drink can: orange with a brown and mustard wave and a cream band, an old ring-pull tab on its silver top
-      svg: '<g class="hand-sodacan" transform="translate(133.4 123.6) rotate(8)"><g transform="translate(4.6 0)">' +
-        '<clipPath id="sodaCanClip"><path d="M-9 -25 Q0 -27.6 9 -25 V-1 Q0 1.6 -9 -1 Z"/></clipPath>' +
-        '<path fill="#f08a2e" d="M-9 -25 Q0 -27.6 9 -25 V-1 Q0 1.6 -9 -1 Z"/>' +
-        '<g clip-path="url(#sodaCanClip)"><path fill="#fff0d6" d="M-10 -15 q5 -3 10 0 t10 0 V-9 q-5 -3 -10 0 t-10 0 Z"/>' +
-        '<path fill="#7a4a2a" d="M-10 -9 q5 -3 10 0 t10 0 V-5.4 q-5 -3 -10 0 t-10 0 Z"/>' +
-        '<path fill="#f5c04a" d="M-10 -5.4 q5 -3 10 0 t10 0 V-2.6 q-5 -3 -10 0 t-10 0 Z"/>' +
-        '<path class="fr-mark" stroke="#ffb66e" stroke-width="2" d="M-6 -22 V-17"/></g>' +
-        '<path class="fr-mark" stroke="var(--pet-ink)" stroke-width="1.5" d="M-9 -25 Q0 -27.6 9 -25 V-1 Q0 1.6 -9 -1 Z"/>' +
-        '<path class="fr-part" fill="#dfe6f0" d="M-9 -25 Q0 -28.6 9 -25 Q0 -21.4 -9 -25 Z"/>' +
-        '<path class="fr-mark" stroke="var(--pet-ink)" stroke-width="2.6" d="M1 -25.6 Q3.4 -29.6 6 -26.2"/><path class="fr-mark" stroke="#eef2f7" stroke-width="1.2" d="M1 -25.6 Q3.4 -29.6 6 -26.2"/>' +
-        '</g></g>'
+      id: 'cane', slot: 'hand', label: 'Disco cane', icon: '112.5 105.5 41.4 41.4',
+      lines: ['strut your stuff', 'tap, tap, boogie', 'a gentleman of the dance floor'],
+      // a slim dandy's walking cane held near the top: a round gold knob above his paw, a brown shaft with a cream shine, a gold tip on the floor beside him
+      svg: '<g class="hand-cane" transform="translate(133.4 123.6) rotate(5)">' +
+        '<rect class="fr-part" fill="#8a5638" x="-1.9" y="-4" width="3.8" height="23" rx="1.6"/>' +
+        '<path class="fr-mark" stroke="#e8c49a" stroke-width="1" d="M-.6 -2 V16"/>' +
+        '<rect class="fr-part" fill="#f5c04a" x="-2.4" y="17.6" width="4.8" height="3.4" rx="1.2"/>' +
+        '<rect class="fr-thin" fill="#f5c04a" x="-2.6" y="-7.4" width="5.2" height="2.6" rx="1"/>' +
+        '<circle class="fr-part" fill="#f5c04a" cx="0" cy="-11.4" r="4.4"/>' +
+        '<path class="fr-mark" stroke="#fff6cf" stroke-width="1.3" d="M-2.4 -12.6 Q-1.8 -14.6 .2 -15"/>' +
+        '</g>'
     },
     {
       id: 'discoplatforms', slot: 'feet', label: 'Disco platforms', icon: '40 126 80 24', mini: '47 130 22 20',
@@ -2411,77 +2408,77 @@ function boa() {
           '<path class="fr-mark" stroke="#c46a75" stroke-width="1.2" d="M' + (x - 6) + ' 144.6 Q' + (x - 4.4) + ' 145.6 ' + (x - 2) + ' 145.6"/>';
       }).join('') + '</g>'
     },
+    // ---- build 800: Kogal, the 90s Shibuya schoolgirl look (the Gyaru pack's second theme), and gal sandals for the Tropical Gal theme ----
     {
-      id: 'shopbag', slot: 'hand', label: 'Shopping bag', icon: '118 116 37 37',
-      lines: ['shopping spree!', 'just one more shop', 'treats for later'],
-      // a hot pink paper bag with a big yellow star, hanging from his paw by its yellow handles
-      svg: '<g class="hand-shopbag" transform="translate(133.4 123.6) rotate(-16)">' +
-        '<path class="fr-mark" stroke="var(--pet-ink)" stroke-width="3.4" d="M-5.6 8 Q-5.6 -2.4 0 -2.4 Q5.6 -2.4 5.6 8"/><path class="fr-mark" stroke="#ffe14d" stroke-width="1.8" d="M-5.6 8 Q-5.6 -2.4 0 -2.4 Q5.6 -2.4 5.6 8"/>' +
-        '<path class="fr-part" fill="#ff4fa3" d="M-11 6.4 H11 L12 25 H-12 Z"/>' +
-        '<path class="fr-mark" stroke="#ff8fc7" stroke-width="1.4" d="M-9.6 9 H9.6"/>' +
-        '<path class="fr-thin" fill="#ffe14d" d="' + starPath(0, 16.4, 7, 3.1) + '"/>' +
+      id: 'snapclips', slot: 'hat', label: 'Snap clips', icon: '24 30 66 44',
+      lines: ['click, click, click', 'one of every colour', 'hair? what hair?'],
+      // four bright snap clips in a row on one side of his head: pink, yellow, turquoise, pink (body coordinates)
+      svg: '<g class="hat-snapclips">' + onHead([[40, 66, '#ff6fae'], [46.6, 58, '#ffe14d'], [54.6, 51.4, '#3fd0c9'], [63.6, 46.6, '#ff6fae']].map(function (c) {
+        return '<g transform="translate(' + c[0] + ' ' + c[1] + ') rotate(-44)"><path class="fr-part" fill="' + c[2] + '" d="M-6.4 0 Q-6.4 -2.4 -3.6 -2.4 H5.4 Q7 -2.4 7 0 Q7 2.4 5.4 2.4 H-3.6 Q-6.4 2.4 -6.4 0 Z"/>' +
+          '<path class="fr-mark" stroke="#fff" stroke-width="1.1" opacity=".85" d="M-3.4 -1 H3.6"/></g>';
+      }).join('')) + '</g>'
+    },
+    {
+      id: 'kogalcardigan', slot: 'body', label: 'Slouchy cardigan', layer: 'body', sleeves: true, icon: '8 100 144 52',
+      lines: ['sleeves over my paws', 'cosy and cool', 'after-school look'],
+      // an oversized cream knit cardigan over a white shirt collar, two buttons, and a navy plaid pleated skirt showing only as a strip at the hem
+      svg: frock('kogalcardigan', FR_V, '#f6ead2', (function () {
+        var p = [[17.6, 113.8], [22.7, 120.6], [30.3, 126.1], [40, 130.3], [51.7, 133.3], [65.1, 135], [80, 135.6], [94.9, 135], [108.3, 133.3], [120, 130.3], [129.7, 126.1], [137.3, 120.6], [142.4, 113.8]];
+        var d = 'M' + p.map(function (q) { return q[0] + ' ' + q[1]; }).join(' L') + ' L' + p.slice().reverse().map(function (q) { return q[0] + ' ' + (q[1] + 6).toFixed(1); }).join(' L') + ' Z';
+        var pleats = p.slice(1, -1).map(function (q) { return 'M' + q[0] + ' ' + (q[1] + .4) + ' v5.4'; }).join(' ');
+        return '<g transform="translate(80 0) scale(1.05 1) translate(-80 0)"><clipPath id="kogalSkirtClip"><path d="' + d + '"/></clipPath>' +
+          '<path fill="#2f3f6e" d="' + d + '"/><g clip-path="url(#kogalSkirtClip)">' +
+          '<path class="fr-mark" stroke="#ff8fc0" stroke-width="1.4" d="' + p.map(function (q) { return 'M' + (q[0] + 3.4) + ' ' + q[1] + ' v7'; }).join(' ') + '"/>' +
+          '<path class="fr-mark" stroke="#fffaf2" stroke-width="1" d="' + p.map(function (q) { return 'M' + (q[0] - 6) + ' ' + (q[1] + 3) + ' h12'; }).join(' ') + '"/>' +
+          '<path class="fr-mark" stroke="#1d2850" stroke-width="1" d="' + pleats + '"/></g>' +
+          '<path class="fr-part" fill="none" d="' + d + '"/></g>';
+      })(),
+        '<path class="fr-mark" stroke="#e8d8b8" stroke-width="1.1" d="M24 115 v5 M36 121 v5 M50 125 v5 M110 125 v5 M124 121 v5 M136 115 v5"/>',
+        frBoth('<path class="fr-part" fill="#fffaf2" d="M50 108.6 Q60 110.2 67 112 L80 121 L74.6 124.6 L64 115 Q57 112 50 108.6 Z"/>') +
+        '<path class="fr-mark" stroke="#e8d8b8" stroke-width="2.4" d="M66 111.4 L80 121 L94 111.4"/>' +
+        '<circle class="fr-thin" fill="#d9b98a" cx="80" cy="126" r="1.5"/><circle class="fr-thin" fill="#d9b98a" cx="80" cy="131.4" r="1.5"/>')
+    },
+    {
+      id: 'schoolribbon', slot: 'neck', label: 'School ribbon', icon: '60 108 40 34', mini: '64 110 32 28',
+      lines: ['tied it myself!', 'a little loose is cuter', 'ready for class'],
+      // a big loose red ribbon bow at the collar, slightly lopsided, with two long tails hanging at different lengths
+      svg: '<g class="neck-ribbon" transform="rotate(-6 80 121)">' +
+        '<path class="fr-part" fill="#d93a4a" d="M78.6 122.6 L74 137.4 L77.4 136 L79.6 139 L81 123.4 Z"/>' +
+        '<path class="fr-part" fill="#d93a4a" d="M81.4 122.6 L86.6 133.8 L83.2 133 L81.8 135.8 L79.4 123.4 Z"/>' +
+        '<path class="fr-part" fill="#e8545f" d="M80 121.6 C75 116 66.4 116.4 67.6 121.6 C68.6 126 75.6 125 80 121.6 Z"/>' +
+        '<path class="fr-part" fill="#e8545f" d="M80 121.6 C85.4 117.6 93.4 118.6 92 123.4 C90.8 127.2 84.4 125.4 80 121.6 Z"/>' +
+        '<path class="fr-mark" stroke="#f58f99" stroke-width="1.1" d="M70.4 120.2 Q73 119 75.6 120 M85.6 120.6 Q88.4 120 90 121.4"/>' +
+        '<rect class="fr-part" fill="#c42f3e" x="77.6" y="119.4" width="4.8" height="4.6" rx="1.4"/>' +
         '</g>'
     },
-    // ---- build 797: Amekaji, gal "American casual" as in the gal magazines: loud, sporty, childlike, clashing brights (the Gyaru pack's second theme) ----
     {
-      id: 'snapback', slot: 'hat', label: 'Leopard snapback', icon: '40 4 82 50',
-      lines: ['flat brim, big attitude', 'purple leopard!', 'cap on backwards? never'],
-      // a tilted snapback: a tall, boxy purple leopard crown with a yellow star on its flat front panel, and a wide flat lime brim coming forward (its underside darker)
-      svg: '<g class="hat-snapback" transform="rotate(-9 80 36)"><clipPath id="snapbackClip"><path d="M59.6 36.4 L61 18.6 Q61.6 12.6 67.6 12 H92.4 Q98.4 12.6 99 18.6 L100.4 36.4 Z"/></clipPath>' +
-        '<path fill="#a578e6" d="M59.6 36.4 L61 18.6 Q61.6 12.6 67.6 12 H92.4 Q98.4 12.6 99 18.6 L100.4 36.4 Z"/>' +
-        '<g clip-path="url(#snapbackClip)">' + [[66, 18.6], [93.6, 19.4], [64.4, 31], [95.4, 31.6]].map(function (p) {
-          // big leopard rosettes: a broken dark ring round a lighter middle
-          return '<circle fill="#c9a4f5" cx="' + p[0] + '" cy="' + p[1] + '" r="3"/><path class="fr-mark" stroke="#4d2f80" stroke-width="2" d="M' + (p[0] - 3.8) + ' ' + (p[1] + .8) + ' a3.9 3.9 0 0 1 5.4 -4 M' + (p[0] + 3.8) + ' ' + (p[1] - .6) + ' a3.9 3.9 0 0 1 -2.6 4.4"/>';
-        }).join('') + '<path fill="#9068d6" d="M71 13 H89 L90 36 H70 Z"/></g>' +
-        '<path class="fr-mark" stroke="var(--pet-ink)" stroke-width="1.5" d="M59.6 36.4 L61 18.6 Q61.6 12.6 67.6 12 H92.4 Q98.4 12.6 99 18.6 L100.4 36.4"/>' +
-        '<path class="fr-mark" stroke="#4d2f80" stroke-width="1.1" d="M71 13.2 L70.2 34.4 M89 13.2 L89.8 34.4"/>' +
-        '<path class="fr-part" fill="#ffe14d" d="' + starPath(80, 23.4, 7.4, 3.3) + '"/>' +
-        '<rect class="fr-thin" fill="#a578e6" x="76.6" y="9.8" width="6.8" height="2.6" rx="1.2"/>' +
-        '<path class="fr-part" fill="#8fbf2e" d="M44.6 42.4 Q80 47.6 115.4 42.4 L114.4 45.4 Q80 51 45.6 45.4 Z"/>' +
-        '<path class="fr-part" fill="#b6e34a" d="M57.4 34.4 H102.6 L115.4 42.4 Q80 47.6 44.6 42.4 Z"/>' +
-        '<path class="fr-mark" stroke="#d9f58f" stroke-width="1.5" d="M59.6 37 H100.4"/>' +
+      id: 'schoolbag', slot: 'hand', label: 'School bag', icon: '116.9 115.5 39.8 39.8',
+      lines: ['homework? never heard of it', 'charms on charms', 'off to the station'],
+      // a flat navy school bag hanging from his paw by its handles, with a flap and three dangling charms: a little bear, a star and a pom
+      svg: '<g class="hand-schoolbag" transform="translate(133.4 123.6) rotate(-16)">' +
+        '<path class="fr-mark" stroke="var(--pet-ink)" stroke-width="3.4" d="M-6 7 Q-6 -2.6 0 -2.6 Q6 -2.6 6 7"/><path class="fr-mark" stroke="#2f3f6e" stroke-width="1.8" d="M-6 7 Q-6 -2.6 0 -2.6 Q6 -2.6 6 7"/>' +
+        '<rect class="fr-part" fill="#2f3f6e" x="-13" y="5.4" width="26" height="17.6" rx="2.6"/>' +
+        '<path class="fr-part" fill="#3b4f86" d="M-13 8 Q-13 5.4 -10.4 5.4 H10.4 Q13 5.4 13 8 V13.4 H-13 Z"/>' +
+        '<rect class="fr-thin" fill="#f5c04a" x="-2" y="11.6" width="4" height="3.6" rx="1"/>' +
+        '<path class="fr-mark" stroke="var(--pet-ink)" stroke-width="1" d="M-9 13.4 V19 M-4 13.4 V21.4 M7.6 13.4 V18.6"/>' +
+        '<circle class="fr-thin" fill="#c9905e" cx="-9" cy="21.6" r="3"/><circle class="fr-thin" fill="#c9905e" cx="-11.2" cy="19.4" r="1.2"/><circle class="fr-thin" fill="#c9905e" cx="-6.8" cy="19.4" r="1.2"/>' +
+        '<circle fill="var(--pet-ink)" cx="-10" cy="21.4" r=".5"/><circle fill="var(--pet-ink)" cx="-8" cy="21.4" r=".5"/>' +
+        '<path class="fr-thin" fill="#ffe14d" d="' + starPath(-4, 24.4, 3.4, 1.5) + '"/>' +
+        '<circle class="fr-thin" fill="#ff8fc0" cx="7.6" cy="21" r="2.8"/>' +
         '</g>'
     },
     {
-      id: 'checkdungarees', slot: 'body', label: 'Check dungarees', layer: 'body', sleeves: true, icon: '8 100 144 46',
-      lines: ['one strap is cooler', 'big checks, big mood', 'pink and blue, so loud'],
-      // big blue-and-black buffalo-check dungarees over a hot pink sweatshirt: a bib with a yellow heart patch, one strap on, one undone
-      svg: frock('checkdungarees', FR_ROUND, '#ff5fa8', frHem('#24489c', 4, 1.02),
-        '<clipPath id="checkdungareesBib"><path d="M55 111 H105 V121.4 Q132 119 160 110 V150 H0 V110 Q28 119 55 121.4 Z"/></clipPath>' +
-        '<g clip-path="url(#checkdungareesBib)"><rect x="0" y="100" width="160" height="50" fill="#2f63d6"/>' +
-        frStripes(0, 160, 16, 8, '#15161f', .55) + frBands([106, 122, 138], 8, '#15161f', .55) + '</g>',
-        '<path class="fr-mark" clip-path="url(#bodyClip)" stroke="var(--pet-ink)" stroke-width="1.5" d="M0 110 Q28 119 55 121.4 V111 H105 V121.4 Q132 119 160 110"/>' +
-        '<path class="fr-mark" stroke="var(--pet-ink)" stroke-width="5.2" d="M57.6 112 L38.6 106.8"/><path class="fr-mark" stroke="#2f63d6" stroke-width="3.2" d="M57.6 112 L38.6 106.8"/>' +
-        '<path class="fr-mark" stroke="var(--pet-ink)" stroke-width="5.2" d="M102.6 112.6 Q110.4 118 112 126.6"/><path class="fr-mark" stroke="#2f63d6" stroke-width="3.2" d="M102.6 112.6 Q110.4 118 112 126.6"/>' +
-        '<circle class="fr-thin" fill="#ffe14d" cx="58" cy="113.4" r="1.8"/><circle class="fr-thin" fill="#ffe14d" cx="102.4" cy="113.6" r="1.8"/>' +
-        '<path class="fr-part" fill="#ffe14d" d="' + heartPath(80, 117, 4.4) + '"/>')
-    },
-    {
-      id: 'candybeads', slot: 'neck', label: 'Candy beads', icon: '38 104 84 38', mini: '52 112 56 30',
-      lines: ['every colour at once', 'clack clack', 'better than candy'],
-      // a short strand hanging in a U at the front: seven big round beads in pink, yellow, turquoise, lime and orange on a thin cord
-      svg: '<g class="neck-candybeads">' +
-        '<path class="fr-mark" clip-path="url(#bodyClip)" stroke="var(--pet-ink)" stroke-width="1.6" d="M36 107 Q80 152 124 107"/>' + (function () {
-        var cols = ['#ff9a3c', '#a6e05a', '#3fd0c9', '#ff5fa8', '#ffe14d', '#3fd0c9', '#a6e05a'], out = '';
-        for (var i = 0; i < 7; i++) {
-          var t = .2 + i * .1, u = 1 - t, x = u * u * 36 + 2 * u * t * 80 + t * t * 124, y = u * u * 107 + 2 * u * t * 152 + t * t * 107;
-          out += '<circle class="fr-part" fill="' + cols[i] + '" cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="4.6"/>' +
-            '<circle fill="#fff" opacity=".8" cx="' + (x - 1.5).toFixed(1) + '" cy="' + (y - 1.6).toFixed(1) + '" r="1.3"/>';
-        }
-        return out;
-      })() + '</g>'
-    },
-    {
-      id: 'bowhitops', slot: 'feet', label: 'Bow hi-tops', icon: '40 122 80 28', mini: '46 126 24 24',
-      lines: ['bows instead of laces!', 'red and ready', 'stomp in style'],
-      svg: '<g class="feet-bowhitops">' + [58, 102].map(function (x) {
-        // a tall red hi-top with a white toe cap and sole, and a big black bow where the laces would be
-        return '<path class="fr-part" fill="#e8343f" d="M' + (x - 8.4) + ' 130 H' + (x + 8.4) + ' V142.4 H' + (x - 8.4) + ' Z"/>' +
-          '<path class="fr-part" fill="#fffaf2" d="M' + (x - 9.8) + ' 142 H' + (x + 9.8) + ' V145.2 C' + (x + 9.8) + ' 147 ' + (x + 7) + ' 147.4 ' + x + ' 147.4 C' + (x - 7) + ' 147.4 ' + (x - 9.8) + ' 147 ' + (x - 9.8) + ' 145.2 Z"/>' +
-          '<path class="fr-part" fill="#fffaf2" d="M' + (x - 6.4) + ' 142.4 Q' + (x - 6.4) + ' 138.4 ' + x + ' 138.4 Q' + (x + 6.4) + ' 138.4 ' + (x + 6.4) + ' 142.4 Z"/>' +
-          '<path class="fr-mark" stroke="#ff8f96" stroke-width="1.2" d="M' + (x - 6.6) + ' 132 V136.4"/>' +
-          '<g transform="translate(' + x + ' 133.6) scale(1.35)"><path class="fr-thin" fill="#2f2a33" d="M0 0 c-3 -3.6 -8 -3.6 -7.4 -.6 c.4 2.2 4.4 2.2 7.4 .6 Z M0 0 c3 -3.6 8 -3.6 7.4 -.6 c-.4 2.2 -4.4 2.2 -7.4 .6 Z"/>' +
-          '<path class="fr-mark" stroke="#2f2a33" stroke-width="1.4" d="M-.6 .6 L-2.6 4.4 M.6 .6 L2.6 4.4"/><circle fill="#2f2a33" r="1.6"/></g>';
+      id: 'galsandals', slot: 'feet', label: 'Gal platform sandals', icon: '40 124 80 26', mini: '46 128 24 22',
+      lines: ['taller by a mile', 'beach to Shibuya', 'clomp clomp'],
+      svg: '<g class="feet-galsandals">' + [58, 102].map(function (x) {
+        // a chunky white platform with a pink stripe, two thin white straps over his foot and a little red hibiscus on the top strap
+        var o = x < 80 ? -1 : 1, petals = '';
+        for (var i = 0; i < 5; i++) { var a = -Math.PI / 2 + i * Math.PI * 2 / 5; petals += '<circle fill="#e8343f" cx="' + (x + o * 4 + Math.cos(a) * 1.7).toFixed(1) + '" cy="' + (134.6 + Math.sin(a) * 1.7).toFixed(1) + '" r="1.5"/>'; }
+        return '<path class="fr-part" fill="#fffaf2" d="M' + (x - 9.8) + ' 139.4 H' + (x + 9.8) + ' V145.2 C' + (x + 9.8) + ' 147.2 ' + (x + 7) + ' 147.6 ' + x + ' 147.6 C' + (x - 7) + ' 147.6 ' + (x - 9.8) + ' 147.2 ' + (x - 9.8) + ' 145.2 Z"/>' +
+          '<path class="fr-mark" stroke="#ff8fc0" stroke-width="1.5" d="M' + (x - 9) + ' 143.4 H' + (x + 9) + '"/>' +
+          '<path class="fr-mark" stroke="var(--pet-ink)" stroke-width="3.4" d="M' + (x - 7.4) + ' 135.4 Q' + x + ' 133 ' + (x + 7.4) + ' 135.4 M' + (x - 8) + ' 139 Q' + x + ' 136.8 ' + (x + 8) + ' 139"/>' +
+          '<path class="fr-mark" stroke="#fffaf2" stroke-width="1.8" d="M' + (x - 7.4) + ' 135.4 Q' + x + ' 133 ' + (x + 7.4) + ' 135.4 M' + (x - 8) + ' 139 Q' + x + ' 136.8 ' + (x + 8) + ' 139"/>' +
+          petals + '<circle fill="#ffe14d" cx="' + (x + o * 4) + '" cy="134.6" r=".9"/>';
       }).join('') + '</g>'
     },
     // ---- build 798: a stand-alone outfit (in no pack) ----
@@ -2524,17 +2521,17 @@ function boa() {
       ]
     },
     {
-      id: 'seventieseighties', name: '70s & 80s pack', price: '€3.49', text: 'Disco and flower power, then neon and aerobics',
+      id: 'seventieseighties', name: '70s & 80s pack', price: '€3.49', text: 'Disco cane and flower power, then neon and aerobics',
       themes: [
-        { name: '70s', emoji: '🪩', items: ['floppyhat', 'groovyshirt', 'peacecharm', 'sodacan', 'discoplatforms'] },
+        { name: '70s', emoji: '🪩', items: ['floppyhat', 'groovyshirt', 'peacecharm', 'cane', 'discoplatforms'] },
         { name: '80s', emoji: '📼', items: ['sweatband', 'windbreaker', 'neonshades', 'mixtape', 'legwarmers'] }
       ]
     },
     {
-      id: 'gyaru', name: 'Gyaru pack', price: '€3.49', text: 'Tropical gal or loud candy-bright street',
+      id: 'gyaru', name: 'Gyaru pack', price: '€3.49', text: 'Tropical gal or kogal schoolgirl',
       themes: [
-        { name: 'Tropical Gal', emoji: '🌺', items: ['hibiscus', 'leoparddress', 'galmakeup', 'decophone', 'photostrip', 'loosesocks'] },
-        { name: 'Amekaji', emoji: '🧢', items: ['snapback', 'checkdungarees', 'candybeads', 'shopbag', 'bowhitops'] }
+        { name: 'Tropical Gal', emoji: '🌺', items: ['hibiscus', 'leoparddress', 'galmakeup', 'decophone', 'galsandals'] },
+        { name: 'Kogal', emoji: '🎒', items: ['snapclips', 'kogalcardigan', 'schoolribbon', 'schoolbag', 'photostrip', 'loosesocks'] }
       ]
     },
     {
@@ -2722,10 +2719,10 @@ function boa() {
         '<path class="fr-part" fill="#c79a6b" d="' + SOLE + '"/>' +
         '<path fill="#8a5638" d="M-4 3.2 Q0 2 4 3.2 Q4.8 6.4 3.4 7.8 Q0 8.8 -3.4 7.8 Q-4.8 6.4 -4 3.2 Z"/>';
     },
-    bowhitops: function () {   // a white rubber sole with a red heel patch
-      return '<path class="fr-part" fill="#fffaf2" d="' + SOLE + '"/>' +
-        '<path class="fr-mark" stroke="#d8cdbf" stroke-width="1.3" d="M-4 -4 H4 M-4.4 -1 H4.4 M-4 2 H4"/>' +
-        '<path fill="#e8343f" d="M-3.4 4.4 Q0 3.4 3.4 4.4 Q4 6.8 3 8 Q0 8.8 -3 8 Q-4 6.8 -3.4 4.4 Z"/>';
+    galsandals: function () {   // the chunky white platform from below with a pink stripe round it
+      return '<path class="fr-part" fill="#ff8fc0" transform="scale(1.08 1.04)" d="' + SOLE + '"/>' +
+        '<path class="fr-part" fill="#fffaf2" d="' + SOLE + '"/>' +
+        '<path class="fr-mark" stroke="#e6ddd0" stroke-width="1.3" d="M-4 -3 H4 M-4.4 0 H4.4 M-4 3 H4"/>';
     },
     kneesocks: function () {   // a burgundy loafer's leather sole with a darker heel
       return '<path class="fr-part" fill="#8a2f3a" transform="scale(1.06 1.04)" d="' + SOLE + '"/>' +
