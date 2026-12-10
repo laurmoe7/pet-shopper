@@ -2,6 +2,9 @@
 
 What changed in Fumufumu, newest first. Build numbers match the one in Options.
 
+## Build 797
+- Amekaji redone: leopard snapback, check dungarees over a pink sweatshirt, candy beads, pink star bag, bow hi-tops
+
 ## Build 796
 - Held things: no thumb; his paw, wing or hoof tip closes over the handle
 - Bubble tea and chocolate bar held by a corner; phone gems in a row

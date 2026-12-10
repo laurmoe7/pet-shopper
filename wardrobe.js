@@ -2403,75 +2403,75 @@ function boa() {
           '<path class="fr-mark" stroke="#c46a75" stroke-width="1.2" d="M' + (x - 6) + ' 144.6 Q' + (x - 4.4) + ' 145.6 ' + (x - 2) + ' 145.6"/>';
       }).join('') + '</g>'
     },
-    // ---- build 794: Amekaji ("American casual", gal style), the second theme of the Gyaru pack ----
-    {
-      id: 'truckercap', slot: 'hat', label: 'Trucker cap', icon: '46 4 70 48',
-      lines: ['road trip!', 'cap on, cool on', 'mesh = air con'],
-      // a tilted cap: a white foam front with a red star patch, a navy mesh back and a navy peak
-      svg: '<g class="hat-trucker" transform="rotate(-9 80 36)">' +
-        '<path class="fr-part" fill="#33457a" d="M58.6 36 Q57.6 13.6 80 12.4 Q102.4 13.6 101.4 36 Z"/>' +
-        '<path fill="#5a6ea8" d="' + (function () {
-          var d = '';
-          for (var r = 0; r < 4; r++) for (var c = 0; c < 2; c++) {
-            [[62.4, 1], [97.6, -1]].forEach(function (b) { var x = b[0] + b[1] * (c * 3.4 + (r % 2) * 1.7), y = 18 + r * 4.4; d += 'M' + (x - .9).toFixed(1) + ' ' + y + ' a.9 .9 0 1 0 1.8 0 a.9 .9 0 1 0 -1.8 0 Z '; });
-          }
-          return d;
-        })() + '"/>' +
-        '<path class="fr-part" fill="#fffaf2" d="M68 35.4 Q67 14.6 80 13.2 Q93 14.6 92 35.4 Z"/>' +
-        '<path class="fr-thin" fill="#e8545f" d="' + starPath(80, 24.6, 6.6, 2.9) + '"/>' +
-        '<path class="fr-mark" stroke="#fff" stroke-width="1.1" d="M77.4 21.6 l1 -1.8"/>' +
-        '<circle class="fr-thin" fill="#33457a" cx="80" cy="12.6" r="1.8"/>' +
-        '<path class="fr-part" fill="#33457a" d="M56.6 35 Q80 30.6 103.4 35 Q109 39.6 100.6 42 Q80 38.6 59.4 42 Q51 39.6 56.6 35 Z"/>' +
-        '<path class="fr-mark" stroke="#5a6ea8" stroke-width="1.2" d="M60.6 38.2 Q80 35 99.4 38.2"/>' +
-        '</g>'
-    },
-    {
-      id: 'collegeshorts', slot: 'body', label: 'Star tee & shorts', layer: 'body', sleeves: true, icon: '8 100 144 46',
-      lines: ['casual but cute', 'go team snack!', 'denim days'],
-      // one idea: a plain white tee with a big red star, a wide brown belt with one big gold buckle, and a flat strip of denim shorts below
-      svg: frock('collegeshorts', FR_ROUND, '#fffaf2', frHem('#5d86c4', 3, 1.02),
-        '<path fill="#6f9bd8" d="M0 127 Q80 146 160 127 V150 H0 Z"/>',
-        '<path class="fr-thin" fill="#e8545f" d="' + starPath(112, 116.4, 6.8, 3) + '"/>' +
-        '<path class="fr-mark" stroke="var(--pet-ink)" stroke-width="7.4" d="M11.4 117.6 Q80 141.6 148.6 117.6"/><path class="fr-mark" stroke="#8a5638" stroke-width="5.4" d="M11.4 117.6 Q80 141.6 148.6 117.6"/>' +
-        '<rect class="fr-part" fill="#ffd36b" x="72" y="124.6" width="16" height="10.4" rx="3"/><rect class="fr-thin" fill="#e8b84a" x="75.6" y="127.4" width="8.8" height="4.8" rx="1.6"/>')
-    },
-    {
-      id: 'dogtags', slot: 'neck', label: 'Tag & star chain', icon: '44 106 72 40', mini: '62 112 38 32',
-      lines: ['clink clink', 'layers on layers', 'name tag: snack lover'],
-      // a silver chain with a big dog tag and a big gold star hanging side by side
-      svg: '<g class="neck-tags">' +
-        '<path class="fr-mark" clip-path="url(#bodyClip)" stroke="var(--pet-ink)" stroke-width="3" d="M16 107 Q80 131 144 107"/>' +
-        '<path class="fr-mark" clip-path="url(#bodyClip)" stroke="#cfd5de" stroke-width="1.6" d="M16 107 Q80 131 144 107"/>' +
-        '<g transform="rotate(-8 70 121)"><rect class="fr-part" fill="#cfd5de" x="63.4" y="118.8" width="13.6" height="18" rx="5.4"/><circle fill="var(--pet-ink)" cx="70.2" cy="122.2" r="1.1"/>' +
-        '<path class="fr-mark" stroke="#fff" stroke-width="1.4" d="M66 126 V131"/></g>' +
-        '<path class="fr-part" fill="#ffd36b" d="' + starPath(89.6, 127.4, 7.2, 3.2) + '"/>' +
-        '<path class="fr-mark" stroke="#fff6cf" stroke-width="1.3" d="M87.2 124.8 l1.2 -2.2"/>' +
-        '</g>'
-    },
     {
       id: 'shopbag', slot: 'hand', label: 'Shopping bag', icon: '118 116 37 37',
       lines: ['shopping spree!', 'just one more shop', 'treats for later'],
-      // a striped pink paper bag with a heart, hanging from his paw by its handles
+      // a hot pink paper bag with a big yellow star, hanging from his paw by its yellow handles
       svg: '<g class="hand-shopbag" transform="translate(133.4 123.6) rotate(-16)">' +
-        '<path class="fr-mark" stroke="var(--pet-ink)" stroke-width="3.2" d="M-5.6 8 Q-5.6 -2.4 0 -2.4 Q5.6 -2.4 5.6 8"/><path class="fr-mark" stroke="#ff8fc0" stroke-width="1.6" d="M-5.6 8 Q-5.6 -2.4 0 -2.4 Q5.6 -2.4 5.6 8"/>' +
-        '<path class="fr-part" fill="#fffaf2" d="M-11 6.4 H11 L12 25 H-12 Z"/>' +
-        '<path fill="#ffb3d1" d="M-7.6 6.9 h4 v17.6 h-4.3 Z M.4 6.9 h4 v17.6 h-4 Z M8.4 6.9 h2.2 l.9 17.6 h-3.1 Z M-11 6.9 h-.1 v.1 Z"/>' +
-        '<path class="fr-mark" stroke="var(--pet-ink)" stroke-width="1.5" d="M-11 6.4 H11 L12 25 H-12 Z"/>' +
-        '<circle class="fr-thin" fill="#fffaf2" cx="0" cy="15.6" r="5.2"/>' +
-        '<path class="fr-thin" fill="#e8545f" d="' + heartPath(0, 15.6, 3.2) + '"/>' +
+        '<path class="fr-mark" stroke="var(--pet-ink)" stroke-width="3.4" d="M-5.6 8 Q-5.6 -2.4 0 -2.4 Q5.6 -2.4 5.6 8"/><path class="fr-mark" stroke="#ffe14d" stroke-width="1.8" d="M-5.6 8 Q-5.6 -2.4 0 -2.4 Q5.6 -2.4 5.6 8"/>' +
+        '<path class="fr-part" fill="#ff4fa3" d="M-11 6.4 H11 L12 25 H-12 Z"/>' +
+        '<path class="fr-mark" stroke="#ff8fc7" stroke-width="1.4" d="M-9.6 9 H9.6"/>' +
+        '<path class="fr-thin" fill="#ffe14d" d="' + starPath(0, 16.4, 7, 3.1) + '"/>' +
+        '</g>'
+    },
+    // ---- build 797: Amekaji, gal "American casual" as in the gal magazines: loud, sporty, childlike, clashing brights (the Gyaru pack's second theme) ----
+    {
+      id: 'snapback', slot: 'hat', label: 'Leopard snapback', icon: '44 4 74 48',
+      lines: ['flat brim, big attitude', 'purple leopard!', 'cap on backwards? never'],
+      // a tilted snapback: a purple leopard crown, a flat lime brim and one yellow star on the front
+      svg: '<g class="hat-snapback" transform="rotate(-9 80 36)"><clipPath id="snapbackClip"><path d="M58.6 36 Q57.6 13.6 80 12.4 Q102.4 13.6 101.4 36 Z"/></clipPath>' +
+        '<path fill="#a578e6" d="M58.6 36 Q57.6 13.6 80 12.4 Q102.4 13.6 101.4 36 Z"/>' +
+        '<g clip-path="url(#snapbackClip)">' + [[64, 20], [73, 15.6], [86, 16.4], [95.6, 21.6], [62.6, 30], [70.4, 25.6], [90.4, 27.4], [98.6, 31], [79, 32.4]].map(function (p, i) {
+          // leopard rosettes: a broken ring round a lighter middle
+          return '<circle fill="#c9a4f5" cx="' + p[0] + '" cy="' + p[1] + '" r="2"/><path class="fr-mark" stroke="#4d2f80" stroke-width="1.5" d="M' + (p[0] - 2.6) + ' ' + (p[1] + .6) + ' a2.7 2.7 0 0 1 ' + (i % 2 ? 4.4 : 3.6) + ' -2.6 M' + (p[0] + 2.6) + ' ' + (p[1] - .2) + ' a2.7 2.7 0 0 1 -1.8 3"/>';
+        }).join('') + '</g>' +
+        '<path class="fr-mark" stroke="var(--pet-ink)" stroke-width="1.5" d="M58.6 36 Q57.6 13.6 80 12.4 Q102.4 13.6 101.4 36"/>' +
+        '<path class="fr-mark" stroke="#4d2f80" stroke-width="1.1" d="M80 13.4 V34"/>' +
+        '<path class="fr-part" fill="#ffe14d" d="' + starPath(80, 24.4, 7, 3.1) + '"/>' +
+        '<circle class="fr-thin" fill="#a578e6" cx="80" cy="12.6" r="1.9"/>' +
+        '<path class="fr-part" fill="#b6e34a" d="M52.4 34.6 H107.6 Q111 34.6 110.2 38.4 L109.4 41.2 H50.6 L49.8 38.4 Q49 34.6 52.4 34.6 Z"/>' +
+        '<path class="fr-mark" stroke="#d9f58f" stroke-width="1.3" d="M54 37 H106"/>' +
         '</g>'
     },
     {
-      id: 'fringeboots', slot: 'feet', label: 'Fluffy fringe boots', icon: '40 122 80 28', mini: '46 126 24 24',
-      lines: ['cosy toes, cute fringe', 'fluff all the way down', 'swish swish'],
-      svg: '<g class="feet-fringe">' + [58, 102].map(function (x) {
-        // a tall dusty-pink suede boot with a folded-down fleece cuff, a row of fringe and a little gold star stud
-        var o = x < 80 ? -1 : 1;
-        return '<path class="fr-part" fill="#e3a99a" d="M' + (x - 8.4) + ' 130 H' + (x + 8.4) + ' V141 C' + (x + 9.2) + ' 145.8 ' + (x + 5) + ' 147 ' + x + ' 147 C' + (x - 5) + ' 147 ' + (x - 9.2) + ' 145.8 ' + (x - 8.4) + ' 141 Z"/>' +
-          '<path class="fr-mark" stroke="#c98676" stroke-width="1.1" stroke-dasharray="1.4 1.4" d="M' + x + ' 136.6 V145.6"/>' +
-          '<path class="fr-mark" stroke="#c98676" stroke-width="1.4" d="M' + (x - 7.6) + ' 137 v3.2 M' + (x - 5.2) + ' 137 v3.6 M' + (x - 2.8) + ' 137 v3.2 M' + (x + 2.8) + ' 137 v3.2 M' + (x + 5.2) + ' 137 v3.6 M' + (x + 7.6) + ' 137 v3.2"/>' +
-          '<path class="fr-part" fill="#fff3e2" d="M' + (x - 9.6) + ' 130.4 q0 -3.2 2.4 -3.2 q1.2 -1.8 3.2 -.8 q1.6 -1.6 3.4 -.4 q1.8 -1.2 3.4 .4 q2 -1 3.2 .8 q2.4 0 2.4 3.2 q.6 3.4 -2.2 3.6 H' + (x - 7.4) + ' q-2.8 -.2 -2.2 -3.6 Z"/>' +
-          '<path class="fr-thin" fill="#ffd36b" d="' + starPath(x + o * 4.6, 142.2, 2.4, 1.1) + '"/>';
+      id: 'checkdungarees', slot: 'body', label: 'Check dungarees', layer: 'body', sleeves: true, icon: '8 100 144 46',
+      lines: ['one strap is cooler', 'big checks, big mood', 'pink and blue, so loud'],
+      // big blue-and-black buffalo-check dungarees over a hot pink sweatshirt: a bib with a yellow heart patch, one strap on, one undone
+      svg: frock('checkdungarees', FR_ROUND, '#ff5fa8', frHem('#24489c', 4, 1.02),
+        '<clipPath id="checkdungareesBib"><path d="M55 111 H105 V121.4 Q132 119 160 110 V150 H0 V110 Q28 119 55 121.4 Z"/></clipPath>' +
+        '<g clip-path="url(#checkdungareesBib)"><rect x="0" y="100" width="160" height="50" fill="#2f63d6"/>' +
+        frStripes(0, 160, 16, 8, '#15161f', .55) + frBands([106, 122, 138], 8, '#15161f', .55) + '</g>',
+        '<path class="fr-mark" clip-path="url(#bodyClip)" stroke="var(--pet-ink)" stroke-width="1.5" d="M0 110 Q28 119 55 121.4 V111 H105 V121.4 Q132 119 160 110"/>' +
+        '<path class="fr-mark" stroke="var(--pet-ink)" stroke-width="5.2" d="M57.6 112 L38.6 106.8"/><path class="fr-mark" stroke="#2f63d6" stroke-width="3.2" d="M57.6 112 L38.6 106.8"/>' +
+        '<path class="fr-mark" stroke="var(--pet-ink)" stroke-width="5.2" d="M102.6 112.6 Q110.4 118 112 126.6"/><path class="fr-mark" stroke="#2f63d6" stroke-width="3.2" d="M102.6 112.6 Q110.4 118 112 126.6"/>' +
+        '<circle class="fr-thin" fill="#ffe14d" cx="58" cy="113.4" r="1.8"/><circle class="fr-thin" fill="#ffe14d" cx="102.4" cy="113.6" r="1.8"/>' +
+        '<path class="fr-part" fill="#ffe14d" d="' + heartPath(80, 117, 4.4) + '"/>')
+    },
+    {
+      id: 'candybeads', slot: 'neck', label: 'Candy beads', icon: '28 104 104 34', mini: '50 110 60 26',
+      lines: ['every colour at once', 'clack clack', 'better than candy'],
+      // one strand of big round beads in pink, yellow, turquoise, lime and orange
+      svg: '<g class="neck-candybeads">' + (function () {
+        var cols = ['#ff5fa8', '#ffe14d', '#3fd0c9', '#a6e05a', '#ff9a3c'], out = '';
+        for (var i = 0; i < 11; i++) {
+          var p = neckAt(.18 + i * .64 / 10);
+          out += '<circle class="fr-thin" fill="' + cols[i % 5] + '" cx="' + p[0].toFixed(1) + '" cy="' + (p[1] - .4).toFixed(1) + '" r="3.6"/>' +
+            '<circle fill="#fff" opacity=".75" cx="' + (p[0] - 1.2).toFixed(1) + '" cy="' + (p[1] - 1.6).toFixed(1) + '" r="1"/>';
+        }
+        return out;
+      })() + '</g>'
+    },
+    {
+      id: 'bowhitops', slot: 'feet', label: 'Bow hi-tops', icon: '40 122 80 28', mini: '46 126 24 24',
+      lines: ['bows instead of laces!', 'red and ready', 'stomp in style'],
+      svg: '<g class="feet-bowhitops">' + [58, 102].map(function (x) {
+        // a tall red hi-top with a white toe cap and sole, and a big black bow where the laces would be
+        return '<path class="fr-part" fill="#e8343f" d="M' + (x - 8.4) + ' 130 H' + (x + 8.4) + ' V142.4 H' + (x - 8.4) + ' Z"/>' +
+          '<path class="fr-part" fill="#fffaf2" d="M' + (x - 9.8) + ' 142 H' + (x + 9.8) + ' V145.2 C' + (x + 9.8) + ' 147 ' + (x + 7) + ' 147.4 ' + x + ' 147.4 C' + (x - 7) + ' 147.4 ' + (x - 9.8) + ' 147 ' + (x - 9.8) + ' 145.2 Z"/>' +
+          '<path class="fr-part" fill="#fffaf2" d="M' + (x - 6.4) + ' 142.4 Q' + (x - 6.4) + ' 138.4 ' + x + ' 138.4 Q' + (x + 6.4) + ' 138.4 ' + (x + 6.4) + ' 142.4 Z"/>' +
+          '<path class="fr-mark" stroke="#ff8f96" stroke-width="1.2" d="M' + (x - 6.6) + ' 132 V136.4"/>' +
+          '<g transform="translate(' + x + ' 133.6) scale(1.35)"><path class="fr-thin" fill="#2f2a33" d="M0 0 c-3 -3.6 -8 -3.6 -7.4 -.6 c.4 2.2 4.4 2.2 7.4 .6 Z M0 0 c3 -3.6 8 -3.6 7.4 -.6 c-.4 2.2 -4.4 2.2 -7.4 .6 Z"/>' +
+          '<path class="fr-mark" stroke="#2f2a33" stroke-width="1.4" d="M-.6 .6 L-2.6 4.4 M.6 .6 L2.6 4.4"/><circle fill="#2f2a33" r="1.6"/></g>';
       }).join('') + '</g>'
     }
   ];
@@ -2507,10 +2507,10 @@ function boa() {
       ]
     },
     {
-      id: 'gyaru', name: 'Gyaru pack', price: '€3.49', text: 'Tropical gal or American casual',
+      id: 'gyaru', name: 'Gyaru pack', price: '€3.49', text: 'Tropical gal or loud candy-bright street',
       themes: [
         { name: 'Tropical Gal', emoji: '🌺', items: ['hibiscus', 'leoparddress', 'galmakeup', 'decophone', 'photostrip', 'loosesocks'] },
-        { name: 'Amekaji', emoji: '🧢', items: ['truckercap', 'collegeshorts', 'dogtags', 'shopbag', 'fringeboots'] }
+        { name: 'Amekaji', emoji: '🧢', items: ['snapback', 'checkdungarees', 'candybeads', 'shopbag', 'bowhitops'] }
       ]
     },
     {
@@ -2698,10 +2698,10 @@ function boa() {
         '<path class="fr-part" fill="#c79a6b" d="' + SOLE + '"/>' +
         '<path fill="#8a5638" d="M-4 3.2 Q0 2 4 3.2 Q4.8 6.4 3.4 7.8 Q0 8.8 -3.4 7.8 Q-4.8 6.4 -4 3.2 Z"/>';
     },
-    fringeboots: function () {   // the pink suede underside, the fleece showing round the edge
-      return '<path class="fr-part" fill="#fff3e2" transform="scale(1.1 1.06)" d="' + SOLE + '"/>' +
-        '<path class="fr-part" fill="#d99686" d="' + SOLE + '"/>' +
-        '<path class="fr-mark" stroke="#bf7a6a" stroke-width="1.3" d="M-3.6 -4 H3.6 M-4 -1 H4 M-3.6 2 H3.6"/>';
+    bowhitops: function () {   // a white rubber sole with a red heel patch
+      return '<path class="fr-part" fill="#fffaf2" d="' + SOLE + '"/>' +
+        '<path class="fr-mark" stroke="#d8cdbf" stroke-width="1.3" d="M-4 -4 H4 M-4.4 -1 H4.4 M-4 2 H4"/>' +
+        '<path fill="#e8343f" d="M-3.4 4.4 Q0 3.4 3.4 4.4 Q4 6.8 3 8 Q0 8.8 -3 8 Q-4 6.8 -3.4 4.4 Z"/>';
     },
     kneesocks: function () {   // a burgundy loafer's leather sole with a darker heel
       return '<path class="fr-part" fill="#8a2f3a" transform="scale(1.06 1.04)" d="' + SOLE + '"/>' +
