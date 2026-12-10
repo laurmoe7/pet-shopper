@@ -178,6 +178,14 @@ function dressCheer(happy) {
 }
 WEAR_ROWS.forEach(function (row) { row.strip.addEventListener('click', onWearClick); });
 // search: typing shows every matching outfit from all tabs in one list; clearing it goes back to the last tab
+/** @returns {string[]} The items of every pack whose name has the search words in it, and of every duo pack theme whose name has them ("90s", "gyaru"). */
+function packItemsFor(q) {
+  return WardrobePacks.reduce(function (ids, p) {
+    if (p.name.toLowerCase().indexOf(q) !== -1) return ids.concat(p.items);
+    (p.themes || []).forEach(function (t) { if (t.name.toLowerCase().indexOf(q) !== -1) ids = ids.concat(t.items); });
+    return ids;
+  }, []);
+}
 var SLOT_WORDS = { hat: 'hat cap', body: 'clothes top hoodie', face: 'glasses face', mouth: 'mouth', neck: 'neck scarf', hand: 'hand held holding paw', feet: 'shoes feet boots' };
 var searchStrip = $('searchStrip'), tabBeforeSearch = 'pet';
 /** On the Pet tab the search narrows its own species, skins and personalities. @param {string} q Lower-case search text. */
@@ -209,8 +217,8 @@ dressSearch.addEventListener('input', function () {
   if (current) tabBeforeSearch = current.dataset.tab;
   dressTabs.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-selected', 'false'); });
   dressPanels.querySelectorAll('.dress-panel').forEach(function (p) { p.hidden = p.dataset.tab !== 'search'; });
-  var packs = WardrobePacks.filter(function (p) { return p.name.toLowerCase().indexOf(q) !== -1; }).map(function (p) { return p.id; });   // a pack's name finds its items
-  var found = Wardrobe.filter(function (w) { return w.label.toLowerCase().indexOf(q) !== -1 || (SLOT_WORDS[w.slot] || '').indexOf(q) !== -1 || packs.indexOf(w.pack) !== -1; });
+  var inPacks = packItemsFor(q);
+  var found = Wardrobe.filter(function (w) { return w.label.toLowerCase().indexOf(q) !== -1 || (SLOT_WORDS[w.slot] || '').indexOf(q) !== -1 || inPacks.indexOf(w.id) !== -1; });
   searchStrip.replaceChildren.apply(searchStrip, found.map(function (w) { return wearTile(w, w.slot); }));
   $('searchNone').hidden = found.length > 0;
   dressPanels.scrollTop = 0;

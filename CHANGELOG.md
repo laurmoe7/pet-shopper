@@ -2,6 +2,13 @@
 
 What changed in Fumufumu, newest first. Build numbers match the one in Options.
 
+## Build 791
+- 70s & 80s pack: new 70s floppy hat, groovy shirt, peace pendant, vinyl record, disco platforms
+- 90s pack: Grunge and Gyaru in one
+- 2000s & 2010s pack: Y2K and the 2010s in one
+- Dress-up pack is now the Royal Ball pack
+- Search finds a pack's items by theme name too
+
 ## Build 790
 - Lollipop, love letter, chocolate bar, photo strip, pocket pet, yo-yo and bubble tea are held now
 

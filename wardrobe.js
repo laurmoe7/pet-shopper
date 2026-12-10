@@ -1029,7 +1029,7 @@ function boa() {
         '</g>'
     },
     {
-      id: 'lollipop', slot: 'hand', label: 'Lollipop', icon: '124 92 34 40',
+      id: 'lollipop', slot: 'hand', label: 'Lollipop', icon: '123.9 100.5 37.9 37.9',
       lines: ['sweet tooth!', 'mmm, strawberry', 'one lick at a time'],
       svg: '<g class="hand-lolly" transform="translate(136.4 127) rotate(40)">' +
         '<path class="lolly-stick-o" d="M0 6 V-12"/><path class="lolly-stick" d="M0 6 V-12"/>' +
@@ -1255,7 +1255,7 @@ function boa() {
       })()
     },
     {
-      id: 'letter', slot: 'hand', label: 'Love letter', icon: '124 94 36 38',
+      id: 'letter', slot: 'hand', label: 'Love letter', icon: '130.5 96.8 34.4 34.4',
       lines: ['special delivery!', 'you’ve got mail', 'sealed with a kiss'],
       // an envelope held up by its corner, the heart seal facing out
       svg: '<g class="hand-letter" transform="translate(136 127.4) rotate(32)">' +
@@ -1646,7 +1646,7 @@ function boa() {
         '</g>'
     },
     {
-      id: 'toysword', slot: 'hand', label: 'Toy sword', icon: '120 78 40 54',
+      id: 'toysword', slot: 'hand', label: 'Toy sword', icon: '120.2 94.2 48.5 48.5',
       lines: ['en garde!', 'have at thee!', 'it is only foam'],
       // held up by the grip in his right paw (hand things are drawn around the paw at 133,124 and turn with the arm)
       svg: '<g class="hand-sword" transform="translate(135 127) rotate(48)">' +
@@ -1767,7 +1767,7 @@ function boa() {
         '')
     },
     {
-      id: 'chocbar', slot: 'hand', label: 'Chocolate bar', icon: '122 90 38 42',
+      id: 'chocbar', slot: 'hand', label: 'Chocolate bar', icon: '124.3 100.9 37.6 37.6',
       lines: ['just one square', 'mine! all mine', 'melting already'],
       // a bar held by its red wrapper: torn foil and bare chocolate squares on top
       svg: '<g class="hand-choc" transform="translate(136.6 128) rotate(38)">' +
@@ -1839,7 +1839,7 @@ function boa() {
         '<circle class="fr-thin" fill="#e8545f" cx="80" cy="125.6" r="3.2"/><path class="fr-mark" stroke="#ffc2c8" stroke-width="1" d="M78.4 124.6 q.4 -1.2 1.6 -1.4"/>')
     },
     {
-      id: 'icepop', slot: 'hand', label: 'Vanilla pop', icon: '122 90 36 42',
+      id: 'icepop', slot: 'hand', label: 'Vanilla pop', icon: '124.8 100.6 37.5 37.5',
       lines: ['drip, drip', 'lick it quick!', 'so cold, so good'],
       // a vanilla ice pop with a bite out of its corner, held up by the stick
       svg: '<g class="hand-pop" transform="translate(136.4 127.4) rotate(44)">' +
@@ -1911,7 +1911,7 @@ function boa() {
         '<path class="fr-thin" fill="#ffd36b" d="' + heartPath(80, 127, 3.6) + '"/>')
     },
     {
-      id: 'decophone', slot: 'hand', label: 'Deco phone', icon: '120 96 40 44',
+      id: 'decophone', slot: 'hand', label: 'Deco phone', icon: '125 104.3 40.4 40.4',
       lines: ['one sec, texting', 'covered in sparkles', 'charms on charms'],
       // a pink flip phone held up in his paw, stuck all over with gems, its aerial up and a little star charm swinging from it
       svg: '<g class="hand-deco" transform="translate(138.6 128) rotate(34)">' +
@@ -1926,7 +1926,7 @@ function boa() {
         '</g>'
     },
     {
-      id: 'photostrip', slot: 'hand', label: 'Photo strip', icon: '122 90 38 42',
+      id: 'photostrip', slot: 'hand', label: 'Photo strip', icon: '129.5 99.4 33.6 33.6',
       lines: ['we look so cute', 'one more round!', 'this one is for you'],
       // a strip from the photo booth held up by its corner: three little pictures, drawn on with hearts and a star
       svg: '<g class="hand-strip" transform="translate(136 127.6) rotate(36)">' +
@@ -2009,7 +2009,7 @@ function boa() {
         '</g>'
     },
     {
-      id: 'candyring', slot: 'hand', label: 'Candy ring', icon: '124 108 28 28',
+      id: 'candyring', slot: 'hand', label: 'Candy ring', icon: '128.4 115.5 26.9 26.9',
       lines: ['a jewel you can lick', 'cherry flavour!', 'sticky fingers'],
       // a big pink sugar gem on a yellow plastic ring, worn on his paw: the ring round the paw, the gem sticking out at its side
       svg: '<g class="hand-candyring" transform="translate(140.6 127) rotate(-34)">' +
@@ -2023,7 +2023,7 @@ function boa() {
         '</g>'
     },
     {
-      id: 'pocketpet', slot: 'hand', label: 'Pocket pet', icon: '122 94 38 40',
+      id: 'pocketpet', slot: 'hand', label: 'Pocket pet', icon: '130.2 103.6 34.8 34.8',
       lines: ['beep beep! feed me', 'a pet for your pet', 'it never sleeps'],
       // an egg-shaped pocket pet held up on its loop of ball chain: a tiny screen with a pixel chick and three buttons
       svg: '<g class="hand-pocket" transform="translate(139.4 128.4) rotate(48)">' +
@@ -2137,7 +2137,7 @@ function boa() {
         '</g>'
     },
     {
-      id: 'yoyo', slot: 'hand', label: 'Yo-yo', icon: '124 118 28 30',
+      id: 'yoyo', slot: 'hand', label: 'Yo-yo', icon: '123.6 122.1 29.8 29.8',
       lines: ['walk the dog!', 'up… and down… and up', 'I can do one trick'],
       // a red yo-yo dangling from his paw by its string: a cream middle with a mustard star
       svg: '<g class="hand-yoyo" transform="translate(135.6 125.6) rotate(-14)">' +
@@ -2220,7 +2220,7 @@ function boa() {
         '<rect class="fr-thin" fill="#ff9ec4" x="71.6" y="126" width="2.8" height="4" rx="1"/><rect class="fr-thin" fill="#ff9ec4" x="86" y="123.8" width="2.8" height="4" rx="1"/>')
     },
     {
-      id: 'bubbletea', slot: 'hand', label: 'Bubble tea', icon: '122 88 38 44',
+      id: 'bubbletea', slot: 'hand', label: 'Bubble tea', icon: '128.9 100.8 37.6 37.6',
       lines: ['slurp!', 'extra pearls please', 'boba run?'],
       // a cup of lilac taro milk tea with dark pearls at the bottom, a lid and a fat pink straw
       svg: '<g class="hand-boba" transform="translate(139 128.6) rotate(44)">' +
@@ -2271,6 +2271,76 @@ function boa() {
         return '<path fill="#fffaf2" d="' + top + '"/><path fill="#3b2f7a" d="' + sq + '"/><path class="fr-edge" style="stroke-width:1.5" d="' + top + '"/>' +
           '<path class="fr-part" fill="#fffaf2" d="M' + (x - 9.8) + ' 144.4 H' + (x + 9.8) + ' V145.4 C' + (x + 9.8) + ' 146.9 ' + (x + 7) + ' 147.2 ' + x + ' 147.2 C' + (x - 7) + ' 147.2 ' + (x - 9.8) + ' 146.9 ' + (x - 9.8) + ' 145.4 Z"/>';
       }).join('') + '</g>'
+    },
+    // ---- build 791: the 70s, the other half of the 70s & 80s pack ----
+    {
+      id: 'floppyhat', slot: 'hat', label: 'Floppy hat', icon: '40 8 80 46',
+      lines: ['far out!', 'sunshine all day', 'peace and snacks'],
+      // a wide, droopy felt hat in burnt orange: a brown band and a big white daisy
+      svg: '<g class="hat-floppy" transform="rotate(-5 80 38)">' +
+        '<path class="fr-part" fill="#d9813a" d="M43 40 Q45 30.6 62 29.6 Q80 27.4 98 29.6 Q115 30.6 117 40 Q114 45.8 104.4 44.4 Q96 48 88 45.6 Q80 48.6 72 45.6 Q64 48 55.6 44.4 Q46 45.8 43 40 Z"/>' +
+        '<path class="fr-part" fill="#e8964c" d="M64.4 33 Q63.6 18.2 80 16.6 Q96.4 18.2 95.6 33 Q80 36.4 64.4 33 Z"/>' +
+        '<path class="fr-mark" stroke="#f4b878" stroke-width="1.6" d="M68.6 27 Q69 21.4 74 19.4"/>' +
+        '<path class="fr-mark" stroke="var(--pet-ink)" stroke-width="5.6" d="M64.6 29 Q80 32.8 95.4 29"/><path class="fr-mark" stroke="#7a4a2a" stroke-width="3.6" d="M64.6 29 Q80 32.8 95.4 29"/>' +
+        '<path class="fr-part" fill="#e48b42" d="M43 40 Q60 35.8 80 35.6 Q100 35.8 117 40 Q114 45.8 104.4 44.4 Q96 48 88 45.6 Q80 48.6 72 45.6 Q64 48 55.6 44.4 Q46 45.8 43 40 Z"/>' +
+        '<path class="fr-mark" stroke="#f4b878" stroke-width="1.5" d="M50 40.4 Q62 37.6 74 37.4"/>' +
+        '<g transform="translate(93.4 29.4)">' + (function () {
+          var p = '';
+          for (var i = 0; i < 8; i++) { var a = i * Math.PI / 4; p += '<circle cx="' + (Math.cos(a) * 3.6).toFixed(1) + '" cy="' + (Math.sin(a) * 3.6).toFixed(1) + '" r="2.2"/>'; }
+          return '<g fill="var(--pet-ink)" transform="scale(1.12)">' + p + '</g><g fill="#fffaf2">' + p + '</g>';
+        })() + '<circle class="fr-thin" fill="#ffd34d" r="2.3"/></g>' +
+        '</g>'
+    },
+    {
+      id: 'groovyshirt', slot: 'body', label: 'Groovy shirt', layer: 'body', sleeves: true, icon: '8 100 144 46',
+      lines: ['groovy, baby', 'feel the funk', 'boogie down!'],
+      // a burnt orange shirt with mustard, cream and brown waves, a big pointed collar and buttons
+      svg: frock('groovyshirt', FR_V, '#e8833a', frHem('#b9582a', 4, 1.02),
+        [[110, '#f5c04a', 4.4], [117.4, '#fff0d6', 2.4], [124, '#7a4a2a', 3.6], [131, '#f5c04a', 4.4], [138, '#fff0d6', 2.4]].map(function (b) {
+          return '<path class="fr-mark" stroke="' + b[1] + '" stroke-width="' + b[2] + '" d="M0 ' + b[0] + ' q10 -5 20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0"/>';
+        }).join(''),
+        frBoth('<path class="fr-part" fill="#fff0d6" d="M38 107.2 Q54 108.6 66 111.4 L80 121 L70.4 132 L61.4 117 Q49 112.6 38 107.2 Z"/>') +
+        '<circle class="fr-thin" fill="#7a4a2a" cx="80" cy="126" r="1.4"/><circle class="fr-thin" fill="#7a4a2a" cx="80" cy="131.6" r="1.4"/>')
+    },
+    {
+      id: 'peacecharm', slot: 'neck', label: 'Peace pendant', icon: '44 106 72 32', mini: '66 112 28 24',
+      lines: ['peace, love, snacks', 'make snacks, not war', 'good vibes only'],
+      // a leather cord with two wooden beads and a gold peace sign
+      svg: '<g class="neck-peace">' +
+        '<path class="fr-mark" clip-path="url(#bodyClip)" stroke="var(--pet-ink)" stroke-width="2.6" d="M16 107 Q80 133 144 107"/>' +
+        '<path class="fr-mark" clip-path="url(#bodyClip)" stroke="#a8703f" stroke-width="1.3" d="M16 107 Q80 133 144 107"/>' +
+        [.4, .6].map(function (t) { var p = neckAt(t); return '<circle class="fr-thin" fill="#c98a4f" cx="' + p[0].toFixed(1) + '" cy="' + (p[1] - .4).toFixed(1) + '" r="1.9"/>'; }).join('') +
+        '<circle class="locket-ring" cx="80" cy="119.4" r="1.7"/>' +
+        '<circle class="fr-part" fill="#ffd96a" cx="80" cy="126.6" r="6"/>' +
+        '<circle class="fr-mark" stroke="var(--pet-ink)" stroke-width="1.2" cx="80" cy="126.6" r="4.1"/>' +
+        '<path class="fr-mark" stroke="var(--pet-ink)" stroke-width="1.2" d="M80 122.5 V130.7 M80 126.8 L77.1 129.7 M80 126.8 L82.9 129.7"/>' +
+        '<path class="fr-mark" stroke="#fff6cf" stroke-width="1.2" d="M75.8 124.4 Q76.6 122.4 78.4 121.8"/>' +
+        '</g>'
+    },
+    {
+      id: 'vinyl', slot: 'hand', label: 'Vinyl record', icon: '127.8 104.4 31.6 31.6',
+      lines: ['play it again!', 'side B is better', 'do not scratch it!'],
+      // a little black single held by its edge: grooves, a shine and an orange label
+      svg: '<g class="hand-vinyl" transform="translate(137.4 127.6) rotate(40)">' +
+        '<circle class="fr-part" fill="#2f2a33" cx="0" cy="-9.6" r="9.8"/>' +
+        '<circle class="fr-mark" stroke="#5a5160" stroke-width=".8" cx="0" cy="-9.6" r="7.6"/><circle class="fr-mark" stroke="#5a5160" stroke-width=".8" cx="0" cy="-9.6" r="5.8"/>' +
+        '<path class="fr-mark" stroke="#fffaf2" stroke-width="1.4" opacity=".55" d="M-6.6 -14.4 A8 8 0 0 1 -2.4 -17.2"/>' +
+        '<circle class="fr-thin" fill="#ff9a3c" cx="0" cy="-9.6" r="3.6"/>' +
+        '<path class="fr-mark" stroke="#ffd34d" stroke-width="1" d="M-2 -10.6 A2.2 2.2 0 0 1 0 -11.8"/>' +
+        '<circle fill="var(--pet-ink)" cx="0" cy="-9.6" r=".9"/>' +
+        '</g>'
+    },
+    {
+      id: 'discoplatforms', slot: 'feet', label: 'Disco platforms', icon: '40 126 80 24', mini: '47 130 22 20',
+      lines: ['taller and shinier', 'disco feet!', 'stayin’ upright'],
+      svg: '<g class="feet-disco">' + [58, 102].map(function (x) {
+        // a short pink shoe with an ankle strap on a tall gold glitter platform
+        return '<path class="fr-part" fill="#f58fbd" d="M' + (x - 8) + ' 140 C' + (x - 8.4) + ' 134.4 ' + (x + 8.4) + ' 134.4 ' + (x + 8) + ' 140 Z"/>' +
+          '<path class="fr-mark" stroke="#d9649c" stroke-width="1.6" d="M' + (x - 7.6) + ' 137.4 H' + (x + 7.6) + '"/>' +
+          '<path class="fr-part" fill="#f0c14b" d="M' + (x - 9.6) + ' 139.4 H' + (x + 9.6) + ' V145.2 C' + (x + 9.6) + ' 147.2 ' + (x + 7) + ' 147.6 ' + x + ' 147.6 C' + (x - 7) + ' 147.6 ' + (x - 9.6) + ' 147.2 ' + (x - 9.6) + ' 145.2 Z"/>' +
+          '<path class="fr-mark" stroke="#fff6cf" stroke-width="1.4" d="M' + (x - 6) + ' 141.8 h.1 M' + (x - 1.6) + ' 143.8 h.1 M' + (x + 3) + ' 141.6 h.1 M' + (x + 6.4) + ' 144.6 h.1 M' + (x - 4) + ' 145.6 h.1"/>' +
+          '<path class="fr-mark" stroke="#b9852a" stroke-width="1" d="M' + (x - 8.8) + ' 140.8 H' + (x + 8.8) + '"/>';
+      }).join('') + '</g>'
     }
   ];
 
@@ -2282,7 +2352,7 @@ function boa() {
   root.WardrobePacks = [
     { id: 'cosynight', name: 'Cosy Night pack', emoji: '🧸', price: '€1.99', text: 'Robe, teddy and bear slippers', items: ['teddyfriend', 'bathrobe', 'toothbrush', 'moonnecklace', 'bearslippers'] },
     { id: 'teatime', name: 'Tea Time pack', emoji: '☕', price: '€1.99', text: 'Teacup, apron and a biscuit', items: ['teacup', 'apron', 'biscuit', 'lacecollar', 'balletflats'] },
-    { id: 'dressup', name: 'Dress-up pack', emoji: '🎩', price: '€2.49', text: 'Tiara, gown and glass slippers', items: ['tiara', 'ballgown', 'masquerade', 'gemnecklace', 'glassslippers', 'pillbox'] },
+    { id: 'royalball', name: 'Royal Ball pack', emoji: '👑', price: '€2.49', text: 'Tiara, gown and glass slippers', items: ['tiara', 'ballgown', 'masquerade', 'gemnecklace', 'glassslippers', 'pillbox'] },
     {
       id: 'knightwizard', name: 'Knights & Wizards pack', price: '€3.49', text: 'Armour for one, magic for the other',
       themes: [
@@ -2297,11 +2367,27 @@ function boa() {
         { name: 'Vanilla', emoji: '🍦', items: ['conehat', 'sprinklefreckles', 'vanilladress', 'icepop', 'waffleshoes'] }
       ]
     },
-    { id: 'gyaru', name: 'Gyaru pack', emoji: '💅', price: '€2.49', text: 'Hibiscus, leopard and loose socks', items: ['hibiscus', 'leoparddress', 'galmakeup', 'decophone', 'photostrip', 'loosesocks'] },
-    { id: 'y2k', name: 'Y2K pack', emoji: '💿', price: '€2.49', text: 'Fuzzy hat, velour and a pocket pet', items: ['fuzzybucket', 'velour', 'tinytints', 'pocketpet', 'candyring', 'platforms', 'tattoochoker'] },
-    { id: 'eighties', name: '80s pack', emoji: '📼', price: '€1.99', text: 'Neon, a mixtape and leg warmers', items: ['sweatband', 'windbreaker', 'neonshades', 'mixtape', 'legwarmers'] },
-    { id: 'nineties', name: '90s pack', emoji: '💾', price: '€1.99', text: 'Flannel, a beanie and stompy boots', items: ['slouchbeanie', 'flannel', 'yoyo', 'discman', 'combatboots'] },
-    { id: 'twentytens', name: '2010s pack', emoji: '📱', price: '€1.99', text: 'Flower crown, galaxy print and bubble tea', items: ['flowercrown', 'galaxyhoodie', 'bubbletea', 'spinner', 'checkershoes'] }
+    {
+      id: 'seventieseighties', name: '70s & 80s pack', price: '€3.49', text: 'Disco and flower power, then neon and aerobics',
+      themes: [
+        { name: '70s', emoji: '🪩', items: ['floppyhat', 'groovyshirt', 'peacecharm', 'vinyl', 'discoplatforms'] },
+        { name: '80s', emoji: '📼', items: ['sweatband', 'windbreaker', 'neonshades', 'mixtape', 'legwarmers'] }
+      ]
+    },
+    {
+      id: 'nineties', name: '90s pack', price: '€3.49', text: 'Grunge in flannel or gyaru in leopard',
+      themes: [
+        { name: 'Grunge', emoji: '🎸', items: ['slouchbeanie', 'flannel', 'discman', 'yoyo', 'pocketpet', 'combatboots'] },
+        { name: 'Gyaru', emoji: '💅', items: ['hibiscus', 'leoparddress', 'galmakeup', 'decophone', 'photostrip', 'loosesocks'] }
+      ]
+    },
+    {
+      id: 'noughtiestens', name: '2000s & 2010s pack', price: '€3.49', text: 'Velour and a candy ring, then a flower crown and boba',
+      themes: [
+        { name: 'Y2K', emoji: '💿', items: ['fuzzybucket', 'velour', 'tinytints', 'candyring', 'platforms'] },
+        { name: '2010s', emoji: '📱', items: ['flowercrown', 'galaxyhoodie', 'tattoochoker', 'spinner', 'bubbletea', 'checkershoes'] }
+      ]
+    }
   ];
   root.WardrobePacks.forEach(function (p) {
     if (!p.themes) return;
@@ -2472,6 +2558,11 @@ function boa() {
       return '<ellipse class="fr-part" fill="#fffaf2" cx="0" cy="-1" rx="9" ry="8"/>' +
         '<path class="fr-part" fill="#c79a6b" d="' + SOLE + '"/>' +
         '<path fill="#8a5638" d="M-4 3.2 Q0 2 4 3.2 Q4.8 6.4 3.4 7.8 Q0 8.8 -3.4 7.8 Q-4.8 6.4 -4 3.2 Z"/>';
+    },
+    discoplatforms: function () {   // the tall gold glitter platform from below, with a rim of the pink shoe round the toes
+      return '<path class="fr-part" fill="#f58fbd" transform="scale(1.1 1.06)" d="' + SOLE + '"/>' +
+        '<path class="fr-part" fill="#f0c14b" d="' + SOLE + '"/>' +
+        '<path class="fr-mark" stroke="#fff6cf" stroke-width="1.5" d="M-3.4 -4.4 h.1 M2.6 -2.6 h.1 M-1 1 h.1 M3.4 3.6 h.1 M-3.6 5 h.1"/>';
     },
     platforms: function () {   // a thick white sole with pink and blue tread bars and a lilac heel
       return '<path class="fr-part" fill="#fffaf2" transform="scale(1.08 1.05)" d="' + SOLE + '"/>' +
