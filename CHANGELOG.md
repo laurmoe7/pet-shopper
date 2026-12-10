@@ -2,6 +2,10 @@
 
 What changed in Fumufumu, newest first. Build numbers match the one in Options.
 
+## Build 805
+- Snap clips: three plump pastel clips with little charms, stacked neatly above his eye
+- Kogal skirt in the classic beige check
+
 ## Build 804
 - Snap clips: three rounded clips fanned side by side, and a fluffier flower clip
 - Knit vest a little shorter so more skirt shows
