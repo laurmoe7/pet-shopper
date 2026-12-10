@@ -2,6 +2,9 @@
 
 What changed in Fumufumu, newest first. Build numbers match the one in Options.
 
+## Build 809
+- Snap clips: a gentler curve
+
 ## Build 808
 - Snap clips fan out along the curve of his head
 
