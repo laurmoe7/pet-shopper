@@ -2,6 +2,9 @@
 
 What changed in Fumufumu, newest first. Build numbers match the one in Options.
 
+## Build 808
+- Snap clips fan out along the curve of his head
+
 ## Build 807
 - Snap clips spaced apart, higher and further to the side, away from his eye
 
