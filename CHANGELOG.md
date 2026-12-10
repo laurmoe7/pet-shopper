@@ -2,6 +2,9 @@
 
 What changed in Fumufumu, newest first. Build numbers match the one in Options.
 
+## Build 784
+- Deco phone and Pocket pet clip on at the hip
+
 ## Build 783
 - Pocket pet hangs round the neck; Candy ring for the mouth (Y2K pack)
 - Loose socks and velour tracksuit tidied

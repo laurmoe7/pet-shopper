@@ -1885,20 +1885,21 @@ function boa() {
         '<path class="fr-thin" fill="#ffd36b" d="' + heartPath(80, 127, 3.6) + '"/>')
     },
     {
-      id: 'decophone', slot: 'neck', label: 'Deco phone', icon: '44 106 72 38', mini: '64 114 32 28',
+      id: 'decophone', slot: 'neck', label: 'Deco phone', icon: '98 106 44 40', mini: '104 110 34 34',
       lines: ['one sec, texting', 'covered in sparkles', 'charms on charms'],
-      // a pink phone on a strap, stuck all over with gems, with a little star charm swinging from it
-      svg: '<g class="neck-deco">' +
-        '<path class="fr-mark" clip-path="url(#bodyClip)" stroke="var(--pet-ink)" stroke-width="3.2" d="M16 107 Q80 133 144 107"/><path class="fr-mark" clip-path="url(#bodyClip)" stroke="#ff8fc0" stroke-width="1.7" d="M16 107 Q80 133 144 107"/>' +
+      // a pink phone clipped at his hip by a short strap, stuck all over with gems, with a little star charm swinging from it
+      svg: '<g class="neck-deco" transform="rotate(-7 120 113)">' +
+        '<path class="fr-mark" stroke="var(--pet-ink)" stroke-width="3.2" d="M116.4 112.4 Q120 121.6 123.6 112.4"/><path class="fr-mark" stroke="#ff8fc0" stroke-width="1.7" d="M116.4 112.4 Q120 121.6 123.6 112.4"/>' +
+        '<g transform="translate(40 -1.6)">' +
         '<path class="fr-mark" stroke="var(--pet-ink)" stroke-width="2.6" d="M85.4 122.6 V118.6"/>' +
         '<rect class="fr-part" fill="#ff8fc0" x="72.4" y="121.2" width="15.2" height="18.4" rx="3"/>' +
         '<rect class="fr-thin" fill="#d6f1fb" x="75" y="123.6" width="10" height="6.2" rx="1.2"/>' +
         '<path class="fr-mark" stroke="#fff" stroke-width="1" d="M76.4 125 l2 2.6"/>' +
         '<path fill="#fff" d="' + heartPath(80, 134.6, 2.4) + '"/>' +
         '<circle fill="#8fe0f2" cx="75" cy="132.6" r="1"/><circle fill="#ffe08a" cx="85" cy="132.6" r="1"/><circle fill="#ffe08a" cx="75.2" cy="137" r="1"/><circle fill="#8fe0f2" cx="84.8" cy="137" r="1"/>' +
-        '<path class="fr-mark" stroke="#e0a93a" stroke-width="1.1" d="M72.6 136 Q69 136.6 68 139.4"/>' +
-        '<path class="fr-thin" fill="#ffd84d" d="' + starPath(67.4, 141.6, 3, 1.3) + '"/>' +
-        '</g>'
+        '<path class="fr-mark" stroke="#e0a93a" stroke-width="1.1" d="M87.4 135.6 Q91 136.2 92 139"/>' +
+        '<path class="fr-thin" fill="#ffd84d" d="' + starPath(92.6, 141.2, 3, 1.3) + '"/>' +
+        '</g></g>'
     },
     {
       id: 'photostrip', slot: 'mouth', label: 'Photo strip', icon: '66 94 46 42',
@@ -1963,7 +1964,7 @@ function boa() {
         '<path class="fr-mark" stroke="#c9d3e0" stroke-width="1" stroke-dasharray=".2 2.2" d="M80 113 V136"/>',
         '<path class="fr-mark" stroke="#63b4e0" stroke-width="2.6" d="M17 108.4 Q80 120.4 143 108.4"/>' +
         '<rect class="fr-thin" fill="#dfe6f0" x="78.2" y="116.4" width="3.6" height="5.2" rx="1.4"/>' +
-        '<path fill="#ff8fc0" d="' + [[45.6, 117.6], [48.4, 116.2], [51, 117.6], [53.6, 116.2], [56.4, 117.6], [55.6, 120.6], [53.2, 123], [51, 125], [48.8, 123], [46.4, 120.6]].map(function (p) { return 'M' + (p[0] - 1.1) + ' ' + p[1] + ' a1.1 1.1 0 1 0 2.2 0 a1.1 1.1 0 1 0 -2.2 0 Z'; }).join(' ') + '"/>')
+        '<path fill="#ff8fc0" d="' + [[58.1, 119.6], [60.9, 118.2], [63.5, 119.6], [66.1, 118.2], [68.9, 119.6], [68.1, 122.6], [65.7, 125], [63.5, 127], [61.3, 125], [58.9, 122.6]].map(function (p) { return 'M' + (p[0] - 1.1) + ' ' + p[1] + ' a1.1 1.1 0 1 0 2.2 0 a1.1 1.1 0 1 0 -2.2 0 Z'; }).join(' ') + '"/>')
     },
     {
       id: 'tattoochoker', slot: 'neck', label: 'Tattoo choker', icon: '44 106 72 32', mini: '62 113 36 22',
@@ -1996,12 +1997,12 @@ function boa() {
         '</g>'
     },
     {
-      id: 'pocketpet', slot: 'neck', label: 'Pocket pet', icon: '44 106 72 38', mini: '64 114 32 28',
+      id: 'pocketpet', slot: 'neck', label: 'Pocket pet', icon: '18 106 44 38', mini: '24 110 32 32',
       lines: ['beep beep! feed me', 'a pet for your pet', 'it never sleeps'],
-      // an egg-shaped pocket pet worn on a ball chain: a tiny screen with a pixel chick and three buttons
-      svg: '<g class="neck-pocket">' +
-        '<path class="fr-mark" clip-path="url(#bodyClip)" stroke="var(--pet-ink)" stroke-width="3" d="M16 107 Q80 133 144 107"/><path class="fr-mark" clip-path="url(#bodyClip)" stroke="#dfe6f0" stroke-width="1.6" stroke-dasharray=".2 2.5" d="M16 107 Q80 133 144 107"/>' +
-        '<g transform="translate(-16 9.4)">' +
+      // an egg-shaped pocket pet clipped at his other hip by a loop of ball chain: a tiny screen with a pixel chick and three buttons
+      svg: '<g class="neck-pocket" transform="rotate(7 40 113)">' +
+        '<path class="fr-mark" stroke="var(--pet-ink)" stroke-width="3" d="M36.4 112.4 Q40 121.6 43.6 112.4"/><path class="fr-mark" stroke="#dfe6f0" stroke-width="1.6" stroke-dasharray=".2 2.5" d="M36.4 112.4 Q40 121.6 43.6 112.4"/>' +
+        '<g transform="translate(-56 5.4)">' +
         '<path class="fr-part" fill="#ffe08a" d="M96 112 C101.6 112 104.6 118 104.6 123.4 C104.6 128.6 101 131.6 96 131.6 C91 131.6 87.4 128.6 87.4 123.4 C87.4 118 90.4 112 96 112 Z"/>' +
         '<path class="fr-mark" stroke="#fff6cf" stroke-width="1.3" d="M90 119 Q90.6 116 92.6 114.6"/>' +
         '<rect class="fr-thin" fill="#d3ecc9" x="91" y="117.4" width="10" height="7.6" rx="1.6"/>' +
