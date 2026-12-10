@@ -1117,10 +1117,9 @@ html.desktop-list .picker.room-sheet .picker-inner { max-height: calc(var(--shee
 .leaf-stem { fill: none; stroke: #4f9a52; stroke-width: 2; stroke-linecap: round; }
 .leaf-blade { fill: #86d17f; stroke: var(--pet-ink); stroke-width: 1.6; stroke-linejoin: round; }
 .leaf-vein { fill: none; stroke: #4f9a52; stroke-width: 1.1; stroke-linecap: round; }
-.hay-line { fill: none; stroke: var(--pet-ink); stroke-width: 4.4; stroke-linecap: round; }
-.hay-stalk { fill: none; stroke: #f0cc62; stroke-width: 2.1; stroke-linecap: round; }
-.hay-shine { fill: none; stroke: #fff0b8; stroke-width: .8; stroke-linecap: round; }
-.hay-tip { fill: none; stroke: var(--pet-ink); stroke-width: 1.1; stroke-linecap: round; }
+.hay-line { fill: none; stroke: var(--pet-ink); stroke-width: 3.9; stroke-linecap: round; }
+.hay-stalk { fill: none; stroke: #f0cc62; stroke-width: 1.6; stroke-linecap: round; }
+.hay-thin { stroke-width: 1.1; }
 .hay-seeds ellipse { fill: #f0cf70; stroke: var(--pet-ink); stroke-width: 1.2; }
 /* birds have a beak, which sits higher than the mouth other pets have: mouth items move up to it (the kiwi's long beak, down to its tip) */
 .pet.beaked .outfit-mouth { transform: translate(0, -7px); }

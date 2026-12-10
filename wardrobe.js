@@ -871,18 +871,14 @@ function boa() {
     {
       id: 'hay', slot: 'mouth', label: 'Hay in mouth', icon: '66 82 56 32',
       lines: ['yeehaw…', 'just chillin', 'farm life'],
-      // three stalks of straw chewed like a farmer, fanning out from the corner of the mouth; two bend under their seed heads
+      // a stalk of straw chewed like a farmer, bending down under its little seed head
       svg: '<g class="mouth-hay">' +
-        '<path class="hay-line" d="M77 106.6 Q91 102.4 99 109.4 Q104.4 114.6 105.6 123 M78 107.4 Q89 106.6 94.6 113 Q97.4 117 97.6 123.4 M78 106.4 Q94 102.8 109.4 105.4"/>' +
-        '<path class="hay-stalk" d="M77 106.6 Q91 102.4 99 109.4 Q104.4 114.6 105.6 123 M78 107.4 Q89 106.6 94.6 113 Q97.4 117 97.6 123.4 M78 106.4 Q94 102.8 109.4 105.4"/>' +
-        '<path class="hay-shine" d="M84 104.6 Q90 103.6 95 105.6 M88 104 Q94 103 99 103.4"/>' +
-        '<path class="hay-tip" d="M109.4 105.4 l2.8 -1.6 M109.4 105.4 l3 1.2"/>' +
-        [[105.8, 126.2, -6], [97.6, 126.6, 4]].map(function (h) {
-          var x = h[0], y = h[1];
-          return '<g class="hay-seeds" transform="rotate(' + h[2] + ' ' + x + ' ' + y + ')"><ellipse cx="' + x + '" cy="' + y + '" rx="1.7" ry="3.4"/>' +
-            '<ellipse cx="' + (x - 2.4) + '" cy="' + (y + 2.6) + '" rx="1.5" ry="3" transform="rotate(24 ' + (x - 2.4) + ' ' + (y + 2.6) + ')"/>' +
-            '<ellipse cx="' + (x + 2.4) + '" cy="' + (y + 2.6) + '" rx="1.5" ry="3" transform="rotate(-30 ' + (x + 2.4) + ' ' + (y + 2.6) + ')"/></g>';
-        }).join('') +
+        '<path class="hay-line" d="M77 106.6 Q91 102.4 99 109.4 Q104.4 114.6 105.6 124 M95 106 Q100.6 104.6 104 107.4"/>' +
+        '<path class="hay-stalk" d="M77 106.6 Q91 102.4 99 109.4 Q104.4 114.6 105.6 124"/>' +
+        '<path class="hay-stalk hay-thin" d="M95 106 Q100.6 104.6 104 107.4"/>' +
+        '<g class="hay-seeds"><ellipse cx="105.8" cy="127.4" rx="1.7" ry="3.4" transform="rotate(-6 105.8 127.4)"/>' +
+        '<ellipse cx="103.2" cy="130" rx="1.5" ry="3" transform="rotate(24 103.2 130)"/>' +
+        '<ellipse cx="108.4" cy="130.2" rx="1.5" ry="3" transform="rotate(-30 108.4 130.2)"/></g>' +
         '</g>'
     },
     {

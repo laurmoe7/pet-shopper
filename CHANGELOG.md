@@ -2,6 +2,9 @@
 
 What changed in Fumufumu, newest first. Build numbers match the one in Options.
 
+## Build 814
+- Hay in mouth back to the single straw
+
 ## Build 813
 - Old cosmetics polished: hay is a bundle of straws, rain hat with a drooping brim, stitching and a raindrop
 - Bell collar with stitching and a buckle; clogs with a painted tulip
