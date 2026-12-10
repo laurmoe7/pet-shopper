@@ -2,6 +2,11 @@
 
 What changed in Fumufumu, newest first. Build numbers match the one in Options.
 
+## Build 782
+- 80s pack: sweatband, windbreaker, neon shades, mixtape, leg warmers
+- 90s pack: bucket hat, flannel shirt, tiny shades, pocket pet, platform trainers
+- 2010s pack: flower crown, galaxy top, bubble tea, spinner charm, checker slip-ons
+
 ## Build 781
 - Try on is only a look: his own outfit comes back when the dressing room closes
 - Wizard beard covers a bird's beak too
