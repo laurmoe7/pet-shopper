@@ -158,6 +158,7 @@ Object.assign(Dutch, {
   'Knights & Wizards pack': 'Ridders-en-tovenaarspakket', 'Armour for one, magic for the other': 'Harnas voor de een, magie voor de ander', 'Chocolate & Vanilla pack': 'Chocolade-en-vanillepakket', 'Two flavours, one sweet tooth': 'Twee smaken, één zoetekauw',
   '2 themes': '2 thema\'s', 'Knights': 'Ridders', 'Wizards': 'Tovenaars', 'Chocolate': 'Chocolade', 'Vanilla': 'Vanille',
   'Knight tabard': 'Riddertuniek', 'Shield charm': 'Schildhanger', 'Toy sword': 'Speelgoedzwaard', 'Armour boots': 'Harnaslaarzen', 'Wizard hat': 'Tovenaarshoed', 'Star robe': 'Sterrenmantel', 'Wizard beard': 'Tovenaarsbaard', 'Curly-toe shoes': 'Krulschoenen',
+  'Wizard specs': 'Tovenaarsbrilletje', 'Chocolate smudge': 'Chocoladeveeg', 'Sprinkle freckles': 'Hagelslagsproetjes',
   'Bonbon': 'Bonbon', 'Cocoa dress': 'Cacaojurk', 'Chocolate bar': 'Chocoladereep', 'Truffle shoes': 'Truffelschoenen', 'Dropped cone': 'Gevallen ijsje', 'Vanilla dress': 'Vanillejurk', 'Vanilla pop': 'Vanille-ijsje', 'Waffle slippers': 'Wafelsloffen',
   'Ball gown': 'Baljurk', 'Tiara': 'Tiara', 'Feather hat': 'Verenhoedje', 'Gem necklace': 'Edelsteenketting', 'Masquerade mask': 'Balmasker', 'Glass slippers': 'Glazen muiltjes',
   'Tea Time pack': 'Theetijd-pakket', 'Teacup, apron and a biscuit': 'Theekopje, schort en een koekje', '· set up': '· ingesteld', 'Send a link or note': 'Stuur een link of notitie', 'Receive from my other devices': 'Ontvangen van mijn andere apparaten',

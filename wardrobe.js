@@ -1660,6 +1660,18 @@ function boa() {
         '</g>'
     },
     {
+      id: 'wizardspecs', slot: 'face', label: 'Wizard specs', icon: '36 86 88 28',
+      lines: ['now where was I?', 'let me read the runes', 'hmm, most curious'],
+      // an old wizard's half-moon glasses in thin gold wire, worn low on the nose
+      svg: '<g class="face-wizspecs">' +
+        frBoth('<path fill="rgba(255,255,255,.45)" d="M49 98.4 H67 C67 103.8 63.6 106 58 106 C52.4 106 49 103.8 49 98.4 Z"/>' +
+          '<path class="fr-mark" stroke="#8a6420" stroke-width="2.6" d="M49 98.4 H67 C67 103.8 63.6 106 58 106 C52.4 106 49 103.8 49 98.4 Z M49 98.6 L40 96.6"/>' +
+          '<path class="fr-mark" stroke="#f2c14e" stroke-width="1.3" d="M49 98.4 H67 C67 103.8 63.6 106 58 106 C52.4 106 49 103.8 49 98.4 Z M49 98.6 L40 96.6"/>' +
+          '<path class="fr-mark" stroke="#fff" stroke-width="1.1" d="M52 100.4 Q52.6 102.6 54.6 103.8"/>') +
+        '<path class="fr-mark" stroke="#8a6420" stroke-width="2.6" d="M67 99.2 Q80 95.6 93 99.2"/><path class="fr-mark" stroke="#f2c14e" stroke-width="1.3" d="M67 99.2 Q80 95.6 93 99.2"/>' +
+        '</g>'
+    },
+    {
       id: 'starrobe', slot: 'body', label: 'Star robe', layer: 'body', sleeves: true, icon: '8 100 144 46',
       lines: ['swish, swish', 'woven from night sky', 'mind the hem'],
       // a blue robe with gold trim and hem, scattered with stars and little moons
@@ -1672,10 +1684,11 @@ function boa() {
     {
       id: 'beard', slot: 'mouth', label: 'Wizard beard', icon: '48 92 64 52',
       lines: ['wise beyond my years', 'it took ages to grow', 'you shall not snack!'],
-      svg: '<g class="mouth-beard" transform="translate(8 8) scale(.9 1)">' +
+      // the moustache sits over his mouth and the beard hangs from it
+      svg: '<g class="mouth-beard" transform="translate(8 1) scale(.9 1)">' +
         '<path class="fr-part" fill="#fffaf2" d="M57 102 C62 97.6 73 99.6 80 103.4 C87 99.6 98 97.6 103 102 C107 110 102 117.6 98 120 C99 126 92.6 129 89.6 128.4 C88.6 134.6 83.6 137 80 141.6 C76.4 137 71.4 134.6 70.4 128.4 C67.4 129 61 126 62 120 C58 117.6 53 110 57 102 Z"/>' +
         '<path class="fr-mark" stroke="#ddd3c7" stroke-width="1.2" d="M80 112 V124 M71.6 109 Q70 115.6 72.6 121 M88.4 109 Q90 115.6 87.4 121 M76.6 127 Q77.4 131.6 80 134.4 M64.6 107.6 Q63.6 111.6 65.6 115 M95.4 107.6 Q96.4 111.6 94.4 115"/>' +
-        '<path class="fr-part" fill="#fffaf2" d="M80 104.6 C74 100.2 65 101 60.4 105.4 C66 108.4 75 108.4 80 106.2 C85 108.4 94 108.4 99.6 105.4 C95 101 86 100.2 80 104.6 Z"/>' +
+        '<path class="fr-part" fill="#fffaf2" d="M80 102.4 C74 99.4 65 100.6 60.4 105.4 C66 109 75 109 80 106.8 C85 109 94 109 99.6 105.4 C95 100.6 86 99.4 80 102.4 Z"/>' +
         '</g>'
     },
     {
@@ -1703,6 +1716,18 @@ function boa() {
         '<path class="fr-mark" stroke="#a87052" stroke-width="1.5" d="M67.4 25 Q69.6 19.6 75 17.6"/>' +
         '<path class="fr-mark" stroke="#fff3df" stroke-width="1.9" d="M68.4 25.4 L75.6 18.6 M73 30.4 L86 18.8 M81.6 31.6 L92.4 22"/>' +
         '<path class="fr-thin" fill="#ff8fb0" d="' + heartPath(80, 15.4, 3) + '"/>' +
+        '</g>'
+    },
+    {
+      id: 'chocsmudge', slot: 'face', label: 'Chocolate smudge', icon: '34 92 96 24',
+      lines: ['what chocolate?', 'I did not eat it', 'saving some for later'],
+      // caught out: finger-swipes of chocolate on one cheek and a little more by the mouth
+      svg: '<g class="face-smudge">' +
+        '<path class="fr-mark" stroke="#7d4c33" stroke-width="3.6" d="M109.6 103.4 Q114 99.6 120.4 100.2"/>' +
+        '<path class="fr-mark" stroke="#7d4c33" stroke-width="2.6" d="M113.6 106.6 Q117 104.8 120.6 105"/>' +
+        '<path class="fr-mark" stroke="#a87052" stroke-width="1.1" d="M112.6 101.6 Q115 100.2 117.6 100.2"/>' +
+        '<path class="fr-mark" stroke="#7d4c33" stroke-width="3" d="M66.6 108.6 Q69 106.8 71.6 107.6"/>' +
+        '<circle fill="#7d4c33" cx="62.6" cy="106" r="1.1"/><circle fill="#7d4c33" cx="124.4" cy="103.6" r="1"/>' +
         '</g>'
     },
     {
@@ -1758,13 +1783,36 @@ function boa() {
         '</g>'
     },
     {
+      id: 'sprinklefreckles', slot: 'face', label: 'Sprinkle freckles', icon: '32 90 96 22',
+      lines: ['hundreds and thousands', 'sweet-faced', 'count them all!'],
+      svg: '<g class="face-sprinkles">' +
+        '<path class="fr-mark" stroke-width="2.3" stroke="#ff8fb0" d="M40 97.6 l2.6 1.2 M117.6 104 l2.4 -1.4 M72.6 97 l2 1.2"/>' +
+        '<path class="fr-mark" stroke-width="2.3" stroke="#7fc4f0" d="M47.6 95.4 l1.4 2.4 M112 96 l2.6 .8 M86 97.6 l2 -1.2"/>' +
+        '<path class="fr-mark" stroke-width="2.3" stroke="#ffc94d" d="M44.6 103.6 l2.6 -.8 M121 97 l1.2 2.4 M79 95.4 l2 .6"/>' +
+        '<path class="fr-mark" stroke-width="2.3" stroke="#7fd3c0" d="M52 100.4 l2.2 1.4 M108 101.4 l1.6 2.2"/>' +
+        '</g>'
+    },
+    {
       id: 'vanilladress', slot: 'body', label: 'Vanilla dress', layer: 'body', sleeves: true, icon: '8 100 144 46',
       lines: ['one scoop of me', 'plain? never!', 'smells like custard'],
-      // a custard-yellow dress with a deeper swirl, vanilla specks, a white frill and a sky-blue bow
-      svg: frock('vanilladress', FR_V, '#ffe7ad', frRuffle('#fffaf0', '#ead9b0'),
-        '<path class="fr-mark" stroke="#ffd684" stroke-width="5" d="M10 121 Q30 134 52 127 Q66 140 80 131 Q94 140 108 127 Q130 134 150 121"/>' +
-        '<path class="fr-mark" stroke="#c9a36b" stroke-width="1.5" d="M26 113 h.1 M38 120.4 h.1 M50 117 h.1 M60 122.6 h.1 M100 122.6 h.1 M110 117 h.1 M122 120.4 h.1 M134 113 h.1 M70 127.6 h.1 M90 127.6 h.1 M44 111.6 h.1 M116 111.6 h.1"/>',
-        '<path class="fr-mark" stroke="#fffaf0" stroke-width="2.2" d="M17 107.8 Q46 109.4 65.4 113 L80 123.4 L94.6 113 Q114 109.4 143 107.8"/>' + frBow(80, 124, '#a9d4f2'))
+      // a sundae: custard yellow with rows of whipped-cream scallops, vanilla specks, a waffle-cone hem and a cherry (nothing like the cocoa dress's drips and frill)
+      svg: frock('vanilladress', FR_V, '#ffe7ad', (function () {
+        var p = [[17.6, 113.8], [22.7, 120.6], [30.3, 126.1], [40, 130.3], [51.7, 133.3], [65.1, 135], [80, 135.6], [94.9, 135], [108.3, 133.3], [120, 130.3], [129.7, 126.1], [137.3, 120.6], [142.4, 113.8]], grid = '';
+        for (var i = 0; i < p.length - 1; i++) {   // a lattice across the band: each piece of the hem gets a cross
+          grid += 'M' + p[i][0] + ' ' + (p[i][1] + .8).toFixed(1) + ' L' + p[i + 1][0] + ' ' + (p[i + 1][1] + 5.2).toFixed(1) + ' M' + p[i][0] + ' ' + (p[i][1] + 5.2).toFixed(1) + ' L' + p[i + 1][0] + ' ' + (p[i + 1][1] + .8).toFixed(1) + ' ';
+        }
+        return frHem('#edba72', 6, 1.03) + '<g transform="translate(80 0) scale(1.03 1) translate(-80 0)"><path class="fr-mark" stroke="#cf9648" stroke-width="1.1" d="' + grid + '"/></g>';
+      })(),
+        '<path class="fr-mark" stroke="#fffaf0" stroke-width="2.6" d="' + [[116, 12], [124, 12], [131.6, 10]].map(function (r, k) {
+          // a row of scallops that follows the body's curve, lower in the middle
+          var d = '', n = 9 - k, x0 = 14 + k * 9, w = (132 - k * 18) / n;
+          for (var j = 0; j <= n; j++) { var x = x0 + j * w, t = (x - 80) / 66, y = r[0] + r[1] * (1 - t * t) - r[1]; d += (j ? ' Q' + (x - w / 2).toFixed(1) + ' ' + (y + 4.4 + (r[1] * (1 - Math.pow((x - w / 2 - 80) / 66, 2)) - r[1] * (1 - t * t)) * 0).toFixed(1) + ' ' : 'M') + x.toFixed(1) + ' ' + y.toFixed(1); }
+          return d;
+        }).join(' ') + '"/>' +
+        '<path class="fr-mark" stroke="#c9a36b" stroke-width="1.5" d="M26 111 h.1 M40 116 h.1 M54 119.6 h.1 M106 119.6 h.1 M120 116 h.1 M134 111 h.1 M47 124.6 h.1 M113 124.6 h.1 M66 128.6 h.1 M94 128.6 h.1"/>',
+        '<path class="fr-mark" stroke="#fffaf0" stroke-width="2.2" d="M17 107.8 Q46 109.4 65.4 113 L80 123.4 L94.6 113 Q114 109.4 143 107.8"/>' +
+        '<path class="fr-mark" stroke="var(--pet-ink)" stroke-width="1.1" d="M80.6 122.6 Q81.6 119.4 84.6 118.6"/>' +
+        '<circle class="fr-thin" fill="#e8545f" cx="80" cy="125.6" r="3.2"/><path class="fr-mark" stroke="#ffc2c8" stroke-width="1" d="M78.4 124.6 q.4 -1.2 1.6 -1.4"/>')
     },
     {
       id: 'icepop', slot: 'mouth', label: 'Vanilla pop', icon: '70 94 50 38',
@@ -1806,14 +1854,14 @@ function boa() {
       id: 'knightwizard', name: 'Knights & Wizards pack', price: '€3.49', text: 'Armour for one, magic for the other',
       themes: [
         { name: 'Knights', emoji: '🛡️', items: ['knight', 'tabard', 'toysword', 'shieldcharm', 'sabatons'] },
-        { name: 'Wizards', emoji: '🧙', items: ['wizardhat', 'starrobe', 'beard', 'curlshoes'] }
+        { name: 'Wizards', emoji: '🧙', items: ['wizardhat', 'starrobe', 'beard', 'wizardspecs', 'curlshoes'] }
       ]
     },
     {
       id: 'chocvanilla', name: 'Chocolate & Vanilla pack', price: '€3.49', text: 'Two flavours, one sweet tooth',
       themes: [
-        { name: 'Chocolate', emoji: '🍫', items: ['bonbon', 'cocoadress', 'chocbar', 'chocshoes'] },
-        { name: 'Vanilla', emoji: '🍦', items: ['conehat', 'vanilladress', 'icepop', 'waffleshoes'] }
+        { name: 'Chocolate', emoji: '🍫', items: ['bonbon', 'chocsmudge', 'cocoadress', 'chocbar', 'chocshoes'] },
+        { name: 'Vanilla', emoji: '🍦', items: ['conehat', 'sprinklefreckles', 'vanilladress', 'icepop', 'waffleshoes'] }
       ]
     }
   ];

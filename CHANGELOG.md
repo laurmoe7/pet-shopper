@@ -2,6 +2,12 @@
 
 What changed in Fumufumu, newest first. Build numbers match the one in Options.
 
+## Build 780
+- New: Wizard specs, Chocolate smudge, Sprinkle freckles
+- Vanilla dress redrawn as a sundae with a waffle hem
+- Wizard beard moved up over the mouth
+- Knight helmet is no longer on the free list
+
 ## Build 779
 - Knight helmet is now part of the Knights & Wizards pack
 - Polish of the duo packs: rose tabard, bigger wizard hat, longer curly toes, custard vanilla dress, bitten vanilla pop, waffle slipper fix
