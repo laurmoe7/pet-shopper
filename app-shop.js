@@ -73,6 +73,7 @@ function shopCard(o) {
 }
 /**
  * Dresses the pet in a pack (one thing per slot, the first the pack lists; whatever it wore comes off) and opens the dressing room on it.
+ * Only for a look: what he wore before comes back when the dressing room closes (`tryBefore`).
  * @param {string} id A pack's id.
  * @param {string} [theme] For a duo pack: which of its themes (its place in `themes`).
  */
@@ -81,6 +82,7 @@ function tryPack(id, theme) {
   if (!pack) return;
   var part = pack.themes && pack.themes[Number(theme) || 0], ids = part ? part.items : pack.items;
   var outfit = state.pet.outfit;
+  if (!tryBefore) tryBefore = JSON.stringify(outfit);
   L.OUTFIT_SLOTS.forEach(function (slot) { L.toggleWorn(outfit, slot, 'none'); });
   ids.map(wardrobeItem).forEach(function (w) { if (!L.wornIds(outfit, w.slot).length) L.toggleWorn(outfit, w.slot, w.id); });
   save();
@@ -89,6 +91,17 @@ function tryPack(id, theme) {
   shopSheet.close();
   $('dressBtn').click();
 }
+var tryBefore = '';   // his own outfit (as JSON) while a pack is being tried on
+// leaving the dressing room ends a try-on: the pack comes off and his own outfit goes back on
+dressSheet.addEventListener('close', function () {
+  if (!tryBefore) return;
+  var outfit = state.pet.outfit, own = JSON.parse(tryBefore);
+  tryBefore = '';
+  Object.keys(outfit).forEach(function (k) { delete outfit[k]; });
+  Object.keys(own).forEach(function (k) { outfit[k] = own[k]; });
+  save();
+  dressUp(pet, outfit);
+});
 /** Draws the page. */
 function renderShop() {
   var head = function (text) { return shopEl('h3', 'shop-head', text); };

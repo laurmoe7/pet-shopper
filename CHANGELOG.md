@@ -2,6 +2,10 @@
 
 What changed in Fumufumu, newest first. Build numbers match the one in Options.
 
+## Build 781
+- Try on is only a look: his own outfit comes back when the dressing room closes
+- Wizard beard covers a bird's beak too
+
 ## Build 780
 - New: Wizard specs, Chocolate smudge, Sprinkle freckles
 - Vanilla dress redrawn as a sundae with a waffle hem
