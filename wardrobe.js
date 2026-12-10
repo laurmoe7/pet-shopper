@@ -2526,13 +2526,16 @@ function boa() {
     {
       id: 'maidencloak', slot: 'body', label: 'Maiden cloak', layer: 'body', hood: true, sleeves: true, icon: '4 14 152 130',
       lines: ['safe travels, little one', 'the road is long', 'rest by the fire a while'],
-      // a moss green travelling cloak: a hood with a floppy pointed tip and a face opening, a darker lining, gold stitching and two gold-tipped cords
+      // a moss green travelling cloak: a hood with a floppy pointed tip and a face opening, a darker lining, gold stitching, gold leaf sprigs and a leaf brooch on the brow, and two gold-tipped cords
       svg: '<g class="cloak-maiden">' +
         '<path class="fr-part" fill="#7fb58a" fill-rule="evenodd" d="M80 34 C86 30 92 22 106 20 C103 27 105 34 110 40 C132 50 149 76 149 102 C149 130 120 140 80 140 C40 140 11 130 11 102 C11 69 34 34 80 34 Z M80 69 C51 69 27 82 27 99 C27 117 51 130 80 130 C109 130 133 117 133 99 C133 82 109 69 80 69 Z"/>' +
         '<path class="fr-mark" stroke="#a9d4ae" stroke-width="2.2" d="M27 80 C31 64 43 51 58 45"/>' +
         '<path class="fr-mark" stroke="#5f9670" stroke-width="1.4" d="M92 36 Q98 30 102 24 M118 50 Q126 58 131 68"/>' +
         '<ellipse fill="none" stroke="#5f9670" stroke-width="5" cx="80" cy="99.5" rx="56.5" ry="33.5"/>' +
         '<ellipse fill="none" stroke="#f6d98a" stroke-width="1.3" stroke-dasharray="2.6 2.8" stroke-linecap="round" cx="80" cy="99.5" rx="61.4" ry="38"/>' +
+        frBoth('<path class="fr-mark" stroke="#f6d98a" stroke-width="1.2" d="M40 60 Q46 54 54 51"/>' +
+          '<path fill="#f6d98a" d="M43 57 q-4.4 -1.6 -5 -6 q4.4 .6 5 6 Z M48 53.6 q-3 -3.4 -1.4 -7.6 q3.6 2.8 1.4 7.6 Z M53.4 51.2 q-.8 -4.4 2.8 -7 q1.8 4.2 -2.8 7 Z"/>') +
+        '<path class="fr-thin" fill="#f2c14e" d="M80 52 C84.6 54.4 85 60 80 64 C75 60 75.4 54.4 80 52 Z"/><path class="fr-mark" stroke="#b9832a" stroke-width="1" d="M80 55 V62"/>' +
         '<path class="fr-mark" stroke="#f2c14e" stroke-width="1.8" d="M69 131.6 C68 134 67 136 67 138 M91 131.6 C92 134 93 136 93 138"/>' +
         '<circle class="fr-thin" fill="#f2c14e" cx="67" cy="139.6" r="2.2"/><circle class="fr-thin" fill="#f2c14e" cx="93" cy="139.6" r="2.2"/>' +
         '</g>'
@@ -2549,10 +2552,10 @@ function boa() {
         '</g>'
     },
     {
-      id: 'homefeather', slot: 'hand', label: 'Homeward feather', icon: '108.9 80.5 59.5 59.5',
+      id: 'homefeather', slot: 'hand', label: 'Homeward feather', icon: '106 72 66 66',
       lines: ['it knows the way home', 'light as a wish', 'tickle, tickle'],
       // a soft white feather with a mint tip, held by its quill
-      svg: '<g class="hand-homefeather" transform="translate(133.4 123.6) rotate(14)">' +
+      svg: '<g class="hand-homefeather" transform="translate(133.4 123.6) rotate(14) scale(1.18)">' +
         '<path fill="#fdfaf2" d="M0 -38 C7.6 -32 9 -18 4.6 -8 L1.2 -4 H-1.2 L-4.6 -8 C-9 -18 -7.6 -32 0 -38 Z"/>' +
         '<path fill="#bfe6c8" d="M0 -38 C4.6 -34.4 7 -29 7.6 -23.4 Q0 -28.4 -7.6 -23.4 C-7 -29 -4.6 -34.4 0 -38 Z"/>' +
         '<path class="fr-mark" stroke="#d9cfbf" stroke-width="1" d="M0 -21 L5.4 -24 M0 -15 L5.6 -18 M0 -9.6 L3.6 -11.6 M0 -21 L-5.4 -24 M0 -15 L-5.6 -18 M0 -9.6 L-3.6 -11.6"/>' +
@@ -2600,8 +2603,8 @@ function boa() {
         '<path class="fr-part" fill="#d9a441" d="M77.4 29.2 H82.6 V52 H77.4 Z"/>' +
         '<path class="fr-part" fill="#d9a441" d="M31 58 Q80 49 129 58 Q132.5 61.6 129.5 65.6 Q80 56.6 30.5 65.6 Q27.5 61.6 31 58 Z"/>' +
         '<path class="fr-part" fill="#99a3b5" d="M57 46 C61 37.6 99 37.6 103 46 L80 57.6 Z"/>' +
-        '<path class="fr-mark" stroke="var(--pet-ink)" stroke-width="1.5" d="M65 44.6 H74 M86 44.6 H95"/>' +
-        '<path class="fr-mark" stroke="var(--pet-ink)" stroke-width="1.3" d="M77 50 h.1 M83 50 h.1 M80 53 h.1"/>' +
+        '<path class="fr-mark" stroke="#5c6577" stroke-width="1.3" d="M64 42.4 V46.4 M68.6 41.8 V47.6 M73.2 41.6 V49.2 M86.8 41.6 V49.2 M91.4 41.8 V47.6 M96 42.4 V46.4"/>' +
+        '<path class="fr-mark" stroke="#c9d1de" stroke-width="1.4" d="M80 40.6 V55"/>' +
         '<circle class="fr-thin" fill="#f6d98a" cx="57.6" cy="46.4" r="2"/><circle class="fr-thin" fill="#f6d98a" cx="102.4" cy="46.4" r="2"/>' +
         '<circle fill="#fff3c2" cx="40" cy="60.2" r="1.3"/><circle fill="#fff3c2" cx="120" cy="60.2" r="1.3"/>' +
         '</g>'
@@ -2620,16 +2623,19 @@ function boa() {
     {
       id: 'furmantle', slot: 'neck', label: 'Fur mantle', icon: '8 100 144 40', mini: '40 106 80 30',
       lines: ['so regal, so itchy', 'warm by the bonfire', 'fluff of legends'],
-      // a thick cream fur collar lying round his shoulders
+      // thick cream fur over both shoulders, joined across the chest by a brass chain between two round clasps
       svg: '<g class="neck-fur">' + (function () {
         var e = '', f = '', s = '';
         for (var i = 0; i <= 12; i++) {
+          if (i > 3 && i < 9) continue;
           var t = i / 12, x = (1 - t) * (1 - t) * 17 + 2 * t * (1 - t) * 80 + t * t * 143, y = (1 - t) * (1 - t) * 107 + 2 * t * (1 - t) * 132 + t * t * 107, r = i % 2 ? 6.6 : 5.6;
           e += '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="' + (r + 1.3) + '"/>';
           f += '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="' + r + '"/>';
           if (i % 2) s += 'M' + (x - 2.4).toFixed(1) + ' ' + (y + 2.4).toFixed(1) + ' q2.4 2 4.8 0 ';
         }
-        return '<g fill="var(--pet-ink)">' + e + '</g><g fill="#f1e4cc">' + f + '</g><path class="fr-mark" stroke="#cdb893" stroke-width="1.2" d="' + s + '"/>';
+        return '<path class="fr-mark" stroke="var(--pet-ink)" stroke-width="4.4" d="M50 116.6 Q80 124.4 110 116.6"/><path class="fr-mark" stroke="#d9a441" stroke-width="2.2" stroke-dasharray="3 1.6" d="M50 116.6 Q80 124.4 110 116.6"/>' +
+          '<g fill="var(--pet-ink)">' + e + '</g><g fill="#f1e4cc">' + f + '</g><path class="fr-mark" stroke="#cdb893" stroke-width="1.2" d="' + s + '"/>' +
+          '<circle class="fr-part" fill="#f2c14e" cx="53" cy="117.6" r="3"/><circle class="fr-part" fill="#f2c14e" cx="107" cy="117.6" r="3"/>';
       })() + '</g>'
     },
     {
