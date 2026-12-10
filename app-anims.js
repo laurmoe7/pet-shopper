@@ -57,6 +57,12 @@ function animCatalogue() {
     add('Specials', 'hit the ' + ({ l: 'left wall', r: 'right wall', t: 'ceiling' })[w], function () { if (window.wallHit) window.wallHit(w, .6); else say('only in the small pet window', 1800); return 800; });
   });
   add('Specials', 'toy pops back in (after the birthday party)', function () { bdayToyAway(false); return 1000; });
+  add('Specials', 'yo-yo bob (the yo-yo in his paw, for a few seconds)', function () {
+    var outfit = state.pet.outfit, before = outfit.hand;
+    outfit.hand = 'yoyo'; dressUp(pet, outfit);
+    setTimeout(function () { outfit.hand = before; dressUp(pet, outfit); }, 4200);
+    return 4400;
+  });
   add('Specials', 'held thing: put away while eating, then pops back into his paw', function () {
     if (!pet.classList.contains('holding')) { say('put something in his hand first', 1800); return 1200; }
     setFace({ eyes: 'happy', mouth: 'chew', arms: 'nom', x: ['cheeks'] });

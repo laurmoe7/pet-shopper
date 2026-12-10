@@ -28,9 +28,16 @@ function dressUp(el, outfit) {
   ['neck', 'feet'].forEach(function (slot) {
     el.querySelector('.outfit-' + slot).innerHTML = worn(slot).map(function (w) { return w.svg; }).join('');
   });
-  // the held thing is in his right hand (inside .arm-r), so it follows every arm pose; HAND_BUSY puts it away while the hand is needed
-  var hand = el.querySelector('.outfit-hand'), held = worn('hand');
-  if (hand) hand.innerHTML = held.map(function (w) { return '<g class="hand-held">' + w.svg + '</g>'; }).join('');   // (the wrapper pops it in, styles.css)
+  // the held thing: drawn for the right hand (round his paw at about 133,124) with a thumb over its handle, and a mirrored copy for
+  // the left hand, which holds it except on the to-do list; inside the arms, so it follows every arm pose. HAND_BUSY puts it away while
+  // that hand is needed, and the .hand-held wrapper pops it back in (styles.css)
+  var held = worn('hand'), heldSvg = held.map(function (w) {
+    var g = w.grip || [133.4, 123.6];
+    return w.svg + (w.thumb === false ? '' : '<ellipse class="hand-thumb" cx="' + g[0] + '" cy="' + g[1] + '" rx="3.2" ry="2.6"/>');
+  }).join('');
+  var handR = el.querySelector('.outfit-hand-r'), handL = el.querySelector('.outfit-hand-l');
+  if (handR) handR.innerHTML = heldSvg && '<g class="hand-held">' + heldSvg + '</g>';
+  if (handL) handL.innerHTML = heldSvg && '<g class="hand-held"><g transform="translate(160 0) scale(-1 1)">' + heldSvg + '</g></g>';
   el.classList.toggle('holding', held.length > 0);
   // glasses and mouth things share one stack: the first put on is at the bottom, the next on top of it
   el.querySelector('.outfit-faces').innerHTML = L.faceStack(outfit).map(function (e) {

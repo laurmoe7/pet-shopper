@@ -1029,13 +1029,14 @@ function boa() {
         '</g>'
     },
     {
-      id: 'lollipop', slot: 'hand', label: 'Lollipop', icon: '123.9 100.5 37.9 37.9',
+      id: 'lollipop', slot: 'hand', label: 'Lollipop', icon: '110.8 83.8 52.1 52.1',
       lines: ['sweet tooth!', 'mmm, strawberry', 'one lick at a time'],
-      svg: '<g class="hand-lolly" transform="translate(136.4 127) rotate(40)">' +
-        '<path class="lolly-stick-o" d="M0 6 V-12"/><path class="lolly-stick" d="M0 6 V-12"/>' +
-        '<circle class="lolly-candy" cx="0" cy="-18.4" r="7.4"/>' +
-        '<path class="lolly-swirl" d="M0 -18.4 c1.2 -1.4 3.2 -.4 2.8 1.4 c-.4 2.3 -3.4 3 -5.2 1.2 c-2.1 -2.1 -1.2 -5.9 1.8 -6.8 c3.4 -1.1 6.6 1.8 6.2 5.4"/>' +
-        '<path class="lolly-shine" d="M-4.8 -21.8 Q-3.7 -23.8 -1.6 -24.5"/>' +
+      // a big swirly lollipop held by the stick
+      svg: '<g class="hand-lollipop" transform="translate(133.4 123.6) rotate(14)">' +
+        '<path class="lolly-stick-o" d="M0 8 V-16"/><path class="lolly-stick" d="M0 8 V-16"/>' +
+        '<circle class="lolly-candy" cx="0" cy="-26" r="10.4"/>' +
+        '<path class="lolly-swirl" transform="translate(0 -26) scale(1.3)" d="M0 0 c1.2 -1.4 3.2 -.4 2.8 1.4 c-.4 2.3 -3.4 3 -5.2 1.2 c-2.1 -2.1 -1.2 -5.9 1.8 -6.8 c3.4 -1.1 6.6 1.8 6.2 5.4"/>' +
+        '<path class="lolly-shine" d="M-6.6 -30.4 Q-5.2 -33.2 -2.4 -34.2"/>' +
         '</g>'
     },
     {
@@ -1255,13 +1256,13 @@ function boa() {
       })()
     },
     {
-      id: 'letter', slot: 'hand', label: 'Love letter', icon: '130.5 96.8 34.4 34.4',
+      id: 'letter', slot: 'hand', label: 'Love letter', icon: '125.5 94.1 33.4 33.4',
       lines: ['special delivery!', 'you’ve got mail', 'sealed with a kiss'],
-      // an envelope held up by its corner, the heart seal facing out
-      svg: '<g class="hand-letter" transform="translate(136 127.4) rotate(32)">' +
-        '<rect class="letter-paper" x="-6" y="-24" width="21" height="15.4" rx="1.8" transform="rotate(-12 -2 -9)"/>' +
-        '<g transform="rotate(-12 -2 -9)"><path class="letter-flap" d="M-5.4 -23.2 L4.5 -15 L14.4 -23.2"/>' +
-        '<path class="letter-heart" d="' + heartPath(4.5, -15.6, 2.8) + '"/></g>' +
+      // an envelope held up by its corner under his thumb, the heart seal facing out
+      svg: '<g class="hand-letter" transform="translate(133.4 123.6) rotate(-8)">' +
+        '<rect class="letter-paper" x="-3" y="-21" width="27" height="19" rx="2"/>' +
+        '<path class="letter-flap" d="M-2.2 -20 L10.5 -10.2 L23.2 -20"/>' +
+        '<path class="letter-heart" d="' + heartPath(10.5, -10.6, 3.8) + '"/>' +
         '</g>'
     },
     {
@@ -1646,16 +1647,16 @@ function boa() {
         '</g>'
     },
     {
-      id: 'toysword', slot: 'hand', label: 'Toy sword', icon: '120.2 94.2 48.5 48.5',
+      id: 'toysword', slot: 'hand', label: 'Toy sword', icon: '106.8 76.6 64.1 64.1',
       lines: ['en garde!', 'have at thee!', 'it is only foam'],
-      // held up by the grip in his right paw (hand things are drawn around the paw at 133,124 and turn with the arm)
-      svg: '<g class="hand-sword" transform="translate(135 127) rotate(48)">' +
-        '<path class="fr-part" fill="#e6ebf3" d="M-3 -6 V-31 L0 -36.4 L3 -31 V-6 Z"/>' +
-        '<path class="fr-mark" stroke="#b7c2d6" stroke-width="1.1" d="M0 -8.4 V-30.6"/>' +
-        '<path class="fr-mark" stroke="#fff" stroke-width="1" d="M-1.6 -9.4 V-19"/>' +
-        '<rect class="fr-part" fill="#ffd36b" x="-7" y="-7.6" width="14" height="4" rx="1.8"/>' +
-        '<rect class="fr-part" fill="#a8703f" x="-2.2" y="-3.8" width="4.4" height="10.4" rx="1.6"/>' +
-        '<circle class="fr-part" fill="#ffd36b" cx="0" cy="8.4" r="2.5"/>' +
+      // a foam sword held up by its grip: a wide blade, a gold guard and pommel
+      svg: '<g class="hand-toysword" transform="translate(133.4 123.6) rotate(20)">' +
+        '<path class="fr-part" fill="#e6ebf3" d="M-4 -9 V-38 L0 -44.4 L4 -38 V-9 Z"/>' +
+        '<path class="fr-mark" stroke="#b7c2d6" stroke-width="1.4" d="M0 -12 V-38"/>' +
+        '<path class="fr-mark" stroke="#fff" stroke-width="1.4" d="M-2 -13 V-26"/>' +
+        '<rect class="fr-part" fill="#a8703f" x="-2.8" y="-6" width="5.6" height="13" rx="2"/>' +
+        '<rect class="fr-part" fill="#ffd36b" x="-9.6" y="-10.4" width="19.2" height="5.2" rx="2.4"/>' +
+        '<circle class="fr-part" fill="#ffd36b" cx="0" cy="9.4" r="3.2"/>' +
         '</g>'
     },
     {
@@ -1767,17 +1768,15 @@ function boa() {
         '')
     },
     {
-      id: 'chocbar', slot: 'hand', label: 'Chocolate bar', icon: '124.3 100.9 37.6 37.6',
+      id: 'chocbar', slot: 'hand', label: 'Chocolate bar', icon: '113.3 87.1 46.9 46.9',
       lines: ['just one square', 'mine! all mine', 'melting already'],
-      // a bar held by its red wrapper: torn foil and bare chocolate squares on top
-      svg: '<g class="hand-choc" transform="translate(136.6 128) rotate(38)">' +
-        '<path class="fr-part" fill="#7d4c33" d="M-7 -12 V-24 Q-7 -25.4 -5.6 -25.4 H5.6 Q7 -25.4 7 -24 V-12 Z"/>' +
-        '<path class="fr-mark" stroke="#5f3826" stroke-width="1.1" d="M0 -24.6 V-13 M-6.2 -18.8 H6.2"/>' +
-        '<path class="fr-mark" stroke="#a87052" stroke-width="1.1" d="M-5 -22.8 h3 M2 -22.8 h3"/>' +
-        '<path class="fr-part" fill="#e9eef5" d="M-8.2 -12.4 l2 -1.8 l2.1 1.8 l2 -1.8 l2.1 1.8 l2 -1.8 l2.1 1.8 l2 -1.8 l1.9 1.8 V-9 H-8.2 Z"/>' +
-        '<path class="fr-part" fill="#e8545f" d="M-8.2 -9.6 H8.2 V3 Q8.2 4.4 6.8 4.4 H-6.8 Q-8.2 4.4 -8.2 3 Z"/>' +
-        '<rect fill="#fff3df" x="-5.4" y="-6.8" width="10.8" height="4.6" rx="1.3"/>' +
-        '<path class="fr-mark" stroke="#e8545f" stroke-width="1.1" d="M-3.2 -4.5 h6.4"/>' +
+      // a bar held by its red wrapper: torn foil and four chocolate squares on top
+      svg: '<g class="hand-chocbar" transform="translate(133.4 123.6) rotate(14)">' +
+        '<path class="fr-part" fill="#7d4c33" d="M-9 -16 V-31 Q-9 -33 -7 -33 H7 Q9 -33 9 -31 V-16 Z"/>' +
+        '<path class="fr-mark" stroke="#5f3826" stroke-width="1.4" d="M0 -32 V-17 M-8 -24.6 H8"/>' +
+        '<path class="fr-part" fill="#e9eef5" d="M-10.4 -16.6 l2.6 -2.4 l2.6 2.4 l2.6 -2.4 l2.6 2.4 l2.6 -2.4 l2.6 2.4 l2.6 -2.4 l2.6 2.4 V-12 H-10.4 Z"/>' +
+        '<path class="fr-part" fill="#e8545f" d="M-10.4 -12.8 H10.4 V4 Q10.4 6 8.4 6 H-8.4 Q-10.4 6 -10.4 4 Z"/>' +
+        '<rect fill="#fff3df" x="-6.6" y="-9" width="13.2" height="6" rx="1.6"/>' +
         '</g>'
     },
     {
@@ -1839,15 +1838,14 @@ function boa() {
         '<circle class="fr-thin" fill="#e8545f" cx="80" cy="125.6" r="3.2"/><path class="fr-mark" stroke="#ffc2c8" stroke-width="1" d="M78.4 124.6 q.4 -1.2 1.6 -1.4"/>')
     },
     {
-      id: 'icepop', slot: 'hand', label: 'Vanilla pop', icon: '124.8 100.6 37.5 37.5',
+      id: 'icepop', slot: 'hand', label: 'Vanilla pop', icon: '109.8 82 53.5 53.5',
       lines: ['drip, drip', 'lick it quick!', 'so cold, so good'],
-      // a vanilla ice pop with a bite out of its corner, held up by the stick
-      svg: '<g class="hand-pop" transform="translate(136.4 127.4) rotate(44)">' +
-        '<path class="fr-mark" stroke="var(--pet-ink)" stroke-width="5.2" d="M0 6 V-10"/><path class="fr-mark" stroke="#e8c48f" stroke-width="2.8" d="M0 6 V-10"/>' +
-        '<path class="fr-part" fill="#fff3d6" d="M-6.4 -9.6 V-22 Q-6.4 -27.4 -1 -27.4 H1.4 Q1.4 -24.4 4.2 -24.4 Q4.4 -21.8 6.4 -21.6 V-9.6 Q6.4 -7.4 4.2 -7.4 H-4.2 Q-6.4 -7.4 -6.4 -9.6 Z"/>' +
-        '<path class="fr-mark" stroke="#fff" stroke-width="1.6" d="M-3.6 -11 V-21.4"/>' +
-        '<path class="fr-mark" stroke="#e9d3a4" stroke-width="1.2" d="M3.4 -10.4 V-17"/>' +
-        '<path class="fr-thin" fill="#fff3d6" d="M-6.4 -12 q-1.8 2.8 0 3.8 q1.4 -.6 .6 -2.4 Z"/>' +
+      // a vanilla ice pop with a bite out of its corner, held by the stick
+      svg: '<g class="hand-icepop" transform="translate(133.4 123.6) rotate(14)">' +
+        '<path class="fr-mark" stroke="var(--pet-ink)" stroke-width="6.4" d="M0 8 V-12"/><path class="fr-mark" stroke="#e8c48f" stroke-width="3.8" d="M0 8 V-12"/>' +
+        '<path class="fr-part" fill="#fff3d6" d="M-8.6 -13.4 V-31 Q-8.6 -38.4 -1.6 -38.4 H1.6 Q1.6 -34.4 5.2 -34.2 Q5.6 -30.6 8.6 -30.4 V-13.4 Q8.6 -10.4 5.6 -10.4 H-5.6 Q-8.6 -10.4 -8.6 -13.4 Z"/>' +
+        '<path class="fr-mark" stroke="#fff" stroke-width="2.2" d="M-4.6 -15 V-30"/>' +
+        '<path class="fr-thin" fill="#fff3d6" d="M-8.6 -17 q-2.4 3.8 0 5.2 q1.8 -.8 .8 -3.2 Z"/>' +
         '</g>'
     },
     {
@@ -1911,29 +1909,27 @@ function boa() {
         '<path class="fr-thin" fill="#ffd36b" d="' + heartPath(80, 127, 3.6) + '"/>')
     },
     {
-      id: 'decophone', slot: 'hand', label: 'Deco phone', icon: '125 104.3 40.4 40.4',
+      id: 'decophone', slot: 'hand', label: 'Deco phone', icon: '115.7 84.7 51.1 51.1',
       lines: ['one sec, texting', 'covered in sparkles', 'charms on charms'],
-      // a pink flip phone held up in his paw, stuck all over with gems, its aerial up and a little star charm swinging from it
-      svg: '<g class="hand-deco" transform="translate(138.6 128) rotate(34)">' +
-        '<path class="fr-mark" stroke="var(--pet-ink)" stroke-width="2.6" d="M5.4 -16.4 V-21"/>' +
-        '<rect class="fr-part" fill="#ff8fc0" x="-7.6" y="-17.4" width="15.2" height="18.4" rx="3"/>' +
-        '<rect class="fr-thin" fill="#d6f1fb" x="-5" y="-15" width="10" height="6.2" rx="1.2"/>' +
-        '<path class="fr-mark" stroke="#fff" stroke-width="1" d="M-3.6 -13.6 l2 2.6"/>' +
-        '<path fill="#fff" d="' + heartPath(0, -4, 2.4) + '"/>' +
-        '<circle fill="#8fe0f2" cx="-5" cy="-6" r="1"/><circle fill="#ffe08a" cx="5" cy="-6" r="1"/><circle fill="#ffe08a" cx="-4.8" cy="-1.6" r="1"/><circle fill="#8fe0f2" cx="4.8" cy="-1.6" r="1"/>' +
-        '<path class="fr-mark" stroke="#e0a93a" stroke-width="1.1" d="M7.2 -2 Q10.6 -1.4 11.2 2.4"/>' +
-        '<path class="fr-thin" fill="#ffd84d" d="' + starPath(11.6, 5, 3.4, 1.5) + '"/>' +
+      // a pink flip phone held up, a big heart and gems on the back, its aerial up and a star charm swinging from it
+      svg: '<g class="hand-decophone" transform="translate(133.4 123.6) rotate(14)">' +
+        '<path class="fr-mark" stroke="var(--pet-ink)" stroke-width="3.4" d="M5.6 -30 V-36"/>' +
+        '<rect class="fr-part" fill="#ff8fc0" x="-8" y="-31" width="16" height="28" rx="4"/>' +
+        '<path class="fr-mark" stroke="#e06aa2" stroke-width="1.4" d="M-7.4 -17.4 H7.4"/>' +
+        '<path class="fr-thin" fill="#fff" d="' + heartPath(0, -25, 4) + '"/>' +
+        '<circle class="fr-thin" fill="#8fe0f2" cx="-3.6" cy="-10" r="1.8"/><circle class="fr-thin" fill="#ffe08a" cx="3.6" cy="-10" r="1.8"/>' +
+        '<path class="fr-mark" stroke="#e0a93a" stroke-width="1.3" d="M8 -6 Q12.4 -5 12.6 -.6"/>' +
+        '<path class="fr-thin" fill="#ffd84d" d="' + starPath(12.8, 3, 4.2, 1.9) + '"/>' +
         '</g>'
     },
     {
-      id: 'photostrip', slot: 'hand', label: 'Photo strip', icon: '129.5 99.4 33.6 33.6',
+      id: 'photostrip', slot: 'hand', label: 'Photo strip', icon: '118.4 84 46.6 46.6',
       lines: ['we look so cute', 'one more round!', 'this one is for you'],
-      // a strip from the photo booth held up by its corner: three little pictures, drawn on with hearts and a star
-      svg: '<g class="hand-strip" transform="translate(136 127.6) rotate(36)">' +
-        '<rect class="fr-part" fill="#fffaf2" x="-4.6" y="-29" width="12.6" height="27.4" rx="1.2"/>' +
-        '<rect fill="#ffb3d1" x="-2.8" y="-27" width="9" height="6.8" rx=".8"/><rect fill="#aee3f5" x="-2.8" y="-18.8" width="9" height="6.8" rx=".8"/><rect fill="#ffe08a" x="-2.8" y="-10.6" width="9" height="6.8" rx=".8"/>' +
-        '<path fill="#fff" d="' + heartPath(1.7, -23.3, 2) + ' ' + starPath(1.7, -15.2, 2.4, 1) + ' ' + heartPath(1.7, -7, 2) + '"/>' +
-        '<path class="fr-mark" stroke="#ff5fa2" stroke-width="1" d="M-1.8 -20.8 h1.8 M3.4 -25.8 h1.5 M-1.6 -4.4 h1.5"/>' +
+      // a strip from the photo booth held up by its corner: three little pictures with a heart, a star and a heart
+      svg: '<g class="hand-photostrip" transform="translate(133.4 123.6) rotate(16)">' +
+        '<rect class="fr-part" fill="#fffaf2" x="-4" y="-38" width="15" height="40" rx="1.6"/>' +
+        '<rect fill="#ffb3d1" x="-1.6" y="-35.6" width="10.2" height="10" rx="1"/><rect fill="#aee3f5" x="-1.6" y="-23.4" width="10.2" height="10" rx="1"/><rect fill="#ffe08a" x="-1.6" y="-11.2" width="10.2" height="10" rx="1"/>' +
+        '<path class="fr-thin" fill="#fff" d="' + heartPath(3.5, -30.6, 3) + ' ' + starPath(3.5, -18.4, 3.6, 1.6) + ' ' + heartPath(3.5, -6.2, 3) + '"/>' +
         '</g>'
     },
     {
@@ -2009,32 +2005,28 @@ function boa() {
         '</g>'
     },
     {
-      id: 'candyring', slot: 'hand', label: 'Candy ring', icon: '128.4 115.5 26.9 26.9',
+      id: 'candyring', slot: 'hand', label: 'Candy ring', icon: '122 105.5 22 22', thumb: false,
       lines: ['a jewel you can lick', 'cherry flavour!', 'sticky fingers'],
-      // a big pink sugar gem on a yellow plastic ring, worn on his paw: the ring round the paw, the gem sticking out at its side
-      svg: '<g class="hand-candyring" transform="translate(140.6 127) rotate(-34)">' +
-        '<rect class="fr-part" fill="#ffd84d" x="-2.4" y="-6.6" width="4.8" height="7" rx="1.6"/>' +
-        '<clipPath id="candyRingClip"><path d="M-6.6 3 L-7.4 -3.6 L-3.8 -8.6 H3.8 L7.4 -3.6 L6.6 3 Z"/></clipPath>' +
-        '<g transform="translate(0 8.6) scale(.9)"><path fill="#ff7fb2" d="M-6.6 3 L-7.4 -3.6 L-3.8 -8.6 H3.8 L7.4 -3.6 L6.6 3 Z"/>' +
-        '<g clip-path="url(#candyRingClip)"><path fill="#ffa3c8" d="M-3.8 -8.6 H3.8 L2.4 -3.6 H-2.4 Z"/>' +
-        '<path class="fr-mark" stroke="#ffc9df" stroke-width="1" d="M-8 -3.6 H8 M-3.8 -8.6 L-2.4 -3.6 L-3 3 M3.8 -8.6 L2.4 -3.6 L3 3"/>' +
-        '<path class="fr-mark" stroke="#fff" stroke-width="1.3" d="M-5.2 -1.6 V.6"/></g>' +
-        '<path class="fr-mark" stroke="var(--pet-ink)" stroke-width="1.5" d="M-6.6 3 L-7.4 -3.6 L-3.8 -8.6 H3.8 L7.4 -3.6 L6.6 3 Z"/></g>' +
+      // a big pink sugar gem on a yellow plastic ring round his paw, the gem sitting on top of the paw facing us
+      svg: '<g class="hand-candyring" transform="translate(133 123)">' +
+        '<path class="fr-mark" stroke="var(--pet-ink)" stroke-width="5" d="M-6.4 0 Q0 3 6.4 0"/><path class="fr-mark" stroke="#ffd84d" stroke-width="2.8" d="M-6.4 0 Q0 3 6.4 0"/>' +
+        '<path class="fr-part" fill="#ff7fb2" d="M-9 -8 L-6.4 -14.6 H6.4 L9 -8 L0 1.6 Z"/>' +
+        '<path class="fr-thin" fill="#ffa3c8" d="M-6.4 -14.6 H6.4 L4 -8 H-4 Z"/>' +
+        '<path class="fr-mark" stroke="#ffc9df" stroke-width="1.1" d="M-9 -8 H9 M-4 -8 L0 1.2 L4 -8"/>' +
+        '<path class="fr-mark" stroke="#fff" stroke-width="1.6" d="M-6 -9.8 L-4.6 -13"/>' +
         '</g>'
     },
     {
-      id: 'pocketpet', slot: 'hand', label: 'Pocket pet', icon: '130.2 103.6 34.8 34.8',
+      id: 'pocketpet', slot: 'hand', label: 'Pocket pet', icon: '114.6 85.9 45.2 45.2',
       lines: ['beep beep! feed me', 'a pet for your pet', 'it never sleeps'],
-      // an egg-shaped pocket pet held up on its loop of ball chain: a tiny screen with a pixel chick and three buttons
-      svg: '<g class="hand-pocket" transform="translate(139.4 128.4) rotate(48)">' +
-        '<path class="fr-mark" stroke="var(--pet-ink)" stroke-width="2.8" d="M-2.4 2 Q-4 -3 0 -5 Q4 -3 2.4 2"/><path class="fr-mark" stroke="#dfe6f0" stroke-width="1.5" stroke-dasharray=".2 2.4" d="M-2.4 2 Q-4 -3 0 -5 Q4 -3 2.4 2"/>' +
-        '<g transform="translate(-96 -136)">' +
-        '<path class="fr-part" fill="#ffe08a" d="M96 112 C101.6 112 104.6 118 104.6 123.4 C104.6 128.6 101 131.6 96 131.6 C91 131.6 87.4 128.6 87.4 123.4 C87.4 118 90.4 112 96 112 Z"/>' +
-        '<path class="fr-mark" stroke="#fff6cf" stroke-width="1.3" d="M90 119 Q90.6 116 92.6 114.6"/>' +
-        '<rect class="fr-thin" fill="#d3ecc9" x="91" y="117.4" width="10" height="7.6" rx="1.6"/>' +
-        '<path fill="var(--pet-ink)" d="M94.6 119 h2.8 v1.4 h1.4 v2.8 h-1.4 v1 h-2.8 v-1 h-1.4 v-2.8 h1.4 Z"/><path fill="#d3ecc9" d="M95 120.6 h.8 v.8 h-.8 Z M96.4 120.6 h.8 v.8 h-.8 Z"/>' +
-        '<circle class="fr-thin" fill="#ff8fc0" cx="92.6" cy="127.6" r="1.1"/><circle class="fr-thin" fill="#8fd0f2" cx="96" cy="128.6" r="1.1"/><circle class="fr-thin" fill="#ff8fc0" cx="99.4" cy="127.6" r="1.1"/>' +
-        '</g></g>'
+      // an egg-shaped pocket pet held up on its ball chain: a screen with a little pixel face and three buttons
+      svg: '<g class="hand-pocketpet" transform="translate(133.4 123.6) rotate(14)">' +
+        '<path class="fr-mark" stroke="var(--pet-ink)" stroke-width="3" d="M-2.6 3 Q-4.4 -3 0 -6 Q4.4 -3 2.6 3"/><path class="fr-mark" stroke="#dfe6f0" stroke-width="1.6" stroke-dasharray=".2 2.6" d="M-2.6 3 Q-4.4 -3 0 -6 Q4.4 -3 2.6 3"/>' +
+        '<path class="fr-part" fill="#ffe08a" d="M0 -34 C7.4 -34 11 -26.4 11 -19.4 C11 -12.4 6.4 -7.4 0 -7.4 C-6.4 -7.4 -11 -12.4 -11 -19.4 C-11 -26.4 -7.4 -34 0 -34 Z"/>' +
+        '<rect class="fr-thin" fill="#d3ecc9" x="-6.4" y="-27.4" width="12.8" height="9.6" rx="2"/>' +
+        '<path fill="var(--pet-ink)" d="M-3.4 -24.4 h2 v2 h-2 Z M1.4 -24.4 h2 v2 h-2 Z M-1.6 -21.4 h3.2 v1.2 h-3.2 Z"/>' +
+        '<circle class="fr-thin" fill="#ff8fc0" cx="-4" cy="-13" r="1.7"/><circle class="fr-thin" fill="#8fd0f2" cx="0" cy="-11.6" r="1.7"/><circle class="fr-thin" fill="#ff8fc0" cx="4" cy="-13" r="1.7"/>' +
+        '</g>'
     },
     {
       id: 'platforms', slot: 'feet', label: 'Platform sneakers', icon: '40 126 80 24', mini: '47 131 22 19',
@@ -2137,15 +2129,15 @@ function boa() {
         '</g>'
     },
     {
-      id: 'yoyo', slot: 'hand', label: 'Yo-yo', icon: '123.6 122.1 29.8 29.8',
+      id: 'yoyo', slot: 'hand', label: 'Yo-yo', icon: '118.4 118.4 37.9 37.9',
       lines: ['walk the dog!', 'up… and down… and up', 'I can do one trick'],
-      // a red yo-yo dangling from his paw by its string: a cream middle with a mustard star
-      svg: '<g class="hand-yoyo" transform="translate(135.6 125.6) rotate(-14)">' +
-        '<path class="fr-mark" stroke="var(--pet-ink)" stroke-width="2.6" d="M0 0 V12.4"/><path class="fr-mark" stroke="#fffaf2" stroke-width="1.2" d="M0 0 V12.4"/>' +
-        '<circle class="fr-part" fill="#d9534f" cx="0" cy="17.6" r="6"/>' +
-        '<circle class="fr-thin" fill="#fff3d6" cx="0" cy="17.6" r="3.6"/>' +
-        '<path fill="#e8b84a" d="' + starPath(0, 17.7, 2.5, 1.1) + '"/>' +
-        '<path class="fr-mark" stroke="#f08a84" stroke-width="1.2" d="M-4.2 14.8 Q-3.4 13 -1.6 12.4"/>' +
+      // a red yo-yo hanging from his paw on its string, bobbing slowly (styles.css, yoyo-string and yoyo-ball): a cream middle with a mustard star
+      svg: '<g class="hand-yoyo" transform="translate(133.4 123.6) rotate(-16)">' +
+        '<g class="yoyo-string"><path class="fr-mark" stroke="var(--pet-ink)" stroke-width="3" d="M0 -1 V14"/><path class="fr-mark" stroke="#fffaf2" stroke-width="1.4" d="M0 -1 V14"/></g>' +
+        '<g class="yoyo-ball"><circle class="fr-part" fill="#d9534f" cx="0" cy="21.4" r="8.2"/>' +
+        '<circle class="fr-thin" fill="#fff3d6" cx="0" cy="21.4" r="4.8"/>' +
+        '<path class="fr-thin" fill="#e8b84a" d="' + starPath(0, 21.6, 3.6, 1.6) + '"/>' +
+        '<path class="fr-mark" stroke="#f08a84" stroke-width="1.6" d="M-5.6 17.4 Q-4.4 15 -2 14.4"/></g>' +
         '</g>'
     },
     {
@@ -2220,16 +2212,15 @@ function boa() {
         '<rect class="fr-thin" fill="#ff9ec4" x="71.6" y="126" width="2.8" height="4" rx="1"/><rect class="fr-thin" fill="#ff9ec4" x="86" y="123.8" width="2.8" height="4" rx="1"/>')
     },
     {
-      id: 'bubbletea', slot: 'hand', label: 'Bubble tea', icon: '128.9 100.8 37.6 37.6',
+      id: 'bubbletea', slot: 'hand', label: 'Bubble tea', icon: '111.8 84.1 48.7 48.7',
       lines: ['slurp!', 'extra pearls please', 'boba run?'],
-      // a cup of lilac taro milk tea with dark pearls at the bottom, a lid and a fat pink straw
-      svg: '<g class="hand-boba" transform="translate(139 128.6) rotate(44)">' +
-        '<path class="fr-mark" stroke="var(--pet-ink)" stroke-width="5" d="M1.6 -15 L4.6 -27"/><path class="fr-mark" stroke="#ff8fc7" stroke-width="2.6" d="M1.6 -15 L4.6 -27"/>' +
-        '<path class="fr-part" fill="#d9c4f2" d="M-7.6 -14 H7.6 L5.6 1 Q0 2.8 -5.6 1 Z"/>' +
-        '<path fill="#fffaf2" opacity=".55" d="M-7.1 -13 H7.1 L6.7 -9.4 H-6.6 Z"/>' +
-        '<circle fill="#4a2f25" cx="-3.6" cy="-1" r="1.35"/><circle fill="#4a2f25" cx="-.4" cy="-.2" r="1.35"/><circle fill="#4a2f25" cx="2.8" cy="-1" r="1.35"/><circle fill="#4a2f25" cx="-2" cy="-3.4" r="1.35"/><circle fill="#4a2f25" cx="1.4" cy="-3.2" r="1.35"/>' +
-        '<rect class="fr-part" fill="#fffaf2" x="-9.2" y="-16.4" width="18.4" height="3.6" rx="1.8"/>' +
-        '<path class="fr-mark" stroke="#fffaf2" stroke-width="1.2" opacity=".85" d="M-5 -9.4 L-4.2 -5"/>' +
+      // a cup of lilac taro milk tea with dark pearls, a lid and a fat pink straw
+      svg: '<g class="hand-bubbletea" transform="translate(133.4 123.6) rotate(10)">' +
+        '<path class="fr-mark" stroke="var(--pet-ink)" stroke-width="6" d="M2 -20 L6 -36"/><path class="fr-mark" stroke="#ff8fc7" stroke-width="3.4" d="M2 -20 L6 -36"/>' +
+        '<path class="fr-part" fill="#d9c4f2" d="M-10 -19 H10 L7.6 4 Q0 6.4 -7.6 4 Z"/>' +
+        '<circle fill="#4a2f25" cx="-4.4" cy="0" r="2"/><circle fill="#4a2f25" cx="0" cy="1.2" r="2"/><circle fill="#4a2f25" cx="4.4" cy="0" r="2"/><circle fill="#4a2f25" cx="-2.2" cy="-3.4" r="2"/><circle fill="#4a2f25" cx="2.4" cy="-3.4" r="2"/>' +
+        '<rect class="fr-part" fill="#fffaf2" x="-12" y="-22" width="24" height="4.6" rx="2.3"/>' +
+        '<path class="fr-mark" stroke="#fffaf2" stroke-width="1.6" opacity=".8" d="M-6.6 -14 L-5.6 -8"/>' +
         '</g>'
     },
     {
@@ -2318,16 +2309,16 @@ function boa() {
         '</g>'
     },
     {
-      id: 'vinyl', slot: 'hand', label: 'Vinyl record', icon: '127.8 104.4 31.6 31.6',
+      id: 'vinyl', slot: 'hand', label: 'Vinyl record', icon: '120 94.6 30.8 30.8',
       lines: ['play it again!', 'side B is better', 'do not scratch it!'],
-      // a little black single held by its edge: grooves, a shine and an orange label
-      svg: '<g class="hand-vinyl" transform="translate(137.4 127.6) rotate(40)">' +
-        '<circle class="fr-part" fill="#2f2a33" cx="0" cy="-9.6" r="9.8"/>' +
-        '<circle class="fr-mark" stroke="#5a5160" stroke-width=".8" cx="0" cy="-9.6" r="7.6"/><circle class="fr-mark" stroke="#5a5160" stroke-width=".8" cx="0" cy="-9.6" r="5.8"/>' +
-        '<path class="fr-mark" stroke="#fffaf2" stroke-width="1.4" opacity=".55" d="M-6.6 -14.4 A8 8 0 0 1 -2.4 -17.2"/>' +
-        '<circle class="fr-thin" fill="#ff9a3c" cx="0" cy="-9.6" r="3.6"/>' +
-        '<path class="fr-mark" stroke="#ffd34d" stroke-width="1" d="M-2 -10.6 A2.2 2.2 0 0 1 0 -11.8"/>' +
-        '<circle fill="var(--pet-ink)" cx="0" cy="-9.6" r=".9"/>' +
+      // a black single held by its edge, the whole disc and its orange label facing us
+      svg: '<g class="hand-vinyl" transform="translate(133.4 123.6)">' +
+        '<circle class="fr-part" fill="#2f2a33" cx="2" cy="-13.6" r="13.4"/>' +
+        '<circle class="fr-mark" stroke="#5a5160" stroke-width="1" cx="2" cy="-13.6" r="9.6"/>' +
+        '<path class="fr-mark" stroke="#fffaf2" stroke-width="1.8" opacity=".5" d="M-7.4 -20 A11 11 0 0 1 -1.6 -24"/>' +
+        '<circle class="fr-thin" fill="#ff9a3c" cx="2" cy="-13.6" r="5"/>' +
+        '<path class="fr-mark" stroke="#ffd34d" stroke-width="1.3" d="M-.8 -15 A3 3 0 0 1 1.6 -16.6"/>' +
+        '<circle fill="var(--pet-ink)" cx="2" cy="-13.6" r="1.2"/>' +
         '</g>'
     },
     {
@@ -2397,17 +2388,17 @@ function boa() {
         '</g></g>'
     },
     {
-      id: 'featherpen', slot: 'hand', label: 'Feather pen', icon: '124 82 40 40',
+      id: 'featherpen', slot: 'hand', label: 'Feather pen', icon: '108.9 84.5 55.5 55.5',
       lines: ['dear diary…', 'so fluffy to write with', 'signed with love'],
-      // a lilac pen with a big pink fluff of feathers on top
-      svg: '<g class="hand-featherpen" transform="translate(136.4 127.4) rotate(36)">' +
-        '<path class="fr-mark" stroke="var(--pet-ink)" stroke-width="5" d="M0 7 V-16"/><path class="fr-mark" stroke="#c9b3f5" stroke-width="2.8" d="M0 7 V-16"/>' +
-        '<path class="fr-thin" fill="#fffaf2" d="M-1.4 6.6 L0 10.4 L1.4 6.6 Z"/>' +
-        '<path class="fr-mark" stroke="#ffe08a" stroke-width="2.8" d="M-1.4 -4 H1.4"/>' + (function () {
-          var puffs = [[0, -21, 4.6], [-4.2, -18, 3.6], [4.2, -18.4, 3.6], [-3, -24.6, 3.4], [3.2, -24.8, 3.4], [0, -28, 3], [-5.6, -22.6, 2.6], [5.8, -22.8, 2.6]], e = '', f = '';
-          puffs.forEach(function (p) { e += '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="' + (p[2] + .9) + '"/>'; f += '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="' + p[2] + '"/>'; });
-          return '<g fill="var(--pet-ink)">' + e + '</g><g fill="#ff9ec4">' + f + '</g>' +
-            '<path class="fr-mark" stroke="#ffd1e3" stroke-width="1.2" d="M-3 -21 q1 -2 3 -2.4 M1.6 -26 q1 -1 2.4 -1 M-5.4 -17.8 q.6 -1.4 2 -1.8"/>';
+      // a lilac pen with a gold band and a nib, and a small pink pom of fluff on top
+      svg: '<g class="hand-featherpen" transform="translate(133.4 123.6) rotate(16)">' +
+        '<path class="fr-part" fill="#fffaf2" d="M-2.6 6 L0 13 L2.6 6 Z"/><path fill="var(--pet-ink)" d="M-.9 10.6 L0 13 L.9 10.6 Z"/>' +
+        '<rect class="fr-part" fill="#c9b3f5" x="-2.8" y="-26" width="5.6" height="32.6" rx="2.2"/>' +
+        '<path class="fr-mark" stroke="#ffe08a" stroke-width="3" d="M-2.2 -2 H2.2"/>' +
+        '<path class="fr-mark" stroke="#e8deff" stroke-width="1.2" d="M-1 -23 V-6"/>' + (function () {
+          var puffs = [[0, -30, 3.6], [-3.4, -28, 2.6], [3.4, -28.2, 2.6], [-2, -33, 2.4], [2.2, -33.2, 2.4]], e = '', f = '';
+          puffs.forEach(function (p) { e += '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="' + (p[2] + 1) + '"/>'; f += '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="' + p[2] + '"/>'; });
+          return '<g fill="var(--pet-ink)">' + e + '</g><g fill="#ff9ec4">' + f + '</g>';
         })() +
         '</g>'
     },

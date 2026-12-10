@@ -211,26 +211,33 @@ test('the hand holds one thing at a time', () => {
   assert.equal(o.hand, 'none');
 });
 
-test('his right hand is busy while he eats, holds, catches, writes, searches or is in bed, and free otherwise', () => {
+test('he holds it in his left hand (the right on the to-do list), put away while that hand is busy', () => {
   const busy = PetLogic.handBusy;
-  for (const arms of ['nom', 'hold', 'reach', 'carry', 'grab', 'rub', 'listen', 'steal']) assert.ok(busy({ arms }), arms);
-  for (const arms of ['idle', 'rest', 'cheer', 'fan', 'pat', 'disco']) assert.ok(!busy({ arms }), arms);
-  assert.ok(busy({ arms: 'idle', prop: 'pencil' }) && busy({ arms: 'idle', prop: 'glass' }));
-  assert.ok(!busy({ arms: 'idle', prop: 'wand' }), 'the wand is in his left hand on the shopping list');
+  for (const arms of ['nom', 'hold', 'reach', 'carry', 'cover', 'rub']) {
+    assert.ok(busy({ arms }), arms + ' uses both hands');
+    assert.ok(busy({ arms, todo: true }), arms + ' on the to-do list');
+  }
+  for (const arms of ['idle', 'rest', 'cheer', 'fan', 'pat', 'disco', 'scratch', 'listen', 'grab']) assert.ok(!busy({ arms }), arms + ' leaves the left hand free');
+  for (const arms of ['scratch', 'listen', 'grab']) assert.ok(busy({ arms, todo: true }), arms + ' uses the right hand');
+  assert.ok(!busy({ arms: 'idle', prop: 'pencil' }) && !busy({ arms: 'idle', prop: 'glass' }), 'the Recipe glass is in the right hand');
+  assert.ok(busy({ arms: 'idle', prop: 'pencil', todo: true }) && busy({ arms: 'idle', prop: 'glass', todo: true }));
+  assert.ok(busy({ arms: 'idle', prop: 'wand' }), 'the wand is in his left hand on the shopping list');
   assert.ok(busy({ arms: 'idle', prop: 'wand', todo: true }), '...and in his right on the to-do list');
-  assert.ok(busy({ arms: 'idle', classes: ['tucked'] }), 'tucked in bed');
+  assert.ok(busy({ arms: 'idle', classes: ['wishing'] }) && !busy({ arms: 'idle', classes: ['wishing'], todo: true }));
+  assert.ok(busy({ arms: 'steal', classes: ['steal-l'] }) && !busy({ arms: 'steal', classes: ['steal-r'] }));
+  assert.ok(busy({ arms: 'idle', classes: ['tucked'] }) && busy({ arms: 'idle', classes: ['tucked'], todo: true }), 'tucked in bed');
   assert.ok(!busy({}));
   const css = PetLogic.handBusyCss();
-  assert.match(css, /\[data-arms="nom"\]/);
-  assert.match(css, /\.tucked/);
-  assert.match(css, /html\[data-list="todo"\] \.pet:is\(\[data-prop="wand"\]\) \.outfit-hand \{ display: none; \}$/);
-  for (const a of PetLogic.HAND_BUSY.arms) assert.ok(css.includes('[data-arms="' + a + '"]'), a);
+  assert.match(css, /^html\[data-list="todo"\] \.outfit-hand-l, html:not\(\[data-list="todo"\]\) \.outfit-hand-r, /);
+  assert.match(css, /\{ display: none; \}$/);
+  for (const a of PetLogic.handRules('left').arms) assert.ok(css.includes('[data-arms="' + a + '"]'), a);
+  for (const c of PetLogic.handRules('right').classes) assert.ok(css.includes('.' + c), c);
 });
 
-test('held things are drawn without ellipses (the arm colours every ellipse in it) and stay inside the picture', () => {
+test('held things are drawn without ellipses (the arm colours every ellipse in it) and round his paw', () => {
   for (const w of Wardrobe.filter((x) => x.slot === 'hand')) {
     assert.ok(!/<ellipse/.test(w.svg), w.id);
-    assert.ok(/^<g class="hand-[a-z]+" transform="translate\([\d.]+ [\d.]+\) rotate\(-?[\d.]+\)">/.test(w.svg), w.id + ' is placed at his paw');
+    assert.ok(/^<g class="hand-[a-z]+" transform="translate\(13\d(\.\d)? 12\d(\.\d)?\)( rotate\(-?[\d.]+\))?">/.test(w.svg), w.id + ' is placed at his paw');
   }
 });
 

@@ -62,38 +62,47 @@
   var MOVED_TO_HAND = ['toysword', 'icepop', 'candyring', 'decophone', 'photostrip', 'letter', 'lollipop', 'chocbar', 'pocketpet', 'yoyo', 'bubbletea'];
 
   /**
-   * When his right hand is busy, so the held thing (the `hand` slot, drawn in `.arm-r`) is put away until it is free again.
+   * When the hand holding the held thing (the `hand` slot) is busy, so it is put away until that hand is free again.
+   * He holds it in his left hand (the toy is on his right, and the pencil, the glasses and the wand-on-the-to-do-list use the right),
+   * except on the to-do list, where the left hand has the clipboard and it goes in the right (`.outfit-hand-l` and `.outfit-hand-r`).
    * Every pose and prop that needs that hand is listed here, nowhere else: `handBusyCss` turns it into the one CSS rule
    * the page uses (app-dress.js), so it covers every copy of him (the dressing room, the photoshoot, the sneaky snack).
-   *  - arms: the arm poses (`data-arms`) that use the hand: eating, holding, catching, carrying, covering his eyes,
-   *    rubbing, scratching, grabbing the teddy, stealing a snack, the hand at his ear;
-   *  - props: the props drawn in that hand (`data-prop`): the to-do pencil and magnifying glass, the Recipe glass;
-   *  - todoProps: props in that hand only on the to-do list (the wand: his left hand holds the clipboard there);
-   *  - classes: tucked in bed (night-bed), and the desk pose with both paws on the clipboard.
+   *  - both: arm poses (`data-arms`) and classes that use both hands: eating, drinking, catching, carrying, covering his eyes,
+   *    rubbing his eyes or tummy; tucked in bed (night-bed);
+   *  - left: what uses the left hand off the to-do list: the wand (`data-prop`), reaching for a wish, stealing with the left paw;
+   *  - right: what uses the right hand on the to-do list: scratching his head, the teddy grab, the hand at his ear, the pencil,
+   *    the glasses and the wand, the desk pose with both paws on the clipboard.
    */
   var HAND_BUSY = {
-    arms: ['nom', 'hold', 'reach', 'carry', 'cover', 'eyerub', 'rub', 'scratch', 'grab', 'steal', 'listen'],
-    props: ['pencil', 'glass'],
-    todoProps: ['wand'],
-    classes: ['tucked', 'desk']
+    both: { arms: ['nom', 'hold', 'reach', 'carry', 'cover', 'eyerub', 'rub'], props: [], classes: ['tucked'] },
+    left: { arms: [], props: ['wand'], classes: ['wishing', 'steal-l'] },
+    right: { arms: ['scratch', 'grab', 'listen'], props: ['pencil', 'glass', 'wand'], classes: ['desk', 'steal-r'] }
   };
+  /** @returns {{arms: string[], props: string[], classes: string[]}} Everything that makes one hand busy: both hands' and its own. */
+  function handRules(side) {
+    var b = HAND_BUSY.both, o = HAND_BUSY[side];
+    return { arms: b.arms.concat(o.arms), props: b.props.concat(o.props), classes: b.classes.concat(o.classes) };
+  }
   /**
-   * Whether his right hand is busy (see HAND_BUSY).
-   * @param {{arms?: string, prop?: string, todo?: boolean, classes?: string[]}} pose
+   * Whether the hand holding his held thing is busy (see HAND_BUSY).
+   * @param {{arms?: string, prop?: string, todo?: boolean, classes?: string[]}} pose  `todo`: the to-do list is showing (it is in the right hand).
    * @returns {boolean}
    */
   function handBusy(pose) {
-    var p = pose || {};
-    return HAND_BUSY.arms.indexOf(p.arms) !== -1 || HAND_BUSY.props.indexOf(p.prop) !== -1 ||
-      (!!p.todo && HAND_BUSY.todoProps.indexOf(p.prop) !== -1) ||
-      (p.classes || []).some(function (c) { return HAND_BUSY.classes.indexOf(c) !== -1; });
+    var p = pose || {}, r = handRules(p.todo ? 'right' : 'left');
+    return r.arms.indexOf(p.arms) !== -1 || r.props.indexOf(p.prop) !== -1 ||
+      (p.classes || []).some(function (c) { return r.classes.indexOf(c) !== -1; });
   }
-  /** @returns {string} The CSS rule that hides the held thing while the hand is busy (the same cases as handBusy). */
+  /** @returns {string} The CSS rule that shows the held thing in the right hand for the list and hides it while that hand is busy (the same cases as handBusy). */
   function handBusyCss() {
-    var on = HAND_BUSY.arms.map(function (a) { return '[data-arms="' + a + '"]'; })
-      .concat(HAND_BUSY.props.map(function (a) { return '[data-prop="' + a + '"]'; }), HAND_BUSY.classes.map(function (c) { return '.' + c; }));
-    return '.pet:is(' + on.join(', ') + ') .outfit-hand, ' +
-      'html[data-list="todo"] .pet:is(' + HAND_BUSY.todoProps.map(function (a) { return '[data-prop="' + a + '"]'; }).join(', ') + ') .outfit-hand { display: none; }';
+    function on(side) {
+      var r = handRules(side);
+      return r.arms.map(function (a) { return '[data-arms="' + a + '"]'; })
+        .concat(r.props.map(function (a) { return '[data-prop="' + a + '"]'; }), r.classes.map(function (c) { return '.' + c; })).join(', ');
+    }
+    return 'html[data-list="todo"] .outfit-hand-l, html:not([data-list="todo"]) .outfit-hand-r, ' +
+      'html:not([data-list="todo"]) .pet:is(' + on('left') + ') .outfit-hand-l, ' +
+      'html[data-list="todo"] .pet:is(' + on('right') + ') .outfit-hand-r { display: none; }';
   }
 
   /**
@@ -2514,6 +2523,7 @@
     OUTFIT_SLOTS: OUTFIT_SLOTS,
     MOVED_TO_HAND: MOVED_TO_HAND,
     HAND_BUSY: HAND_BUSY,
+    handRules: handRules,
     handBusy: handBusy,
     handBusyCss: handBusyCss,
     isNight: isNight,

@@ -2,6 +2,12 @@
 
 What changed in Fumufumu, newest first. Build numbers match the one in Options.
 
+## Build 793
+- Held things go in his left paw, clear of the toy (right paw on the to-do list)
+- Held things are bigger, in front of his paw, with a thumb over the handle
+- Candy ring gem sits on his paw; yo-yo hangs and bobs; feather pen has a real nib
+- Dressing room tabs fit on one row again
+
 ## Build 792
 - Gyaru is its own pack again
 - 90s pack: Grunge and a new Preppy set (headband, plaid blazer dress, mini backpack, feather pen, socks & loafers)
