@@ -2521,6 +2521,142 @@ function boa() {
         '<rect class="fr-thin" fill="#fffaf2" x="78.4" y="124" width="3.2" height="4.6" rx="1.2"/>' +
         '<path class="fr-part" fill="#ff9ec7" d="M100 117.4 H112 L111.4 126 Q106 127.4 100.6 126 Z"/>' +
         '<path class="fr-mark" stroke="#fffaf2" stroke-width=".9" stroke-dasharray="1.2 1.2" d="M101.4 119.4 H110.6"/>')
+    },
+    // ---- build 810: the Lost Kingdom duo pack (a green-cloaked maiden, a wandering knight in dark steel) ----
+    {
+      id: 'maidencloak', slot: 'body', label: 'Maiden cloak', layer: 'body', hood: true, sleeves: true, icon: '4 14 152 130',
+      lines: ['safe travels, little one', 'the road is long', 'rest by the fire a while'],
+      // a moss green travelling cloak: a hood with a floppy pointed tip and a face opening, a darker lining, gold stitching and two gold-tipped cords
+      svg: '<g class="cloak-maiden">' +
+        '<path class="fr-part" fill="#7fb58a" fill-rule="evenodd" d="M80 34 C86 30 92 22 106 20 C103 27 105 34 110 40 C132 50 149 76 149 102 C149 130 120 140 80 140 C40 140 11 130 11 102 C11 69 34 34 80 34 Z M80 69 C51 69 27 82 27 99 C27 117 51 130 80 130 C109 130 133 117 133 99 C133 82 109 69 80 69 Z"/>' +
+        '<path class="fr-mark" stroke="#a9d4ae" stroke-width="2.2" d="M27 80 C31 64 43 51 58 45"/>' +
+        '<path class="fr-mark" stroke="#5f9670" stroke-width="1.4" d="M92 36 Q98 30 102 24 M118 50 Q126 58 131 68"/>' +
+        '<ellipse fill="none" stroke="#5f9670" stroke-width="5" cx="80" cy="99.5" rx="56.5" ry="33.5"/>' +
+        '<ellipse fill="none" stroke="#f6d98a" stroke-width="1.3" stroke-dasharray="2.6 2.8" stroke-linecap="round" cx="80" cy="99.5" rx="61.4" ry="38"/>' +
+        '<path class="fr-mark" stroke="#f2c14e" stroke-width="1.8" d="M69 131.6 C68 134 67 136 67 138 M91 131.6 C92 134 93 136 93 138"/>' +
+        '<circle class="fr-thin" fill="#f2c14e" cx="67" cy="139.6" r="2.2"/><circle class="fr-thin" fill="#f2c14e" cx="93" cy="139.6" r="2.2"/>' +
+        '</g>'
+    },
+    {
+      id: 'emeraldcharm', slot: 'neck', label: 'Emerald charm', icon: '44 106 72 36', mini: '66 114 28 26',
+      lines: ['green as spring moss', 'it glows when I am brave', 'a keepsake from far away'],
+      svg: '<g class="neck-emerald">' +
+        '<path class="locket-chain" clip-path="url(#bodyClip)" d="M16 107 Q80 133 144 107"/>' +
+        '<circle class="locket-ring" cx="80" cy="119.6" r="1.9"/>' +
+        '<path class="fr-part" fill="#4fc28a" d="M80 121.6 C84.4 126.4 86 129.4 86 131.8 A6 6 0 0 1 74 131.8 C74 129.4 75.6 126.4 80 121.6 Z"/>' +
+        '<path fill="#2f9d6c" d="M80 137.8 A6 6 0 0 0 86 131.8 C86 130.8 85.7 129.7 85.1 128.4 C84.6 132 82.6 135.4 78.4 137.6 C78.9 137.7 79.4 137.8 80 137.8 Z"/>' +
+        '<path class="fr-mark" stroke="#d6f7e4" stroke-width="1.3" d="M77 131.6 Q77 128.6 79 126.2"/>' +
+        '</g>'
+    },
+    {
+      id: 'homefeather', slot: 'hand', label: 'Homeward feather', icon: '108.9 80.5 59.5 59.5',
+      lines: ['it knows the way home', 'light as a wish', 'tickle, tickle'],
+      // a soft white feather with a mint tip, held by its quill
+      svg: '<g class="hand-homefeather" transform="translate(133.4 123.6) rotate(14)">' +
+        '<path fill="#fdfaf2" d="M0 -38 C7.6 -32 9 -18 4.6 -8 L1.2 -4 H-1.2 L-4.6 -8 C-9 -18 -7.6 -32 0 -38 Z"/>' +
+        '<path fill="#bfe6c8" d="M0 -38 C4.6 -34.4 7 -29 7.6 -23.4 Q0 -28.4 -7.6 -23.4 C-7 -29 -4.6 -34.4 0 -38 Z"/>' +
+        '<path class="fr-mark" stroke="#d9cfbf" stroke-width="1" d="M0 -21 L5.4 -24 M0 -15 L5.6 -18 M0 -9.6 L3.6 -11.6 M0 -21 L-5.4 -24 M0 -15 L-5.6 -18 M0 -9.6 L-3.6 -11.6"/>' +
+        '<path class="fr-part" fill="none" d="M0 -38 C7.6 -32 9 -18 4.6 -8 L1.2 -4 H-1.2 L-4.6 -8 C-9 -18 -7.6 -32 0 -38 Z"/>' +
+        '<path class="fr-mark" stroke="var(--pet-ink)" stroke-width="1.2" d="M7.4 -20.4 L4.4 -19.4 M-7.6 -14.4 L-4.6 -13.6"/>' +
+        '<path class="fr-mark" stroke="var(--pet-ink)" stroke-width="3.4" d="M0 -4 V9"/><path class="fr-mark" stroke="#f3e3c2" stroke-width="1.6" d="M0 -33 V9"/>' +
+        '</g>'
+    },
+    {
+      id: 'emberflask', slot: 'hand', label: 'Ember flask', icon: '108.9 84.5 55.5 55.5',
+      lines: ['warm all the way down', 'one sip, good as new', 'do not shake it'],
+      // a round green glass bottle with a cork, half full of something that glows like embers
+      svg: '<g class="hand-emberflask" transform="translate(133.4 123.6) rotate(10)">' +
+        '<path fill="#cdeed5" d="M-3.2 -27 V-21 C-9.6 -18 -11 -8 -8 -2.6 C-6 .8 6 .8 8 -2.6 C11 -8 9.6 -18 3.2 -21 V-27 Z"/>' +
+        '<path fill="#ffa94d" d="M-9.4 -12.4 Q0 -15.4 9.4 -12.4 C9.6 -8.4 9.2 -5 8 -2.6 C6 .8 -6 .8 -8 -2.6 C-9.2 -5 -9.6 -8.4 -9.4 -12.4 Z"/>' +
+        '<path fill="#ffdf85" d="M-4.6 -8.6 Q0 -11.6 4.6 -8.6 Q4 -3.2 0 -2.4 Q-4 -3.2 -4.6 -8.6 Z"/>' +
+        '<path class="fr-part" fill="none" d="M-3.2 -27 V-21 C-9.6 -18 -11 -8 -8 -2.6 C-6 .8 6 .8 8 -2.6 C11 -8 9.6 -18 3.2 -21 V-27 Z"/>' +
+        '<path class="fr-mark" stroke="#fff" stroke-width="1.4" d="M-6.6 -8.4 Q-7.4 -14 -4 -17.6"/>' +
+        '<path class="fr-mark" stroke="#f2c14e" stroke-width="1.7" d="M-2.6 -22.4 H2.6"/>' +
+        '<rect class="fr-part" fill="#b9825a" x="-3.7" y="-31.4" width="7.4" height="4.8" rx="1.5"/>' +
+        '<path fill="#ffdf85" d="' + starPath(9.6, -25.6, 2.6, 1) + ' ' + starPath(-9, -22, 1.7, .7) + '"/>' +
+        '</g>'
+    },
+    {
+      id: 'travelboots', slot: 'feet', label: 'Traveller boots', icon: '40 126 80 24', mini: '47 131 22 18',
+      lines: ['many roads walked', 'soft steps', 'onward!'],
+      // soft brown leather boots with a folded cream cuff and a small gold buckle
+      svg: '<g class="feet-travel">' + [58, 102].map(function (x) {
+        return '<path class="fr-part" fill="#b9825a" d="M' + (x - 8.4) + ' 134 H' + (x + 8.4) + ' V140.6 C' + (x + 9.4) + ' 145.6 ' + (x + 5) + ' 146.8 ' + x + ' 146.8 C' + (x - 5) + ' 146.8 ' + (x - 9.4) + ' 145.6 ' + (x - 8.4) + ' 140.6 Z"/>' +
+          '<path class="fr-part" fill="#ecd3ad" d="M' + (x - 9.6) + ' 132.2 H' + (x + 9.6) + ' L' + (x + 8.8) + ' 137.4 Q' + x + ' 139 ' + (x - 8.8) + ' 137.4 Z"/>' +
+          '<path class="fr-mark" stroke="#8f6040" stroke-width="1.1" d="M' + (x - 6.6) + ' 143.4 Q' + x + ' 145.6 ' + (x + 6.6) + ' 143.4"/>' +
+          '<path class="fr-mark" stroke="#dcae85" stroke-width="1.3" d="M' + (x - 6.2) + ' 140 v1.8"/>' +
+          '<rect class="fr-thin" fill="#f2c14e" x="' + (x - 1.7) + '" y="139" width="3.4" height="3" rx=".8"/>';
+      }).join('') + '</g>'
+    },
+    {
+      id: 'losthelm', slot: 'hat', snug: true, label: 'Lost knight helm', icon: '24 0 116 70',
+      lines: ['who was I again?', 'I forgot the way', 'clonk'],
+      // a dark steel helm with a brass comb and brow band, its pointed visor lifted, and a teal horsehair tail falling down one side
+      svg: '<g class="hat-losthelm">' +
+        '<path class="fr-part" fill="#4fb3a6" d="M78 31 C80 14 100 6 116 16 C130 25 138 42 136 58 C131 50 127 46 122 44 C124 36 114 24 102 24 C94 24 88 28 86 31 Z"/>' +
+        '<path class="fr-mark" stroke="#8ad6cb" stroke-width="1.5" d="M87 25 C95 16 108 14 116 21 M121 27 C127 33 131 42 132 50"/>' +
+        '<path class="fr-part" fill="#7d8799" d="M30 62 C30 40 52 29 80 29 C108 29 130 40 130 62 Z"/>' +
+        '<path class="fr-mark" stroke="#b4bdcc" stroke-width="2.4" d="M42 47 C46 40 53 35.5 61 33.5"/>' +
+        '<path class="fr-part" fill="#d9a441" d="M77.4 29.2 H82.6 V52 H77.4 Z"/>' +
+        '<path class="fr-part" fill="#d9a441" d="M31 58 Q80 49 129 58 Q132.5 61.6 129.5 65.6 Q80 56.6 30.5 65.6 Q27.5 61.6 31 58 Z"/>' +
+        '<path class="fr-part" fill="#99a3b5" d="M57 46 C61 37.6 99 37.6 103 46 L80 57.6 Z"/>' +
+        '<path class="fr-mark" stroke="var(--pet-ink)" stroke-width="1.5" d="M65 44.6 H74 M86 44.6 H95"/>' +
+        '<path class="fr-mark" stroke="var(--pet-ink)" stroke-width="1.3" d="M77 50 h.1 M83 50 h.1 M80 53 h.1"/>' +
+        '<circle class="fr-thin" fill="#f6d98a" cx="57.6" cy="46.4" r="2"/><circle class="fr-thin" fill="#f6d98a" cx="102.4" cy="46.4" r="2"/>' +
+        '<circle fill="#fff3c2" cx="40" cy="60.2" r="1.3"/><circle fill="#fff3c2" cx="120" cy="60.2" r="1.3"/>' +
+        '</g>'
+    },
+    {
+      id: 'lostplate', slot: 'body', label: 'Lost knight plate', layer: 'body', sleeves: true, icon: '8 100 144 46',
+      lines: ['dented but dashing', 'heavy… so heavy', 'I rolled all the way here'],
+      // a dark steel breastplate: banded plates with brass rivets, a brass collar line and ring crest, a teal cloth skirt under it
+      svg: frock('lostplate', FR_ROUND, '#7d8799', frHem('#4fb3a6', 5, 1.03),
+        '<path class="fr-mark" stroke="#5c6577" stroke-width="1.3" d="M8 107 Q80 141 152 107 M12 114.6 Q80 146.6 148 114.6"/>' +
+        '<path class="fr-mark" stroke="#b4bdcc" stroke-width="1.6" d="M26 112 q1.6 4 6 7 M80 116 V119.4"/>' +
+        '<path fill="#f6d98a" d="' + [[40, 119.4], [60, 124], [100, 124], [120, 119.4], [47, 126.4], [113, 126.4]].map(function (p) { return 'M' + (p[0] - 1.1) + ' ' + p[1] + ' a1.1 1.1 0 1 0 2.2 0 a1.1 1.1 0 1 0 -2.2 0 Z'; }).join(' ') + '"/>',
+        '<path class="fr-mark" stroke="var(--pet-ink)" stroke-width="4.6" d="M17.4 108.4 Q80 120.4 142.6 108.4"/><path class="fr-mark" stroke="#d9a441" stroke-width="2.4" d="M17.4 108.4 Q80 120.4 142.6 108.4"/>' +
+        '<circle fill="none" stroke="var(--pet-ink)" stroke-width="4.2" cx="80" cy="126.4" r="3.6"/><circle fill="none" stroke="#f2c14e" stroke-width="2" cx="80" cy="126.4" r="3.6"/>')
+    },
+    {
+      id: 'furmantle', slot: 'neck', label: 'Fur mantle', icon: '8 100 144 40', mini: '40 106 80 30',
+      lines: ['so regal, so itchy', 'warm by the bonfire', 'fluff of legends'],
+      // a thick cream fur collar lying round his shoulders
+      svg: '<g class="neck-fur">' + (function () {
+        var e = '', f = '', s = '';
+        for (var i = 0; i <= 12; i++) {
+          var t = i / 12, x = (1 - t) * (1 - t) * 17 + 2 * t * (1 - t) * 80 + t * t * 143, y = (1 - t) * (1 - t) * 107 + 2 * t * (1 - t) * 132 + t * t * 107, r = i % 2 ? 6.6 : 5.6;
+          e += '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="' + (r + 1.3) + '"/>';
+          f += '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="' + r + '"/>';
+          if (i % 2) s += 'M' + (x - 2.4).toFixed(1) + ' ' + (y + 2.4).toFixed(1) + ' q2.4 2 4.8 0 ';
+        }
+        return '<g fill="var(--pet-ink)">' + e + '</g><g fill="#f1e4cc">' + f + '</g><path class="fr-mark" stroke="#cdb893" stroke-width="1.2" d="' + s + '"/>';
+      })() + '</g>'
+    },
+    {
+      id: 'greatsword', slot: 'hand', label: 'Greatsword', icon: '100 64 78 78',
+      lines: ['too big? never', 'one swing, then a nap', 'it was this size when I found it'],
+      // a broad dark steel blade with a groove down the middle and a nick or two, a brass guard with turned-up ends, a teal grip
+      svg: '<g class="hand-greatsword hand-tall" transform="translate(133.4 123.6) rotate(18)">' +
+        '<path class="fr-part" fill="#99a3b5" d="M-5.6 -10 V-44 L0 -53 L5.6 -44 V-10 Z"/>' +
+        '<path class="fr-mark" stroke="#5c6577" stroke-width="1.7" d="M0 -13 V-42"/>' +
+        '<path class="fr-mark" stroke="#e3e8f0" stroke-width="1.4" d="M-3.2 -14 V-32"/>' +
+        '<path class="fr-mark" stroke="var(--pet-ink)" stroke-width="1.2" d="M5.6 -31 l-2 1.2 M-5.6 -22 l2 1.2"/>' +
+        '<rect class="fr-part" fill="#4fb3a6" x="-2.9" y="-7" width="5.8" height="15" rx="2"/>' +
+        '<path class="fr-mark" stroke="#2f8f83" stroke-width="1.1" d="M-2.4 -1.6 L2.4 .2 M-2.4 2.4 L2.4 4.2"/>' +
+        '<path class="fr-part" fill="#d9a441" d="M-12.4 -14 Q-12.6 -7.6 -8.6 -6.6 H8.6 Q12.6 -7.6 12.4 -14 Q8.6 -11.4 0 -11.4 Q-8.6 -11.4 -12.4 -14 Z"/>' +
+        '<circle class="fr-part" fill="#d9a441" cx="0" cy="10.6" r="3.4"/>' +
+        '</g>'
+    },
+    {
+      id: 'lostgreaves', slot: 'feet', label: 'Plated greaves', icon: '40 126 80 24', mini: '47 131 22 18',
+      lines: ['clank, clank', 'one step at a time', 'mind the treasure chest'],
+      svg: '<g class="feet-greaves">' + [58, 102].map(function (x) {
+        return '<path class="fr-part" fill="#7d8799" d="M' + (x - 8.6) + ' 133.6 H' + (x + 8.6) + ' V140.6 C' + (x + 9.4) + ' 145.6 ' + (x + 5) + ' 146.8 ' + x + ' 146.8 C' + (x - 5) + ' 146.8 ' + (x - 9.4) + ' 145.6 ' + (x - 8.6) + ' 140.6 Z"/>' +
+          '<path class="fr-part" fill="#d9a441" d="M' + (x - 9.4) + ' 132.4 H' + (x + 9.4) + ' V136 H' + (x - 9.4) + ' Z"/>' +
+          '<path class="fr-mark" stroke="#5c6577" stroke-width="1.1" d="M' + (x - 7.6) + ' 139.6 Q' + x + ' 142.4 ' + (x + 7.6) + ' 139.6 M' + (x - 6.6) + ' 143 Q' + x + ' 145.4 ' + (x + 6.6) + ' 143"/>' +
+          '<path class="fr-mark" stroke="#b4bdcc" stroke-width="1.3" d="M' + (x - 6.4) + ' 138 v2.4"/>' +
+          '<circle fill="#fff3c2" cx="' + x + '" cy="134.2" r="1"/>';
+      }).join('') + '</g>'
     }
   ];
 
@@ -2573,6 +2709,13 @@ function boa() {
       themes: [
         { name: 'Y2K', emoji: '💿', items: ['fuzzybucket', 'velour', 'tinytints', 'pocketpet', 'candyring', 'platforms', 'tattoochoker'] },
         { name: '2010s', emoji: '📱', items: ['flowercrown', 'galaxyhoodie', 'spinner', 'bubbletea', 'checkershoes'] }
+      ]
+    },
+    {
+      id: 'lostkingdom', name: 'Lost Kingdom pack', price: '€3.49', text: 'A maiden in a green cloak and a knight in dark steel',
+      themes: [
+        { name: 'Green Maiden', emoji: '🪶', items: ['maidencloak', 'emeraldcharm', 'homefeather', 'emberflask', 'travelboots'] },
+        { name: 'Lost Knight', emoji: '⚔️', items: ['losthelm', 'lostplate', 'furmantle', 'greatsword', 'lostgreaves'] }
       ]
     }
   ];
@@ -2730,6 +2873,16 @@ function boa() {
       return '<path class="fr-part" fill="#cdd5e3" d="' + SOLE + '"/>' +
         '<path class="fr-mark" stroke="#9eabc2" stroke-width="1.1" d="M-5 -3.6 Q0 -2 5 -3.6 M-5.4 0 Q0 1.6 5.4 0 M-4.4 3.6 Q0 5 4.4 3.6"/>' +
         '<circle class="fr-thin" fill="#ffd36b" cx="0" cy="-6" r="1.2"/><circle class="fr-thin" fill="#ffd36b" cx="0" cy="7" r="1.2"/>';
+    },
+    travelboots: function () {   // a brown leather sole with a stitched welt and a darker heel
+      return '<path class="fr-part" fill="#b9825a" d="' + SOLE + '"/>' +
+        '<path class="fr-mark" stroke="#ecd3ad" stroke-width="1" stroke-dasharray="1.6 1.8" d="M-4.8 -1 C-4.8 -4.6 -2.6 -6.4 0 -6.4 C2.6 -6.4 4.8 -4.6 4.8 -1"/>' +
+        '<rect class="fr-thin" fill="#8f6040" x="-3.9" y="3.4" width="7.8" height="4.8" rx="1.8"/>';
+    },
+    lostgreaves: function () {   // a dark steel plate with ribs and two brass rivets
+      return '<path class="fr-part" fill="#7d8799" d="' + SOLE + '"/>' +
+        '<path class="fr-mark" stroke="#5c6577" stroke-width="1.1" d="M-5 -3.6 Q0 -2 5 -3.6 M-5.4 0 Q0 1.6 5.4 0 M-4.4 3.6 Q0 5 4.4 3.6"/>' +
+        '<circle class="fr-thin" fill="#d9a441" cx="0" cy="-6" r="1.2"/><circle class="fr-thin" fill="#d9a441" cx="0" cy="7" r="1.2"/>';
     },
     curlshoes: function () {   // a blue sole with a gold star and the bell peeking over the toe
       return '<circle class="fr-thin" fill="#ffd36b" cx="0" cy="-9.4" r="2.2"/>' +

@@ -2,6 +2,9 @@
 
 What changed in Fumufumu, newest first. Build numbers match the one in Options.
 
+## Build 810
+- Lost Kingdom pack: Green Maiden and Lost Knight
+
 ## Build 809
 - Snap clips: a gentler curve
 
