@@ -2421,9 +2421,10 @@ function boa() {
             : c[4] === 'berry' ? '<g transform="translate(3.6 .4)"><path class="fr-thin" fill="#ff6b7d" d="M0 2.8 C-3.2 1 -3 -2.4 0 -2 C3 -2.4 3.2 1 0 2.8 Z"/><path fill="#7fc97f" d="M-1.8 -2.2 L0 -3.4 L1.8 -2.2 L0 -1.4 Z"/><circle fill="#fff6cf" cx="-.9" cy="0" r=".35"/><circle fill="#fff6cf" cx=".9" cy=".3" r=".35"/><circle fill="#fff6cf" cx="0" cy="1.4" r=".35"/></g>'
             : '<path class="fr-thin" fill="#ffe08a" d="' + starPath(3.6, 0, 2.9, 1.3) + '"/>';
           return '<g transform="translate(' + c[0] + ' ' + c[1] + ') rotate(' + c[2] + ') scale(1.25)">' +
-            '<path class="fr-part" fill="' + c[3] + '" d="M4 -4.2 A4.2 4.2 0 0 1 4 4.2 L-8.4 2.6 A2.6 2.6 0 0 1 -8.4 -2.6 Z"/>' +
-            '<path class="fr-mark" stroke="#fff" stroke-width=".9" opacity=".7" d="M3.4 -2.4 A2.4 2.4 0 0 1 3.4 2.4 L-7.4 1.2 A1.2 1.2 0 0 1 -7.4 -1.2 Z"/>' +
-            '<path class="fr-mark" stroke="#fff" stroke-width="1.2" d="M-6.4 -1.6 L-2 -2.4"/>' + charm + '</g>';
+            // bent along a gentle arc, as if lying on his round head
+            '<path class="fr-part" fill="' + c[3] + '" d="M4 -4.2 A4.2 4.2 0 0 1 4 4.2 Q-2.4 3.2 -8.2 .6 A2.5 2.5 0 0 1 -7.2 -4.2 Q-1.8 -5.6 4 -4.2 Z"/>' +
+            '<path class="fr-mark" stroke="#fff" stroke-width=".9" opacity=".7" d="M3.4 -2.4 A2.4 2.4 0 0 1 3.4 2.4 Q-2 1.6 -7 -.4 A1.2 1.2 0 0 1 -6.6 -2.6 Q-1.6 -3.6 3.4 -2.4 Z"/>' +
+            '<path class="fr-mark" stroke="#fff" stroke-width="1.2" d="M-5.8 -2.8 Q-3.8 -3.6 -1.6 -3.4"/>' + charm + '</g>';
         }).join('') +
         '<g transform="translate(48.6 60)">' + (function () {
           var outer = '', inner = '', i;
