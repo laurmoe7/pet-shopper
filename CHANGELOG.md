@@ -2,6 +2,9 @@
 
 What changed in Fumufumu, newest first. Build numbers match the one in Options.
 
+## Build 785
+- Candy ring: facet lines stay inside the gem
+
 ## Build 784
 - Deco phone and Pocket pet clip on at the hip
 

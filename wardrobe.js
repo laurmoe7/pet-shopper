@@ -1898,7 +1898,7 @@ function boa() {
         '<path fill="#fff" d="' + heartPath(80, 134.6, 2.4) + '"/>' +
         '<circle fill="#8fe0f2" cx="75" cy="132.6" r="1"/><circle fill="#ffe08a" cx="85" cy="132.6" r="1"/><circle fill="#ffe08a" cx="75.2" cy="137" r="1"/><circle fill="#8fe0f2" cx="84.8" cy="137" r="1"/>' +
         '<path class="fr-mark" stroke="#e0a93a" stroke-width="1.1" d="M87.4 135.6 Q91 136.2 92 139"/>' +
-        '<path class="fr-thin" fill="#ffd84d" d="' + starPath(92.6, 141.2, 3, 1.3) + '"/>' +
+        '<path class="fr-thin" fill="#ffd84d" d="' + starPath(92.8, 141.6, 3.6, 1.6) + '"/>' +
         '</g></g>'
     },
     {
@@ -1991,9 +1991,11 @@ function boa() {
       svg: '<g class="mouth-candyring" transform="translate(89.4 111.6) rotate(-56)">' +
         '<circle class="fr-mark" stroke="var(--pet-ink)" stroke-width="4.4" cx="0" cy="9.6" r="4"/><circle class="fr-mark" stroke="#ffd84d" stroke-width="2.2" cx="0" cy="9.6" r="4"/>' +
         '<rect class="fr-part" fill="#ffd84d" x="-4.4" y="2.6" width="8.8" height="3.6" rx="1.4"/>' +
-        '<path class="fr-part" fill="#ff7fb2" d="M-6.6 3 L-7.4 -3.6 L-3.8 -8.6 H3.8 L7.4 -3.6 L6.6 3 Z"/>' +
-        '<path class="fr-mark" stroke="#ffc2dc" stroke-width="1.1" d="M-7.2 -3.6 H7.2 M-3.8 -8.4 L-2.4 -3.6 L-3 2.6 M3.8 -8.4 L2.4 -3.6 L3 2.6"/>' +
-        '<path class="fr-mark" stroke="#fff" stroke-width="1.3" d="M-5.2 -4.6 L-3.4 -7"/>' +
+        '<clipPath id="candyRingClip"><path d="M-6.6 3 L-7.4 -3.6 L-3.8 -8.6 H3.8 L7.4 -3.6 L6.6 3 Z"/></clipPath><path fill="#ff7fb2" d="M-6.6 3 L-7.4 -3.6 L-3.8 -8.6 H3.8 L7.4 -3.6 L6.6 3 Z"/>' +
+        '<g clip-path="url(#candyRingClip)"><path fill="#ffa3c8" d="M-3.8 -8.6 H3.8 L2.4 -3.6 H-2.4 Z"/>' +
+        '<path class="fr-mark" stroke="#ffc9df" stroke-width="1" d="M-8 -3.6 H8 M-3.8 -8.6 L-2.4 -3.6 L-3 3 M3.8 -8.6 L2.4 -3.6 L3 3"/>' +
+        '<path class="fr-mark" stroke="#fff" stroke-width="1.3" d="M-5.2 -1.6 V.6"/></g>' +
+        '<path class="fr-mark" stroke="var(--pet-ink)" stroke-width="1.5" d="M-6.6 3 L-7.4 -3.6 L-3.8 -8.6 H3.8 L7.4 -3.6 L6.6 3 Z"/>' +
         '</g>'
     },
     {
