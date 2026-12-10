@@ -1258,7 +1258,7 @@ function boa() {
     {
       id: 'letter', slot: 'hand', label: 'Love letter', icon: '125.5 94.1 33.4 33.4',
       lines: ['special delivery!', 'you’ve got mail', 'sealed with a kiss'],
-      // an envelope held up by its corner under his thumb, the heart seal facing out
+      // an envelope held up by its corner, the heart seal facing out
       svg: '<g class="hand-letter" transform="translate(133.4 123.6) rotate(-8)">' +
         '<rect class="letter-paper" x="-3" y="-21" width="27" height="19" rx="2"/>' +
         '<path class="letter-flap" d="M-2.2 -20 L10.5 -10.2 L23.2 -20"/>' +
@@ -1768,16 +1768,16 @@ function boa() {
         '')
     },
     {
-      id: 'chocbar', slot: 'hand', label: 'Chocolate bar', icon: '113.3 87.1 46.9 46.9',
+      id: 'chocbar', slot: 'hand', label: 'Chocolate bar', icon: '119.5 88.6 46.9 46.9',
       lines: ['just one square', 'mine! all mine', 'melting already'],
       // a bar held by its red wrapper: torn foil and four chocolate squares on top
-      svg: '<g class="hand-chocbar" transform="translate(133.4 123.6) rotate(14)">' +
+      svg: '<g class="hand-chocbar" transform="translate(133.4 123.6) rotate(14)"><g transform="translate(6.4 0)">' +
         '<path class="fr-part" fill="#7d4c33" d="M-9 -16 V-31 Q-9 -33 -7 -33 H7 Q9 -33 9 -31 V-16 Z"/>' +
         '<path class="fr-mark" stroke="#5f3826" stroke-width="1.4" d="M0 -32 V-17 M-8 -24.6 H8"/>' +
         '<path class="fr-part" fill="#e9eef5" d="M-10.4 -16.6 l2.6 -2.4 l2.6 2.4 l2.6 -2.4 l2.6 2.4 l2.6 -2.4 l2.6 2.4 l2.6 -2.4 l2.6 2.4 V-12 H-10.4 Z"/>' +
         '<path class="fr-part" fill="#e8545f" d="M-10.4 -12.8 H10.4 V4 Q10.4 6 8.4 6 H-8.4 Q-10.4 6 -10.4 4 Z"/>' +
-        '<rect fill="#fff3df" x="-6.6" y="-9" width="13.2" height="6" rx="1.6"/>' +
-        '</g>'
+        '<rect fill="#fff3df" x="-6.6" y="-11" width="13.2" height="5" rx="1.6"/>' +
+        '</g>' + '</g>'
     },
     {
       id: 'chocshoes', slot: 'feet', label: 'Truffle shoes', icon: '40 128 80 22', mini: '47 134 22 16',
@@ -1917,7 +1917,7 @@ function boa() {
         '<rect class="fr-part" fill="#ff8fc0" x="-8" y="-31" width="16" height="28" rx="4"/>' +
         '<path class="fr-mark" stroke="#e06aa2" stroke-width="1.4" d="M-7.4 -17.4 H7.4"/>' +
         '<path class="fr-thin" fill="#fff" d="' + heartPath(0, -25, 4) + '"/>' +
-        '<circle class="fr-thin" fill="#8fe0f2" cx="-3.6" cy="-10" r="1.8"/><circle class="fr-thin" fill="#ffe08a" cx="3.6" cy="-10" r="1.8"/>' +
+        '<circle class="fr-thin" fill="#8fe0f2" cx="-4.4" cy="-12.6" r="1.5"/><circle class="fr-thin" fill="#ffe08a" cx="0" cy="-12.6" r="1.5"/><circle class="fr-thin" fill="#8fe0f2" cx="4.4" cy="-12.6" r="1.5"/>' +
         '<path class="fr-mark" stroke="#e0a93a" stroke-width="1.3" d="M8 -6 Q12.4 -5 12.6 -.6"/>' +
         '<path class="fr-thin" fill="#ffd84d" d="' + starPath(12.8, 3, 4.2, 1.9) + '"/>' +
         '</g>'
@@ -2005,7 +2005,7 @@ function boa() {
         '</g>'
     },
     {
-      id: 'candyring', slot: 'hand', label: 'Candy ring', icon: '122 105.5 22 22', thumb: false,
+      id: 'candyring', slot: 'hand', label: 'Candy ring', icon: '122 105.5 22 22', onTop: true,
       lines: ['a jewel you can lick', 'cherry flavour!', 'sticky fingers'],
       // a big pink sugar gem on a yellow plastic ring round his paw, the gem sitting on top of the paw facing us
       svg: '<g class="hand-candyring" transform="translate(133 123)">' +
@@ -2212,16 +2212,16 @@ function boa() {
         '<rect class="fr-thin" fill="#ff9ec4" x="71.6" y="126" width="2.8" height="4" rx="1"/><rect class="fr-thin" fill="#ff9ec4" x="86" y="123.8" width="2.8" height="4" rx="1"/>')
     },
     {
-      id: 'bubbletea', slot: 'hand', label: 'Bubble tea', icon: '111.8 84.1 48.7 48.7',
+      id: 'bubbletea', slot: 'hand', label: 'Bubble tea', icon: '119.2 84.4 48.7 48.7',
       lines: ['slurp!', 'extra pearls please', 'boba run?'],
       // a cup of lilac taro milk tea with dark pearls, a lid and a fat pink straw
-      svg: '<g class="hand-bubbletea" transform="translate(133.4 123.6) rotate(10)">' +
+      svg: '<g class="hand-bubbletea" transform="translate(133.4 123.6) rotate(10)"><g transform="translate(7.4 -1)">' +
         '<path class="fr-mark" stroke="var(--pet-ink)" stroke-width="6" d="M2 -20 L6 -36"/><path class="fr-mark" stroke="#ff8fc7" stroke-width="3.4" d="M2 -20 L6 -36"/>' +
         '<path class="fr-part" fill="#d9c4f2" d="M-10 -19 H10 L7.6 4 Q0 6.4 -7.6 4 Z"/>' +
         '<circle fill="#4a2f25" cx="-4.4" cy="0" r="2"/><circle fill="#4a2f25" cx="0" cy="1.2" r="2"/><circle fill="#4a2f25" cx="4.4" cy="0" r="2"/><circle fill="#4a2f25" cx="-2.2" cy="-3.4" r="2"/><circle fill="#4a2f25" cx="2.4" cy="-3.4" r="2"/>' +
         '<rect class="fr-part" fill="#fffaf2" x="-12" y="-22" width="24" height="4.6" rx="2.3"/>' +
         '<path class="fr-mark" stroke="#fffaf2" stroke-width="1.6" opacity=".8" d="M-6.6 -14 L-5.6 -8"/>' +
-        '</g>'
+        '</g>' + '</g>'
     },
     {
       id: 'spinner', slot: 'neck', label: 'Spinner charm', icon: '98 106 44 40', mini: '104 112 32 30',

@@ -2599,12 +2599,8 @@ html[data-list="todo"] #pet.wishing[data-arms="idle"]:not(.desk):not(.tucked) .a
 .pet.holding[data-skin="pigeon"]:not(.sleeved) .arm-l { transform-origin: 27px 108.6px; }
 .pet.holding[data-species="frog"] .arm-r { transform-origin: 133px 111px; }
 .pet.holding[data-species="frog"] .arm-l { transform-origin: 27px 111px; }
-/* a thumb closes over the handle: an ellipse in the arm, so the arm's colour rules (skin, wing, sleeve) paint it like the arm; in a sleeve it is the
-   bare hand's colour, and hooves cannot grip, so there the thing only rests on the hoof */
-.arm .hand-thumb { stroke-width: 1.6; }
-.pet[data-skin="pigeon"] .arm .hand-thumb { fill: #a9a7cc; }
-.pet.sleeved .arm .hand-thumb { fill: var(--pet-skin); }
-.pet:is([data-species="pig"], [data-species="cow"]) .hand-thumb { display: none; }
+/* the grip: the hand's tip is drawn again over the held thing (.hand-tip, app-dress.js); it goes with the held thing when that is put away */
+html[data-list="todo"] .arm-l > .hand-tip, html:not([data-list="todo"]) .arm-r > .hand-tip { visibility: hidden; }
 /* it pops back into his paw each time the hand is free again */
 .hand-held { transform-box: view-box; transform-origin: 133.4px 123.6px; animation: hand-pop .3s cubic-bezier(.3, 1.6, .5, 1); }
 .outfit-hand-l .hand-held { transform-origin: 26.6px 123.6px; }

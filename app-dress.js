@@ -28,16 +28,29 @@ function dressUp(el, outfit) {
   ['neck', 'feet'].forEach(function (slot) {
     el.querySelector('.outfit-' + slot).innerHTML = worn(slot).map(function (w) { return w.svg; }).join('');
   });
-  // the held thing: drawn for the right hand (round his paw at about 133,124) with a thumb over its handle, and a mirrored copy for
-  // the left hand, which holds it except on the to-do list; inside the arms, so it follows every arm pose. HAND_BUSY puts it away while
-  // that hand is needed, and the .hand-held wrapper pops it back in (styles.css)
-  var held = worn('hand'), heldSvg = held.map(function (w) {
-    var g = w.grip || [133.4, 123.6];
-    return w.svg + (w.thumb === false ? '' : '<ellipse class="hand-thumb" cx="' + g[0] + '" cy="' + g[1] + '" rx="3.2" ry="2.6"/>');
-  }).join('');
+  // the held thing: drawn for the right hand (its handle round the grip at about 133,124) and mirrored for the left hand, which holds it
+  // except on the to-do list; inside the arms, so it follows every arm pose. HAND_BUSY puts it away while that hand is needed, and the
+  // .hand-held wrapper pops it back in (styles.css)
+  var held = worn('hand'), heldSvg = held.map(function (w) { return w.svg; }).join('');
   var handR = el.querySelector('.outfit-hand-r'), handL = el.querySelector('.outfit-hand-l');
   if (handR) handR.innerHTML = heldSvg && '<g class="hand-held">' + heldSvg + '</g>';
   if (handL) handL.innerHTML = heldSvg && '<g class="hand-held"><g transform="translate(160 0) scale(-1 1)">' + heldSvg + '</g></g>';
+  // the grip: the tip of each hand (paw, wing tip, hoof, webbed hand, the bare hand out of a sleeve) is drawn again over the held thing,
+  // cut to its lower part (#handTipClip), so the handle is tucked under it; a copy of the arm's own shapes, so every colour rule paints it
+  // the same (they stay direct children of the arm, which some rules need). The candy ring is worn on top of the hand (onTop)
+  [].forEach.call(el.querySelectorAll('.arm > .hand-tip'), function (n) { n.remove(); });
+  if (held.length && !held.some(function (w) { return w.onTop; })) [handR, handL].forEach(function (layer) {
+    if (!layer) return;
+    var arm = layer.parentNode;
+    // (in a sleeve only the bare hand peeking out, so the sleeve's cuff does not swallow the thing)
+    var tips = el.classList.contains('sleeved') ? ':scope > .arm-hand' : ':scope > ellipse:not(.arm-hi), :scope > .frog-web-hand, :scope > .paw-part, :scope > .hoof-part';
+    [].forEach.call(arm.querySelectorAll(tips), function (n) {
+      var tip = n.cloneNode(true);
+      tip.classList.add('hand-tip');
+      tip.setAttribute('clip-path', 'url(#handTipClip)');
+      arm.insertBefore(tip, layer.nextSibling);
+    });
+  });
   el.classList.toggle('holding', held.length > 0);
   // glasses and mouth things share one stack: the first put on is at the bottom, the next on top of it
   el.querySelector('.outfit-faces').innerHTML = L.faceStack(outfit).map(function (e) {
