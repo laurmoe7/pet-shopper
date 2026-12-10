@@ -2341,6 +2341,88 @@ function boa() {
           '<path class="fr-mark" stroke="#fff6cf" stroke-width="1.4" d="M' + (x - 6) + ' 141.8 h.1 M' + (x - 1.6) + ' 143.8 h.1 M' + (x + 3) + ' 141.6 h.1 M' + (x + 6.4) + ' 144.6 h.1 M' + (x - 4) + ' 145.6 h.1"/>' +
           '<path class="fr-mark" stroke="#b9852a" stroke-width="1" d="M' + (x - 8.8) + ' 140.8 H' + (x + 8.8) + '"/>';
       }).join('') + '</g>'
+    },
+    // ---- build 792: Preppy, the other half of the 90s pack (the neat, sunny opposite of grunge) ----
+    {
+      id: 'paddedband', slot: 'hat', label: 'Padded headband', snug: true, icon: '6 30 148 54', mini: '30 34 100 40',
+      lines: ['neat as a pin', 'top of the class', 'headband on, ready'],
+      // a fat navy headband along the top of his head with a yellow stripe and little pearls (body coordinates, cut to his outline)
+      svg: '<g class="hat-padband">' + onHead((function () {
+        // his outline over the top of the head (the curve headEdge follows), down to y 76 each side, and a line 3.4 inside it
+        var edge = [], mid = [], i, t, u, x, y;
+        for (i = 0; i <= 60; i++) {
+          t = i / 60; u = 1 - t;
+          x = 80 * u * u * u + 108 * u * u * t + 39 * u * t * t + 13 * t * t * t; y = 38 * u * u * u + 114 * u * u * t + 210 * u * t * t + 102 * t * t * t;
+          if (y > 76) break;
+          edge.push([x, y]);
+        }
+        edge.forEach(function (p, k) {   // 3.4 in from the outline (the tangent turned a quarter towards his middle)
+          var a = edge[Math.max(0, k - 1)], b = edge[Math.min(edge.length - 1, k + 1)], tx = b[0] - a[0], ty = b[1] - a[1], n = Math.hypot(tx, ty) || 1;
+          mid.push([p[0] + ty / n * 3.4, p[1] - tx / n * 3.4]);
+        });
+        function both(pts) { var l = pts.slice().reverse(), d = 'M' + l.map(function (p) { return p[0].toFixed(1) + ' ' + p[1].toFixed(1); }).join(' L'); return d + ' L' + pts.map(function (p) { return (160 - p[0]).toFixed(1) + ' ' + p[1].toFixed(1); }).join(' L'); }
+        var pearls = '';
+        [.18, .36, .54, .72].forEach(function (f) { var p = mid[Math.round(f * (mid.length - 1))]; pearls += '<circle class="fr-thin" fill="#fffaf2" cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="1.3"/><circle class="fr-thin" fill="#fffaf2" cx="' + (160 - p[0]).toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="1.3"/>'; });
+        return '<g clip-path="url(#bodyClip)"><path class="fr-mark" stroke="var(--pet-ink)" stroke-width="17" d="' + both(edge) + '"/>' +
+          '<path class="fr-mark" stroke="#33457a" stroke-width="14" d="' + both(edge) + '"/>' +
+          '<path class="fr-mark" stroke="#f2c94c" stroke-width="1.6" d="' + both(mid) + '"/></g>' + pearls + headEdge(37, 77);
+      })()) + '</g>'
+    },
+    {
+      id: 'plaiddress', slot: 'body', label: 'Plaid blazer dress', layer: 'body', sleeves: true, icon: '8 100 144 46',
+      lines: ['totally buttoned up', 'so preppy', 'plaid is a lifestyle'],
+      // a yellow plaid blazer dress: navy and white checks, navy lapels, two gold buttons and a little pocket
+      svg: frock('plaiddress', FR_V, '#f2c94c', frHem('#33457a', 4, 1.02),
+        frStripes(4, 160, 16, 4.6, '#33457a', .3) + frBands([108, 122, 136], 4.6, '#33457a', .3) +
+        frStripes(11, 160, 16, 1, '#fffaf2', .75) + frBands([115.5, 129.5], 1, '#fffaf2', .75),
+        frBoth('<path class="fr-part" fill="#33457a" d="M40 107.4 Q54 108.8 66 111.4 L80 121 L75.6 125.6 L62 116 Q50 112.2 40 107.4 Z"/>') +
+        '<path class="fr-part" fill="#f2c94c" d="M100.4 120.6 H110.6 L110 127 H101 Z"/><path class="fr-mark" stroke="#33457a" stroke-width="1.2" d="M100.6 122.4 H110.4"/>' +
+        '<circle class="fr-thin" fill="#ffe08a" cx="76" cy="127.6" r="1.5"/><circle class="fr-thin" fill="#ffe08a" cx="76" cy="132.4" r="1.5"/>' +
+        '<circle class="fr-thin" fill="#ffe08a" cx="84" cy="127.6" r="1.5"/><circle class="fr-thin" fill="#ffe08a" cx="84" cy="132.4" r="1.5"/>')
+    },
+    {
+      id: 'minibackpack', slot: 'neck', label: 'Mini backpack', icon: '14 100 132 44', mini: '20 112 34 30',
+      lines: ['snacks inside', 'off to class!', 'tiny but roomy'],
+      // a tiny backpack worn on one shoulder: the strap across him and the bag at his left hip, navy with a yellow pocket
+      svg: '<g class="neck-backpack">' +
+        '<path class="fr-mark" clip-path="url(#bodyClip)" stroke="var(--pet-ink)" stroke-width="5.4" d="M146 102 Q96 110 40 122"/>' +
+        '<path class="fr-mark" clip-path="url(#bodyClip)" stroke="#33457a" stroke-width="3.2" d="M146 102 Q96 110 40 122"/>' +
+        '<g transform="rotate(8 37 129)">' +
+        '<path class="fr-mark" stroke="var(--pet-ink)" stroke-width="3.6" d="M32.6 119.6 Q37 113.4 41.4 119.6"/><path class="fr-mark" stroke="#33457a" stroke-width="1.8" d="M32.6 119.6 Q37 113.4 41.4 119.6"/>' +
+        '<path class="fr-part" fill="#33457a" d="M27.4 125 Q27.4 118.6 37 118.6 Q46.6 118.6 46.6 125 V136.4 Q46.6 139.4 43.6 139.4 H30.4 Q27.4 139.4 27.4 136.4 Z"/>' +
+        '<path class="fr-part" fill="#f2c94c" d="M30.4 129.4 H43.6 V135.6 Q43.6 137.2 42 137.2 H32 Q30.4 137.2 30.4 135.6 Z"/>' +
+        '<path class="fr-mark" stroke="#33457a" stroke-width="1" d="M31.4 131.2 H42.6"/>' +
+        '<path class="fr-mark" stroke="#8fa2d6" stroke-width="1.1" d="M30 123.4 Q37 121.6 44 123.4"/>' +
+        '<circle class="fr-thin" fill="#ffe08a" cx="40.6" cy="123" r="1"/>' +
+        '</g></g>'
+    },
+    {
+      id: 'featherpen', slot: 'hand', label: 'Feather pen', icon: '124 82 40 40',
+      lines: ['dear diary…', 'so fluffy to write with', 'signed with love'],
+      // a lilac pen with a big pink fluff of feathers on top
+      svg: '<g class="hand-featherpen" transform="translate(136.4 127.4) rotate(36)">' +
+        '<path class="fr-mark" stroke="var(--pet-ink)" stroke-width="5" d="M0 7 V-16"/><path class="fr-mark" stroke="#c9b3f5" stroke-width="2.8" d="M0 7 V-16"/>' +
+        '<path class="fr-thin" fill="#fffaf2" d="M-1.4 6.6 L0 10.4 L1.4 6.6 Z"/>' +
+        '<path class="fr-mark" stroke="#ffe08a" stroke-width="2.8" d="M-1.4 -4 H1.4"/>' + (function () {
+          var puffs = [[0, -21, 4.6], [-4.2, -18, 3.6], [4.2, -18.4, 3.6], [-3, -24.6, 3.4], [3.2, -24.8, 3.4], [0, -28, 3], [-5.6, -22.6, 2.6], [5.8, -22.8, 2.6]], e = '', f = '';
+          puffs.forEach(function (p) { e += '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="' + (p[2] + .9) + '"/>'; f += '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="' + p[2] + '"/>'; });
+          return '<g fill="var(--pet-ink)">' + e + '</g><g fill="#ff9ec4">' + f + '</g>' +
+            '<path class="fr-mark" stroke="#ffd1e3" stroke-width="1.2" d="M-3 -21 q1 -2 3 -2.4 M1.6 -26 q1 -1 2.4 -1 M-5.4 -17.8 q.6 -1.4 2 -1.8"/>';
+        })() +
+        '</g>'
+    },
+    {
+      id: 'kneesocks', slot: 'feet', label: 'Socks & loafers', icon: '40 124 80 26', mini: '46 128 24 22',
+      lines: ['pulled up neat', 'shiny loafers!', 'tap tap tap'],
+      svg: '<g class="feet-loafers">' + [58, 102].map(function (x) {
+        // a white knee sock with a navy-striped cuff in a burgundy loafer with a strap across the top
+        return '<path class="fr-part" fill="#fffaf2" d="M' + (x - 7.6) + ' 130.4 H' + (x + 7.6) + ' V141 H' + (x - 7.6) + ' Z"/>' +
+          '<path class="fr-mark" stroke="#33457a" stroke-width="1.3" d="M' + (x - 7.2) + ' 132.4 H' + (x + 7.2) + ' M' + (x - 7.2) + ' 134.8 H' + (x + 7.2) + '"/>' +
+          '<path class="fr-part" fill="#8a2f3a" d="M' + (x - 9.2) + ' 142.2 C' + (x - 9.2) + ' 138.4 ' + (x + 9.2) + ' 138.4 ' + (x + 9.2) + ' 142.2 C' + (x + 9.4) + ' 145.8 ' + (x + 5) + ' 146.8 ' + x + ' 146.8 C' + (x - 5) + ' 146.8 ' + (x - 9.4) + ' 145.8 ' + (x - 9.2) + ' 142.2 Z"/>' +
+          '<path class="fr-part" fill="#a8434f" d="M' + (x - 6.6) + ' 140.4 H' + (x + 6.6) + ' V142.8 H' + (x - 6.6) + ' Z"/>' +
+          '<path class="fr-mark" stroke="var(--pet-ink)" stroke-width="1" d="M' + (x - 1.8) + ' 141.6 H' + (x + 1.8) + '"/>' +
+          '<path class="fr-mark" stroke="#c46a75" stroke-width="1.2" d="M' + (x - 6) + ' 144.6 Q' + (x - 4.4) + ' 145.6 ' + (x - 2) + ' 145.6"/>';
+      }).join('') + '</g>'
     }
   ];
 
@@ -2374,17 +2456,18 @@ function boa() {
         { name: '80s', emoji: '📼', items: ['sweatband', 'windbreaker', 'neonshades', 'mixtape', 'legwarmers'] }
       ]
     },
+    { id: 'gyaru', name: 'Gyaru pack', emoji: '💅', price: '€2.49', text: 'Hibiscus, leopard and loose socks', items: ['hibiscus', 'leoparddress', 'galmakeup', 'decophone', 'photostrip', 'loosesocks'] },
     {
-      id: 'nineties', name: '90s pack', price: '€3.49', text: 'Grunge in flannel or gyaru in leopard',
+      id: 'nineties', name: '90s pack', price: '€3.49', text: 'Grunge in flannel or preppy in plaid',
       themes: [
-        { name: 'Grunge', emoji: '🎸', items: ['slouchbeanie', 'flannel', 'discman', 'yoyo', 'pocketpet', 'combatboots'] },
-        { name: 'Gyaru', emoji: '💅', items: ['hibiscus', 'leoparddress', 'galmakeup', 'decophone', 'photostrip', 'loosesocks'] }
+        { name: 'Grunge', emoji: '🎸', items: ['slouchbeanie', 'flannel', 'yoyo', 'discman', 'combatboots'] },
+        { name: 'Preppy', emoji: '🎀', items: ['paddedband', 'plaiddress', 'minibackpack', 'featherpen', 'kneesocks'] }
       ]
     },
     {
-      id: 'noughtiestens', name: '2000s & 2010s pack', price: '€3.49', text: 'Velour and a candy ring, then a flower crown and boba',
+      id: 'noughtiestens', name: '2000s & 2010s pack', price: '€3.49', text: 'Velour and a pocket pet, then a flower crown and boba',
       themes: [
-        { name: 'Y2K', emoji: '💿', items: ['fuzzybucket', 'velour', 'tinytints', 'candyring', 'platforms'] },
+        { name: 'Y2K', emoji: '💿', items: ['fuzzybucket', 'velour', 'tinytints', 'pocketpet', 'candyring', 'platforms'] },
         { name: '2010s', emoji: '📱', items: ['flowercrown', 'galaxyhoodie', 'tattoochoker', 'spinner', 'bubbletea', 'checkershoes'] }
       ]
     }
@@ -2556,6 +2639,11 @@ function boa() {
     },
     loosesocks: function () {   // a tan leather sole with a darker heel, the white sock bulging out round it
       return '<ellipse class="fr-part" fill="#fffaf2" cx="0" cy="-1" rx="9" ry="8"/>' +
+        '<path class="fr-part" fill="#c79a6b" d="' + SOLE + '"/>' +
+        '<path fill="#8a5638" d="M-4 3.2 Q0 2 4 3.2 Q4.8 6.4 3.4 7.8 Q0 8.8 -3.4 7.8 Q-4.8 6.4 -4 3.2 Z"/>';
+    },
+    kneesocks: function () {   // a burgundy loafer's leather sole with a darker heel
+      return '<path class="fr-part" fill="#8a2f3a" transform="scale(1.06 1.04)" d="' + SOLE + '"/>' +
         '<path class="fr-part" fill="#c79a6b" d="' + SOLE + '"/>' +
         '<path fill="#8a5638" d="M-4 3.2 Q0 2 4 3.2 Q4.8 6.4 3.4 7.8 Q0 8.8 -3.4 7.8 Q-4.8 6.4 -4 3.2 Z"/>';
     },

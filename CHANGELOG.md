@@ -2,6 +2,11 @@
 
 What changed in Fumufumu, newest first. Build numbers match the one in Options.
 
+## Build 792
+- Gyaru is its own pack again
+- 90s pack: Grunge and a new Preppy set (headband, plaid blazer dress, mini backpack, feather pen, socks & loafers)
+- Pocket pet back in the Y2K set
+
 ## Build 791
 - 70s & 80s pack: new 70s floppy hat, groovy shirt, peace pendant, vinyl record, disco platforms
 - 90s pack: Grunge and Gyaru in one
