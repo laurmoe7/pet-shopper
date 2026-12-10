@@ -43,6 +43,7 @@ const page = [
   ''
 ].join('\n');
 
+fs.mkdirSync(out, { recursive: true });   // preview/ is git-ignored, so a fresh checkout has none
 fs.writeFileSync(path.join(out, 'index.html'), page);
 const copy = (dir, ext) => {
   fs.mkdirSync(path.join(out, dir), { recursive: true });
