@@ -2335,29 +2335,16 @@ function boa() {
     },
     // ---- build 792: Preppy, the other half of the 90s pack (the neat, sunny opposite of grunge) ----
     {
-      id: 'paddedband', slot: 'hat', label: 'Padded headband', snug: true, icon: '6 30 148 54', mini: '30 34 100 40',
+      id: 'paddedband', slot: 'hat', label: 'Padded headband', snug: true, icon: '14 26 132 56', mini: '40 32 80 40',
       lines: ['neat as a pin', 'top of the class', 'headband on, ready'],
-      // a fat navy headband along the top of his head with a yellow stripe and little pearls (body coordinates, cut to his outline)
-      svg: '<g class="hat-padband">' + onHead((function () {
-        // his outline over the top of the head (the curve headEdge follows), down to y 76 each side, and a line 3.4 inside it
-        var edge = [], mid = [], i, t, u, x, y;
-        for (i = 0; i <= 60; i++) {
-          t = i / 60; u = 1 - t;
-          x = 80 * u * u * u + 108 * u * u * t + 39 * u * t * t + 13 * t * t * t; y = 38 * u * u * u + 114 * u * u * t + 210 * u * t * t + 102 * t * t * t;
-          if (y > 76) break;
-          edge.push([x, y]);
-        }
-        edge.forEach(function (p, k) {   // 3.4 in from the outline (the tangent turned a quarter towards his middle)
-          var a = edge[Math.max(0, k - 1)], b = edge[Math.min(edge.length - 1, k + 1)], tx = b[0] - a[0], ty = b[1] - a[1], n = Math.hypot(tx, ty) || 1;
-          mid.push([p[0] + ty / n * 3.4, p[1] - tx / n * 3.4]);
-        });
-        function both(pts) { var l = pts.slice().reverse(), d = 'M' + l.map(function (p) { return p[0].toFixed(1) + ' ' + p[1].toFixed(1); }).join(' L'); return d + ' L' + pts.map(function (p) { return (160 - p[0]).toFixed(1) + ' ' + p[1].toFixed(1); }).join(' L'); }
-        var pearls = '';
-        [.18, .36, .54, .72].forEach(function (f) { var p = mid[Math.round(f * (mid.length - 1))]; pearls += '<circle class="fr-thin" fill="#fffaf2" cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="1.3"/><circle class="fr-thin" fill="#fffaf2" cx="' + (160 - p[0]).toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="1.3"/>'; });
-        return '<g clip-path="url(#bodyClip)"><path class="fr-mark" stroke="var(--pet-ink)" stroke-width="17" d="' + both(edge) + '"/>' +
-          '<path class="fr-mark" stroke="#33457a" stroke-width="14" d="' + both(edge) + '"/>' +
-          '<path class="fr-mark" stroke="#f2c94c" stroke-width="1.6" d="' + both(mid) + '"/></g>' + pearls + headEdge(37, 77);
-      })()) + '</g>'
+      // a padded navy headband across the top of his head, ear to ear, with a yellow stripe, little pearls and a navy bow (body coordinates, cut to his outline)
+      svg: '<g class="hat-padband">' + onHead(
+        '<g clip-path="url(#bodyClip)"><path class="fr-mark" stroke="var(--pet-ink)" stroke-width="7" d="M16 94 Q80 2 144 94"/>' +
+        '<path class="fr-mark" stroke="#33457a" stroke-width="4.6" d="M16 94 Q80 2 144 94"/>' +
+        '<path class="fr-mark" stroke="#f2c94c" stroke-width="1.1" d="M16 94 Q80 2 144 94"/></g>' +
+        [.26, .36, .64, .74].map(function (t) { var x = (1 - t) * (1 - t) * 16 + 2 * t * (1 - t) * 80 + t * t * 144, y = (1 - t) * (1 - t) * 94 + 2 * t * (1 - t) * 2 + t * t * 94; return '<circle class="fr-thin" fill="#fffaf2" cx="' + x.toFixed(1) + '" cy="' + (y - .2).toFixed(1) + '" r="1.9"/>'; }).join('') +
+        '<g transform="translate(104.6 54.4) rotate(28) scale(2.5)"><path class="fr-thin" fill="#33457a" d="M0 0 c-3 -3.6 -8 -3.6 -7.4 -.6 c.4 2.2 4.4 2.2 7.4 .6 Z M0 0 c3 -3.6 8 -3.6 7.4 -.6 c-.4 2.2 -4.4 2.2 -7.4 .6 Z"/>' +
+        '<path class="fr-mark" stroke="#f2c94c" stroke-width=".7" d="M-6.2 -1 Q-3.6 -.8 -1.6 -.2 M6.2 -1 Q3.6 -.8 1.6 -.2"/><circle class="fr-thin" fill="#f2c94c" r="1.5"/></g>') + '</g>'
     },
     {
       id: 'plaiddress', slot: 'body', label: 'Plaid blazer dress', layer: 'body', sleeves: true, icon: '8 100 144 46',
@@ -2414,6 +2401,81 @@ function boa() {
           '<path class="fr-mark" stroke="var(--pet-ink)" stroke-width="1" d="M' + (x - 1.8) + ' 141.6 H' + (x + 1.8) + '"/>' +
           '<path class="fr-mark" stroke="#c46a75" stroke-width="1.2" d="M' + (x - 6) + ' 144.6 Q' + (x - 4.4) + ' 145.6 ' + (x - 2) + ' 145.6"/>';
       }).join('') + '</g>'
+    },
+    // ---- build 794: Amekaji ("American casual", gal style), the second theme of the Gyaru pack ----
+    {
+      id: 'truckercap', slot: 'hat', label: 'Trucker cap', icon: '46 4 70 48',
+      lines: ['road trip!', 'cap on, cool on', 'mesh = air con'],
+      // a tilted cap: a white foam front with a red star patch, a navy mesh back and a navy peak
+      svg: '<g class="hat-trucker" transform="rotate(-9 80 36)">' +
+        '<path class="fr-part" fill="#33457a" d="M58.6 36 Q57.6 13.6 80 12.4 Q102.4 13.6 101.4 36 Z"/>' +
+        '<path fill="#5a6ea8" d="' + (function () {
+          var d = '';
+          for (var r = 0; r < 4; r++) for (var c = 0; c < 2; c++) {
+            [[62.4, 1], [97.6, -1]].forEach(function (b) { var x = b[0] + b[1] * (c * 3.4 + (r % 2) * 1.7), y = 18 + r * 4.4; d += 'M' + (x - .9).toFixed(1) + ' ' + y + ' a.9 .9 0 1 0 1.8 0 a.9 .9 0 1 0 -1.8 0 Z '; });
+          }
+          return d;
+        })() + '"/>' +
+        '<path class="fr-part" fill="#fffaf2" d="M68 35.4 Q67 14.6 80 13.2 Q93 14.6 92 35.4 Z"/>' +
+        '<path class="fr-thin" fill="#e8545f" d="' + starPath(80, 24.6, 6.6, 2.9) + '"/>' +
+        '<path class="fr-mark" stroke="#fff" stroke-width="1.1" d="M77.4 21.6 l1 -1.8"/>' +
+        '<circle class="fr-thin" fill="#33457a" cx="80" cy="12.6" r="1.8"/>' +
+        '<path class="fr-part" fill="#33457a" d="M56.6 35 Q80 30.6 103.4 35 Q109 39.6 100.6 42 Q80 38.6 59.4 42 Q51 39.6 56.6 35 Z"/>' +
+        '<path class="fr-mark" stroke="#5a6ea8" stroke-width="1.2" d="M60.6 38.2 Q80 35 99.4 38.2"/>' +
+        '</g>'
+    },
+    {
+      id: 'collegeshorts', slot: 'body', label: 'Star tee & shorts', layer: 'body', sleeves: true, icon: '8 100 144 46',
+      lines: ['casual but cute', 'go team snack!', 'denim days'],
+      // a cream college tee with a red star and stripes, cut-off denim shorts with a frayed edge, and a wide brown belt with studs and a big gold buckle
+      svg: frock('collegeshorts', FR_ROUND, '#fffaf2', frHem('#5d86c4', 3, 1.02) +
+        '<g transform="translate(80 0) scale(1.02 1) translate(-80 0)"><path class="fr-mark" stroke="#dfe8f6" stroke-width="1.3" d="M24 126.6 v3 M34 130.4 v3.2 M46 133 v3.2 M58 134.6 v3.2 M70 135.4 v3 M90 135.4 v3 M102 134.6 v3.2 M114 133 v3.2 M126 130.4 v3.2 M136 126.6 v3"/></g>',
+        '<path fill="#6f9bd8" d="M0 125 H160 V150 H0 Z"/>' +
+        '<path class="fr-mark" stroke="#8fb4e6" stroke-width="1.2" stroke-dasharray="1.6 1.8" d="M0 129.4 Q80 140.6 160 129.4"/>' +
+        '<path class="fr-mark" stroke="#e8545f" stroke-width="2.4" d="M30 113.4 Q80 124 130 113.4"/><path class="fr-mark" stroke="#33457a" stroke-width="1.4" d="M32 117.2 Q80 127.6 128 117.2"/>',
+        '<path class="fr-thin" fill="#e8545f" d="' + starPath(58, 117.6, 4.4, 1.9) + '"/>' +
+        '<path class="fr-mark" stroke="var(--pet-ink)" stroke-width="6.4" d="M12.4 118.4 Q80 136.6 147.6 118.4"/><path class="fr-mark" stroke="#8a5638" stroke-width="4.6" d="M12.4 118.4 Q80 136.6 147.6 118.4"/>' +
+        '<path class="fr-mark" stroke="#dfe6f0" stroke-width="1.8" d="' + [24, 36, 48, 60, 100, 112, 124, 136].map(function (x) { var t = (x - 12.4) / 135.2, y = (1 - t) * (1 - t) * 118.4 + 2 * t * (1 - t) * 136.6 + t * t * 118.4; return 'M' + x + ' ' + y.toFixed(1) + ' h.1'; }).join(' ') + '"/>' +
+        '<rect class="fr-part" fill="#ffd36b" x="72.6" y="123" width="14.8" height="9.4" rx="2.6"/><rect class="fr-thin" fill="#e8b84a" x="76" y="125.4" width="8" height="4.6" rx="1.4"/>')
+    },
+    {
+      id: 'dogtags', slot: 'neck', label: 'Tag & star chains', icon: '44 106 72 38', mini: '64 112 32 30',
+      lines: ['clink clink', 'layers on layers', 'name tag: snack lover'],
+      // two silver ball chains, one short with a dog tag and one long with a gold star
+      svg: '<g class="neck-tags">' +
+        '<path class="fr-mark" clip-path="url(#bodyClip)" stroke="var(--pet-ink)" stroke-width="2.4" d="M16 107 Q80 131 144 107 M18 108.4 Q80 145 142 108.4"/>' +
+        '<path class="fr-mark" clip-path="url(#bodyClip)" stroke="#dfe6f0" stroke-width="1.5" stroke-dasharray=".2 2.4" d="M16 107 Q80 131 144 107 M18 108.4 Q80 145 142 108.4"/>' +
+        '<g transform="rotate(-8 74 121)"><rect class="fr-part" fill="#cfd5de" x="68.6" y="119.4" width="10.8" height="14.4" rx="4.4"/><circle fill="var(--pet-ink)" cx="74" cy="122.2" r=".9"/>' +
+        '<path class="fr-mark" stroke="#9aa3b2" stroke-width="1" d="M71.4 126 h5.2 M71.4 128.6 h4"/></g>' +
+        '<path class="fr-part" fill="#ffd36b" d="' + starPath(90.4, 131.4, 5.6, 2.5) + '"/>' +
+        '<path class="fr-mark" stroke="#fff6cf" stroke-width="1.1" d="M88.6 129.4 l1 -1.8"/>' +
+        '</g>'
+    },
+    {
+      id: 'shopbag', slot: 'hand', label: 'Shopping bag', icon: '118 116 37 37',
+      lines: ['shopping spree!', 'just one more shop', 'treats for later'],
+      // a striped pink paper bag with a heart, hanging from his paw by its handles
+      svg: '<g class="hand-shopbag" transform="translate(133.4 123.6) rotate(-16)">' +
+        '<path class="fr-mark" stroke="var(--pet-ink)" stroke-width="3.2" d="M-5.6 8 Q-5.6 -2.4 0 -2.4 Q5.6 -2.4 5.6 8"/><path class="fr-mark" stroke="#ff8fc0" stroke-width="1.6" d="M-5.6 8 Q-5.6 -2.4 0 -2.4 Q5.6 -2.4 5.6 8"/>' +
+        '<path class="fr-part" fill="#fffaf2" d="M-11 6.4 H11 L12 25 H-12 Z"/>' +
+        '<path fill="#ffb3d1" d="M-7.6 6.9 h4 v17.6 h-4.3 Z M.4 6.9 h4 v17.6 h-4 Z M8.4 6.9 h2.2 l.9 17.6 h-3.1 Z M-11 6.9 h-.1 v.1 Z"/>' +
+        '<path class="fr-mark" stroke="var(--pet-ink)" stroke-width="1.5" d="M-11 6.4 H11 L12 25 H-12 Z"/>' +
+        '<circle class="fr-thin" fill="#fffaf2" cx="0" cy="15.6" r="5.2"/>' +
+        '<path class="fr-thin" fill="#e8545f" d="' + heartPath(0, 15.6, 3.2) + '"/>' +
+        '</g>'
+    },
+    {
+      id: 'fringeboots', slot: 'feet', label: 'Fluffy fringe boots', icon: '40 122 80 28', mini: '46 126 24 24',
+      lines: ['cosy toes, cute fringe', 'fluff all the way down', 'swish swish'],
+      svg: '<g class="feet-fringe">' + [58, 102].map(function (x) {
+        // a tall dusty-pink suede boot with a folded-down fleece cuff, a row of fringe and a little gold star stud
+        var o = x < 80 ? -1 : 1;
+        return '<path class="fr-part" fill="#e3a99a" d="M' + (x - 8.4) + ' 130 H' + (x + 8.4) + ' V141 C' + (x + 9.2) + ' 145.8 ' + (x + 5) + ' 147 ' + x + ' 147 C' + (x - 5) + ' 147 ' + (x - 9.2) + ' 145.8 ' + (x - 8.4) + ' 141 Z"/>' +
+          '<path class="fr-mark" stroke="#c98676" stroke-width="1.1" stroke-dasharray="1.4 1.4" d="M' + x + ' 136.6 V145.6"/>' +
+          '<path class="fr-mark" stroke="#c98676" stroke-width="1.4" d="M' + (x - 7.6) + ' 137 v3.2 M' + (x - 5.2) + ' 137 v3.6 M' + (x - 2.8) + ' 137 v3.2 M' + (x + 2.8) + ' 137 v3.2 M' + (x + 5.2) + ' 137 v3.6 M' + (x + 7.6) + ' 137 v3.2"/>' +
+          '<path class="fr-part" fill="#fff3e2" d="M' + (x - 9.6) + ' 130.4 q0 -3.2 2.4 -3.2 q1.2 -1.8 3.2 -.8 q1.6 -1.6 3.4 -.4 q1.8 -1.2 3.4 .4 q2 -1 3.2 .8 q2.4 0 2.4 3.2 q.6 3.4 -2.2 3.6 H' + (x - 7.4) + ' q-2.8 -.2 -2.2 -3.6 Z"/>' +
+          '<path class="fr-thin" fill="#ffd36b" d="' + starPath(x + o * 4.6, 142.2, 2.4, 1.1) + '"/>';
+      }).join('') + '</g>'
     }
   ];
 
@@ -2447,7 +2509,13 @@ function boa() {
         { name: '80s', emoji: '📼', items: ['sweatband', 'windbreaker', 'neonshades', 'mixtape', 'legwarmers'] }
       ]
     },
-    { id: 'gyaru', name: 'Gyaru pack', emoji: '💅', price: '€2.49', text: 'Hibiscus, leopard and loose socks', items: ['hibiscus', 'leoparddress', 'galmakeup', 'decophone', 'photostrip', 'loosesocks'] },
+    {
+      id: 'gyaru', name: 'Gyaru pack', price: '€3.49', text: 'Tropical gal or American casual',
+      themes: [
+        { name: 'Tropical Gal', emoji: '🌺', items: ['hibiscus', 'leoparddress', 'galmakeup', 'decophone', 'photostrip', 'loosesocks'] },
+        { name: 'Amekaji', emoji: '🧢', items: ['truckercap', 'collegeshorts', 'dogtags', 'shopbag', 'fringeboots'] }
+      ]
+    },
     {
       id: 'nineties', name: '90s pack', price: '€3.49', text: 'Grunge in flannel or preppy in plaid',
       themes: [
@@ -2458,8 +2526,8 @@ function boa() {
     {
       id: 'noughtiestens', name: '2000s & 2010s pack', price: '€3.49', text: 'Velour and a pocket pet, then a flower crown and boba',
       themes: [
-        { name: 'Y2K', emoji: '💿', items: ['fuzzybucket', 'velour', 'tinytints', 'pocketpet', 'candyring', 'platforms'] },
-        { name: '2010s', emoji: '📱', items: ['flowercrown', 'galaxyhoodie', 'tattoochoker', 'spinner', 'bubbletea', 'checkershoes'] }
+        { name: 'Y2K', emoji: '💿', items: ['fuzzybucket', 'velour', 'tinytints', 'pocketpet', 'candyring', 'platforms', 'tattoochoker'] },
+        { name: '2010s', emoji: '📱', items: ['flowercrown', 'galaxyhoodie', 'spinner', 'bubbletea', 'checkershoes'] }
       ]
     }
   ];
@@ -2632,6 +2700,11 @@ function boa() {
       return '<ellipse class="fr-part" fill="#fffaf2" cx="0" cy="-1" rx="9" ry="8"/>' +
         '<path class="fr-part" fill="#c79a6b" d="' + SOLE + '"/>' +
         '<path fill="#8a5638" d="M-4 3.2 Q0 2 4 3.2 Q4.8 6.4 3.4 7.8 Q0 8.8 -3.4 7.8 Q-4.8 6.4 -4 3.2 Z"/>';
+    },
+    fringeboots: function () {   // the pink suede underside, the fleece showing round the edge
+      return '<path class="fr-part" fill="#fff3e2" transform="scale(1.1 1.06)" d="' + SOLE + '"/>' +
+        '<path class="fr-part" fill="#d99686" d="' + SOLE + '"/>' +
+        '<path class="fr-mark" stroke="#bf7a6a" stroke-width="1.3" d="M-3.6 -4 H3.6 M-4 -1 H4 M-3.6 2 H3.6"/>';
     },
     kneesocks: function () {   // a burgundy loafer's leather sole with a darker heel
       return '<path class="fr-part" fill="#8a2f3a" transform="scale(1.06 1.04)" d="' + SOLE + '"/>' +

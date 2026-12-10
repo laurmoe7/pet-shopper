@@ -2,6 +2,11 @@
 
 What changed in Fumufumu, newest first. Build numbers match the one in Options.
 
+## Build 794
+- Gyaru pack has two themes: Tropical Gal and a new Amekaji set (trucker cap, star tee & shorts, tag chains, shopping bag, fringe boots)
+- Tattoo choker back in the Y2K set
+- Padded headband thinner, with a bow
+
 ## Build 793
 - Held things go in his left paw, clear of the toy (right paw on the to-do list)
 - Held things are bigger, in front of his paw, with a thumb over the handle
