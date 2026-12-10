@@ -2555,14 +2555,14 @@ function boa() {
       id: 'homefeather', slot: 'hand', label: 'Homeward feather', icon: '106 72 66 66',
       lines: ['it knows the way home', 'light as a wish', 'tickle, tickle'],
       // a soft white feather with a mint tip, held by its quill
-      svg: '<g class="hand-homefeather" transform="translate(133.4 123.6) rotate(14) scale(1.18)">' +
+      svg: '<g class="hand-homefeather" transform="translate(133.4 123.6) rotate(14)"><g transform="scale(1.18)">' +
         '<path fill="#fdfaf2" d="M0 -38 C7.6 -32 9 -18 4.6 -8 L1.2 -4 H-1.2 L-4.6 -8 C-9 -18 -7.6 -32 0 -38 Z"/>' +
         '<path fill="#bfe6c8" d="M0 -38 C4.6 -34.4 7 -29 7.6 -23.4 Q0 -28.4 -7.6 -23.4 C-7 -29 -4.6 -34.4 0 -38 Z"/>' +
         '<path class="fr-mark" stroke="#d9cfbf" stroke-width="1" d="M0 -21 L5.4 -24 M0 -15 L5.6 -18 M0 -9.6 L3.6 -11.6 M0 -21 L-5.4 -24 M0 -15 L-5.6 -18 M0 -9.6 L-3.6 -11.6"/>' +
         '<path class="fr-part" fill="none" d="M0 -38 C7.6 -32 9 -18 4.6 -8 L1.2 -4 H-1.2 L-4.6 -8 C-9 -18 -7.6 -32 0 -38 Z"/>' +
         '<path class="fr-mark" stroke="var(--pet-ink)" stroke-width="1.2" d="M7.4 -20.4 L4.4 -19.4 M-7.6 -14.4 L-4.6 -13.6"/>' +
         '<path class="fr-mark" stroke="var(--pet-ink)" stroke-width="3.4" d="M0 -4 V9"/><path class="fr-mark" stroke="#f3e3c2" stroke-width="1.6" d="M0 -33 V9"/>' +
-        '</g>'
+        '</g></g>'
     },
     {
       id: 'emberflask', slot: 'hand', label: 'Ember flask', icon: '108.9 84.5 55.5 55.5',
