@@ -2,6 +2,10 @@
 
 What changed in Fumufumu, newest first. Build numbers match the one in Options.
 
+## Build 782
+- Gyaru pack: hibiscus clips, gal makeup, leopard dress, deco phone, photo strip, loose socks
+- Y2K pack: fuzzy bucket hat, tiny tints, velour tracksuit, tattoo choker, pocket pet, platform sneakers
+
 ## Build 781
 - Try on is only a look: his own outfit comes back when the dressing room closes
 - Wizard beard covers a bird's beak too
