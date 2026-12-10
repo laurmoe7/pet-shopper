@@ -2,6 +2,11 @@
 
 What changed in Fumufumu, newest first. Build numbers match the one in Options.
 
+## Build 795
+- Star tee & shorts simpler: plain tee, one star, one big buckle
+- Tag & star chain: one chain, bigger tag and star
+- Padded headband is a real fat headband with a bow
+
 ## Build 794
 - Gyaru pack has two themes: Tropical Gal and a new Amekaji set (trucker cap, star tee & shorts, tag chains, shopping bag, fringe boots)
 - Tattoo choker back in the Y2K set
