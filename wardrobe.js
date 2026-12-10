@@ -2314,16 +2314,16 @@ function boa() {
         '</g>'
     },
     {
-      id: 'cane', slot: 'hand', label: 'Disco cane', icon: '112.5 105.5 41.4 41.4',
+      id: 'cane', slot: 'hand', label: 'Disco cane', icon: '103.3 84.8 63.1 63.1',
       lines: ['strut your stuff', 'tap, tap, boogie', 'a gentleman of the dance floor'],
-      // a slim dandy's walking cane held near the top: a round gold knob above his paw, a brown shaft with a cream shine, a gold tip on the floor beside him
-      svg: '<g class="hand-cane" transform="translate(133.4 123.6) rotate(5)">' +
-        '<rect class="fr-part" fill="#8a5638" x="-1.9" y="-4" width="3.8" height="23" rx="1.6"/>' +
-        '<path class="fr-mark" stroke="#e8c49a" stroke-width="1" d="M-.6 -2 V16"/>' +
-        '<rect class="fr-part" fill="#f5c04a" x="-2.4" y="17.6" width="4.8" height="3.4" rx="1.2"/>' +
-        '<rect class="fr-thin" fill="#f5c04a" x="-2.6" y="-7.4" width="5.2" height="2.6" rx="1"/>' +
-        '<circle class="fr-part" fill="#f5c04a" cx="0" cy="-11.4" r="4.4"/>' +
-        '<path class="fr-mark" stroke="#fff6cf" stroke-width="1.3" d="M-2.4 -12.6 Q-1.8 -14.6 .2 -15"/>' +
+      // a long slim dandy's cane held a third of the way down: the round gold knob up by his cheek, the shaft slanting down and out to a gold tip on the floor
+      svg: '<g class="hand-cane hand-tall" transform="translate(133.4 123.6) rotate(11)">' +
+        '<rect class="fr-part" fill="#8a5638" x="-1.8" y="-25" width="3.6" height="45" rx="1.6"/>' +
+        '<path class="fr-mark" stroke="#e8c49a" stroke-width="1" d="M-.6 -22 V17"/>' +
+        '<rect class="fr-part" fill="#f5c04a" x="-2.3" y="18.4" width="4.6" height="3.4" rx="1.2"/>' +
+        '<rect class="fr-thin" fill="#f5c04a" x="-2.6" y="-27.6" width="5.2" height="2.6" rx="1"/>' +
+        '<circle class="fr-part" fill="#f5c04a" cx="0" cy="-32" r="4.6"/>' +
+        '<path class="fr-mark" stroke="#fff6cf" stroke-width="1.3" d="M-2.4 -33.4 Q-1.8 -35.4 .2 -35.8"/>' +
         '</g>'
     },
     {
@@ -2408,63 +2408,79 @@ function boa() {
           '<path class="fr-mark" stroke="#c46a75" stroke-width="1.2" d="M' + (x - 6) + ' 144.6 Q' + (x - 4.4) + ' 145.6 ' + (x - 2) + ' 145.6"/>';
       }).join('') + '</g>'
     },
-    // ---- build 800: Kogal, the 90s Shibuya schoolgirl look (the Gyaru pack's second theme), and gal sandals for the Tropical Gal theme ----
+    // ---- builds 800 and 803: Kogal, the 90s Shibuya schoolgirl look (the Gyaru pack's second theme), and gal sandals for the Tropical Gal theme ----
     {
-      id: 'snapclips', slot: 'hat', label: 'Snap clips', icon: '24 30 66 44',
-      lines: ['click, click, click', 'one of every colour', 'hair? what hair?'],
-      // four bright snap clips in a row on one side of his head: pink, yellow, turquoise, pink (body coordinates)
-      svg: '<g class="hat-snapclips">' + onHead([[40, 66, '#ff6fae'], [46.6, 58, '#ffe14d'], [54.6, 51.4, '#3fd0c9'], [63.6, 46.6, '#ff6fae']].map(function (c) {
-        return '<g transform="translate(' + c[0] + ' ' + c[1] + ') rotate(-44)"><path class="fr-part" fill="' + c[2] + '" d="M-6.4 0 Q-6.4 -2.4 -3.6 -2.4 H5.4 Q7 -2.4 7 0 Q7 2.4 5.4 2.4 H-3.6 Q-6.4 2.4 -6.4 0 Z"/>' +
-          '<path class="fr-mark" stroke="#fff" stroke-width="1.1" opacity=".85" d="M-3.4 -1 H3.6"/></g>';
-      }).join('')) + '</g>'
+      id: 'snapclips', slot: 'hat', label: 'Snap clips', icon: '24 30 112 44',
+      lines: ['click, click, click', 'one of every colour', 'a flower for good luck'],
+      // clips where a fringe would part, above his eyes: on his left three snap clips fanned at different angles, pointing in, each with a tiny flower,
+      // star or heart; on his right one big fluffy pink flower clip (body coordinates)
+      svg: '<g class="hat-snapclips">' + onHead(
+        [[103, 58.6, 158, '#ff6fae', 'f'], [111.6, 64.8, 132, '#ffe14d', 's'], [117.4, 74, 112, '#3fd0c9', 'h']].map(function (c) {
+          var deco = c[4] === 'f' ? '<circle fill="#fff" cx="-4.2" cy="-1.2" r="1"/><circle fill="#fff" cx="-4.2" cy="1.2" r="1"/><circle fill="#fff" cx="-5.4" cy="0" r="1"/><circle fill="#fff" cx="-3" cy="0" r="1"/><circle fill="#ffe14d" cx="-4.2" cy="0" r=".7"/>'
+            : c[4] === 's' ? '<path fill="#fff" d="' + starPath(-4.2, 0, 2.4, 1.1) + '"/>' : '<path fill="#fff" d="' + heartPath(-4.2, .2, 1.7) + '"/>';
+          return '<g transform="translate(' + c[0] + ' ' + c[1] + ') rotate(' + c[2] + ')"><path class="fr-part" fill="' + c[3] + '" d="M-8 -3.6 Q-8.4 -.2 -8 3.6 Q-6.4 4.4 -4.6 3.6 L7.2 .8 Q8.4 0 7.2 -.8 L-4.6 -3.6 Q-6.4 -4.4 -8 -3.6 Z"/>' + deco + '</g>';
+        }).join('') +
+        '<g transform="translate(52 60.4)">' + (function () {
+          var puffs = '', i;
+          for (i = 0; i < 8; i++) { var a = i * Math.PI / 4; puffs += '<circle cx="' + (Math.cos(a) * 4.6).toFixed(1) + '" cy="' + (Math.sin(a) * 4.6).toFixed(1) + '" r="3.2"/>'; }
+          return '<g fill="var(--pet-ink)" transform="scale(1.12)">' + puffs + '</g><g fill="#ffa3c8">' + puffs + '</g>' +
+            '<g fill="#ffc4dc" transform="scale(.55)">' + puffs + '</g><circle class="fr-thin" fill="#ffe14d" r="2.4"/>';
+        })() + '</g>') + '</g>'
     },
     {
-      id: 'kogalcardigan', slot: 'body', label: 'Slouchy cardigan', layer: 'body', sleeves: true, icon: '8 100 144 52',
-      lines: ['sleeves over my paws', 'cosy and cool', 'after-school look'],
-      // an oversized cream knit cardigan over a white shirt collar, two buttons, and a navy plaid pleated skirt showing only as a strip at the hem
-      svg: frock('kogalcardigan', FR_V, '#f6ead2', (function () {
-        var p = [[17.6, 113.8], [22.7, 120.6], [30.3, 126.1], [40, 130.3], [51.7, 133.3], [65.1, 135], [80, 135.6], [94.9, 135], [108.3, 133.3], [120, 130.3], [129.7, 126.1], [137.3, 120.6], [142.4, 113.8]];
-        var d = 'M' + p.map(function (q) { return q[0] + ' ' + q[1]; }).join(' L') + ' L' + p.slice().reverse().map(function (q) { return q[0] + ' ' + (q[1] + 6).toFixed(1); }).join(' L') + ' Z';
-        var pleats = p.slice(1, -1).map(function (q) { return 'M' + q[0] + ' ' + (q[1] + .4) + ' v5.4'; }).join(' ');
-        return '<g transform="translate(80 0) scale(1.05 1) translate(-80 0)"><clipPath id="kogalSkirtClip"><path d="' + d + '"/></clipPath>' +
-          '<path fill="#2f3f6e" d="' + d + '"/><g clip-path="url(#kogalSkirtClip)">' +
-          '<path class="fr-mark" stroke="#ff8fc0" stroke-width="1.4" d="' + p.map(function (q) { return 'M' + (q[0] + 3.4) + ' ' + q[1] + ' v7'; }).join(' ') + '"/>' +
-          '<path class="fr-mark" stroke="#fffaf2" stroke-width="1" d="' + p.map(function (q) { return 'M' + (q[0] - 6) + ' ' + (q[1] + 3) + ' h12'; }).join(' ') + '"/>' +
-          '<path class="fr-mark" stroke="#1d2850" stroke-width="1" d="' + pleats + '"/></g>' +
-          '<path class="fr-part" fill="none" d="' + d + '"/></g>';
-      })(),
-        '<path class="fr-mark" stroke="#e8d8b8" stroke-width="1.1" d="M24 115 v5 M36 121 v5 M50 125 v5 M110 125 v5 M124 121 v5 M136 115 v5"/>',
-        frBoth('<path class="fr-part" fill="#fffaf2" d="M50 108.6 Q60 110.2 67 112 L80 121 L74.6 124.6 L64 115 Q57 112 50 108.6 Z"/>') +
-        '<path class="fr-mark" stroke="#e8d8b8" stroke-width="2.4" d="M66 111.4 L80 121 L94 111.4"/>' +
-        '<circle class="fr-thin" fill="#d9b98a" cx="80" cy="126" r="1.5"/><circle class="fr-thin" fill="#d9b98a" cx="80" cy="131.4" r="1.5"/>')
+      id: 'kogalvest', slot: 'body', label: 'Knit vest & shirt', layer: 'body', sleeves: true, icon: '8 100 144 52',
+      lines: ['school, but make it cute', 'sleeves rolled, vest on', 'after-school look'],
+      // a camel V-neck knit vest over a white shirt (its sleeves are his arms), the shirt's open pointed collar lying over the deep V, and a short navy plaid pleated skirt below the vest
+      svg: (function () {
+        var side = [[148.6, 113.8], [143, 120], [134.7, 124.6], [124, 128], [111.1, 130.4], [96.4, 131.8], [80, 132.2], [63.6, 131.8], [48.9, 130.4], [36, 128], [25.3, 124.6], [17, 120], [11.4, 113.8]];
+        var vest = 'M15 106 Q46 107.6 60 109.6 L80 129 L100 109.6 Q114 107.6 145 106' + side.map(function (q) { return ' L' + q[0] + ' ' + q[1]; }).join('') + ' Z';
+        // the skirt: a band from the vest's hem down past his own bottom edge, cut to his outline, with pleats and a simple plaid
+        var hem = side.slice(1, -1), skirt = 'M' + hem.map(function (q) { return q[0] + ' ' + (q[1] - 1); }).join(' L') + ' L' + hem.slice().reverse().map(function (q) { return q[0] + ' ' + (q[1] + 9.6).toFixed(1); }).join(' L') + ' Z';
+        var pleats = hem.map(function (q) { return 'M' + q[0] + ' ' + (q[1] + 1) + ' v8'; }).join(' ');
+        return '<g class="cl fr-kogalvest"><clipPath id="kogalvestClip"><path d="' + vest + '"/></clipPath><clipPath id="kogalSkirtClip"><path d="' + skirt + '"/></clipPath>' +
+          '<g clip-path="url(#bodyClip)"><path fill="#2f3f6e" d="' + skirt + '"/><g clip-path="url(#kogalSkirtClip)">' +
+          '<path class="fr-mark" stroke="#ff8fc0" stroke-width="1.6" d="M0 ' + 136.4 + ' Q80 ' + 148 + ' 160 ' + 136.4 + '"/>' +
+          '<path class="fr-mark" stroke="#fffaf2" stroke-width="1.1" d="' + hem.map(function (q) { return 'M' + (q[0] + 4.6) + ' ' + q[1] + ' v10'; }).join(' ') + '"/>' +
+          '<path class="fr-mark" stroke="#1d2850" stroke-width="1.2" d="' + pleats + '"/></g>' +
+          '<path class="fr-part" fill="none" d="' + skirt + '"/></g>' +
+          '<path fill="#fffaf2" d="M56 108.4 Q80 113 104 108.4 L80 131 Z"/>' +
+          '<path fill="#c9955a" d="' + vest + '"/><g clip-path="url(#kogalvestClip)">' +
+          '<path class="fr-mark" stroke="#b5814a" stroke-width="1" d="M26 114 v12 M40 117 v12 M120 117 v12 M134 114 v12"/></g>' +
+          '<path class="fr-edge" d="' + vest + '"/>' +
+          '<path class="fr-mark" stroke="#a8743e" stroke-width="2.4" d="M61 110.6 L80 128.4 L99 110.6"/>' +
+          frBoth('<path class="fr-part" fill="#fffaf2" d="M57.4 107.8 Q66 109 71.4 110.6 L80 118.4 L73.6 121.8 L66.4 113.6 Q61 111 57.4 107.8 Z"/>') +
+          '</g>';
+      })()
     },
     {
-      id: 'schoolribbon', slot: 'neck', label: 'School ribbon', icon: '60 108 40 34', mini: '64 110 32 28',
-      lines: ['tied it myself!', 'a little loose is cuter', 'ready for class'],
-      // a big loose red ribbon bow at the collar, slightly lopsided, with two long tails hanging at different lengths
-      svg: '<g class="neck-ribbon" transform="rotate(-6 80 121)">' +
-        '<path class="fr-part" fill="#d93a4a" d="M78.6 122.6 L74 137.4 L77.4 136 L79.6 139 L81 123.4 Z"/>' +
-        '<path class="fr-part" fill="#d93a4a" d="M81.4 122.6 L86.6 133.8 L83.2 133 L81.8 135.8 L79.4 123.4 Z"/>' +
-        '<path class="fr-part" fill="#e8545f" d="M80 121.6 C75 116 66.4 116.4 67.6 121.6 C68.6 126 75.6 125 80 121.6 Z"/>' +
-        '<path class="fr-part" fill="#e8545f" d="M80 121.6 C85.4 117.6 93.4 118.6 92 123.4 C90.8 127.2 84.4 125.4 80 121.6 Z"/>' +
-        '<path class="fr-mark" stroke="#f58f99" stroke-width="1.1" d="M70.4 120.2 Q73 119 75.6 120 M85.6 120.6 Q88.4 120 90 121.4"/>' +
-        '<rect class="fr-part" fill="#c42f3e" x="77.6" y="119.4" width="4.8" height="4.6" rx="1.4"/>' +
+      id: 'schooltie', slot: 'neck', label: 'Loose school tie', icon: '64 110 32 36', mini: '66 112 28 32',
+      lines: ['tied it myself!', 'loose is cooler', 'ready for class'],
+      // a slack long tie in pink and black diamonds: the knot low in the V, the blade hanging down the front a little askew
+      svg: '<g class="neck-schooltie" transform="rotate(5 80 121)"><clipPath id="schoolTieClip"><path d="M77.4 125.4 H82.6 L85.4 139.4 L80 143.6 L74.6 139.4 Z"/></clipPath>' +
+        '<path fill="#ff8fc0" d="M77.4 125.4 H82.6 L85.4 139.4 L80 143.6 L74.6 139.4 Z"/>' +
+        '<path fill="#2f2a33" clip-path="url(#schoolTieClip)" d="M80 126.6 l2.6 3.4 l-2.6 3.4 l-2.6 -3.4 Z M80 133.6 l2.8 3.6 l-2.8 3.6 l-2.8 -3.6 Z"/>' +
+        '<path class="fr-mark" stroke="#fffaf2" stroke-width=".7" clip-path="url(#schoolTieClip)" d="M74 125 L86 141 M86 125 L74 141"/>' +
+        '<path class="fr-mark" stroke="var(--pet-ink)" stroke-width="1.4" d="M77.4 125.4 H82.6 L85.4 139.4 L80 143.6 L74.6 139.4 Z"/>' +
+        '<path class="fr-part" fill="#ff6fae" d="M76.6 120.6 H83.4 L82.2 126 H77.8 Z"/>' +
+        '<path class="fr-mark" stroke="#2f2a33" stroke-width="1" d="M78.4 122.4 l3.2 2"/>' +
         '</g>'
     },
     {
-      id: 'schoolbag', slot: 'hand', label: 'School bag', icon: '116.9 115.5 39.8 39.8',
+      id: 'schoolbag', slot: 'hand', label: 'School bag', icon: '120.5 110.4 38.2 38.2',
       lines: ['homework? never heard of it', 'charms on charms', 'off to the station'],
-      // a flat navy school bag hanging from his paw by its handles, with a flap and three dangling charms: a little bear, a star and a pom
+      // a navy satchel hanging from his paw by its handles, clear of the floor: one lighter flap line, a gold clasp, and a big pink plush bunny charm and a star on the outer side
       svg: '<g class="hand-schoolbag" transform="translate(133.4 123.6) rotate(-16)">' +
-        '<path class="fr-mark" stroke="var(--pet-ink)" stroke-width="3.4" d="M-6 7 Q-6 -2.6 0 -2.6 Q6 -2.6 6 7"/><path class="fr-mark" stroke="#2f3f6e" stroke-width="1.8" d="M-6 7 Q-6 -2.6 0 -2.6 Q6 -2.6 6 7"/>' +
-        '<rect class="fr-part" fill="#2f3f6e" x="-13" y="5.4" width="26" height="17.6" rx="2.6"/>' +
-        '<path class="fr-part" fill="#3b4f86" d="M-13 8 Q-13 5.4 -10.4 5.4 H10.4 Q13 5.4 13 8 V13.4 H-13 Z"/>' +
-        '<rect class="fr-thin" fill="#f5c04a" x="-2" y="11.6" width="4" height="3.6" rx="1"/>' +
-        '<path class="fr-mark" stroke="var(--pet-ink)" stroke-width="1" d="M-9 13.4 V19 M-4 13.4 V21.4 M7.6 13.4 V18.6"/>' +
-        '<circle class="fr-thin" fill="#c9905e" cx="-9" cy="21.6" r="3"/><circle class="fr-thin" fill="#c9905e" cx="-11.2" cy="19.4" r="1.2"/><circle class="fr-thin" fill="#c9905e" cx="-6.8" cy="19.4" r="1.2"/>' +
-        '<circle fill="var(--pet-ink)" cx="-10" cy="21.4" r=".5"/><circle fill="var(--pet-ink)" cx="-8" cy="21.4" r=".5"/>' +
-        '<path class="fr-thin" fill="#ffe14d" d="' + starPath(-4, 24.4, 3.4, 1.5) + '"/>' +
-        '<circle class="fr-thin" fill="#ff8fc0" cx="7.6" cy="21" r="2.8"/>' +
+        '<path class="fr-mark" stroke="var(--pet-ink)" stroke-width="3.2" d="M-5 4.4 Q-5 -2.4 0 -2.4 Q5 -2.4 5 4.4"/><path class="fr-mark" stroke="#2f3f6e" stroke-width="1.6" d="M-5 4.4 Q-5 -2.4 0 -2.4 Q5 -2.4 5 4.4"/>' +
+        '<rect class="fr-part" fill="#2f3f6e" x="-10.6" y="3.6" width="21.2" height="13.6" rx="2.4"/>' +
+        '<path class="fr-mark" stroke="#5a6ea8" stroke-width="1.3" d="M-10 9.6 H10"/>' +
+        '<rect class="fr-thin" fill="#f5c04a" x="-2" y="8.2" width="4" height="3.6" rx="1"/>' +
+        '<path class="fr-mark" stroke="var(--pet-ink)" stroke-width="1" d="M4.6 2.6 Q10 4 12.6 6.6 M4.6 2.6 Q6 6 6.4 8"/>' +
+        '<path class="fr-thin" fill="#ffe14d" d="' + starPath(6.4, 10.4, 2.8, 1.2) + '"/>' +
+        '<g transform="translate(14.4 11)"><path class="fr-thin" fill="#ffb3d1" d="M-3.8 -3.4 Q-4.6 -11 -2 -11 Q0 -10.6 -1.4 -4 Z M3.8 -3.4 Q4.6 -11 2 -11 Q0 -10.6 1.4 -4 Z"/>' +
+        '<path fill="#ff8fc0" d="M-2.8 -4.4 Q-3.2 -9 -2.2 -9.4 Q-1.4 -9 -2 -4.4 Z M2.8 -4.4 Q3.2 -9 2.2 -9.4 Q1.4 -9 2 -4.4 Z"/>' +
+        '<circle class="fr-thin" fill="#ffb3d1" cx="0" cy="0" r="5"/>' +
+        '<circle fill="var(--pet-ink)" cx="-1.8" cy="-.4" r=".75"/><circle fill="var(--pet-ink)" cx="1.8" cy="-.4" r=".75"/>' +
+        '<path class="fr-mark" stroke="var(--pet-ink)" stroke-width=".8" d="M-.8 1.4 Q0 2.2 .8 1.4"/><circle fill="#ff8fc0" cx="-3" cy="1.2" r=".9"/><circle fill="#ff8fc0" cx="3" cy="1.2" r=".9"/></g>' +
         '</g>'
     },
     {
@@ -2531,7 +2547,7 @@ function boa() {
       id: 'gyaru', name: 'Gyaru pack', price: '€3.49', text: 'Tropical gal or kogal schoolgirl',
       themes: [
         { name: 'Tropical Gal', emoji: '🌺', items: ['hibiscus', 'leoparddress', 'galmakeup', 'decophone', 'galsandals'] },
-        { name: 'Kogal', emoji: '🎒', items: ['snapclips', 'kogalcardigan', 'schoolribbon', 'schoolbag', 'photostrip', 'loosesocks'] }
+        { name: 'Kogal', emoji: '🎒', items: ['snapclips', 'kogalvest', 'schooltie', 'schoolbag', 'photostrip', 'loosesocks'] }
       ]
     },
     {

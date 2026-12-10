@@ -76,7 +76,9 @@
   var HAND_BUSY = {
     both: { arms: ['nom', 'hold', 'reach', 'carry', 'cover', 'eyerub', 'rub'], props: [], classes: ['tucked'] },
     left: { arms: [], props: ['wand'], classes: ['wishing', 'steal-l'] },
-    right: { arms: ['scratch', 'grab', 'listen'], props: ['pencil', 'glass', 'wand'], classes: ['desk', 'steal-r'] }
+    right: { arms: ['scratch', 'grab', 'listen'], props: ['pencil', 'glass', 'wand'], classes: ['desk', 'steal-r'] },
+    // tall things (the cane, class hand-tall) are also put away while the arm is raised high, where they would swing across his face
+    tall: { arms: ['cheer', 'pat', 'fan', 'disco', 'royal'], props: [], classes: ['carried', 'falling'] }
   };
   /** @returns {{arms: string[], props: string[], classes: string[]}} Everything that makes one hand busy: both hands' and its own. */
   function handRules(side) {
@@ -100,7 +102,9 @@
       return r.arms.map(function (a) { return '[data-arms="' + a + '"]'; })
         .concat(r.props.map(function (a) { return '[data-prop="' + a + '"]'; }), r.classes.map(function (c) { return '.' + c; })).join(', ');
     }
-    return 'html[data-list="todo"] .outfit-hand-l, html:not([data-list="todo"]) .outfit-hand-r, ' +
+    var t = HAND_BUSY.tall, tall = t.arms.map(function (a) { return '[data-arms="' + a + '"]'; }).concat(t.classes.map(function (c) { return '.' + c; })).join(', ');
+    return '.pet:is(' + tall + ') .hand-tall, ' +
+      'html[data-list="todo"] .outfit-hand-l, html:not([data-list="todo"]) .outfit-hand-r, ' +
       'html:not([data-list="todo"]) .pet:is(' + on('left') + ') .outfit-hand-l, ' +
       'html[data-list="todo"] .pet:is(' + on('right') + ') .outfit-hand-r { display: none; }';
   }

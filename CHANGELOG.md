@@ -2,6 +2,11 @@
 
 What changed in Fumufumu, newest first. Build numbers match the one in Options.
 
+## Build 803
+- Kogal: snap clips on both sides, knit vest over a white shirt, loose argyle tie, bunny charm on the bag
+- Kogal skirt shows as a pleated band
+- Disco cane twice as long, knob by his cheek; put away when he raises his arm
+
 ## Build 802
 - Pocket pet the right way up: chain loop on top, sitting in his paw
 

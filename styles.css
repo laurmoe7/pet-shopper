@@ -1361,7 +1361,7 @@ html.desktop-list .picker.room-sheet .picker-inner { max-height: calc(var(--shee
 .pet[data-clothes="galaxyhoodie"] .arm ellipse:not(.arm-hi) { fill: #3b2f7a; }
 .pet[data-clothes="groovyshirt"] .arm ellipse:not(.arm-hi) { fill: #e8833a; }
 .pet[data-clothes="plaiddress"] .arm ellipse:not(.arm-hi) { fill: #f2c94c; }
-.pet[data-clothes="kogalcardigan"] .arm ellipse:not(.arm-hi) { fill: #f6ead2; }
+.pet[data-clothes="kogalvest"] .arm ellipse:not(.arm-hi) { fill: #fffaf2; }
 .pet[data-clothes="pinkjumpsuit"] .arm ellipse:not(.arm-hi) { fill: #ff9ec7; }
 /* build 762: more shoes (and their undersides for the sitting pose) and outfits */
 .sn-upper { fill: #e8545f; stroke: var(--pet-ink); stroke-width: 1.7; stroke-linejoin: round; }
