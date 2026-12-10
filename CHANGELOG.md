@@ -2,6 +2,10 @@
 
 What changed in Fumufumu, newest first. Build numbers match the one in Options.
 
+## Build 799
+- Candy beads: a short U-shaped strand of seven big beads
+- Leopard snapback: boxy crown, wide flat brim, bigger spots
+
 ## Build 798
 - Fidget spinner is held in his paw and spins
 - 70s: a soda can instead of the record; floppy hat without the stray line

@@ -2424,21 +2424,22 @@ function boa() {
     },
     // ---- build 797: Amekaji, gal "American casual" as in the gal magazines: loud, sporty, childlike, clashing brights (the Gyaru pack's second theme) ----
     {
-      id: 'snapback', slot: 'hat', label: 'Leopard snapback', icon: '44 4 74 48',
+      id: 'snapback', slot: 'hat', label: 'Leopard snapback', icon: '40 4 82 50',
       lines: ['flat brim, big attitude', 'purple leopard!', 'cap on backwards? never'],
-      // a tilted snapback: a purple leopard crown, a flat lime brim and one yellow star on the front
-      svg: '<g class="hat-snapback" transform="rotate(-9 80 36)"><clipPath id="snapbackClip"><path d="M58.6 36 Q57.6 13.6 80 12.4 Q102.4 13.6 101.4 36 Z"/></clipPath>' +
-        '<path fill="#a578e6" d="M58.6 36 Q57.6 13.6 80 12.4 Q102.4 13.6 101.4 36 Z"/>' +
-        '<g clip-path="url(#snapbackClip)">' + [[64, 20], [73, 15.6], [86, 16.4], [95.6, 21.6], [62.6, 30], [70.4, 25.6], [90.4, 27.4], [98.6, 31], [79, 32.4]].map(function (p, i) {
-          // leopard rosettes: a broken ring round a lighter middle
-          return '<circle fill="#c9a4f5" cx="' + p[0] + '" cy="' + p[1] + '" r="2"/><path class="fr-mark" stroke="#4d2f80" stroke-width="1.5" d="M' + (p[0] - 2.6) + ' ' + (p[1] + .6) + ' a2.7 2.7 0 0 1 ' + (i % 2 ? 4.4 : 3.6) + ' -2.6 M' + (p[0] + 2.6) + ' ' + (p[1] - .2) + ' a2.7 2.7 0 0 1 -1.8 3"/>';
-        }).join('') + '</g>' +
-        '<path class="fr-mark" stroke="var(--pet-ink)" stroke-width="1.5" d="M58.6 36 Q57.6 13.6 80 12.4 Q102.4 13.6 101.4 36"/>' +
-        '<path class="fr-mark" stroke="#4d2f80" stroke-width="1.1" d="M80 13.4 V34"/>' +
-        '<path class="fr-part" fill="#ffe14d" d="' + starPath(80, 24.4, 7, 3.1) + '"/>' +
-        '<circle class="fr-thin" fill="#a578e6" cx="80" cy="12.6" r="1.9"/>' +
-        '<path class="fr-part" fill="#b6e34a" d="M52.4 34.6 H107.6 Q111 34.6 110.2 38.4 L109.4 41.2 H50.6 L49.8 38.4 Q49 34.6 52.4 34.6 Z"/>' +
-        '<path class="fr-mark" stroke="#d9f58f" stroke-width="1.3" d="M54 37 H106"/>' +
+      // a tilted snapback: a tall, boxy purple leopard crown with a yellow star on its flat front panel, and a wide flat lime brim coming forward (its underside darker)
+      svg: '<g class="hat-snapback" transform="rotate(-9 80 36)"><clipPath id="snapbackClip"><path d="M59.6 36.4 L61 18.6 Q61.6 12.6 67.6 12 H92.4 Q98.4 12.6 99 18.6 L100.4 36.4 Z"/></clipPath>' +
+        '<path fill="#a578e6" d="M59.6 36.4 L61 18.6 Q61.6 12.6 67.6 12 H92.4 Q98.4 12.6 99 18.6 L100.4 36.4 Z"/>' +
+        '<g clip-path="url(#snapbackClip)">' + [[66, 18.6], [93.6, 19.4], [64.4, 31], [95.4, 31.6]].map(function (p) {
+          // big leopard rosettes: a broken dark ring round a lighter middle
+          return '<circle fill="#c9a4f5" cx="' + p[0] + '" cy="' + p[1] + '" r="3"/><path class="fr-mark" stroke="#4d2f80" stroke-width="2" d="M' + (p[0] - 3.8) + ' ' + (p[1] + .8) + ' a3.9 3.9 0 0 1 5.4 -4 M' + (p[0] + 3.8) + ' ' + (p[1] - .6) + ' a3.9 3.9 0 0 1 -2.6 4.4"/>';
+        }).join('') + '<path fill="#9068d6" d="M71 13 H89 L90 36 H70 Z"/></g>' +
+        '<path class="fr-mark" stroke="var(--pet-ink)" stroke-width="1.5" d="M59.6 36.4 L61 18.6 Q61.6 12.6 67.6 12 H92.4 Q98.4 12.6 99 18.6 L100.4 36.4"/>' +
+        '<path class="fr-mark" stroke="#4d2f80" stroke-width="1.1" d="M71 13.2 L70.2 34.4 M89 13.2 L89.8 34.4"/>' +
+        '<path class="fr-part" fill="#ffe14d" d="' + starPath(80, 23.4, 7.4, 3.3) + '"/>' +
+        '<rect class="fr-thin" fill="#a578e6" x="76.6" y="9.8" width="6.8" height="2.6" rx="1.2"/>' +
+        '<path class="fr-part" fill="#8fbf2e" d="M44.6 42.4 Q80 47.6 115.4 42.4 L114.4 45.4 Q80 51 45.6 45.4 Z"/>' +
+        '<path class="fr-part" fill="#b6e34a" d="M57.4 34.4 H102.6 L115.4 42.4 Q80 47.6 44.6 42.4 Z"/>' +
+        '<path class="fr-mark" stroke="#d9f58f" stroke-width="1.5" d="M59.6 37 H100.4"/>' +
         '</g>'
     },
     {
@@ -2456,15 +2457,16 @@ function boa() {
         '<path class="fr-part" fill="#ffe14d" d="' + heartPath(80, 117, 4.4) + '"/>')
     },
     {
-      id: 'candybeads', slot: 'neck', label: 'Candy beads', icon: '28 104 104 34', mini: '50 110 60 26',
+      id: 'candybeads', slot: 'neck', label: 'Candy beads', icon: '38 104 84 38', mini: '52 112 56 30',
       lines: ['every colour at once', 'clack clack', 'better than candy'],
-      // one strand of big round beads in pink, yellow, turquoise, lime and orange
-      svg: '<g class="neck-candybeads">' + (function () {
-        var cols = ['#ff5fa8', '#ffe14d', '#3fd0c9', '#a6e05a', '#ff9a3c'], out = '';
-        for (var i = 0; i < 11; i++) {
-          var p = neckAt(.18 + i * .64 / 10);
-          out += '<circle class="fr-thin" fill="' + cols[i % 5] + '" cx="' + p[0].toFixed(1) + '" cy="' + (p[1] - .4).toFixed(1) + '" r="3.6"/>' +
-            '<circle fill="#fff" opacity=".75" cx="' + (p[0] - 1.2).toFixed(1) + '" cy="' + (p[1] - 1.6).toFixed(1) + '" r="1"/>';
+      // a short strand hanging in a U at the front: seven big round beads in pink, yellow, turquoise, lime and orange on a thin cord
+      svg: '<g class="neck-candybeads">' +
+        '<path class="fr-mark" clip-path="url(#bodyClip)" stroke="var(--pet-ink)" stroke-width="1.6" d="M36 107 Q80 152 124 107"/>' + (function () {
+        var cols = ['#ff9a3c', '#a6e05a', '#3fd0c9', '#ff5fa8', '#ffe14d', '#3fd0c9', '#a6e05a'], out = '';
+        for (var i = 0; i < 7; i++) {
+          var t = .2 + i * .1, u = 1 - t, x = u * u * 36 + 2 * u * t * 80 + t * t * 124, y = u * u * 107 + 2 * u * t * 152 + t * t * 107;
+          out += '<circle class="fr-part" fill="' + cols[i] + '" cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="4.6"/>' +
+            '<circle fill="#fff" opacity=".8" cx="' + (x - 1.5).toFixed(1) + '" cy="' + (y - 1.6).toFixed(1) + '" r="1.3"/>';
         }
         return out;
       })() + '</g>'
