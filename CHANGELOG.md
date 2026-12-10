@@ -2,6 +2,9 @@
 
 What changed in Fumufumu, newest first. Build numbers match the one in Options.
 
+## Build 812
+- Lost Kingdom pack: bead chain on the mantle, clearer leaves on the cloak, bigger flask
+
 ## Build 811
 - Lost Kingdom pack polished: visor grille, shoulder fur with a chain, leaf brooch on the cloak, bigger feather
 

@@ -2533,8 +2533,8 @@ function boa() {
         '<path class="fr-mark" stroke="#5f9670" stroke-width="1.4" d="M92 36 Q98 30 102 24 M118 50 Q126 58 131 68"/>' +
         '<ellipse fill="none" stroke="#5f9670" stroke-width="5" cx="80" cy="99.5" rx="56.5" ry="33.5"/>' +
         '<ellipse fill="none" stroke="#f6d98a" stroke-width="1.3" stroke-dasharray="2.6 2.8" stroke-linecap="round" cx="80" cy="99.5" rx="61.4" ry="38"/>' +
-        frBoth('<path class="fr-mark" stroke="#f6d98a" stroke-width="1.2" d="M40 60 Q46 54 54 51"/>' +
-          '<path fill="#f6d98a" d="M43 57 q-4.4 -1.6 -5 -6 q4.4 .6 5 6 Z M48 53.6 q-3 -3.4 -1.4 -7.6 q3.6 2.8 1.4 7.6 Z M53.4 51.2 q-.8 -4.4 2.8 -7 q1.8 4.2 -2.8 7 Z"/>') +
+        frBoth('<path class="fr-mark" stroke="#f6d98a" stroke-width="1.3" d="M31 72 Q38 58 54 50"/>' +
+          '<path fill="#f6d98a" d="M33.6 67 C28.6 66 26.4 62 27.4 57.6 C31.6 59 34.2 62.4 33.6 67 Z M39.6 59.4 C41.2 63.6 45.2 65.2 49.4 63.6 C47.6 59.6 44 58 39.6 59.4 Z M46 54 C42.6 50.6 43 46 46.4 43 C49.4 46.4 49.4 50.6 46 54 Z"/>') +
         '<path class="fr-thin" fill="#f2c14e" d="M80 52 C84.6 54.4 85 60 80 64 C75 60 75.4 54.4 80 52 Z"/><path class="fr-mark" stroke="#b9832a" stroke-width="1" d="M80 55 V62"/>' +
         '<path class="fr-mark" stroke="#f2c14e" stroke-width="1.8" d="M69 131.6 C68 134 67 136 67 138 M91 131.6 C92 134 93 136 93 138"/>' +
         '<circle class="fr-thin" fill="#f2c14e" cx="67" cy="139.6" r="2.2"/><circle class="fr-thin" fill="#f2c14e" cx="93" cy="139.6" r="2.2"/>' +
@@ -2565,10 +2565,10 @@ function boa() {
         '</g></g>'
     },
     {
-      id: 'emberflask', slot: 'hand', label: 'Ember flask', icon: '108.9 84.5 55.5 55.5',
+      id: 'emberflask', slot: 'hand', label: 'Ember flask', icon: '106 76 62 62',
       lines: ['warm all the way down', 'one sip, good as new', 'do not shake it'],
       // a round green glass bottle with a cork, half full of something that glows like embers
-      svg: '<g class="hand-emberflask" transform="translate(133.4 123.6) rotate(10)">' +
+      svg: '<g class="hand-emberflask" transform="translate(133.4 123.6) rotate(10)"><g transform="scale(1.2)">' +
         '<path fill="#cdeed5" d="M-3.2 -27 V-21 C-9.6 -18 -11 -8 -8 -2.6 C-6 .8 6 .8 8 -2.6 C11 -8 9.6 -18 3.2 -21 V-27 Z"/>' +
         '<path fill="#ffa94d" d="M-9.4 -12.4 Q0 -15.4 9.4 -12.4 C9.6 -8.4 9.2 -5 8 -2.6 C6 .8 -6 .8 -8 -2.6 C-9.2 -5 -9.6 -8.4 -9.4 -12.4 Z"/>' +
         '<path fill="#ffdf85" d="M-4.6 -8.6 Q0 -11.6 4.6 -8.6 Q4 -3.2 0 -2.4 Q-4 -3.2 -4.6 -8.6 Z"/>' +
@@ -2577,7 +2577,7 @@ function boa() {
         '<path class="fr-mark" stroke="#f2c14e" stroke-width="1.7" d="M-2.6 -22.4 H2.6"/>' +
         '<rect class="fr-part" fill="#b9825a" x="-3.7" y="-31.4" width="7.4" height="4.8" rx="1.5"/>' +
         '<path fill="#ffdf85" d="' + starPath(9.6, -25.6, 2.6, 1) + ' ' + starPath(-9, -22, 1.7, .7) + '"/>' +
-        '</g>'
+        '</g></g>'
     },
     {
       id: 'travelboots', slot: 'feet', label: 'Traveller boots', icon: '40 126 80 24', mini: '47 131 22 18',
@@ -2633,7 +2633,7 @@ function boa() {
           f += '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="' + r + '"/>';
           if (i % 2) s += 'M' + (x - 2.4).toFixed(1) + ' ' + (y + 2.4).toFixed(1) + ' q2.4 2 4.8 0 ';
         }
-        return '<path class="fr-mark" stroke="var(--pet-ink)" stroke-width="4.4" d="M50 116.6 Q80 124.4 110 116.6"/><path class="fr-mark" stroke="#d9a441" stroke-width="2.2" stroke-dasharray="3 1.6" d="M50 116.6 Q80 124.4 110 116.6"/>' +
+        return '<path class="fr-mark" stroke="var(--pet-ink)" stroke-width="4.6" stroke-dasharray=".1 5.2" d="M57 118.6 Q80 124 103 118.6"/><path class="fr-mark" stroke="#f2c14e" stroke-width="2.6" stroke-dasharray=".1 5.2" d="M57 118.6 Q80 124 103 118.6"/>' +
           '<g fill="var(--pet-ink)">' + e + '</g><g fill="#f1e4cc">' + f + '</g><path class="fr-mark" stroke="#cdb893" stroke-width="1.2" d="' + s + '"/>' +
           '<circle class="fr-part" fill="#f2c14e" cx="53" cy="117.6" r="3"/><circle class="fr-part" fill="#f2c14e" cx="107" cy="117.6" r="3"/>';
       })() + '</g>'
