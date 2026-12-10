@@ -174,6 +174,17 @@ function boa() {
   }
   /** Hat things drawn in the body's own coordinates (the hat layer is 1.3 times bigger, about the top of the head), so they can be cut to his outline. */
   function onHead(svg) { return '<g transform="translate(80 40) scale(.76923) translate(-80 -45)">' + svg + '</g>'; }
+  /** His own outline between two heights on both sides of the head, to draw again over a band that is cut to his shape (the cut would hide half the line). */
+  function headEdge(y0, y1) {
+    var l = '', r = '';
+    for (var i = 0; i <= 100; i++) {
+      var t = i / 100, u = 1 - t, x = 80 * u * u * u + 108 * u * u * t + 39 * u * t * t + 13 * t * t * t, y = 38 * u * u * u + 114 * u * u * t + 210 * u * t * t + 102 * t * t * t;
+      if (y < y0 || y > y1) continue;
+      l += (l ? ' L' : 'M') + x.toFixed(1) + ' ' + y.toFixed(1);
+      r += (r ? ' L' : 'M') + (160 - x).toFixed(1) + ' ' + y.toFixed(1);
+    }
+    return '<path class="skin-outline" d="' + l + ' ' + r + '"/>';
+  }
   /** A round five-petal flower with an outline, `r` wide from its middle. */
   function bloom(x, y, r, fill, eye) {
     var edge = '', petals = '';
@@ -1860,7 +1871,7 @@ function boa() {
         '<g clip-path="url(#bodyClip)"><path class="fr-mark" stroke="var(--pet-ink)" stroke-width="12.4" d="M10 54 Q80 68 150 54"/>' +
         '<path class="fr-mark" stroke="#ff6fae" stroke-width="9.6" d="M10 54 Q80 68 150 54"/>' +
         '<path class="fr-mark" stroke="#3fd0c9" stroke-width="2.6" d="M10 52.2 Q80 66.2 150 52.2"/>' +
-        '<path class="fr-mark" stroke="#ffe14d" stroke-width="1.5" d="M10 56.4 Q80 70.4 150 56.4"/></g>') + '</g>'
+        '<path class="fr-mark" stroke="#ffe14d" stroke-width="1.5" d="M10 56.4 Q80 70.4 150 56.4"/></g>' + headEdge(49.6, 65)) + '</g>'
     },
     {
       id: 'windbreaker', slot: 'body', label: 'Windbreaker', layer: 'body', sleeves: true, icon: '8 100 144 46',
@@ -1979,16 +1990,26 @@ function boa() {
       }).join('') + '</g>'
     },
     {
-      id: 'flowercrown', slot: 'hat', label: 'Flower crown', icon: '32 28 96 34', mini: '52 32 56 26',
+      id: 'flowercrown', slot: 'hat', label: 'Flower crown', icon: '32 30 96 36', mini: '50 34 60 26',
       lines: ['festival season!', 'no filter needed', 'picked them myself'],
-      // a leafy band of pastel flowers across his head
-      svg: '<g class="hat-flowercrown">' + onHead(
-        '<g clip-path="url(#bodyClip)"><path class="fr-mark" stroke="var(--pet-ink)" stroke-width="4.6" d="M12 66 Q80 34 148 66"/><path class="fr-mark" stroke="#8fcf8a" stroke-width="2.4" d="M12 66 Q80 34 148 66"/></g>' +
-        [[.19, 5.2, '#bfe6ff'], [.33, 6.6, '#ff9ec4'], [.5, 7.6, '#fff3c2'], [.67, 6.6, '#c9b3f5'], [.81, 5.2, '#ff9ec4']].map(function (f, i) {
-          var t = f[0], x = 12 * (1 - t) * (1 - t) + 160 * t * (1 - t) + 148 * t * t, y = 66 * (1 - t) * (1 - t) + 68 * t * (1 - t) + 66 * t * t;
-          var leaf = '<ellipse class="fr-thin" fill="#8fcf8a" cx="' + (x + (i < 2 ? -1 : 1) * f[1] * 1.25).toFixed(1) + '" cy="' + (y + f[1] * .5).toFixed(1) + '" rx="' + (f[1] * .62).toFixed(1) + '" ry="' + (f[1] * .34).toFixed(1) + '" transform="rotate(' + (i < 2 ? -28 : 28) + ' ' + (x + (i < 2 ? -1 : 1) * f[1] * 1.25).toFixed(1) + ' ' + (y + f[1] * .5).toFixed(1) + ')"/>';
-          return (i === 2 ? '' : leaf) + bloom(x, y, f[1], f[2], i === 2 ? '#ff9ec4' : '#ffd34d');
-        }).join('')) + '</g>'
+      // a full band of pastel flowers across his forehead: seven blooms, big in the middle and small at the sides where it goes
+      // round his head, with pairs of leaves and little white buds between them
+      svg: '<g class="hat-flowercrown">' + onHead((function () {
+        function at(t) { var u = 1 - t; return [14 * u * u + 160 * t * u + 146 * t * t, 71 * u * u + 84 * t * u + 71 * t * t]; }
+        function leaf(x, y, turn) { return '<ellipse class="fr-thin" fill="#8fcf8a" cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" rx="3.9" ry="1.9" transform="rotate(' + turn.toFixed(0) + ' ' + x.toFixed(1) + ' ' + y.toFixed(1) + ')"/>'; }
+        var vine = 'M14 71 Q80 42 146 71', out = '<g clip-path="url(#bodyClip)"><path class="fr-mark" stroke="var(--pet-ink)" stroke-width="4.8" d="' + vine + '"/><path class="fr-mark" stroke="#8fcf8a" stroke-width="2.4" d="' + vine + '"/></g>';
+        [.165, .295, .43, .57, .705, .835].forEach(function (t, i) {
+          var p = at(t), lean = (t - .5) * 46;
+          out += leaf(p[0] - 1, p[1] - 3.6, lean - 58) + leaf(p[0] + 1, p[1] + 3.4, lean + 58);
+          if (i % 2 === (t < .5 ? 1 : 0)) out += '<circle fill="#fffaf2" stroke="var(--pet-ink)" stroke-width=".8" cx="' + (p[0] + 2.6).toFixed(1) + '" cy="' + (p[1] - 5.6).toFixed(1) + '" r="1.5"/>';
+        });
+        [[.1, 4.8, '#bfe6ff', '#ffd34d'], [.9, 4.8, '#c9b3f5', '#fff3c2'], [.36, 5.8, '#c9b3f5', '#fff3c2'], [.64, 5.8, '#bfe6ff', '#ffd34d'],
+          [.23, 6.8, '#ff9ec4', '#ffd34d'], [.77, 6.8, '#ff9ec4', '#ffd34d'], [.5, 8.4, '#fff3c2', '#ff9ec4']].forEach(function (f) {
+          var p = at(f[0]);
+          out += bloom(p[0], p[1], f[1], f[2], f[3]);
+        });
+        return out;
+      })()) + '</g>'
     },
     {
       id: 'galaxytee', slot: 'body', label: 'Galaxy top', layer: 'body', sleeves: true, icon: '8 100 144 46',

@@ -2,6 +2,10 @@
 
 What changed in Fumufumu, newest first. Build numbers match the one in Options.
 
+## Build 787
+- Flower crown fuller: seven blooms, leaves and buds
+- Sweatband keeps his outline at its ends
+
 ## Build 786
 - 90s pack in one grunge palette: slouchy beanie and yo-yo replace frosted tips and guitar pick, silver CD player
 - 2010s pack in pastel and galaxy purple: taro bubble tea, lilac spinner, purple checks
