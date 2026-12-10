@@ -1966,7 +1966,7 @@ function boa() {
       lines: ['too cool to see', 'pop star on holiday', 'no pictures, please'],
       // small rimless oval sunglasses with a see-through pink tint and a silver wire
       svg: '<g class="face-tints">' +
-        frBoth('<path class="fr-mark" stroke="#8f9bb3" stroke-width="1.5" d="M48.6 91.6 L33 89.4"/>' +
+        frBoth('<path class="fr-mark" stroke="#8f9bb3" stroke-width="1.5" d="M48.6 91.6 L45.4 91.1"/>' +
           '<ellipse fill="rgba(255,105,180,.5)" stroke="#e0508f" stroke-width="1.2" cx="58" cy="92" rx="9.8" ry="5.9"/>' +
           '<path class="fr-mark" stroke="#fff" stroke-width="1.3" d="M51.4 90.6 Q52.6 88.6 55 88"/>') +
         '<path class="fr-mark" stroke="#8f9bb3" stroke-width="1.5" d="M67.6 91 Q80 87.6 92.4 91"/>' +
@@ -1987,17 +1987,17 @@ function boa() {
         '<path fill="#ff8fc0" d="' + [[58.1, 119.6], [60.9, 118.2], [63.5, 119.6], [66.1, 118.2], [68.9, 119.6], [68.1, 122.6], [65.7, 125], [63.5, 127], [61.3, 125], [58.9, 122.6]].map(function (p) { return 'M' + (p[0] - 1.1) + ' ' + p[1] + ' a1.1 1.1 0 1 0 2.2 0 a1.1 1.1 0 1 0 -2.2 0 Z'; }).join(' ') + '"/>')
     },
     {
-      id: 'tattoochoker', slot: 'neck', label: 'Tattoo choker', icon: '44 106 72 32', mini: '62 113 36 22',
+      id: 'tattoochoker', slot: 'neck', label: 'Tattoo choker', icon: '40 108 80 30', mini: '58 113 44 24',
       lines: ['stretchy!', 'every cool kid had one', 'it came with a magazine'],
       // the stretchy black lace choker: two wavy threads crossing each other, with a pink star charm
       svg: '<g class="neck-choker">' + (function () {
         var a = '', b = '', n = 56;
         for (var i = 0; i <= n; i++) {
-          var p = neckAt(.04 + i / n * .92), w = Math.sin(i * Math.PI / 2) * 2;
+          var p = neckAt(.22 + i / n * .56), w = Math.sin(i * Math.PI / 2) * 2;
           a += (i ? ' L' : 'M') + p[0].toFixed(1) + ' ' + (p[1] + w).toFixed(1);
           b += (i ? ' L' : 'M') + p[0].toFixed(1) + ' ' + (p[1] - w).toFixed(1);
         }
-        return '<path class="fr-mark" clip-path="url(#bodyClip)" stroke="var(--pet-ink)" stroke-width="1.15" d="' + a + ' ' + b + '"/>';
+        return '<path class="fr-mark" stroke="var(--pet-ink)" stroke-width="1.4" d="' + a + ' ' + b + '"/>';
       })() +
         '<circle class="locket-ring" style="stroke:#aab4c8" cx="80" cy="124.4" r="1.7"/>' +
         '<path class="fr-thin" fill="#ff8fc0" d="' + starPath(80, 130.6, 4.6, 2) + '"/>' +
@@ -2005,15 +2005,17 @@ function boa() {
         '</g>'
     },
     {
-      id: 'candyring', slot: 'hand', label: 'Candy ring', icon: '122 105.5 22 22', onTop: true,
+      id: 'candyring', slot: 'mouth', label: 'Candy ring', icon: '72 96 40 34',
       lines: ['a jewel you can lick', 'cherry flavour!', 'sticky fingers'],
-      // a big pink sugar gem on a yellow plastic ring round his paw, the gem sitting on top of the paw facing us
-      svg: '<g class="hand-candyring" transform="translate(133 123)">' +
-        '<path class="fr-mark" stroke="var(--pet-ink)" stroke-width="5" d="M-6.4 0 Q0 3 6.4 0"/><path class="fr-mark" stroke="#ffd84d" stroke-width="2.8" d="M-6.4 0 Q0 3 6.4 0"/>' +
-        '<path class="fr-part" fill="#ff7fb2" d="M-9 -8 L-6.4 -14.6 H6.4 L9 -8 L0 1.6 Z"/>' +
-        '<path class="fr-thin" fill="#ffa3c8" d="M-6.4 -14.6 H6.4 L4 -8 H-4 Z"/>' +
-        '<path class="fr-mark" stroke="#ffc9df" stroke-width="1.1" d="M-9 -8 H9 M-4 -8 L0 1.2 L4 -8"/>' +
-        '<path class="fr-mark" stroke="#fff" stroke-width="1.6" d="M-6 -9.8 L-4.6 -13"/>' +
+      // a big pink sugar gem on a yellow plastic ring, the gem end in his mouth
+      svg: '<g class="mouth-candyring" transform="translate(89.4 111.6) rotate(-56)">' +
+        '<circle class="fr-mark" stroke="var(--pet-ink)" stroke-width="4.4" cx="0" cy="9.6" r="4"/><circle class="fr-mark" stroke="#ffd84d" stroke-width="2.2" cx="0" cy="9.6" r="4"/>' +
+        '<rect class="fr-part" fill="#ffd84d" x="-4.4" y="2.6" width="8.8" height="3.6" rx="1.4"/>' +
+        '<clipPath id="candyRingClip"><path d="M-6.6 3 L-7.4 -3.6 L-3.8 -8.6 H3.8 L7.4 -3.6 L6.6 3 Z"/></clipPath><path fill="#ff7fb2" d="M-6.6 3 L-7.4 -3.6 L-3.8 -8.6 H3.8 L7.4 -3.6 L6.6 3 Z"/>' +
+        '<g clip-path="url(#candyRingClip)"><path fill="#ffa3c8" d="M-3.8 -8.6 H3.8 L2.4 -3.6 H-2.4 Z"/>' +
+        '<path class="fr-mark" stroke="#ffc9df" stroke-width="1" d="M-8 -3.6 H8 M-3.8 -8.6 L-2.4 -3.6 L-3 3 M3.8 -8.6 L2.4 -3.6 L3 3"/>' +
+        '<path class="fr-mark" stroke="#fff" stroke-width="1.3" d="M-5.2 -1.6 V.6"/></g>' +
+        '<path class="fr-mark" stroke="var(--pet-ink)" stroke-width="1.5" d="M-6.6 3 L-7.4 -3.6 L-3.8 -8.6 H3.8 L7.4 -3.6 L6.6 3 Z"/>' +
         '</g>'
     },
     {
@@ -2077,13 +2079,14 @@ function boa() {
         '</g>'
     },
     {
-      id: 'mixtape', slot: 'neck', label: 'Mixtape', icon: '98 106 44 40', mini: '104 112 32 30',
+      id: 'mixtape', slot: 'neck', label: 'Mixtape', icon: '54 108 52 34', mini: '64 114 32 24',
       lines: ['I made it for you', 'side A is the best', 'do not tangle it!'],
-      // a yellow cassette clipped at his hip by a short purple strap: a white label with a pink stripe, two reels and the little window between them
-      svg: '<g class="neck-mixtape" transform="rotate(-7 120 113)">' +
-        '<path class="fr-mark" stroke="var(--pet-ink)" stroke-width="3.2" d="M116.4 112.4 Q120 121.6 123.6 112.4"/><path class="fr-mark" stroke="#8a63e6" stroke-width="1.7" d="M116.4 112.4 Q120 121.6 123.6 112.4"/>' +
-        '<path class="fr-mark" stroke="var(--pet-ink)" stroke-width="2.4" d="M120 117 V122"/>' +
-        '<g transform="translate(40 1.8)">' +
+      // a yellow cassette hanging at the front on a purple cord round his neck: a white label with a pink stripe, two reels and the little window between them
+      svg: '<g class="neck-mixtape">' +
+        '<path class="fr-mark" clip-path="url(#bodyClip)" stroke="var(--pet-ink)" stroke-width="2.8" d="M16 107 Q80 133 144 107"/>' +
+        '<path class="fr-mark" clip-path="url(#bodyClip)" stroke="#8a63e6" stroke-width="1.4" d="M16 107 Q80 133 144 107"/>' +
+        '<circle class="locket-ring" cx="80" cy="120.4" r="1.8"/>' +
+        '<g transform="translate(80 130) scale(1.15) translate(-80 -127.3)">' +
         '<rect class="fr-part" fill="#ffd94d" x="68.4" y="119.6" width="23.2" height="15.4" rx="2.2"/>' +
         '<rect class="fr-thin" fill="#fffaf2" x="70.8" y="121.6" width="18.4" height="8.6" rx="1.2"/>' +
         '<path class="fr-mark" stroke="#ff6fae" stroke-width="1.5" d="M72.4 123.4 H87.6"/>' +
@@ -2141,12 +2144,14 @@ function boa() {
         '</g>'
     },
     {
-      id: 'discman', slot: 'neck', label: 'CD player', icon: '18 106 44 40', mini: '24 112 32 32',
+      id: 'discman', slot: 'neck', label: 'CD player', icon: '54 108 52 36', mini: '64 114 32 28',
       lines: ['do not jog, it skips', 'track three is the one', 'anti-shock, they said'],
-      // a silver portable CD player clipped at his hip by a short strap: a round window with a shiny disc and two buttons
-      svg: '<g class="neck-discman" transform="rotate(7 40 113)">' +
-        '<path class="fr-mark" stroke="var(--pet-ink)" stroke-width="3.2" d="M36.4 112.4 Q40 121.6 43.6 112.4"/><path class="fr-mark" stroke="#d9534f" stroke-width="1.7" d="M36.4 112.4 Q40 121.6 43.6 112.4"/>' +
-        '<path class="fr-mark" stroke="var(--pet-ink)" stroke-width="2.4" d="M40 117 V121"/>' +
+      // a silver portable CD player hanging at the front on a red cord round his neck: a round window with a shiny disc and two buttons
+      svg: '<g class="neck-discman">' +
+        '<path class="fr-mark" clip-path="url(#bodyClip)" stroke="var(--pet-ink)" stroke-width="2.8" d="M16 107 Q80 133 144 107"/>' +
+        '<path class="fr-mark" clip-path="url(#bodyClip)" stroke="#d9534f" stroke-width="1.4" d="M16 107 Q80 133 144 107"/>' +
+        '<circle class="locket-ring" cx="80" cy="120.4" r="1.8"/>' +
+        '<g transform="translate(40 -.6)">' +
         '<rect class="fr-part" fill="#cfd3dc" x="30.4" y="120.2" width="19.2" height="19.2" rx="6.4"/>' +
         '<circle class="fr-thin" fill="#eef4fb" cx="40" cy="128.8" r="6.8"/>' +
         '<path class="fr-mark" stroke="#e8b84a" stroke-width="2.2" d="M35.6 126.4 A5 5 0 0 1 39 123.9"/>' +
@@ -2154,7 +2159,7 @@ function boa() {
         '<path class="fr-mark" stroke="#a9c8f0" stroke-width="2.2" d="M43.6 125.2 A5 5 0 0 1 45 128"/>' +
         '<circle class="fr-thin" fill="#fffaf2" cx="40" cy="128.8" r="1.7"/>' +
         '<circle fill="#e8b84a" stroke="var(--pet-ink)" stroke-width=".6" cx="35.4" cy="136.6" r="1"/><circle fill="#d9534f" stroke="var(--pet-ink)" stroke-width=".6" cx="44.6" cy="136.6" r="1"/>' +
-        '</g>'
+        '</g></g>'
     },
     {
       id: 'combatboots', slot: 'feet', label: 'Stompy boots', icon: '40 126 80 24', mini: '46 130 24 20',
@@ -2224,24 +2229,24 @@ function boa() {
         '</g>' + '</g>'
     },
     {
-      id: 'spinner', slot: 'neck', label: 'Spinner charm', icon: '98 106 44 40', mini: '104 112 32 30',
+      id: 'spinner', slot: 'hand', label: 'Fidget spinner', icon: '117.8 100.5 34.1 34.1',
       lines: ['wheeee', 'it helps me think', 'everyone had one'],
-      // a three-armed fidget spinner clipped at his hip by a short strap, each arm with its little weight
-      svg: '<g class="neck-spinner" transform="rotate(-7 120 113)">' +
-        '<path class="fr-mark" stroke="var(--pet-ink)" stroke-width="3.2" d="M116.4 112.4 Q120 121.6 123.6 112.4"/><path class="fr-mark" stroke="#ff8fc7" stroke-width="1.7" d="M116.4 112.4 Q120 121.6 123.6 112.4"/>' +
-        '<path class="fr-mark" stroke="var(--pet-ink)" stroke-width="2.4" d="M120 117 V121"/>' +
-        (function () {
-          var pts = [[120, 130.2]], edge = '', fill = '', dots = '';
-          for (var i = 0; i < 3; i++) { var a = -Math.PI / 2 + i * Math.PI * 2 / 3; pts.push([120 + Math.cos(a) * 5.6, 130.2 + Math.sin(a) * 5.6]); }
-          pts.forEach(function (p, i) {
-            var r = i ? 3.5 : 4;
-            edge += '<circle fill="var(--pet-ink)" cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="' + (r + .8) + '"/>';
-            fill += '<circle fill="#c9b3f5" cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="' + r + '"/>';
-            dots += '<circle class="fr-thin" fill="' + (i ? '#ff9ec4' : '#fffaf2') + '" cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="' + (i ? 1.7 : 2) + '"/>';
-          });
-          return edge + fill + dots;
-        })() +
-        '</g>'
+      // a three-lobed fidget spinner held flat-on by its centre: the lobes spin up, run, slow down and rest (styles.css, spinner-spin) while the cap stays still
+      svg: '<g class="hand-spinner" transform="translate(133.4 123.6)"><g transform="translate(1.4 -6)">' +
+        '<g class="spin-lobes"><circle fill="none" r="15"/>' + (function () {
+          var edge = '', fill = '', dots = '', arms = '';
+          for (var i = 0; i < 3; i++) {
+            var a = -Math.PI / 2 + i * Math.PI * 2 / 3, x = (Math.cos(a) * 9).toFixed(1), y = (Math.sin(a) * 9).toFixed(1);
+            arms += 'M0 0 L' + x + ' ' + y + ' ';
+            edge += '<circle fill="var(--pet-ink)" cx="' + x + '" cy="' + y + '" r="6.1"/>';
+            fill += '<circle fill="#c9b3f5" cx="' + x + '" cy="' + y + '" r="5.1"/>';
+            dots += '<circle class="fr-thin" fill="#ff9ec4" cx="' + x + '" cy="' + y + '" r="2.6"/>';
+          }
+          return '<path class="fr-mark" stroke="var(--pet-ink)" stroke-width="9.4" d="' + arms + '"/>' + edge +
+            '<path class="fr-mark" stroke="#c9b3f5" stroke-width="7.4" d="' + arms + '"/>' + fill + dots;
+        })() + '<circle class="spin-blur" fill="none" stroke="#c9b3f5" stroke-width="6" r="9" opacity="0"/></g>' +
+        '<circle class="fr-part" fill="#fffaf2" r="4"/><circle fill="#ff9ec4" r="1.6"/>' +
+        '</g></g>'
     },
     {
       id: 'checkershoes', slot: 'feet', label: 'Checker slip-ons', icon: '40 128 80 22', mini: '47 134 22 16',
@@ -2273,9 +2278,9 @@ function boa() {
         '<path class="fr-part" fill="#e8964c" d="M64.4 33 Q63.6 18.2 80 16.6 Q96.4 18.2 95.6 33 Q80 36.4 64.4 33 Z"/>' +
         '<path class="fr-mark" stroke="#f4b878" stroke-width="1.6" d="M68.6 27 Q69 21.4 74 19.4"/>' +
         '<path class="fr-mark" stroke="var(--pet-ink)" stroke-width="5.6" d="M64.6 29 Q80 32.8 95.4 29"/><path class="fr-mark" stroke="#7a4a2a" stroke-width="3.6" d="M64.6 29 Q80 32.8 95.4 29"/>' +
-        '<path class="fr-part" fill="#e48b42" d="M43 40 Q60 35.8 80 35.6 Q100 35.8 117 40 Q114 45.8 104.4 44.4 Q96 48 88 45.6 Q80 48.6 72 45.6 Q64 48 55.6 44.4 Q46 45.8 43 40 Z"/>' +
-        '<path class="fr-mark" stroke="#f4b878" stroke-width="1.5" d="M50 40.4 Q62 37.6 74 37.4"/>' +
-        '<g transform="translate(93.4 29.4)">' + (function () {
+        '<path fill="#e48b42" d="M44.4 40.6 Q60 36.4 80 36.2 Q100 36.4 115.6 40.6 Q113.6 44.6 104.4 43.6 Q96 47 88 44.8 Q80 47.6 72 44.8 Q64 47 55.6 43.6 Q46.4 44.6 44.4 40.6 Z"/>' +
+        '<path class="fr-mark" stroke="#f4b878" stroke-width="1.4" d="M52 41 Q60 39.2 68 38.8"/>' +
+        '<g transform="translate(92.6 30.6)">' + (function () {
           var p = '';
           for (var i = 0; i < 8; i++) { var a = i * Math.PI / 4; p += '<circle cx="' + (Math.cos(a) * 3.6).toFixed(1) + '" cy="' + (Math.sin(a) * 3.6).toFixed(1) + '" r="2.2"/>'; }
           return '<g fill="var(--pet-ink)" transform="scale(1.12)">' + p + '</g><g fill="#fffaf2">' + p + '</g>';
@@ -2309,17 +2314,20 @@ function boa() {
         '</g>'
     },
     {
-      id: 'vinyl', slot: 'hand', label: 'Vinyl record', icon: '120 94.6 30.8 30.8',
-      lines: ['play it again!', 'side B is better', 'do not scratch it!'],
-      // a black single held by its edge, the whole disc and its orange label facing us
-      svg: '<g class="hand-vinyl" transform="translate(133.4 123.6)">' +
-        '<circle class="fr-part" fill="#2f2a33" cx="2" cy="-13.6" r="13.4"/>' +
-        '<circle class="fr-mark" stroke="#5a5160" stroke-width="1" cx="2" cy="-13.6" r="9.6"/>' +
-        '<path class="fr-mark" stroke="#fffaf2" stroke-width="1.8" opacity=".5" d="M-7.4 -20 A11 11 0 0 1 -1.6 -24"/>' +
-        '<circle class="fr-thin" fill="#ff9a3c" cx="2" cy="-13.6" r="5"/>' +
-        '<path class="fr-mark" stroke="#ffd34d" stroke-width="1.3" d="M-.8 -15 A3 3 0 0 1 1.6 -16.6"/>' +
-        '<circle fill="var(--pet-ink)" cx="2" cy="-13.6" r="1.2"/>' +
-        '</g>'
+      id: 'sodacan', slot: 'hand', label: 'Soda can', icon: '122.5 93.4 34.6 34.6',
+      lines: ['fizz fizz!', 'pssht, pop!', 'bubbles up my nose'],
+      // a stubby 70s fizzy drink can: orange with a brown and mustard wave and a cream band, an old ring-pull tab on its silver top
+      svg: '<g class="hand-sodacan" transform="translate(133.4 123.6) rotate(8)"><g transform="translate(4.6 0)">' +
+        '<clipPath id="sodaCanClip"><path d="M-9 -25 Q0 -27.6 9 -25 V-1 Q0 1.6 -9 -1 Z"/></clipPath>' +
+        '<path fill="#f08a2e" d="M-9 -25 Q0 -27.6 9 -25 V-1 Q0 1.6 -9 -1 Z"/>' +
+        '<g clip-path="url(#sodaCanClip)"><path fill="#fff0d6" d="M-10 -15 q5 -3 10 0 t10 0 V-9 q-5 -3 -10 0 t-10 0 Z"/>' +
+        '<path fill="#7a4a2a" d="M-10 -9 q5 -3 10 0 t10 0 V-5.4 q-5 -3 -10 0 t-10 0 Z"/>' +
+        '<path fill="#f5c04a" d="M-10 -5.4 q5 -3 10 0 t10 0 V-2.6 q-5 -3 -10 0 t-10 0 Z"/>' +
+        '<path class="fr-mark" stroke="#ffb66e" stroke-width="2" d="M-6 -22 V-17"/></g>' +
+        '<path class="fr-mark" stroke="var(--pet-ink)" stroke-width="1.5" d="M-9 -25 Q0 -27.6 9 -25 V-1 Q0 1.6 -9 -1 Z"/>' +
+        '<path class="fr-part" fill="#dfe6f0" d="M-9 -25 Q0 -28.6 9 -25 Q0 -21.4 -9 -25 Z"/>' +
+        '<path class="fr-mark" stroke="var(--pet-ink)" stroke-width="2.6" d="M1 -25.6 Q3.4 -29.6 6 -26.2"/><path class="fr-mark" stroke="#eef2f7" stroke-width="1.2" d="M1 -25.6 Q3.4 -29.6 6 -26.2"/>' +
+        '</g></g>'
     },
     {
       id: 'discoplatforms', slot: 'feet', label: 'Disco platforms', icon: '40 126 80 24', mini: '47 130 22 20',
@@ -2360,13 +2368,13 @@ function boa() {
         '<circle class="fr-thin" fill="#ffe08a" cx="84" cy="127.6" r="1.5"/><circle class="fr-thin" fill="#ffe08a" cx="84" cy="132.4" r="1.5"/>')
     },
     {
-      id: 'minibackpack', slot: 'neck', label: 'Mini backpack', icon: '14 100 132 44', mini: '20 112 34 30',
+      id: 'minibackpack', slot: 'neck', label: 'Mini backpack', icon: '14 100 132 44', mini: '90 108 34 32',
       lines: ['snacks inside', 'off to class!', 'tiny but roomy'],
-      // a tiny backpack worn on one shoulder: the strap across him and the bag at his left hip, navy with a yellow pocket
+      // a tiny backpack worn on one shoulder: the strap across him and the bag at the front of his right side (clear of the held thing and the toy), navy with a yellow pocket
       svg: '<g class="neck-backpack">' +
-        '<path class="fr-mark" clip-path="url(#bodyClip)" stroke="var(--pet-ink)" stroke-width="5.4" d="M146 102 Q96 110 40 122"/>' +
-        '<path class="fr-mark" clip-path="url(#bodyClip)" stroke="#33457a" stroke-width="3.2" d="M146 102 Q96 110 40 122"/>' +
-        '<g transform="rotate(8 37 129)">' +
+        '<path class="fr-mark" clip-path="url(#bodyClip)" stroke="var(--pet-ink)" stroke-width="5.4" d="M14 102 Q64 110 104 120"/>' +
+        '<path class="fr-mark" clip-path="url(#bodyClip)" stroke="#33457a" stroke-width="3.2" d="M14 102 Q64 110 104 120"/>' +
+        '<g transform="translate(70 -3) rotate(-8 37 129)">' +
         '<path class="fr-mark" stroke="var(--pet-ink)" stroke-width="3.6" d="M32.6 119.6 Q37 113.4 41.4 119.6"/><path class="fr-mark" stroke="#33457a" stroke-width="1.8" d="M32.6 119.6 Q37 113.4 41.4 119.6"/>' +
         '<path class="fr-part" fill="#33457a" d="M27.4 125 Q27.4 118.6 37 118.6 Q46.6 118.6 46.6 125 V136.4 Q46.6 139.4 43.6 139.4 H30.4 Q27.4 139.4 27.4 136.4 Z"/>' +
         '<path class="fr-part" fill="#f2c94c" d="M30.4 129.4 H43.6 V135.6 Q43.6 137.2 42 137.2 H32 Q30.4 137.2 30.4 135.6 Z"/>' +
@@ -2473,6 +2481,20 @@ function boa() {
           '<g transform="translate(' + x + ' 133.6) scale(1.35)"><path class="fr-thin" fill="#2f2a33" d="M0 0 c-3 -3.6 -8 -3.6 -7.4 -.6 c.4 2.2 4.4 2.2 7.4 .6 Z M0 0 c3 -3.6 8 -3.6 7.4 -.6 c-.4 2.2 -4.4 2.2 -7.4 .6 Z"/>' +
           '<path class="fr-mark" stroke="#2f2a33" stroke-width="1.4" d="M-.6 .6 L-2.6 4.4 M.6 .6 L2.6 4.4"/><circle fill="#2f2a33" r="1.6"/></g>';
       }).join('') + '</g>'
+    },
+    // ---- build 798: a stand-alone outfit (in no pack) ----
+    {
+      id: 'pinkjumpsuit', slot: 'body', label: 'Pink denim jumpsuit', layer: 'body', sleeves: true, icon: '8 100 144 46',
+      lines: ['pretty in pink denim', 'one piece, zero fuss', 'zip up and go'],
+      // bubblegum-pink denim all in one: white topstitching, a small collar, a zip down the middle and one chest pocket; darker pink at the hem and seams
+      svg: frock('pinkjumpsuit', FR_V, '#ff9ec7', frHem('#e46ea6', 4, 1.02),
+        '<path class="fr-mark" stroke="#e46ea6" stroke-width="1.3" d="M38 128 Q48 133 56 134 M122 128 Q112 133 104 134"/>' +
+        '<path class="fr-mark" stroke="#fffaf2" stroke-width="1" stroke-dasharray="1.6 1.6" d="M20 112 Q50 126 80 129 Q110 126 140 112 M84 122 V135"/>',
+        frBoth('<path class="fr-part" fill="#ff9ec7" d="M44 107.8 Q56 109.2 66 111.4 L80 121 L77 125 L63 115.8 Q53 112.4 44 107.8 Z"/>') +
+        '<path class="fr-mark" stroke="var(--pet-ink)" stroke-width="1.3" d="M80 123 V135.6"/>' +
+        '<rect class="fr-thin" fill="#fffaf2" x="78.4" y="124" width="3.2" height="4.6" rx="1.2"/>' +
+        '<path class="fr-part" fill="#ff9ec7" d="M100 117.4 H112 L111.4 126 Q106 127.4 100.6 126 Z"/>' +
+        '<path class="fr-mark" stroke="#fffaf2" stroke-width=".9" stroke-dasharray="1.2 1.2" d="M101.4 119.4 H110.6"/>')
     }
   ];
 
@@ -2502,7 +2524,7 @@ function boa() {
     {
       id: 'seventieseighties', name: '70s & 80s pack', price: '€3.49', text: 'Disco and flower power, then neon and aerobics',
       themes: [
-        { name: '70s', emoji: '🪩', items: ['floppyhat', 'groovyshirt', 'peacecharm', 'vinyl', 'discoplatforms'] },
+        { name: '70s', emoji: '🪩', items: ['floppyhat', 'groovyshirt', 'peacecharm', 'sodacan', 'discoplatforms'] },
         { name: '80s', emoji: '📼', items: ['sweatband', 'windbreaker', 'neonshades', 'mixtape', 'legwarmers'] }
       ]
     },

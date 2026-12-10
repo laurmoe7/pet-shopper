@@ -2,6 +2,14 @@
 
 What changed in Fumufumu, newest first. Build numbers match the one in Options.
 
+## Build 798
+- Fidget spinner is held in his paw and spins
+- 70s: a soda can instead of the record; floppy hat without the stray line
+- Candy ring back in the mouth
+- Mixtape and CD player hang at the front on a cord
+- Shorter arms on the tiny tints; tattoo choker shorter; mini backpack moved off his hip
+- New: pink denim jumpsuit
+
 ## Build 797
 - Amekaji redone: leopard snapback, check dungarees over a pink sweatshirt, candy beads, pink star bag, bow hi-tops
 

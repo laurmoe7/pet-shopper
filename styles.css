@@ -1362,6 +1362,7 @@ html.desktop-list .picker.room-sheet .picker-inner { max-height: calc(var(--shee
 .pet[data-clothes="groovyshirt"] .arm ellipse:not(.arm-hi) { fill: #e8833a; }
 .pet[data-clothes="plaiddress"] .arm ellipse:not(.arm-hi) { fill: #f2c94c; }
 .pet[data-clothes="checkdungarees"] .arm ellipse:not(.arm-hi) { fill: #ff5fa8; }
+.pet[data-clothes="pinkjumpsuit"] .arm ellipse:not(.arm-hi) { fill: #ff9ec7; }
 /* build 762: more shoes (and their undersides for the sitting pose) and outfits */
 .sn-upper { fill: #e8545f; stroke: var(--pet-ink); stroke-width: 1.7; stroke-linejoin: round; }
 .sn-cap { fill: #fffaf2; stroke: var(--pet-ink); stroke-width: 1.3; stroke-linejoin: round; }
@@ -2610,7 +2611,13 @@ html[data-list="todo"] .arm-l > .hand-tip, html:not([data-list="todo"]) .arm-r >
 .yoyo-ball { animation: yoyo-ball 1.8s ease-in-out infinite alternate; }
 @keyframes yoyo-string { to { scale: 1 1.3; } }
 @keyframes yoyo-ball { to { translate: 0 4.2px; } }
-@media (prefers-reduced-motion: reduce) { .hand-held, .yoyo-string, .yoyo-ball { animation: none; } }
+/* the fidget spinner: spins up, runs, slows to a stop and rests (8 whole turns, so the loop does not jump); a soft ring at full speed */
+.spin-lobes { transform-box: fill-box; transform-origin: center; animation: spinner-spin 7s infinite; }
+.spin-blur { animation: spinner-blur 7s infinite; }
+@keyframes spinner-spin { 0% { rotate: 0deg; animation-timing-function: ease-in; } 14% { rotate: 360deg; animation-timing-function: linear; } 46% { rotate: 2160deg; animation-timing-function: ease-out; } 66%, 100% { rotate: 2880deg; } }
+@keyframes spinner-blur { 0%, 14% { opacity: 0; } 22%, 42% { opacity: .55; } 54%, 100% { opacity: 0; } }
+html[data-scene="night-bed"] :is(.spin-lobes, .spin-blur), .pet.tucked :is(.spin-lobes, .spin-blur) { animation: none; }
+@media (prefers-reduced-motion: reduce) { .hand-held, .yoyo-string, .yoyo-ball, .spin-lobes, .spin-blur { animation: none; } }
 #pet[data-prop="wand"] .arm-l .wand, html[data-list="todo"] #pet[data-prop="wand"] .arm-r .wand { display: inline; }
 html[data-list="todo"] #pet[data-prop="wand"] .arm-l .wand { display: none; }   /* on the to-do list his left hand holds the clipboard: the wand goes in the right */
 #pet[data-prop="pencil"] .arm-r .pencil, #pet[data-prop="glass"] .arm-r .magnifier { display: inline; }
