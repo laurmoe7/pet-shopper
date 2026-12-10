@@ -2412,10 +2412,10 @@ function boa() {
     {
       id: 'snapclips', slot: 'hat', label: 'Snap clips', icon: '30 36 104 44',
       lines: ['click, click, click', 'pastel and pinned back', 'a flower for good luck'],
-      // where a fringe would be pinned back, above his left eye: three plump glossy snap clips in baby pink, lilac and mint, each with a little
+      // where a fringe would be pinned back, up at the side of his head above his left eye: three plump glossy snap clips, spaced apart, in baby pink, lilac and mint, each with a little
       // charm (a bunny head, a strawberry, a star); on his right one fluffy pink flower clip (body coordinates)
       svg: '<g class="hat-snapclips">' + onHead(
-        [[93.4, 65, -30, '#ffb3cf', 'bunny'], [97.4, 72.2, -30, '#d4c2f7', 'berry'], [101.4, 79.4, -30, '#a8e6cf', 'star']].map(function (c) {
+        [[100.6, 52, -30, '#ffb3cf', 'bunny'], [107.1, 63.3, -30, '#d4c2f7', 'berry'], [113.6, 74.6, -30, '#a8e6cf', 'star']].map(function (c) {
           // a plump glossy snap clip, wide end to the right with its little charm: a bunny head, a strawberry or a star
           var charm = c[4] === 'bunny' ? '<g transform="translate(3.6 0)"><path class="fr-thin" fill="#fffaf2" d="M-2 -1.6 Q-2.6 -6 -1 -6 Q0 -5.6 -.6 -1.8 Z M2 -1.6 Q2.6 -6 1 -6 Q0 -5.6 .6 -1.8 Z"/><circle class="fr-thin" fill="#fffaf2" r="2.6"/><circle fill="var(--pet-ink)" cx="-.9" cy="-.2" r=".45"/><circle fill="var(--pet-ink)" cx=".9" cy="-.2" r=".45"/></g>'
             : c[4] === 'berry' ? '<g transform="translate(3.6 .4)"><path class="fr-thin" fill="#ff6b7d" d="M0 2.8 C-3.2 1 -3 -2.4 0 -2 C3 -2.4 3.2 1 0 2.8 Z"/><path fill="#7fc97f" d="M-1.8 -2.2 L0 -3.4 L1.8 -2.2 L0 -1.4 Z"/><circle fill="#fff6cf" cx="-.9" cy="0" r=".35"/><circle fill="#fff6cf" cx=".9" cy=".3" r=".35"/><circle fill="#fff6cf" cx="0" cy="1.4" r=".35"/></g>'

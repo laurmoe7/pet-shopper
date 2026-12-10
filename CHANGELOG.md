@@ -2,6 +2,9 @@
 
 What changed in Fumufumu, newest first. Build numbers match the one in Options.
 
+## Build 807
+- Snap clips spaced apart, higher and further to the side, away from his eye
+
 ## Build 806
 - Snap clips curve slightly, as if lying on his round head
 
