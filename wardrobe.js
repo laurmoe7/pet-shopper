@@ -1918,8 +1918,8 @@ function boa() {
         // a brown loafer under a baggy white sock that bunches in three rolls
         return '<path class="fr-part" fill="#8a5638" d="M' + (x - 9.2) + ' 142.6 C' + (x - 9.2) + ' 138.6 ' + (x + 9.2) + ' 138.6 ' + (x + 9.2) + ' 142.6 C' + (x + 9.4) + ' 146 ' + (x + 5) + ' 146.8 ' + x + ' 146.8 C' + (x - 5) + ' 146.8 ' + (x - 9.4) + ' 146 ' + (x - 9.2) + ' 142.6 Z"/>' +
           '<path class="fr-mark" stroke="#b07a58" stroke-width="1.2" d="M' + (x - 5.6) + ' 145 Q' + x + ' 146.2 ' + (x + 5.6) + ' 145"/>' +
-          '<path class="fr-part" fill="#fffaf2" d="M' + (x - 8.4) + ' 131.4 q-1.6 1.5 -.4 3 q-2.6 1.7 -.5 3.6 q-2.8 2 -.3 4 Q' + x + ' 143.8 ' + (x + 9.6) + ' 142 q2.5 -2 -.3 -4 q2.1 -1.9 -.5 -3.6 q1.2 -1.5 -.4 -3 Z"/>' +
-          '<path class="fr-mark" stroke="#ddd3c6" stroke-width="1.1" d="M' + (x - 7.6) + ' 134.6 Q' + (x - 2) + ' 136.4 ' + (x + 3) + ' 135.6 M' + (x - 3) + ' 139.4 Q' + (x + 3) + ' 140.4 ' + (x + 8.4) + ' 138.2"/>';
+          '<path class="fr-part" fill="#fffaf2" d="M' + (x - 8.4) + ' 131.4 Q' + x + ' 133 ' + (x + 8.4) + ' 131.4 L' + (x - 8.4) + ' 131.4 q-1.6 1.5 -.4 3 q-2.6 1.7 -.5 3.6 q-2.8 2 -.3 4 Q' + x + ' 143.8 ' + (x + 9.6) + ' 142 q2.5 -2 -.3 -4 q2.1 -1.9 -.5 -3.6 q1.2 -1.5 -.4 -3 Z"/>' +
+          '<path class="fr-mark" stroke="#d8cdbf" stroke-width="1.1" d="M' + (x - 8) + ' 135 q2.6 1.4 5 .6 M' + (x + 8.6) + ' 138.4 q-3 1.6 -6 .8 M' + (x - 8.6) + ' 139.2 q2 1 4 .6 M' + (x + 1) + ' 134.6 q2.4 .8 4.6 0"/>';
       }).join('') + '</g>'
     },
     {
@@ -1955,7 +1955,7 @@ function boa() {
       id: 'velour', slot: 'body', label: 'Velour tracksuit', layer: 'body', sleeves: true, icon: '8 100 144 46',
       lines: ['soft as a peach', 'off to the mall', 'zip it!'],
       // a sky blue velour zip-up: a soft sheen, a white zip with a silver pull, pockets and a heart of pink gems
-      svg: frock('velour', FR_ROUND, '#8fd0f2', frHem('#63b4e0', 5, 1.03),
+      svg: frock('velour', FR_ROUND, '#8fd0f2', frHem('#fffaf2', 5, 1.03),
         '<path class="fr-mark" stroke="#bfe6fb" stroke-width="5" opacity=".7" d="M30 112 Q36 122 48 128 M122 124 Q130 119 134 111"/>' +
         '<path class="fr-mark" stroke="#63b4e0" stroke-width="1.4" d="M38 124 Q47 124.6 52 131 M122 124 Q113 124.6 108 131"/>' +
         '<path class="fr-mark" stroke="#63b4e0" stroke-width="1.1" d="M22 119.6 v4 M40 129.6 v4 M60 134 v4 M100 134 v4 M120 129.6 v4 M138 119.6 v4"/>' +
@@ -1984,12 +1984,24 @@ function boa() {
         '</g>'
     },
     {
-      id: 'pocketpet', slot: 'mouth', label: 'Pocket pet', icon: '70 96 44 40',
+      id: 'candyring', slot: 'mouth', label: 'Candy ring', icon: '72 96 40 34',
+      lines: ['a jewel you can lick', 'cherry flavour!', 'sticky fingers'],
+      // a big pink sugar gem on a yellow plastic ring, the gem end in his mouth
+      svg: '<g class="mouth-candyring" transform="translate(89.4 111.6) rotate(-56)">' +
+        '<circle class="fr-mark" stroke="var(--pet-ink)" stroke-width="4.4" cx="0" cy="9.6" r="4"/><circle class="fr-mark" stroke="#ffd84d" stroke-width="2.2" cx="0" cy="9.6" r="4"/>' +
+        '<rect class="fr-part" fill="#ffd84d" x="-4.4" y="2.6" width="8.8" height="3.6" rx="1.4"/>' +
+        '<path class="fr-part" fill="#ff7fb2" d="M-6.6 3 L-7.4 -3.6 L-3.8 -8.6 H3.8 L7.4 -3.6 L6.6 3 Z"/>' +
+        '<path class="fr-mark" stroke="#ffc2dc" stroke-width="1.1" d="M-7.2 -3.6 H7.2 M-3.8 -8.4 L-2.4 -3.6 L-3 2.6 M3.8 -8.4 L2.4 -3.6 L3 2.6"/>' +
+        '<path class="fr-mark" stroke="#fff" stroke-width="1.3" d="M-5.2 -4.6 L-3.4 -7"/>' +
+        '</g>'
+    },
+    {
+      id: 'pocketpet', slot: 'neck', label: 'Pocket pet', icon: '44 106 72 38', mini: '64 114 32 28',
       lines: ['beep beep! feed me', 'a pet for your pet', 'it never sleeps'],
-      // an egg-shaped pocket pet on a ball chain: a tiny screen with a pixel chick and three buttons
-      svg: '<g class="mouth-pocket">' +
-        '<path class="fr-mark" stroke="var(--pet-ink)" stroke-width="3" d="M80 106 L90 113.6"/><path class="fr-mark" stroke="#dfe6f0" stroke-width="1.6" stroke-dasharray=".2 2.5" d="M80 106 L90 113.6"/>' +
-        '<g transform="rotate(14 96 122)">' +
+      // an egg-shaped pocket pet worn on a ball chain: a tiny screen with a pixel chick and three buttons
+      svg: '<g class="neck-pocket">' +
+        '<path class="fr-mark" clip-path="url(#bodyClip)" stroke="var(--pet-ink)" stroke-width="3" d="M16 107 Q80 133 144 107"/><path class="fr-mark" clip-path="url(#bodyClip)" stroke="#dfe6f0" stroke-width="1.6" stroke-dasharray=".2 2.5" d="M16 107 Q80 133 144 107"/>' +
+        '<g transform="translate(-16 9.4)">' +
         '<path class="fr-part" fill="#ffe08a" d="M96 112 C101.6 112 104.6 118 104.6 123.4 C104.6 128.6 101 131.6 96 131.6 C91 131.6 87.4 128.6 87.4 123.4 C87.4 118 90.4 112 96 112 Z"/>' +
         '<path class="fr-mark" stroke="#fff6cf" stroke-width="1.3" d="M90 119 Q90.6 116 92.6 114.6"/>' +
         '<rect class="fr-thin" fill="#d3ecc9" x="91" y="117.4" width="10" height="7.6" rx="1.6"/>' +
@@ -2036,7 +2048,7 @@ function boa() {
       ]
     },
     { id: 'gyaru', name: 'Gyaru pack', emoji: '💅', price: '€2.49', text: 'Hibiscus, leopard and loose socks', items: ['hibiscus', 'leoparddress', 'galmakeup', 'decophone', 'photostrip', 'loosesocks'] },
-    { id: 'y2k', name: 'Y2K pack', emoji: '💿', price: '€2.49', text: 'Fuzzy hat, velour and a pocket pet', items: ['fuzzybucket', 'velour', 'tinytints', 'tattoochoker', 'pocketpet', 'platforms'] }
+    { id: 'y2k', name: 'Y2K pack', emoji: '💿', price: '€2.49', text: 'Fuzzy hat, velour and a pocket pet', items: ['fuzzybucket', 'velour', 'tinytints', 'pocketpet', 'candyring', 'platforms', 'tattoochoker'] }
   ];
   root.WardrobePacks.forEach(function (p) {
     if (!p.themes) return;

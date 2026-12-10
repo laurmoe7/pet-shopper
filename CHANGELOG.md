@@ -2,6 +2,10 @@
 
 What changed in Fumufumu, newest first. Build numbers match the one in Options.
 
+## Build 783
+- Pocket pet hangs round the neck; Candy ring for the mouth (Y2K pack)
+- Loose socks and velour tracksuit tidied
+
 ## Build 782
 - Gyaru pack: hibiscus clips, gal makeup, leopard dress, deco phone, photo strip, loose socks
 - Y2K pack: fuzzy bucket hat, tiny tints, velour tracksuit, tattoo choker, pocket pet, platform sneakers
