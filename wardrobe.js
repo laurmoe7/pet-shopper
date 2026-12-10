@@ -2012,19 +2012,25 @@ function boa() {
       })()) + '</g>'
     },
     {
-      id: 'galaxytee', slot: 'body', label: 'Galaxy top', layer: 'body', sleeves: true, icon: '8 100 144 46',
+      id: 'galaxyhoodie', slot: 'body', label: 'Galaxy hoodie', layer: 'body', sleeves: true, icon: '8 100 144 46',
       lines: ['I contain galaxies', 'reblog if you agree', 'space is my aesthetic'],
-      // a deep purple top printed with soft pink, violet and blue clouds and a scatter of stars
-      svg: frock('galaxytee', FR_ROUND, '#3b2f7a', frHem('#2c2463', 4, 1.02),
+      // a deep purple hoodie printed with soft pink, violet and blue clouds and stars: the hood lies rolled round his shoulders,
+      // two white cords with pink tips hang from it, and it has a front pocket and a ribbed hem
+      svg: frock('galaxyhoodie', FR_ROUND, '#3b2f7a', frHem('#2c2463', 5, 1.03) + '<path class="fr-mark" stroke="#4a3c96" stroke-width="1" d="M30 128.4 v4 M42 132.4 v4 M55 135 v4 M67.4 136.6 v4 M80 137 v4 M92.6 136.6 v4 M105 135 v4 M118 132.4 v4 M130 128.4 v4"/>',
         '<ellipse fill="#8a4fd0" opacity=".7" cx="40" cy="122" rx="26" ry="10" transform="rotate(-18 40 122)"/>' +
         '<ellipse fill="#e46fc4" opacity=".6" cx="52" cy="126" rx="15" ry="5.4" transform="rotate(-18 52 126)"/>' +
         '<ellipse fill="#3fa9e0" opacity=".55" cx="112" cy="120" rx="24" ry="8" transform="rotate(14 112 120)"/>' +
         '<ellipse fill="#8a4fd0" opacity=".6" cx="96" cy="130" rx="18" ry="5" transform="rotate(8 96 130)"/>' +
         '<ellipse fill="#ffc4e8" opacity=".5" cx="50" cy="125.4" rx="7" ry="2.4" transform="rotate(-18 50 125.4)"/>' +
         '<ellipse fill="#bfe6ff" opacity=".5" cx="116" cy="119.4" rx="8" ry="2.4" transform="rotate(14 116 119.4)"/>' +
-        '<path fill="#fffaf2" d="' + starPath(72, 126, 3, 1.1) + starPath(128, 113, 2.4, .9) + starPath(27, 113.4, 2.2, .8) + '"/>' +
-        '<path class="fr-mark" stroke="#fffaf2" stroke-width="1.3" d="M40 115 h.1 M60 133 h.1 M88 122 h.1 M100 113 h.1 M112 131 h.1 M136 121 h.1 M22 121 h.1 M66 117 h.1 M84 132.6 h.1 M124 126 h.1"/>',
-        '<path class="fr-mark" stroke="#6a58c4" stroke-width="2.2" d="M17.4 108.4 Q80 120.4 142.6 108.4"/>')
+        '<path fill="#fffaf2" d="' + starPath(58, 129.6, 3, 1.2) + starPath(127, 123, 2.6, 1) + starPath(30, 121.6, 2.2, .9) + starPath(106, 131, 2.4, 1) + starPath(80, 130.4, 2, .8) + '"/>' +
+        '<path class="fr-mark" stroke="#fffaf2" stroke-width="1.3" d="M40 124 h.1 M48 131.6 h.1 M68 133.6 h.1 M94 133.4 h.1 M116 126.6 h.1 M137 119.6 h.1 M23 116 h.1 M66 124.6 h.1 M95 124.6 h.1 M120 132 h.1 M38 118.4 h.1 M140 114 h.1"/>',
+        '<path class="fr-mark" stroke="#6a58c4" stroke-width="1.4" d="M59 134.6 Q60.6 127.6 65 125 H95 Q99.4 127.6 101 134.6"/>' +
+        '<path class="fr-mark" stroke="var(--pet-ink)" stroke-width="9.4" d="M22 108.6 Q80 121.6 138 108.6"/><path class="fr-mark" stroke="#4a3c96" stroke-width="6.6" d="M22 108.6 Q80 121.6 138 108.6"/>' +
+        '<path class="fr-mark" stroke="#6a58c4" stroke-width="1.5" d="M27 107.6 Q80 119.4 133 107.6"/>' +
+        '<path class="fr-mark" stroke="var(--pet-ink)" stroke-width="1" d="M80 112.4 V117.6"/>' +
+        '<path class="fr-mark" stroke="var(--pet-ink)" stroke-width="2.8" d="M72.6 117 Q71.4 122 73 126.6 M87.4 117 Q88.8 121 87.4 124.4"/><path class="fr-mark" stroke="#fffaf2" stroke-width="1.3" d="M72.6 117 Q71.4 122 73 126.6 M87.4 117 Q88.8 121 87.4 124.4"/>' +
+        '<rect class="fr-thin" fill="#ff9ec4" x="71.6" y="126" width="2.8" height="4" rx="1"/><rect class="fr-thin" fill="#ff9ec4" x="86" y="123.8" width="2.8" height="4" rx="1"/>')
     },
     {
       id: 'bubbletea', slot: 'mouth', label: 'Bubble tea', icon: '70 96 46 38', mini: '76 100 36 32',
@@ -2106,7 +2112,7 @@ function boa() {
     },
     { id: 'eighties', name: '80s pack', emoji: '📼', price: '€1.99', text: 'Neon, a mixtape and leg warmers', items: ['sweatband', 'windbreaker', 'neonshades', 'mixtape', 'legwarmers'] },
     { id: 'nineties', name: '90s pack', emoji: '💾', price: '€1.99', text: 'Flannel, a beanie and stompy boots', items: ['slouchbeanie', 'flannel', 'yoyo', 'discman', 'combatboots'] },
-    { id: 'twentytens', name: '2010s pack', emoji: '📱', price: '€1.99', text: 'Flower crown, galaxy print and bubble tea', items: ['flowercrown', 'galaxytee', 'bubbletea', 'spinner', 'checkershoes'] }
+    { id: 'twentytens', name: '2010s pack', emoji: '📱', price: '€1.99', text: 'Flower crown, galaxy print and bubble tea', items: ['flowercrown', 'galaxyhoodie', 'bubbletea', 'spinner', 'checkershoes'] }
   ];
   root.WardrobePacks.forEach(function (p) {
     if (!p.themes) return;

@@ -2,6 +2,9 @@
 
 What changed in Fumufumu, newest first. Build numbers match the one in Options.
 
+## Build 788
+- Galaxy top is now a Galaxy hoodie: rolled hood, cords, pocket, ribbed hem
+
 ## Build 787
 - Flower crown fuller: seven blooms, leaves and buds
 - Sweatband keeps his outline at its ends
