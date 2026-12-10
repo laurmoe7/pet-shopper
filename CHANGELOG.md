@@ -2,6 +2,9 @@
 
 What changed in Fumufumu, newest first. Build numbers match the one in Options.
 
+## Build 777
+- Fluffy robe: pocket removed
+
 ## Build 776
 - Masquerade mask: a fan of feathers above it, clear of ears
 - Glass slippers look like glass

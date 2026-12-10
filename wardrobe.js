@@ -1393,13 +1393,12 @@ function boa() {
     {
       id: 'bathrobe', slot: 'body', label: 'Fluffy robe', layer: 'body', sleeves: true, icon: '8 100 144 46',
       lines: ['fresh from the bath', 'so fluffy!', 'spa day!'],
-      // a pink towelling robe with a cream shawl collar that tapers away, a rose belt tied in a bow, a pocket and a few soft loops of towelling
+      // a pink towelling robe with a cream shawl collar that tapers away, a rose belt tied in a bow and a few soft loops of towelling
       svg: frock('bathrobe', FR_V, '#f7c3cc', frHem('#f2a7b5', 4, 1.02),
         '<path class="fr-mark" stroke="#fbdde2" stroke-width="2" d="M24 114 h.1 M33 121 h.1 M46 118 h.1 M57 126 h.1 M103 126 h.1 M114 118 h.1 M127 121 h.1 M136 114 h.1 M68 131 h.1 M92 131 h.1"/>' +
         '<path class="fr-mark" stroke="var(--pet-ink)" stroke-width="6.4" d="M6 112 Q80 142 154 112"/><path class="fr-mark" stroke="#ee8fa6" stroke-width="3.8" d="M6 112 Q80 142 154 112"/>',
         frBoth('<path class="fr-part" fill="#fff6ea" d="M33 106.8 Q51 108.4 66 111.4 L80 121 L77 126.8 L61 116.6 Q47 112.6 33 106.8 Z"/>') +
-        '<path class="fr-part" fill="#ee8fa6" d="M77.6 128 C75.4 131.6 74.6 134.6 74.6 138.6 L78.6 137.4 L79.6 129 Z M82.4 128 C84.6 131.6 85.4 134.6 85.4 138.6 L81.4 137.4 L80.4 129 Z"/>' + frBow(80, 127.4, '#ee8fa6') +
-        '<path class="fr-part" fill="#f9d0d6" d="M105.4 119 L117.6 115.4 L119.8 122.4 Q119.2 126.2 114 127.2 Q108.6 128 107 124.8 Z"/><path class="fr-mark" stroke="#fff6ea" stroke-width="2" d="M107 120.6 L117.2 117.6"/>')
+        '<path class="fr-part" fill="#ee8fa6" d="M77.6 128 C75.4 131.6 74.6 134.6 74.6 138.6 L78.6 137.4 L79.6 129 Z M82.4 128 C84.6 131.6 85.4 134.6 85.4 138.6 L81.4 137.4 L80.4 129 Z"/>' + frBow(80, 127.4, '#ee8fa6'))
     },
     {
       id: 'teddyfriend', slot: 'hat', label: 'Teddy friend', icon: '54 -2 52 48',
