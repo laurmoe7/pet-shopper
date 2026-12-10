@@ -2,6 +2,11 @@
 
 What changed in Fumufumu, newest first. Build numbers match the one in Options.
 
+## Build 778
+- Two duo packs with two themes each: Knights & Wizards, Chocolate & Vanilla
+- Sixteen new cosmetics
+- Shop: a duo pack shows both themes, each with Try on
+
 ## Build 777
 - Fluffy robe: pocket removed
 

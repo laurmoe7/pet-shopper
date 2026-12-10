@@ -40,33 +40,49 @@ function plusCard(o) {
   card.append(head, perks, plans, cta);
   return card;
 }
-/** @returns {HTMLElement} A tile for a cosmetic pack: a sticker on a soft round, a name, a line of text and a price button, then its items and Try on. */
-function shopCard(o) {
-  var card = shopEl('div', 'shop-card'), body = shopEl('div', 'shop-body'), buy = shopEl('button', 'pill-btn shop-buy', o.price), pic = shopEl('span', 'shop-pic');
-  buy.type = 'button'; buy.dataset.name = o.name;
-  body.append(shopEl('b', '', o.name), shopEl('span', '', o.text));
-  pic.appendChild(emojiImg(o.emoji, ''));
+/** @returns {HTMLElement} A row of a pack's items as small pictures, ending in a Try on button (for one theme of a duo pack when `theme` is given). */
+function shopItems(o, ids, theme) {
   var items = shopEl('div', 'shop-items'), wear = shopEl('button', 'pill-btn shop-try', 'Try on');
-  o.items.map(wardrobeItem).forEach(function (w) {
+  ids.map(wardrobeItem).forEach(function (w) {
     var tile = shopEl('span', 'shop-item'); tile.title = w.label; tile.setAttribute('aria-label', w.label); tile.setAttribute('role', 'img');
     tile.appendChild(svgIcon(w.mini || w.icon || '32 2 96 60', w.svg));
     items.appendChild(tile);
   });
   wear.type = 'button'; wear.dataset.pack = o.id;
+  if (theme !== undefined) wear.dataset.theme = theme;
   items.appendChild(wear);
-  card.append(pic, body, buy, items);
+  return items;
+}
+/**
+ * @returns {HTMLElement} A tile for a cosmetic pack: a sticker on a soft round, a name, a line of text and a price button, then its items and Try on.
+ * A duo pack shows both themes' stickers and a named row of items, with its own Try on, per theme.
+ */
+function shopCard(o) {
+  var card = shopEl('div', 'shop-card'), body = shopEl('div', 'shop-body'), buy = shopEl('button', 'pill-btn shop-buy', o.price), pic = shopEl('span', 'shop-pic');
+  buy.type = 'button'; buy.dataset.name = o.name;
+  body.append(shopEl('b', '', o.name), shopEl('span', '', o.text));
+  card.append(pic, body, buy);
+  if (!o.themes) { pic.appendChild(emojiImg(o.emoji, '')); card.appendChild(shopItems(o, o.items)); return card; }
+  card.classList.add('duo'); pic.classList.add('duo');
+  body.insertBefore(shopEl('i', 'shop-duo', '2 themes'), body.firstChild);
+  o.themes.forEach(function (t, i) {
+    pic.appendChild(emojiImg(t.emoji, ''));
+    card.append(shopEl('span', 'shop-theme', t.name), shopItems(o, t.items, i));
+  });
   return card;
 }
 /**
  * Dresses the pet in a pack (one thing per slot, the first the pack lists; whatever it wore comes off) and opens the dressing room on it.
  * @param {string} id A pack's id.
+ * @param {string} [theme] For a duo pack: which of its themes (its place in `themes`).
  */
-function tryPack(id) {
+function tryPack(id, theme) {
   var pack = SHOP_PACKS.filter(function (p) { return p.id === id; })[0];
   if (!pack) return;
+  var part = pack.themes && pack.themes[Number(theme) || 0], ids = part ? part.items.concat(part.extra || []) : pack.items;
   var outfit = state.pet.outfit;
   L.OUTFIT_SLOTS.forEach(function (slot) { L.toggleWorn(outfit, slot, 'none'); });
-  pack.items.map(wardrobeItem).forEach(function (w) { if (!L.wornIds(outfit, w.slot).length) L.toggleWorn(outfit, w.slot, w.id); });
+  ids.map(wardrobeItem).forEach(function (w) { if (!L.wornIds(outfit, w.slot).length) L.toggleWorn(outfit, w.slot, w.id); });
   save();
   dressUp(pet, outfit);
   sound('excited');
@@ -90,7 +106,7 @@ $('shopList').addEventListener('click', function (e) {
     return;
   }
   var t = e.target.closest('.shop-try');
-  if (t) { tryPack(t.dataset.pack); return; }
+  if (t) { tryPack(t.dataset.pack, t.dataset.theme); return; }
   var b = e.target.closest('.shop-buy');
   if (!b) return;
   sound('tap');

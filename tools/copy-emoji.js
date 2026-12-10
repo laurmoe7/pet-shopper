@@ -7,6 +7,7 @@ const path = require('path');
 require('../foods.js');
 require('../tasks.js');
 require('../personalities.js');
+require('../wardrobe.js');
 const src = process.argv[2];
 if (!src) { console.error('usage: node tools/copy-emoji.js <openmoji>/color/svg'); process.exit(1); }
 const out = path.join(__dirname, '..', 'emoji');
@@ -35,7 +36,9 @@ const RING_ICONS = ['💥', '🚫', '⛅', '🧸', '↩️', '🔴'];
 // and the language flags in Options (app-lang.js)
 const LANG_ICONS = ['🇳🇱', '🇺🇸'];
 const CELEBRATION_ICONS = ['🎃', '🐣', '👑', '🎄', '🌷'];   // (the Halloween, Easter and King's Day box notifications, and the card Mini Fumu shows before a celebration)
-const used = global.Foods.all.concat(global.Tasks.all, global.Personalities.map((p) => p.icon), TAB_ICONS, SEND_ICONS, RING_ICONS, LANG_ICONS, CELEBRATION_ICONS);
+// and the Shop's pack pictures (wardrobe.js; a duo pack has one per theme)
+const PACK_ICONS = global.WardrobePacks.reduce((all, p) => all.concat(p.themes ? p.themes.map((t) => t.emoji) : [p.emoji]), []);
+const used = global.Foods.all.concat(PACK_ICONS, global.Tasks.all, global.Personalities.map((p) => p.icon), TAB_ICONS, SEND_ICONS, RING_ICONS, LANG_ICONS, CELEBRATION_ICONS);
 for (const e of used) {
   const file = path.basename(global.Foods.emojiFile(e));
   const from = path.join(src, file);

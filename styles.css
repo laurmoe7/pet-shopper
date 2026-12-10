@@ -1349,6 +1349,10 @@ html.desktop-list .picker.room-sheet .picker-inner { max-height: calc(var(--shee
 .rain-shine, .rain-brim-shine { fill: none; stroke: #ffe58f; stroke-width: 2; stroke-linecap: round; }
 .pet[data-clothes="tuxedo"] .arm ellipse:not(.arm-hi) { fill: #4a4352; }
 .pet[data-clothes="pyjamas"] .arm ellipse:not(.arm-hi) { fill: #a9c8f0; }
+.pet[data-clothes="tabard"] .arm ellipse:not(.arm-hi) { fill: #cdd5e3; }
+.pet[data-clothes="starrobe"] .arm ellipse:not(.arm-hi) { fill: #6f8fe0; }
+.pet[data-clothes="cocoadress"] .arm ellipse:not(.arm-hi) { fill: #8a5638; }
+.pet[data-clothes="vanilladress"] .arm ellipse:not(.arm-hi) { fill: #fff1cf; }
 /* build 762: more shoes (and their undersides for the sitting pose) and outfits */
 .sn-upper { fill: #e8545f; stroke: var(--pet-ink); stroke-width: 1.7; stroke-linejoin: round; }
 .sn-cap { fill: #fffaf2; stroke: var(--pet-ink); stroke-width: 1.3; stroke-linejoin: round; }
@@ -3705,6 +3709,11 @@ html.desktop-pet.ring-open .stage .bubble.ring-moved { left: var(--rl, 4px) !imp
 .shop-item { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 12px; background: var(--surface); box-shadow: inset 0 0 0 1.5px var(--line); }
 .shop-item > svg { width: 28px; height: 28px; overflow: hidden; }
 .shop-try { margin-left: auto; white-space: nowrap; }
+/* build 778: a duo pack: both themes' stickers overlapping, a small tag, and a named row of items per theme */
+.shop-pic.duo > img { width: 27px; height: 27px; grid-area: 1 / 1; translate: -8px -6px; }
+.shop-pic.duo > img + img { translate: 8px 7px; }
+.shop-duo { align-self: flex-start; padding: 1px 8px; border-radius: 999px; background: var(--badge); color: #fff; font-style: normal; font-size: .68rem; font-weight: 800; letter-spacing: .02em; }
+.shop-theme { grid-column: 1 / -1; margin-bottom: -8px; font-size: .78rem; font-weight: 800; color: var(--muted); }
 /* the Fumufumu Plus card: a soft glow at the top, sparkles, ticked perks and a yearly / monthly pick */
 .plus-card { position: relative; display: flex; flex-direction: column; gap: 12px; padding: 14px 14px 12px; border-radius: 24px; border: 2px solid var(--outline); box-shadow: 0 3px 0 var(--shadow); overflow: hidden;
   background: radial-gradient(120% 70% at 85% -10%, var(--hl-glow), transparent 60%), linear-gradient(color-mix(in srgb, var(--hl) 26%, var(--paper)), var(--paper) 62%); }

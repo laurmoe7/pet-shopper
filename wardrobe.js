@@ -1592,15 +1592,234 @@ function boa() {
           '<path class="fr-mark" stroke="#fff" stroke-width="1.6" d="M' + (x - 7) + ' 142.6 Q' + (x - 6.4) + ' 144.4 ' + (x - 4.4) + ' 145"/>' +
           '<path class="fr-glass" fill="#fff" d="' + heartPath(x + 1.4, 143, 2) + '"/>';
       }).join('') + '</g>'
+    },
+    // ---- build 778: two duo packs, each with two themes (Knights & Wizards, Chocolate & Vanilla) ----
+    {
+      id: 'tabard', slot: 'body', label: 'Knight tabard', layer: 'body', sleeves: true, icon: '8 100 144 46',
+      lines: ['for the kingdom!', 'sir snacks-a-lot', 'clank clank'],
+      // silver mail with a red tabard down the front, gold stitching and a gold heart for a crest
+      svg: frock('tabard', FR_ROUND, '#cdd5e3', frHem('#aab4c8', 4, 1.02),
+        '<path class="fr-mark" stroke="#a9b4c9" stroke-width="1.1" d="' + (function () {
+          var d = '';
+          [108, 114, 120, 126, 132].forEach(function (y, r) { for (var x = (r % 2 ? 12 : 16); x < 150; x += 8) d += 'M' + x + ' ' + y + ' q2 2.6 4 0 '; });
+          return d;
+        })() + '"/>' +
+        '<path class="fr-part" fill="#e2574f" d="M56 100 Q51 122 46 142 H114 Q109 122 104 100 Z"/>' +
+        '<path class="fr-mark" stroke="#ffd36b" stroke-width="1.3" stroke-dasharray="2.4 2" d="M59.8 104 Q55.6 122 51.8 139 M100.2 104 Q104.4 122 108.2 139"/>',
+        '<path class="fr-thin" fill="#ffd36b" d="' + heartPath(80, 124.6, 5.2) + '"/>' +
+        '<path class="fr-mark" stroke="#fff3c2" stroke-width="1.1" d="M76.4 122.8 Q77 121 78.6 120.6"/>')
+    },
+    {
+      id: 'shieldcharm', slot: 'neck', label: 'Shield charm', icon: '44 106 72 36', mini: '66 114 28 26',
+      lines: ['none shall pass!', 'my coat of arms', 'brave and snacky'],
+      svg: '<g class="neck-shield">' +
+        '<path class="locket-chain" clip-path="url(#bodyClip)" d="M16 107 Q80 133 144 107"/>' +
+        '<circle class="locket-ring" cx="80" cy="119.6" r="1.9"/>' +
+        '<path class="fr-part" fill="#7fb2ee" d="M72 121.6 H88 V129 C88 133.6 84.4 136.4 80 138 C75.6 136.4 72 133.6 72 129 Z"/>' +
+        '<path fill="#fffaf2" d="M80 121.6 H88 V128.6 H80 Z M72 128.6 H80 V138 C75.6 136.4 72 133.6 72 129 Z"/>' +
+        '<path class="fr-mark" stroke="var(--pet-ink)" stroke-width="1.5" d="M72 121.6 H88 V129 C88 133.6 84.4 136.4 80 138 C75.6 136.4 72 133.6 72 129 Z"/>' +
+        '<path class="fr-thin" fill="#ffd36b" d="' + starPath(80, 128.6, 3.2, 1.4) + '"/>' +
+        '</g>'
+    },
+    {
+      id: 'toysword', slot: 'mouth', label: 'Toy sword', icon: '62 92 62 34',
+      lines: ['en garde!', 'have at thee!', 'it is only foam'],
+      // carried in his mouth by the grip, like a dog with a stick
+      svg: '<g class="mouth-sword" transform="translate(0 3) rotate(10 80 107)">' +
+        '<path class="fr-part" fill="#e6ebf3" d="M88 104.2 H111 L116.4 107 L111 109.8 H88 Z"/>' +
+        '<path class="fr-mark" stroke="#b7c2d6" stroke-width="1.1" d="M90.4 107 H110"/>' +
+        '<path class="fr-mark" stroke="#fff" stroke-width="1" d="M91 105.6 H100"/>' +
+        '<rect class="fr-part" fill="#ffd36b" x="84.4" y="100.4" width="4" height="13.2" rx="1.8"/>' +
+        '<rect class="fr-part" fill="#a8703f" x="74" y="104.8" width="10.6" height="4.4" rx="1.6"/>' +
+        '<circle class="fr-part" fill="#ffd36b" cx="72.6" cy="107" r="2.5"/>' +
+        '</g>'
+    },
+    {
+      id: 'sabatons', slot: 'feet', label: 'Armour boots', icon: '40 126 80 24', mini: '47 131 22 18',
+      lines: ['clank! clank!', 'stompy and shiny', 'mind your toes'],
+      svg: '<g class="feet-sabaton">' + [58, 102].map(function (x) {
+        return '<path class="fr-part" fill="#cdd5e3" d="M' + (x - 8.6) + ' 133.6 H' + (x + 8.6) + ' V140.6 C' + (x + 9.4) + ' 145.6 ' + (x + 5) + ' 146.8 ' + x + ' 146.8 C' + (x - 5) + ' 146.8 ' + (x - 9.4) + ' 145.6 ' + (x - 8.6) + ' 140.6 Z"/>' +
+          '<path class="fr-part" fill="#e2574f" d="M' + (x - 9.4) + ' 132.4 H' + (x + 9.4) + ' V136 H' + (x - 9.4) + ' Z"/>' +
+          '<path class="fr-mark" stroke="#9eabc2" stroke-width="1.1" d="M' + (x - 7.6) + ' 139.6 Q' + x + ' 142.4 ' + (x + 7.6) + ' 139.6 M' + (x - 6.6) + ' 143 Q' + x + ' 145.4 ' + (x + 6.6) + ' 143"/>' +
+          '<path class="fr-mark" stroke="#fff" stroke-width="1.3" d="M' + (x - 6.4) + ' 138 v2.4"/>' +
+          '<circle class="fr-thin" fill="#ffd36b" cx="' + x + '" cy="134.2" r="1.3"/>';
+      }).join('') + '</g>'
+    },
+    {
+      id: 'wizardhat', slot: 'hat', label: 'Wizard hat', icon: '50 -8 66 56',
+      lines: ['abracadabra!', 'a spell for snacks', 'hocus pocus'],
+      // a tall blue hat with a bent tip, gold stars and a gold band
+      svg: '<g class="hat-wizard" transform="rotate(-4 80 38)">' +
+        '<path class="fr-part" fill="#6f8fe0" d="M63 37 Q67 18 77 6 Q83 -2 97 -4 Q92 2 92.6 8 Q95.4 22 97 37 Z"/>' +
+        '<path class="fr-mark" stroke="#9db5f0" stroke-width="1.6" d="M69.6 29 Q72.6 17.4 80.4 8.6"/>' +
+        '<path class="fr-thin" fill="#ffe08a" d="' + starPath(84.6, 18.6, 3.6, 1.5) + '"/>' +
+        '<path fill="#ffe9a6" d="' + starPath(76, 25.4, 1.9, .8) + ' ' + starPath(90.4, 27, 1.6, .7) + '"/>' +
+        '<ellipse class="fr-part" fill="#5676cc" cx="80" cy="38" rx="25" ry="5.6"/>' +
+        '<path class="fr-part" fill="#ffd36b" d="M64 31.4 Q80 36.4 96.4 31.4 L97 36 Q80 41 63.4 36 Z"/>' +
+        '<path class="fr-mark" stroke="#7d9be6" stroke-width="1.2" d="M60 39.6 Q80 44.6 100 39.6"/>' +
+        '</g>'
+    },
+    {
+      id: 'starrobe', slot: 'body', label: 'Star robe', layer: 'body', sleeves: true, icon: '8 100 144 46',
+      lines: ['swish, swish', 'woven from night sky', 'mind the hem'],
+      // a blue robe with gold trim and hem, scattered with stars and little moons
+      svg: frock('starrobe', FR_V, '#6f8fe0', frHem('#ffd36b', 4, 1.02),
+        '<path fill="#ffe9a6" d="' + [[24, 114], [44, 122], [62, 126], [98, 126], [116, 122], [136, 114], [72, 132], [52, 115], [108, 115]].map(function (p, i) { return starPath(p[0], p[1], i % 2 ? 1.6 : 2.5, i % 2 ? .7 : 1.05); }).join(' ') + '"/>' +
+        '<path fill="#fff6d6" d="M33 119 a3.6 3.6 0 1 0 2.6 5 a2.9 2.9 0 1 1 -2.6 -5 Z M126 119.6 a3.6 3.6 0 1 0 2.6 5 a2.9 2.9 0 1 1 -2.6 -5 Z M88 129 a3 3 0 1 0 2.2 4.2 a2.4 2.4 0 1 1 -2.2 -4.2 Z"/>',
+        '<path class="fr-mark" stroke="#ffd36b" stroke-width="2.2" d="M17 107.8 Q46 109.4 65.4 113 L80 123.4 L94.6 113 Q114 109.4 143 107.8"/>' +
+        '<path class="fr-thin" fill="#ffd36b" d="' + starPath(80, 126.4, 3.4, 1.4) + '"/>')
+    },
+    {
+      id: 'beard', slot: 'mouth', label: 'Wizard beard', icon: '48 92 64 52',
+      lines: ['wise beyond my years', 'it took ages to grow', 'you shall not snack!'],
+      svg: '<g class="mouth-beard" transform="translate(8 8) scale(.9 1)">' +
+        '<path class="fr-part" fill="#fffaf2" d="M57 102 C62 97.6 73 99.6 80 103.4 C87 99.6 98 97.6 103 102 C107 110 102 117.6 98 120 C99 126 92.6 129 89.6 128.4 C88.6 134.6 83.6 137 80 141.6 C76.4 137 71.4 134.6 70.4 128.4 C67.4 129 61 126 62 120 C58 117.6 53 110 57 102 Z"/>' +
+        '<path class="fr-mark" stroke="#ddd3c7" stroke-width="1.2" d="M80 112 V124 M71.6 109 Q70 115.6 72.6 121 M88.4 109 Q90 115.6 87.4 121 M76.6 127 Q77.4 131.6 80 134.4 M64.6 107.6 Q63.6 111.6 65.6 115 M95.4 107.6 Q96.4 111.6 94.4 115"/>' +
+        '<path class="fr-part" fill="#fffaf2" d="M80 104.6 C74 100.2 65 101 60.4 105.4 C66 108.4 75 108.4 80 106.2 C85 108.4 94 108.4 99.6 105.4 C95 101 86 100.2 80 104.6 Z"/>' +
+        '</g>'
+    },
+    {
+      id: 'curlshoes', slot: 'feet', label: 'Curly-toe shoes', icon: '34 126 92 24', mini: '38 130 32 20',
+      lines: ['jingle jingle', 'toes to the sky', 'a spell on my step'],
+      svg: '<g class="feet-curl">' + [58, 102].map(function (x) {
+        // a blue shoe whose toe curls up and round to the outside, with a gold bell on the tip
+        var o = x < 80 ? -1 : 1;
+        function p(dx, y) { return (x + o * dx).toFixed(1) + ' ' + y; }
+        return '<path class="fr-part" fill="#6f8fe0" d="M' + p(-8.6, 141.4) + ' C' + p(-8.6, 136.4) + ' ' + p(3, 136.2) + ' ' + p(8, 140.2) + ' C' + p(11.4, 142.4) + ' ' + p(14.6, 140.6) + ' ' + p(13.4, 136.6) +
+          ' C' + p(18.6, 138.6) + ' ' + p(17.6, 146) + ' ' + p(9, 146.6) + ' C' + p(2, 147.2) + ' ' + p(-8.6, 147.6) + ' ' + p(-8.6, 141.4) + ' Z"/>' +
+          '<path class="fr-mark" stroke="#ffd36b" stroke-width="1.5" d="M' + p(-6.6, 139.4) + ' Q' + p(-1, 137) + ' ' + p(4.6, 139.6) + '"/>' +
+          '<path class="fr-mark" stroke="#9db5f0" stroke-width="1.2" d="M' + p(-5.6, 143.6) + ' Q' + p(-4.6, 145) + ' ' + p(-2.4, 145.4) + '"/>' +
+          '<circle class="fr-thin" fill="#ffd36b" cx="' + (x + o * 12.8) + '" cy="135.4" r="2.2"/>';
+      }).join('') + '</g>'
+    },
+    {
+      id: 'bonbon', slot: 'hat', label: 'Bonbon', icon: '54 6 52 42',
+      lines: ['do not eat my hat', 'filled with caramel', 'one left in the box'],
+      // a chocolate in its gold paper cup, with a drizzle of white chocolate and a sugar heart
+      svg: '<g class="hat-bonbon" transform="rotate(-4 80 40)">' +
+        '<path class="fr-part" fill="#ffd98a" d="M59.6 29 L64 41.4 Q80 46 96 41.4 L100.4 29 Z"/>' +
+        '<path class="fr-mark" stroke="#e3b25a" stroke-width="1.1" d="M66.6 32 l2 10 M73.4 33.6 l1 10 M80 34 v10 M86.6 33.6 l-1 10 M93.4 32 l-2 10"/>' +
+        '<path class="fr-part" fill="#7d4c33" d="M62 30.6 C62 12.6 98 12.6 98 30.6 Q80 36.6 62 30.6 Z"/>' +
+        '<path class="fr-mark" stroke="#a87052" stroke-width="1.5" d="M67.4 25 Q69.6 19.6 75 17.6"/>' +
+        '<path class="fr-mark" stroke="#fff3df" stroke-width="1.9" d="M68.4 25.4 L75.6 18.6 M73 30.4 L86 18.8 M81.6 31.6 L92.4 22"/>' +
+        '<path class="fr-thin" fill="#ff8fb0" d="' + heartPath(80, 15.4, 3) + '"/>' +
+        '</g>'
+    },
+    {
+      id: 'cocoadress', slot: 'body', label: 'Cocoa dress', layer: 'body', sleeves: true, icon: '8 100 144 46',
+      lines: ['dipped in chocolate', 'do I smell cocoa?', 'sweet as a truffle'],
+      // a chocolate dress with cream icing dripping from the neckline, a cream frill and a few sprinkles
+      svg: frock('cocoadress', FR_ROUND, '#8a5638', frRuffle('#fff3df', '#e6d3bd'),
+        '<path class="fr-mark" stroke="#fff3df" stroke-width="8" d="M12 104 Q80 117 148 104"/>' +
+        '<path class="fr-mark" stroke="#fff3df" stroke-width="5" d="M26 110 v6 M40 113 v3 M54 115 v8 M68 116.6 v3.4 M80 117 v9 M92 116.6 v3.4 M106 115 v8 M120 113 v3 M134 110 v6"/>' +
+        '<path class="fr-mark" stroke-width="1.7" stroke="#ff8fb0" d="M33 109 l2 1 M61 113.6 l2 .6 M99 113.4 l-2 .8 M127 108.8 l-2 1"/>' +
+        '<path class="fr-mark" stroke-width="1.7" stroke="#8fd3c2" d="M47 111.6 l1.6 1.2 M87 114.6 l2 -.2 M113 111.4 l-1.6 1.4"/>' +
+        '<path class="fr-mark" stroke-width="1.7" stroke="#ffd36b" d="M74 114.6 l2 .4 M20 106.6 l1.6 1.2 M140 106.6 l-1.6 1.2"/>',
+        '')
+    },
+    {
+      id: 'chocbar', slot: 'mouth', label: 'Chocolate bar', icon: '62 96 40 38',
+      lines: ['just one square', 'mine! all mine', 'melting already'],
+      // a bar held by its top corner: bare chocolate squares above the torn foil and a red wrapper
+      svg: '<g class="mouth-choc" transform="rotate(-10 80 106)">' +
+        '<path class="fr-part" fill="#7d4c33" d="M72 104 Q72 102.6 73.4 102.6 H86.6 Q88 102.6 88 104 V116 H72 Z"/>' +
+        '<path class="fr-mark" stroke="#5f3826" stroke-width="1.1" d="M80 103.4 V115 M72.8 109.4 H87.2"/>' +
+        '<path class="fr-mark" stroke="#a87052" stroke-width="1.1" d="M74.4 105.4 h3 M82.4 105.4 h3"/>' +
+        '<path class="fr-part" fill="#e9eef5" d="M70.6 115.6 l2.4 -2 l2.4 2 l2.3 -2 l2.3 2 l2.3 -2 l2.3 2 l2.4 -2 l2.4 2 V119 H70.6 Z"/>' +
+        '<path class="fr-part" fill="#e8545f" d="M70.6 118.4 H89.4 V128.6 Q89.4 130 88 130 H72 Q70.6 130 70.6 128.6 Z"/>' +
+        '<rect fill="#fff3df" x="74" y="121.4" width="12" height="5" rx="1.4"/>' +
+        '<path class="fr-mark" stroke="#e8545f" stroke-width="1.1" d="M76.4 123.9 h7.2"/>' +
+        '</g>'
+    },
+    {
+      id: 'chocshoes', slot: 'feet', label: 'Truffle shoes', icon: '40 128 80 22', mini: '47 134 22 16',
+      lines: ['squish squish', 'do not lick them', 'a trail of cocoa'],
+      svg: '<g class="feet-choc">' + [58, 102].map(function (x) {
+        // a chocolate shoe with cream icing dripping over the toe and a gold bow
+        return '<path class="fr-part" fill="#8a5638" d="M' + (x - 9.2) + ' 142 C' + (x - 9.2) + ' 137.6 ' + (x + 9.2) + ' 137.6 ' + (x + 9.2) + ' 142 C' + (x + 9.4) + ' 145.8 ' + (x + 5) + ' 146.8 ' + x + ' 146.8 C' + (x - 5) + ' 146.8 ' + (x - 9.4) + ' 145.8 ' + (x - 9.2) + ' 142 Z"/>' +
+          '<path class="fr-thin" fill="#fff3df" d="M' + (x - 6.4) + ' 139.6 Q' + x + ' 137.4 ' + (x + 6.4) + ' 139.6 Q' + (x + 6.6) + ' 142.6 ' + (x + 4.6) + ' 142.4 Q' + (x + 3.4) + ' 140.8 ' + (x + 2.2) + ' 142.6 Q' + (x + 1) + ' 145 ' + (x - .6) + ' 142.6 Q' + (x - 2) + ' 140.8 ' + (x - 3.4) + ' 142.6 Q' + (x - 5.6) + ' 144 ' + (x - 6.4) + ' 139.6 Z"/>' +
+          '<path class="fr-mark" stroke="#b07a58" stroke-width="1.2" d="M' + (x - 6.6) + ' 144 Q' + (x - 5.4) + ' 145.4 ' + (x - 3.4) + ' 145.6"/>' +
+          '<circle class="fr-thin" fill="#ff8fb0" cx="' + x + '" cy="139.2" r="1.5"/>';
+      }).join('') + '</g>'
+    },
+    {
+      id: 'conehat', slot: 'hat', label: 'Dropped cone', icon: '52 -10 58 56',
+      lines: ['oops, my ice cream', 'still good!', 'brain freeze'],
+      // an ice cream dropped on his head: the vanilla scoop melting over it and the waffle cone sticking up
+      svg: '<g class="hat-cone" transform="rotate(9 80 38)">' +
+        '<clipPath id="coneHatClip"><path d="M67.6 27 L80 -6 L92.4 27 Z"/></clipPath>' +
+        '<path fill="#edba72" d="M67.6 27 L80 -6 L92.4 27 Z"/>' +
+        '<path class="fr-mark" clip-path="url(#coneHatClip)" stroke="#cf9648" stroke-width="1.1" d="M66 20 L82 4 M68 28 L88 8 M76 30 L92 14 M94 20 L78 4 M92 28 L72 8 M84 30 L68 14"/>' +
+        '<path class="fr-mark" stroke="var(--pet-ink)" stroke-width="1.5" d="M67.6 27 L80 -6 L92.4 27"/>' +
+        '<path class="fr-part" fill="#fff3d6" d="M59.6 33.6 C58 23.6 70 19.6 80 19.6 C90 19.6 102 23.6 100.4 33.6 C101.6 39 96.4 41 93.6 37.6 C92.4 43.6 86.4 43.6 85.4 38.6 C82.6 42 77.6 42 75.4 38 C73 43.4 66.4 42.6 66.2 37.6 C63.4 40.6 58.6 38.6 59.6 33.6 Z"/>' +
+        '<path class="fr-mark" stroke="#fff" stroke-width="1.7" d="M65.6 29.6 Q68.4 24.6 74.6 23.4"/>' +
+        '<path class="fr-mark" stroke="#e9d3a4" stroke-width="1.2" d="M70 34.4 q2.6 1.6 5 .2 M86 33.6 q3 1.6 6 -.4"/>' +
+        '<path class="fr-mark" stroke-width="1.7" stroke="#ff8fb0" d="M79 25.6 l2 .8 M93 30.4 l1.4 -1.4"/><path class="fr-mark" stroke-width="1.7" stroke="#8fc7f0" d="M86.6 24.6 l1.6 1.4 M72.6 28.6 l2 -.4"/><path class="fr-mark" stroke-width="1.7" stroke="#ffd36b" d="M82.6 31 l2 .2"/>' +
+        '</g>'
+    },
+    {
+      id: 'vanilladress', slot: 'body', label: 'Vanilla dress', layer: 'body', sleeves: true, icon: '8 100 144 46',
+      lines: ['one scoop of me', 'plain? never!', 'smells like custard'],
+      // a cream dress with a soft yellow swirl, vanilla specks, a white frill and a sky-blue bow
+      svg: frock('vanilladress', FR_V, '#fff1cf', frRuffle('#fffaf0', '#ead9b0'),
+        '<path class="fr-mark" stroke="#ffe3a0" stroke-width="5" d="M10 121 Q30 134 52 127 Q66 140 80 131 Q94 140 108 127 Q130 134 150 121"/>' +
+        '<path class="fr-mark" stroke="#c9a36b" stroke-width="1.5" d="M26 113 h.1 M38 120.4 h.1 M50 117 h.1 M60 122.6 h.1 M100 122.6 h.1 M110 117 h.1 M122 120.4 h.1 M134 113 h.1 M70 127.6 h.1 M90 127.6 h.1 M44 111.6 h.1 M116 111.6 h.1"/>',
+        '<path class="fr-mark" stroke="#fffaf0" stroke-width="2.2" d="M17 107.8 Q46 109.4 65.4 113 L80 123.4 L94.6 113 Q114 109.4 143 107.8"/>' + frBow(80, 124, '#a9d4f2'))
+    },
+    {
+      id: 'icepop', slot: 'mouth', label: 'Vanilla pop', icon: '70 94 50 38',
+      lines: ['drip, drip', 'lick it quick!', 'so cold, so good'],
+      svg: '<g class="mouth-pop" transform="rotate(24 80 106)">' +
+        '<path class="fr-mark" stroke="var(--pet-ink)" stroke-width="5.2" d="M80 106 H92"/><path class="fr-mark" stroke="#e8c48f" stroke-width="2.8" d="M80 106 H92"/>' +
+        '<path class="fr-part" fill="#fff3d6" d="M91 99.6 H106 Q108.6 99.6 109 102 Q111.6 102.4 111.6 105 Q114 106 113 109 Q112.4 112.4 107 112.4 H91 Q88.6 112.4 88.6 110 V102 Q88.6 99.6 91 99.6 Z"/>' +
+        '<path class="fr-mark" stroke="#fff" stroke-width="1.6" d="M92.6 102.8 H101"/>' +
+        '<path class="fr-mark" stroke="#e9d3a4" stroke-width="1.2" d="M93 109.6 H104"/>' +
+        '</g>'
+    },
+    {
+      id: 'waffleshoes', slot: 'feet', label: 'Waffle slippers', icon: '40 126 80 24', mini: '46 131 24 19',
+      lines: ['fresh off the iron', 'syrup not included', 'warm toes'],
+      svg: '<g class="feet-waffle">' + [58, 102].map(function (x, i) {
+        // a round waffle slipper with a dollop of cream and a cherry on top
+        return '<clipPath id="waffle' + i + 'Clip"><ellipse cx="' + x + '" cy="141.6" rx="9.6" ry="5.4"/></clipPath>' +
+          '<ellipse fill="#f0c27a" cx="' + x + '" cy="141.6" rx="9.6" ry="5.4"/>' +
+          '<path class="fr-mark" clip-path="url(#waffle' + i + 'Clip)" stroke="#cf9a4e" stroke-width="1.1" d="M' + (x - 6) + ' 135 V148 M' + (x - 2) + ' 135 V148 M' + (x + 2) + ' 135 V148 M' + (x + 6) + ' 135 V148 M' + (x - 10) + ' 140 H' + (x + 10) + ' M' + (x - 10) + ' 144 H' + (x + 10) + '"/>' +
+          '<ellipse class="fr-mark" stroke="var(--pet-ink)" stroke-width="1.5" cx="' + x + '" cy="141.6" rx="9.6" ry="5.4"/>' +
+          '<path class="fr-thin" fill="#fffaf0" d="M' + (x - 5) + ' 139.6 C' + (x - 6.4) + ' 136.6 ' + (x - 2.6) + ' 135.6 ' + (x - 1.6) + ' 137 C' + (x - .6) + ' 134.4 ' + (x + 3.4) + ' 135 ' + (x + 3) + ' 137.4 C' + (x + 6.4) + ' 136.6 ' + (x + 6.6) + ' 140.6 ' + (x + 3.6) + ' 140.6 H' + (x - 3) + ' Q' + (x - 4.6) + ' 140.6 ' + (x - 5) + ' 139.6 Z"/>' +
+          '<circle class="fr-thin" fill="#e8545f" cx="' + (x + .4) + '" cy="135.2" r="1.9"/>';
+      }).join('') + '</g>'
     }
   ];
 
-  /** The cosmetic packs shown in the Shop: themed sets of wardrobe items. Each item gets its pack's id as `pack`. Nothing is locked or sold yet. */
+  /**
+   * The cosmetic packs shown in the Shop: themed sets of wardrobe items. Each item gets its pack's id as `pack`. Nothing is locked or sold yet.
+   * A duo pack (build 778) holds two themes: `themes` lists each one's name, picture and items (`extra` names free items its Try on also
+   * puts on), and the pack's `items` are all of them together.
+   */
   root.WardrobePacks = [
     { id: 'cosynight', name: 'Cosy Night pack', emoji: '🧸', price: '€1.99', text: 'Robe, teddy and bear slippers', items: ['teddyfriend', 'bathrobe', 'toothbrush', 'moonnecklace', 'bearslippers'] },
     { id: 'teatime', name: 'Tea Time pack', emoji: '☕', price: '€1.99', text: 'Teacup, apron and a biscuit', items: ['teacup', 'apron', 'biscuit', 'lacecollar', 'balletflats'] },
-    { id: 'dressup', name: 'Dress-up pack', emoji: '🎩', price: '€2.49', text: 'Tiara, gown and glass slippers', items: ['tiara', 'ballgown', 'masquerade', 'gemnecklace', 'glassslippers', 'pillbox'] }
+    { id: 'dressup', name: 'Dress-up pack', emoji: '🎩', price: '€2.49', text: 'Tiara, gown and glass slippers', items: ['tiara', 'ballgown', 'masquerade', 'gemnecklace', 'glassslippers', 'pillbox'] },
+    {
+      id: 'knightwizard', name: 'Knights & Wizards pack', price: '€3.49', text: 'Armour for one, magic for the other',
+      themes: [
+        { name: 'Knights', emoji: '🛡️', items: ['tabard', 'toysword', 'shieldcharm', 'sabatons'], extra: ['knight'] },
+        { name: 'Wizards', emoji: '🧙', items: ['wizardhat', 'starrobe', 'beard', 'curlshoes'] }
+      ]
+    },
+    {
+      id: 'chocvanilla', name: 'Chocolate & Vanilla pack', price: '€3.49', text: 'Two flavours, one sweet tooth',
+      themes: [
+        { name: 'Chocolate', emoji: '🍫', items: ['bonbon', 'cocoadress', 'chocbar', 'chocshoes'] },
+        { name: 'Vanilla', emoji: '🍦', items: ['conehat', 'vanilladress', 'icepop', 'waffleshoes'] }
+      ]
+    }
   ];
+  root.WardrobePacks.forEach(function (p) {
+    if (!p.themes) return;
+    p.emoji = p.themes[0].emoji;
+    p.items = p.themes.reduce(function (all, t) { return all.concat(t.items); }, []);
+  });
   root.WardrobePacks.forEach(function (p) {
     p.items.forEach(function (id) { root.Wardrobe.filter(function (w) { return w.id === id; })[0].pack = p.id; });
   });
@@ -1745,6 +1964,26 @@ function boa() {
       return '<path class="fr-glass" fill="#e2f3fd" d="' + SOLE + '"/>' +
         '<path class="fr-mark" stroke="#fff" stroke-width="1.4" d="M-4.6 -2 C-4.4 -4.6 -2.8 -6 -.6 -6.2"/>' +
         '<path fill="#fff" d="' + starPath(0, 4.6, 2.4, 1) + '"/>';
+    },
+    sabatons: function () {   // a silver plate with ribs and two gold rivets
+      return '<path class="fr-part" fill="#cdd5e3" d="' + SOLE + '"/>' +
+        '<path class="fr-mark" stroke="#9eabc2" stroke-width="1.1" d="M-5 -3.6 Q0 -2 5 -3.6 M-5.4 0 Q0 1.6 5.4 0 M-4.4 3.6 Q0 5 4.4 3.6"/>' +
+        '<circle class="fr-thin" fill="#ffd36b" cx="0" cy="-6" r="1.2"/><circle class="fr-thin" fill="#ffd36b" cx="0" cy="7" r="1.2"/>';
+    },
+    curlshoes: function () {   // a blue sole with a gold star and the bell peeking over the toe
+      return '<circle class="fr-thin" fill="#ffd36b" cx="0" cy="-9.4" r="2.2"/>' +
+        '<path class="fr-part" fill="#6f8fe0" d="' + SOLE + '"/>' +
+        '<path fill="#ffe9a6" d="' + starPath(0, -1, 3, 1.3) + '"/>' +
+        '<ellipse fill="#5676cc" cx="0" cy="5.6" rx="3" ry="2.2"/>';
+    },
+    chocshoes: function () {   // a chocolate sole stamped like a chocolate bar
+      return '<path class="fr-part" fill="#8a5638" d="' + SOLE + '"/>' +
+        '<path class="fr-mark" stroke="#6b4029" stroke-width="1.1" d="M0 -6.4 V7.4 M-5.6 -2 H5.6 M-5 3 H5"/>';
+    },
+    waffleshoes: function () {   // a waffle from below
+      return '<clipPath id="waffleSoleClip"><path d="' + SOLE + '"/></clipPath><path fill="#f0c27a" d="' + SOLE + '"/>' +
+        '<path class="fr-mark" clip-path="url(#waffleSoleClip)" stroke="#cf9a4e" stroke-width="1.1" d="M-4 -10 V10 M0 -10 V10 M4 -10 V10 M-9 -5 H9 M-9 -1 H9 M-9 3 H9 M-9 7 H9"/>' +
+        '<path class="fr-mark" stroke="var(--pet-ink)" stroke-width="1.5" d="' + SOLE + '"/>';
     }
   };
   root.Wardrobe.forEach(function (w) {
