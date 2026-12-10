@@ -10,14 +10,24 @@ What changed in Fumufumu, newest first. Build numbers match the one in Options.
 - Sweatband keeps his outline at its ends
 
 ## Build 786
-- 90s pack in one grunge palette: slouchy beanie and yo-yo replace frosted tips and guitar pick, silver CD player
-- 2010s pack in pastel and galaxy purple: taro bubble tea, lilac spinner, purple checks
+- 80s pack: sweatband, windbreaker, neon shades, mixtape, leg warmers
+- 90s pack: slouchy beanie, flannel shirt, yo-yo, CD player, stompy boots
+- 2010s pack: flower crown, galaxy top, bubble tea, spinner charm, checker slip-ons
+- Mixtape, CD player and spinner clip on at the hip
 
 ## Build 785
-- 80s pack: sweatband, windbreaker, neon shades, mixtape, leg warmers
-- 90s pack: frosted tips, flannel shirt, guitar pick, CD player, stompy boots
-- Mixtape, CD player and spinner clip on at the hip
-- 2010s pack: flower crown, galaxy top, bubble tea, spinner charm, checker slip-ons
+- Candy ring: facet lines stay inside the gem
+
+## Build 784
+- Deco phone and Pocket pet clip on at the hip
+
+## Build 783
+- Pocket pet hangs round the neck; Candy ring for the mouth (Y2K pack)
+- Loose socks and velour tracksuit tidied
+
+## Build 782
+- Gyaru pack: hibiscus clips, gal makeup, leopard dress, deco phone, photo strip, loose socks
+- Y2K pack: fuzzy bucket hat, tiny tints, velour tracksuit, tattoo choker, pocket pet, platform sneakers
 
 ## Build 781
 - Try on is only a look: his own outfit comes back when the dressing room closes
