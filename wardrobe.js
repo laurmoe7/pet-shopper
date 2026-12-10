@@ -2019,15 +2019,15 @@ function boa() {
         '</g>'
     },
     {
-      id: 'pocketpet', slot: 'hand', label: 'Pocket pet', icon: '114.6 85.9 45.2 45.2',
+      id: 'pocketpet', slot: 'hand', label: 'Pocket pet', icon: '115.6 84.7 41.8 41.8',
       lines: ['beep beep! feed me', 'a pet for your pet', 'it never sleeps'],
-      // an egg-shaped pocket pet held up on its ball chain: a screen with a little pixel face and three buttons
-      svg: '<g class="hand-pocketpet" transform="translate(133.4 123.6) rotate(14)">' +
-        '<path class="fr-mark" stroke="var(--pet-ink)" stroke-width="3" d="M-2.6 3 Q-4.4 -3 0 -6 Q4.4 -3 2.6 3"/><path class="fr-mark" stroke="#dfe6f0" stroke-width="1.6" stroke-dasharray=".2 2.6" d="M-2.6 3 Q-4.4 -3 0 -6 Q4.4 -3 2.6 3"/>' +
-        '<path class="fr-part" fill="#ffe08a" d="M0 -34 C7.4 -34 11 -26.4 11 -19.4 C11 -12.4 6.4 -7.4 0 -7.4 C-6.4 -7.4 -11 -12.4 -11 -19.4 C-11 -26.4 -7.4 -34 0 -34 Z"/>' +
-        '<rect class="fr-thin" fill="#d3ecc9" x="-6.4" y="-27.4" width="12.8" height="9.6" rx="2"/>' +
-        '<path fill="var(--pet-ink)" d="M-3.4 -24.4 h2 v2 h-2 Z M1.4 -24.4 h2 v2 h-2 Z M-1.6 -21.4 h3.2 v1.2 h-3.2 Z"/>' +
-        '<circle class="fr-thin" fill="#ff8fc0" cx="-4" cy="-13" r="1.7"/><circle class="fr-thin" fill="#8fd0f2" cx="0" cy="-11.6" r="1.7"/><circle class="fr-thin" fill="#ff8fc0" cx="4" cy="-13" r="1.7"/>' +
+      // an egg-shaped pocket pet sitting upright in his paw: narrower at the top, where its ball-chain loop is, a screen with a little pixel face and three buttons
+      svg: '<g class="hand-pocketpet" transform="translate(133.4 123.6) rotate(10)">' +
+        '<path class="fr-mark" stroke="var(--pet-ink)" stroke-width="3" d="M-2.8 -27 Q-4.4 -34.4 0 -35.6 Q4.4 -34.4 2.8 -27"/><path class="fr-mark" stroke="#dfe6f0" stroke-width="1.6" stroke-dasharray=".2 2.6" d="M-2.8 -27 Q-4.4 -34.4 0 -35.6 Q4.4 -34.4 2.8 -27"/>' +
+        '<path class="fr-part" fill="#ffe08a" d="M0 -29 C6.4 -29 10.6 -21.4 10.6 -13.4 C10.6 -5.4 6 -1 0 -1 C-6 -1 -10.6 -5.4 -10.6 -13.4 C-10.6 -21.4 -6.4 -29 0 -29 Z"/>' +
+        '<rect class="fr-thin" fill="#d3ecc9" x="-6.2" y="-21.6" width="12.4" height="9.4" rx="2"/>' +
+        '<path fill="var(--pet-ink)" d="M-3.4 -18.8 h2 v2 h-2 Z M1.4 -18.8 h2 v2 h-2 Z M-1.6 -15.8 h3.2 v1.2 h-3.2 Z"/>' +
+        '<circle class="fr-thin" fill="#ff8fc0" cx="-4" cy="-7.4" r="1.7"/><circle class="fr-thin" fill="#8fd0f2" cx="0" cy="-6" r="1.7"/><circle class="fr-thin" fill="#ff8fc0" cx="4" cy="-7.4" r="1.7"/>' +
         '</g>'
     },
     {

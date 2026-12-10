@@ -2,6 +2,9 @@
 
 What changed in Fumufumu, newest first. Build numbers match the one in Options.
 
+## Build 802
+- Pocket pet the right way up: chain loop on top, sitting in his paw
+
 ## Build 801
 - Held things sit in front of his paw, nothing drawn over them
 
