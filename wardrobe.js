@@ -1916,53 +1916,54 @@ function boa() {
     {
       id: 'flannel', slot: 'body', label: 'Flannel shirt', layer: 'body', sleeves: true, icon: '8 100 144 46',
       lines: ['smells like snacks', 'whatever', 'so grunge'],
-      // a red checked flannel shirt with a collar and buttons
-      svg: frock('flannel', FR_V, '#d9534f', frHem('#b93f3f', 4, 1.02),
+      // a red checked flannel shirt with mustard lines, a collar and buttons, worn open over a dark tee
+      svg: frock('flannel', FR_V, '#d9534f', '<path class="fr-part" fill="#4d4152" d="M64 110.4 Q80 114.6 96 110.4 L80 122.4 Z"/>' + frHem('#4d4152', 4, 1.02),
         frStripes(6, 160, 18, 7, '#4a2323', .38) + frBands([106, 118, 130], 5.4, '#4a2323', .38) +
-        frStripes(15.5, 160, 18, 1.1, '#ffd98a', .7) + frBands([114, 126, 138], 1.1, '#ffd98a', .7),
+        frStripes(15.5, 160, 18, 1.1, '#e8b84a', .8) + frBands([114, 126, 138], 1.1, '#e8b84a', .8),
         frBoth('<path class="fr-part" fill="#d9534f" d="M40 107.4 Q54 108.8 66 111.4 L80 121 L76.6 126 L62 116 Q50 112.2 40 107.4 Z"/>') +
         '<path class="fr-mark" stroke="var(--pet-ink)" stroke-width="1.2" d="M80 123 V135.4"/>' +
-        '<circle class="fr-thin" fill="#fffaf2" cx="83.4" cy="127" r="1.3"/><circle class="fr-thin" fill="#fffaf2" cx="83.4" cy="132.4" r="1.3"/>')
+        '<circle class="fr-thin" fill="#e8b84a" cx="83.4" cy="127" r="1.3"/><circle class="fr-thin" fill="#e8b84a" cx="83.4" cy="132.4" r="1.3"/>')
     },
     {
-      id: 'frostedtips', slot: 'hat', label: 'Frosted tips', snug: true, icon: '46 8 68 40',
-      lines: ['bye bye bye', 'boy band ready', 'so much gel'],
-      // spiky gelled hair with bleached tips: brown spikes along the top of his head, each one yellow at the point
-      svg: '<g class="hat-frosted">' + (function () {
-        var p = [[56, 42], [53.6, 30.6], [61.6, 34.6], [62.6, 22], [70.6, 30.6], [75, 16.6], [81.6, 29.6], [88.6, 18], [91.4, 31], [99.6, 23], [99.4, 35], [107, 31.4], [104, 42]];
-        var d = 'M' + p.map(function (q) { return q[0] + ' ' + q[1]; }).join(' L') + ' Q80 34.6 56 42 Z', tips = '';
-        for (var i = 1; i < p.length - 1; i += 2) {
-          var a = p[i - 1], b = p[i], c = p[i + 1];
-          tips += 'M' + (b[0] + (a[0] - b[0]) * .55).toFixed(1) + ' ' + (b[1] + (a[1] - b[1]) * .55).toFixed(1) + ' L' + b[0] + ' ' + b[1] + ' L' + (b[0] + (c[0] - b[0]) * .55).toFixed(1) + ' ' + (b[1] + (c[1] - b[1]) * .55).toFixed(1) + ' Z ';
-        }
-        return '<path fill="#8a5a3c" d="' + d + '"/><path fill="#ffe08a" d="' + tips + '"/><path class="fr-edge" d="' + d + '"/>' +
-          '<path class="fr-mark" stroke="#a9744f" stroke-width="1.2" d="M66 38.6 Q66.6 34 65 30 M77.6 36.6 Q78.6 31 77 25.6 M89.6 37 Q90.6 32 89.6 27 M99.6 39.4 Q100.6 36 100 32.6"/>';
-      })() + '</g>'
+      id: 'slouchbeanie', slot: 'hat', label: 'Slouchy beanie', snug: true, icon: '40 10 80 50',
+      lines: ['it’s not a phase', 'warm ears, cool head', 'here we are now'],
+      // a mustard knitted beanie pulled down over his forehead: a ribbed dome that slouches to one side, a folded cuff and a little label
+      svg: '<g class="hat-slouch" transform="rotate(-3 80 40)">' +
+        '<path class="fr-part" fill="#e8b84a" d="M50 43 C49 26 64 16.6 82 16.6 C92 16.6 99 13 106 15.4 C112 17.6 110.6 25 108 29 C110 33 110.4 38 110 43 Q80 50 50 43 Z"/>' +
+        '<path class="fr-mark" stroke="#cf9a2e" stroke-width="1.2" d="M62 40 Q61 27 70 20 M74 42.6 Q74 28 80 18.6 M87 42.6 Q89 28 90 18 M99 40.6 Q102 30 100.6 19.4"/>' +
+        '<path class="fr-mark" stroke="#f6d684" stroke-width="1.4" d="M55.6 33 Q58 25.6 64 21.6"/>' +
+        '<path class="fr-part" fill="#dba533" d="M48.4 41.4 Q80 49 111.6 41.4 L112.8 49.4 Q80 58 47.2 49.4 Z"/>' +
+        '<path class="fr-mark" stroke="#b9831f" stroke-width="1.1" d="M54 44 l-.5 6.4 M61 45.6 l-.4 6.6 M68.4 46.8 l-.3 6.8 M76 47.4 l-.1 6.9 M84 47.4 l.1 6.9 M91.6 46.8 l.3 6.8 M106 44 l.5 6.4"/>' +
+        '<rect class="fr-thin" fill="#fffaf2" x="95" y="45.2" width="7.4" height="5.6" rx="1" transform="rotate(-11 98.7 48)"/>' +
+        '<path fill="#e8545f" d="' + starPath(98.7, 48, 2, .9) + '"/>' +
+        '</g>'
     },
     {
-      id: 'guitarpick', slot: 'mouth', label: 'Guitar pick', icon: '62 96 36 28',
-      lines: ['one more song!', 'I know three chords', 'unplugged'],
-      // a teal guitar pick held in his mouth, with a white star on it
-      svg: '<g class="mouth-pick">' +
-        '<path class="fr-part" fill="#3fd0c9" d="M72.8 105 Q80 102.4 87.2 105 Q88.6 111 80 119 Q71.4 111 72.8 105 Z"/>' +
-        '<path class="fr-mark" stroke="#b8f1ee" stroke-width="1.3" d="M75.4 107.4 Q75.6 105.8 77.6 105.4"/>' +
-        '<path fill="#fffaf2" d="' + starPath(80, 110.2, 3, 1.3) + '"/>' +
+      id: 'yoyo', slot: 'mouth', label: 'Yo-yo', icon: '66 98 40 36', mini: '72 102 32 30',
+      lines: ['walk the dog!', 'up… and down… and up', 'I can do one trick'],
+      // a red yo-yo hanging from his mouth by its string: a cream middle with a mustard star
+      svg: '<g class="mouth-yoyo">' +
+        '<path class="fr-mark" stroke="var(--pet-ink)" stroke-width="2.6" d="M80 105.6 Q84 112 88.6 118"/><path class="fr-mark" stroke="#fffaf2" stroke-width="1.2" d="M80 105.6 Q84 112 88.6 118"/>' +
+        '<circle class="fr-part" fill="#d9534f" cx="90.6" cy="123.4" r="6.4"/>' +
+        '<circle class="fr-thin" fill="#fff3d6" cx="90.6" cy="123.4" r="3.8"/>' +
+        '<path fill="#e8b84a" d="' + starPath(90.6, 123.5, 2.7, 1.2) + '"/>' +
+        '<path class="fr-mark" stroke="#f08a84" stroke-width="1.2" d="M86 120.6 Q86.8 118.8 88.6 118.2"/>' +
         '</g>'
     },
     {
       id: 'discman', slot: 'neck', label: 'CD player', icon: '18 106 44 40', mini: '24 112 32 32',
       lines: ['do not jog, it skips', 'track three is the one', 'anti-shock, they said'],
-      // a lilac portable CD player clipped at his hip by a short strap: a round window with a shiny disc and two buttons
+      // a silver portable CD player clipped at his hip by a short strap: a round window with a shiny disc and two buttons
       svg: '<g class="neck-discman" transform="rotate(7 40 113)">' +
-        '<path class="fr-mark" stroke="var(--pet-ink)" stroke-width="3.2" d="M36.4 112.4 Q40 121.6 43.6 112.4"/><path class="fr-mark" stroke="#5b4239" stroke-width="1.5" d="M36.4 112.4 Q40 121.6 43.6 112.4"/>' +
+        '<path class="fr-mark" stroke="var(--pet-ink)" stroke-width="3.2" d="M36.4 112.4 Q40 121.6 43.6 112.4"/><path class="fr-mark" stroke="#d9534f" stroke-width="1.7" d="M36.4 112.4 Q40 121.6 43.6 112.4"/>' +
         '<path class="fr-mark" stroke="var(--pet-ink)" stroke-width="2.4" d="M40 117 V121"/>' +
-        '<rect class="fr-part" fill="#b9a7ee" x="30.4" y="120.2" width="19.2" height="19.2" rx="6.4"/>' +
+        '<rect class="fr-part" fill="#cfd3dc" x="30.4" y="120.2" width="19.2" height="19.2" rx="6.4"/>' +
         '<circle class="fr-thin" fill="#eef4fb" cx="40" cy="128.8" r="6.8"/>' +
-        '<path class="fr-mark" stroke="#ff9ec4" stroke-width="2.2" d="M35.6 126.4 A5 5 0 0 1 39 123.9"/>' +
-        '<path class="fr-mark" stroke="#8fe0d8" stroke-width="2.2" d="M44.4 131.2 A5 5 0 0 1 41 133.7"/>' +
-        '<path class="fr-mark" stroke="#ffe08a" stroke-width="2.2" d="M43.6 125.2 A5 5 0 0 1 45 128"/>' +
+        '<path class="fr-mark" stroke="#e8b84a" stroke-width="2.2" d="M35.6 126.4 A5 5 0 0 1 39 123.9"/>' +
+        '<path class="fr-mark" stroke="#f08a84" stroke-width="2.2" d="M44.4 131.2 A5 5 0 0 1 41 133.7"/>' +
+        '<path class="fr-mark" stroke="#a9c8f0" stroke-width="2.2" d="M43.6 125.2 A5 5 0 0 1 45 128"/>' +
         '<circle class="fr-thin" fill="#fffaf2" cx="40" cy="128.8" r="1.7"/>' +
-        '<circle fill="#ffe14d" stroke="var(--pet-ink)" stroke-width=".6" cx="35.4" cy="136.6" r="1"/><circle fill="#ff6fae" stroke="var(--pet-ink)" stroke-width=".6" cx="44.6" cy="136.6" r="1"/>' +
+        '<circle fill="#e8b84a" stroke="var(--pet-ink)" stroke-width=".6" cx="35.4" cy="136.6" r="1"/><circle fill="#d9534f" stroke="var(--pet-ink)" stroke-width=".6" cx="44.6" cy="136.6" r="1"/>' +
         '</g>'
     },
     {
@@ -1983,7 +1984,7 @@ function boa() {
       // a leafy band of pastel flowers across his head
       svg: '<g class="hat-flowercrown">' + onHead(
         '<g clip-path="url(#bodyClip)"><path class="fr-mark" stroke="var(--pet-ink)" stroke-width="4.6" d="M12 66 Q80 34 148 66"/><path class="fr-mark" stroke="#8fcf8a" stroke-width="2.4" d="M12 66 Q80 34 148 66"/></g>' +
-        [[.19, 5.2, '#c9b3f5'], [.33, 6.6, '#ff9ec4'], [.5, 7.6, '#fff3c2'], [.67, 6.6, '#ffb38a'], [.81, 5.2, '#ff9ec4']].map(function (f, i) {
+        [[.19, 5.2, '#bfe6ff'], [.33, 6.6, '#ff9ec4'], [.5, 7.6, '#fff3c2'], [.67, 6.6, '#c9b3f5'], [.81, 5.2, '#ff9ec4']].map(function (f, i) {
           var t = f[0], x = 12 * (1 - t) * (1 - t) + 160 * t * (1 - t) + 148 * t * t, y = 66 * (1 - t) * (1 - t) + 68 * t * (1 - t) + 66 * t * t;
           var leaf = '<ellipse class="fr-thin" fill="#8fcf8a" cx="' + (x + (i < 2 ? -1 : 1) * f[1] * 1.25).toFixed(1) + '" cy="' + (y + f[1] * .5).toFixed(1) + '" rx="' + (f[1] * .62).toFixed(1) + '" ry="' + (f[1] * .34).toFixed(1) + '" transform="rotate(' + (i < 2 ? -28 : 28) + ' ' + (x + (i < 2 ? -1 : 1) * f[1] * 1.25).toFixed(1) + ' ' + (y + f[1] * .5).toFixed(1) + ')"/>';
           return (i === 2 ? '' : leaf) + bloom(x, y, f[1], f[2], i === 2 ? '#ff9ec4' : '#ffd34d');
@@ -2007,10 +2008,10 @@ function boa() {
     {
       id: 'bubbletea', slot: 'mouth', label: 'Bubble tea', icon: '70 96 46 38', mini: '76 100 36 32',
       lines: ['slurp!', 'extra pearls please', 'boba run?'],
-      // a cup of milk tea with dark pearls at the bottom, a lid and a fat pink straw to his mouth
+      // a cup of lilac taro milk tea with dark pearls at the bottom, a lid and a fat pink straw to his mouth
       svg: '<g class="mouth-boba">' +
         '<path class="fr-mark" stroke="var(--pet-ink)" stroke-width="5" d="M80 105.6 L96 113"/><path class="fr-mark" stroke="#ff8fc7" stroke-width="2.6" d="M80 105.6 L96 113"/>' +
-        '<path class="fr-part" fill="#f0d2ac" d="M90.4 114 H105.6 L103.6 129 Q98 130.8 92.4 129 Z"/>' +
+        '<path class="fr-part" fill="#d9c4f2" d="M90.4 114 H105.6 L103.6 129 Q98 130.8 92.4 129 Z"/>' +
         '<path fill="#fffaf2" opacity=".55" d="M90.9 115 H105.1 L104.7 118.6 H91.4 Z"/>' +
         '<circle fill="#4a2f25" cx="94.4" cy="127" r="1.35"/><circle fill="#4a2f25" cx="97.6" cy="127.8" r="1.35"/><circle fill="#4a2f25" cx="100.8" cy="127" r="1.35"/><circle fill="#4a2f25" cx="96" cy="124.6" r="1.35"/><circle fill="#4a2f25" cx="99.4" cy="124.8" r="1.35"/>' +
         '<rect class="fr-part" fill="#fffaf2" x="88.8" y="111.6" width="18.4" height="3.6" rx="1.8"/>' +
@@ -2030,8 +2031,8 @@ function boa() {
           pts.forEach(function (p, i) {
             var r = i ? 3.5 : 4;
             edge += '<circle fill="var(--pet-ink)" cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="' + (r + .8) + '"/>';
-            fill += '<circle fill="#4fc3e8" cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="' + r + '"/>';
-            dots += '<circle class="fr-thin" fill="' + (i ? '#ffe14d' : '#fffaf2') + '" cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="' + (i ? 1.7 : 2) + '"/>';
+            fill += '<circle fill="#c9b3f5" cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="' + r + '"/>';
+            dots += '<circle class="fr-thin" fill="' + (i ? '#ff9ec4' : '#fffaf2') + '" cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="' + (i ? 1.7 : 2) + '"/>';
           });
           return edge + fill + dots;
         })() +
@@ -2041,7 +2042,7 @@ function boa() {
       id: 'checkershoes', slot: 'feet', label: 'Checker slip-ons', icon: '40 128 80 22', mini: '47 134 22 16',
       lines: ['no laces, no worries', 'back at it again', 'off the wall'],
       svg: '<g class="feet-checker">' + [58, 102].map(function (x) {
-        // a white slip-on shoe with a black and white checked top. The checks are cut to the round top here, in thin strips,
+        // a white slip-on shoe with a purple and white checked top. The checks are cut to the round top here, in thin strips,
         // not with a clip path: a shoe is drawn in several pets at once and a clip's id would be shared
         var top = 'M' + (x - 9.2) + ' 144.6 C' + (x - 9.2) + ' 138.4 ' + (x + 9.2) + ' 138.4 ' + (x + 9.2) + ' 144.6 Z', sq = '';
         for (var i = 0; i < 28; i++) {
@@ -2053,7 +2054,7 @@ function boa() {
             if ((r + Math.floor(i / 5)) % 2 === 0 && y1 > y0) sq += 'M' + (x + u).toFixed(1) + ' ' + y0.toFixed(1) + ' h.65 V' + y1.toFixed(1) + ' h-.65 Z ';
           }
         }
-        return '<path fill="#fffaf2" d="' + top + '"/><path fill="#4a3a36" d="' + sq + '"/><path class="fr-edge" style="stroke-width:1.5" d="' + top + '"/>' +
+        return '<path fill="#fffaf2" d="' + top + '"/><path fill="#3b2f7a" d="' + sq + '"/><path class="fr-edge" style="stroke-width:1.5" d="' + top + '"/>' +
           '<path class="fr-part" fill="#fffaf2" d="M' + (x - 9.8) + ' 144.4 H' + (x + 9.8) + ' V145.4 C' + (x + 9.8) + ' 146.9 ' + (x + 7) + ' 147.2 ' + x + ' 147.2 C' + (x - 7) + ' 147.2 ' + (x - 9.8) + ' 146.9 ' + (x - 9.8) + ' 145.4 Z"/>';
       }).join('') + '</g>'
     }
@@ -2083,7 +2084,7 @@ function boa() {
       ]
     },
     { id: 'eighties', name: '80s pack', emoji: '📼', price: '€1.99', text: 'Neon, a mixtape and leg warmers', items: ['sweatband', 'windbreaker', 'neonshades', 'mixtape', 'legwarmers'] },
-    { id: 'nineties', name: '90s pack', emoji: '💾', price: '€1.99', text: 'Flannel, frosted tips and stompy boots', items: ['frostedtips', 'flannel', 'guitarpick', 'discman', 'combatboots'] },
+    { id: 'nineties', name: '90s pack', emoji: '💾', price: '€1.99', text: 'Flannel, a beanie and stompy boots', items: ['slouchbeanie', 'flannel', 'yoyo', 'discman', 'combatboots'] },
     { id: 'twentytens', name: '2010s pack', emoji: '📱', price: '€1.99', text: 'Flower crown, galaxy print and bubble tea', items: ['flowercrown', 'galaxytee', 'bubbletea', 'spinner', 'checkershoes'] }
   ];
   root.WardrobePacks.forEach(function (p) {
