@@ -2,6 +2,10 @@
 
 What changed in Fumufumu, newest first. Build numbers match the one in Options.
 
+## Build 804
+- Snap clips: three rounded clips fanned side by side, and a fluffier flower clip
+- Knit vest a little shorter so more skirt shows
+
 ## Build 803
 - Kogal: snap clips on both sides, knit vest over a white shirt, loose argyle tie, bunny charm on the bag
 - Kogal skirt shows as a pleated band
