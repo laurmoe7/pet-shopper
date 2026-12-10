@@ -2,6 +2,9 @@
 
 What changed in Fumufumu, newest first. Build numbers match the one in Options.
 
+## Build 790
+- Lollipop, love letter, chocolate bar, photo strip, pocket pet, yo-yo and bubble tea are held now
+
 ## Build 789
 - New Hand tab: he holds one thing in his right paw
 - Toy sword, vanilla pop, candy ring and deco phone are held now

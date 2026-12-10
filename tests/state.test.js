@@ -148,9 +148,9 @@ test('clothes, mouth, neck and feet are their own slots, worn alongside a hat an
   assert.deepEqual(PetLogic.OUTFIT_SLOTS, ['hat', 'body', 'face', 'mouth', 'neck', 'hand', 'feet']);
   assert.deepEqual(Wardrobe.filter((w) => w.slot === 'body').map((w) => w.id), ['hoodie', 'pighoodie', 'berrydress', 'lilacdress', 'overalls', 'picnicdress', 'sailordress', 'raincoat', 'sweater', 'tuxedo', 'pyjamas', 'aloha', 'beesuit', 'kimono', 'jersey', 'denimjacket', 'duckfloat', 'bathrobe', 'apron', 'ballgown', 'tabard', 'starrobe', 'cocoadress', 'vanilladress', 'leoparddress', 'velour', 'windbreaker', 'flannel', 'galaxyhoodie']);
   const bySlot = (slot) => Wardrobe.filter((w) => w.slot === slot).map((w) => w.id);
-  assert.deepEqual(bySlot('mouth'), ['toast', 'leaf', 'hay', 'mustache', 'lollipop', 'rose', 'pacifier', 'bubblegum', 'fish', 'bone', 'letter', 'toothbrush', 'biscuit', 'beard', 'chocbar', 'photostrip', 'yoyo', 'bubbletea']);
-  assert.deepEqual(bySlot('hand'), ['toysword', 'icepop', 'decophone', 'candyring']);
-  assert.deepEqual(bySlot('neck'), ['scarf', 'boa', 'necktie', 'uglytie', 'bowtie', 'bell', 'pearls', 'lei', 'medal', 'ruff', 'neckerchief', 'locket', 'moonnecklace', 'lacecollar', 'gemnecklace', 'shieldcharm', 'tattoochoker', 'pocketpet', 'mixtape', 'discman', 'spinner']);
+  assert.deepEqual(bySlot('mouth'), ['toast', 'leaf', 'hay', 'mustache', 'rose', 'pacifier', 'bubblegum', 'fish', 'bone', 'toothbrush', 'biscuit', 'beard']);
+  assert.deepEqual(bySlot('hand'), ['lollipop', 'letter', 'toysword', 'chocbar', 'icepop', 'decophone', 'photostrip', 'candyring', 'pocketpet', 'yoyo', 'bubbletea']);
+  assert.deepEqual(bySlot('neck'), ['scarf', 'boa', 'necktie', 'uglytie', 'bowtie', 'bell', 'pearls', 'lei', 'medal', 'ruff', 'neckerchief', 'locket', 'moonnecklace', 'lacecollar', 'gemnecklace', 'shieldcharm', 'tattoochoker', 'mixtape', 'discman', 'spinner']);
   assert.deepEqual(bySlot('feet'), ['boots', 'featherslides', 'bunnyslippers', 'cowboyboots', 'clogs', 'clownshoes', 'sneakers', 'wellies', 'maryjanes', 'rollerskates', 'socks', 'flippers', 'bearslippers', 'balletflats', 'glassslippers', 'sabatons', 'curlshoes', 'chocshoes', 'waffleshoes', 'loosesocks', 'platforms', 'legwarmers', 'combatboots', 'checkershoes']);
   const s = PetLogic.parseState(null, ids());
   Object.assign(s.pet.outfit, { hat: 'chefhat', body: 'none', face: 'nerdspecs', mouth: 'mustache', neck: 'boa', hand: 'none', feet: 'featherslides' });

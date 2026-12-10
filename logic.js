@@ -59,7 +59,7 @@
   /** Places on the pet where it can wear something: head, clothes, eyes, mouth, neck, the right hand (held things) and feet. */
   var OUTFIT_SLOTS = ['hat', 'body', 'face', 'mouth', 'neck', 'hand', 'feet'];
   /** Held things that used to be worn in the mouth or at the neck; a saved outfit gets them in the hand instead (parseOutfit). */
-  var MOVED_TO_HAND = ['toysword', 'icepop', 'candyring', 'decophone'];
+  var MOVED_TO_HAND = ['toysword', 'icepop', 'candyring', 'decophone', 'photostrip', 'letter', 'lollipop', 'chocbar', 'pocketpet', 'yoyo', 'bubbletea'];
 
   /**
    * When his right hand is busy, so the held thing (the `hand` slot, drawn in `.arm-r`) is put away until it is free again.
