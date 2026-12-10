@@ -761,13 +761,17 @@ function boa() {
     {
       id: 'rainhat', slot: 'hat', snug: true, label: 'Rain hat', icon: '26 6 108 56',
       lines: ['drip drop!', 'bring on the puddles', 'dry as toast'],
-      // a yellow sou'wester to go with the raincoat: a seamed dome over a wide, drooping brim
+      // a yellow sou'wester to go with the raincoat: a seamed dome over a wide brim that droops at the sides,
+      // stitched round the edge, with a little raindrop badge
       svg: '<g class="hat-rain" transform="rotate(-4 80 44)">' +
         '<path class="rain-dome" d="M50 47 C50 25 64 14 80 14 C96 14 110 25 110 47 Z"/>' +
-        '<path class="rain-seam" d="M80 17.6 V40 M66.4 21 C61.6 27 60 34 60 42 M93.6 21 C98.4 27 100 34 100 42"/>' +
+        '<path class="rain-seam" d="M80 17.6 V23 M66.4 21 C61.6 27 60 34 60 42 M93.6 21 C98.4 27 100 34 100 42"/>' +
         '<path class="rain-shine" d="M56.6 34 C58.6 27.6 62 23.4 66.6 20.4"/>' +
-        '<path class="rain-brim" d="M37 46 Q80 35 123 46 Q131 52.6 122.6 56 Q80 46.6 37.4 56 Q29 52.6 37 46 Z"/>' +
-        '<path class="rain-brim-shine" d="M43 51.4 Q52 49 62 47.6"/>' +
+        '<path class="rain-brim" d="M37 45.6 Q80 35 123 45.6 Q132 50.4 131.6 58.6 Q127 59.4 121.4 55.4 Q80 46.4 38.6 55.4 Q33 59.4 28.4 58.6 Q28 50.4 37 45.6 Z"/>' +
+        '<path class="rain-stitch" d="M36 50.4 Q80 40 124 50.4"/>' +
+        '<path class="rain-brim-shine" d="M43 48.4 Q52 46 62 44.6"/>' +
+        '<path class="rain-drop" d="M80 25.4 C82.6 29.4 84.2 31.6 84.2 33.6 A4.2 4.2 0 0 1 75.8 33.6 C75.8 31.6 77.4 29.4 80 25.4 Z"/>' +
+        '<path class="rain-drop-shine" d="M78 33 Q78 31.4 79 30.2"/>' +
         '</g>'
     },
     // ---- the hats Fumu wears in the holiday celebrations (they come in the gift box of that day: `gift: true`, see bonuses.js) ----
@@ -867,14 +871,18 @@ function boa() {
     {
       id: 'hay', slot: 'mouth', label: 'Hay in mouth', icon: '66 82 56 32',
       lines: ['yeehaw…', 'just chillin', 'farm life'],
-      // a stalk of straw chewed like a farmer, bending down under its little seed head
+      // three stalks of straw chewed like a farmer, fanning out from the corner of the mouth; two bend under their seed heads
       svg: '<g class="mouth-hay">' +
-        '<path class="hay-line" d="M77 106.6 Q91 102.4 99 109.4 Q104.4 114.6 105.6 124 M95 106 Q100.6 104.6 104 107.4"/>' +
-        '<path class="hay-stalk" d="M77 106.6 Q91 102.4 99 109.4 Q104.4 114.6 105.6 124"/>' +
-        '<path class="hay-stalk hay-thin" d="M95 106 Q100.6 104.6 104 107.4"/>' +
-        '<g class="hay-seeds"><ellipse cx="105.8" cy="127.4" rx="1.7" ry="3.4" transform="rotate(-6 105.8 127.4)"/>' +
-        '<ellipse cx="103.2" cy="130" rx="1.5" ry="3" transform="rotate(24 103.2 130)"/>' +
-        '<ellipse cx="108.4" cy="130.2" rx="1.5" ry="3" transform="rotate(-30 108.4 130.2)"/></g>' +
+        '<path class="hay-line" d="M77 106.6 Q91 102.4 99 109.4 Q104.4 114.6 105.6 123 M78 107.4 Q89 106.6 94.6 113 Q97.4 117 97.6 123.4 M78 106.4 Q94 102.8 109.4 105.4"/>' +
+        '<path class="hay-stalk" d="M77 106.6 Q91 102.4 99 109.4 Q104.4 114.6 105.6 123 M78 107.4 Q89 106.6 94.6 113 Q97.4 117 97.6 123.4 M78 106.4 Q94 102.8 109.4 105.4"/>' +
+        '<path class="hay-shine" d="M84 104.6 Q90 103.6 95 105.6 M88 104 Q94 103 99 103.4"/>' +
+        '<path class="hay-tip" d="M109.4 105.4 l2.8 -1.6 M109.4 105.4 l3 1.2"/>' +
+        [[105.8, 126.2, -6], [97.6, 126.6, 4]].map(function (h) {
+          var x = h[0], y = h[1];
+          return '<g class="hay-seeds" transform="rotate(' + h[2] + ' ' + x + ' ' + y + ')"><ellipse cx="' + x + '" cy="' + y + '" rx="1.7" ry="3.4"/>' +
+            '<ellipse cx="' + (x - 2.4) + '" cy="' + (y + 2.6) + '" rx="1.5" ry="3" transform="rotate(24 ' + (x - 2.4) + ' ' + (y + 2.6) + ')"/>' +
+            '<ellipse cx="' + (x + 2.4) + '" cy="' + (y + 2.6) + '" rx="1.5" ry="3" transform="rotate(-30 ' + (x + 2.4) + ' ' + (y + 2.6) + ')"/></g>';
+        }).join('') +
         '</g>'
     },
     {
@@ -924,9 +932,13 @@ function boa() {
       lines: ['jingle jingle!', 'you can hear me coming', 'ding!'],
       svg: '<g class="neck-bell">' +
         '<path class="bell-band" clip-path="url(#bodyClip)" d="M8 105 Q80 126.6 152 105 L152 111.6 Q80 133.2 8 111.6 Z"/>' +
+        '<path class="bell-stitch" clip-path="url(#bodyClip)" d="M8 108.3 Q80 129.9 152 108.3"/>' +
+        '<g transform="rotate(14 46 117)"><rect class="bell-buckle" x="42" y="112.4" width="8" height="9.4" rx="1.6"/>' +
+        '<path class="bell-prong" d="M43.6 117 H48.4"/></g>' +
         '<path class="bell-ring" d="M80 121.4 v3"/>' +
         '<circle class="bell-ball" cx="80" cy="129.6" r="6.4"/>' +
-        '<path class="bell-slit" d="M75 130.6 H85 M80 130.6 V135"/><circle class="bell-hole" cx="80" cy="130.6" r="1.3"/>' +
+        '<path class="bell-rim" d="M74.1 127.6 Q80 129.8 85.9 127.6"/>' +
+        '<path class="bell-slit" d="M75 131.4 H85 M80 131.4 V135.4"/><circle class="bell-hole" cx="80" cy="131.4" r="1.3"/>' +
         '<path class="bell-shine" d="M76 127.6 Q77 125.4 79.4 125"/>' +
         '</g>'
     },
@@ -1115,7 +1127,7 @@ function boa() {
     {
       id: 'clogs', slot: 'feet', label: 'Wooden clogs', icon: '40 124 80 26',
       lines: ['clip clop!', 'very dutch!', 'tulip time!'],
-      svg: '<g class="feet-clogs"><path class="clog-sole" d="M48 140.4 C51 143.4 65 143.4 68 140.4 L67.6 142.6 C64.4 145.4 51.6 145.4 48.4 142.6 Z"/><path class="clog" d="M48 140.4 C47.4 134.6 52.6 132 58 132 C63.4 132 68.6 134.6 68 140.4 C65 143.4 51 143.4 48 140.4 Z"/><path class="clog-grain" d="M51.4 135.2 q2.6 -1.2 5.2 0 M59.4 139 q2.4 -1.1 4.8 0"/><path class="clog-heart" d="M58 137.4 c-.6 -1 -2.2 -.4 -1.5 .7 l1.5 1.5 l1.5 -1.5 c.7 -1.1 -.9 -1.7 -1.5 -.7z"/><path class="clog-sole" d="M92 140.4 C95 143.4 109 143.4 112 140.4 L111.6 142.6 C108.4 145.4 95.6 145.4 92.4 142.6 Z"/><path class="clog" d="M92 140.4 C91.4 134.6 96.6 132 102 132 C107.4 132 112.6 134.6 112 140.4 C109 143.4 95 143.4 92 140.4 Z"/><path class="clog-grain" d="M95.4 135.2 q2.6 -1.2 5.2 0 M103.4 139 q2.4 -1.1 4.8 0"/><path class="clog-heart" d="M102 137.4 c-.6 -1 -2.2 -.4 -1.5 .7 l1.5 1.5 l1.5 -1.5 c.7 -1.1 -.9 -1.7 -1.5 -.7z"/></g>'
+      svg: '<g class="feet-clogs"><path class="clog-sole" d="M48 140.4 C51 143.4 65 143.4 68 140.4 L67.6 142.6 C64.4 145.4 51.6 145.4 48.4 142.6 Z"/><path class="clog" d="M48 140.4 C47.4 134.6 52.6 132 58 132 C63.4 132 68.6 134.6 68 140.4 C65 143.4 51 143.4 48 140.4 Z"/><path class="clog-grain" d="M51.4 135.2 q2.6 -1.2 5.2 0 M59.4 139 q2.4 -1.1 4.8 0"/><g class="clog-tulip"><path class="clog-stem" d="M58 137.4 V140.6 M58 139.6 q1.6 -.4 2.2 -1.8"/><path class="clog-flower" d="M56.9 134.2 l1.1 1.3 l1.1 -1.3 q.7 1.8 .3 2.8 q-.5 1 -1.4 1 q-.9 0 -1.4 -1 q-.4 -1 .3 -2.8 z"/></g><path class="clog-sole" d="M92 140.4 C95 143.4 109 143.4 112 140.4 L111.6 142.6 C108.4 145.4 95.6 145.4 92.4 142.6 Z"/><path class="clog" d="M92 140.4 C91.4 134.6 96.6 132 102 132 C107.4 132 112.6 134.6 112 140.4 C109 143.4 95 143.4 92 140.4 Z"/><path class="clog-grain" d="M95.4 135.2 q2.6 -1.2 5.2 0 M103.4 139 q2.4 -1.1 4.8 0"/><g class="clog-tulip"><path class="clog-stem" d="M102 137.4 V140.6 M102 139.6 q1.6 -.4 2.2 -1.8"/><path class="clog-flower" d="M100.9 134.2 l1.1 1.3 l1.1 -1.3 q.7 1.8 .3 2.8 q-.5 1 -1.4 1 q-.9 0 -1.4 -1 q-.4 -1 .3 -2.8 z"/></g></g>'
     },
     {
       id: 'clownshoes', slot: 'feet', label: 'Clown shoes', icon: '36 126 88 24',
