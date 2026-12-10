@@ -2,6 +2,9 @@
 
 What changed in Fumufumu, newest first. Build numbers match the one in Options.
 
+## Build 801
+- Held things sit in front of his paw, nothing drawn over them
+
 ## Build 800
 - 70s: a disco cane instead of the soda can
 - Gyaru pack: Tropical Gal and a new Kogal set (snap clips, slouchy cardigan, school ribbon, school bag)
