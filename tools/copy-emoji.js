@@ -28,7 +28,7 @@ fs.mkdirSync(out, { recursive: true });
 let missing = [];
 // the foods, the tasks, the personalities' icons
 // and the little pictures on the Pet page's tabs
-const TAB_ICONS = ['🐾', '🎨', '🧸', '🎩', '👕', '👓', '👄', '🧣', '👟'];
+const TAB_ICONS = ['🐾', '🎨', '🧸', '🎩', '👕', '👓', '👄', '🧣', '✋', '👟'];
 // and the things sent from the phone to the PC (app-send.js): a link, a note
 const SEND_ICONS = ['🔗', '📝', '💌'];
 // and the ring menu's toy switch and weather report (app-ring.js): the wrecking ball, no toy, the weather, the laser dot

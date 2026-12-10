@@ -12,7 +12,7 @@ function wardrobeItem(id) { return byId(Wardrobe, id); }
  * Draws an outfit into a pet drawing: hats on the head, clothes (hoodies) over the whole pet,
  * and glasses, mouth things, neckwear and shoes in their own places.
  * @param {Element} el A .pet element.
- * @param {{hat: string, body: string, face: string, mouth: string, neck: string, feet: string}} outfit
+ * @param {{hat: string, body: string, face: string, mouth: string, neck: string, hand: string, feet: string}} outfit
  */
 function dressUp(el, outfit) {
   /** @returns {Object[]} The wardrobe items worn in a slot (it can be several). */
@@ -28,6 +28,10 @@ function dressUp(el, outfit) {
   ['neck', 'feet'].forEach(function (slot) {
     el.querySelector('.outfit-' + slot).innerHTML = worn(slot).map(function (w) { return w.svg; }).join('');
   });
+  // the held thing is in his right hand (inside .arm-r), so it follows every arm pose; HAND_BUSY puts it away while the hand is needed
+  var hand = el.querySelector('.outfit-hand'), held = worn('hand');
+  if (hand) hand.innerHTML = held.map(function (w) { return '<g class="hand-held">' + w.svg + '</g>'; }).join('');   // (the wrapper pops it in, styles.css)
+  el.classList.toggle('holding', held.length > 0);
   // glasses and mouth things share one stack: the first put on is at the bottom, the next on top of it
   el.querySelector('.outfit-faces').innerHTML = L.faceStack(outfit).map(function (e) {
     var w = wardrobeItem(e.id);
@@ -47,14 +51,18 @@ function dressUp(el, outfit) {
   if (soles) soles.innerHTML = worn('feet').map(function (w) { return w.sole || ''; }).join('');
 }
 
+// the one rule that puts the held thing away while his right hand is busy, for every copy of him (logic.js, HAND_BUSY)
+document.head.appendChild(Object.assign(document.createElement('style'), { textContent: L.handBusyCss() }));
+
 var dressSheet = $('dressSheet'), dressPreview = $('dressPreview');
-// one strip per slot: hats, clothes (hoodies), glasses, mouth things, neckwear and shoes
+// one strip per slot: hats, clothes (hoodies), glasses, mouth things, neckwear, held things and shoes
 var WEAR_ROWS = [
   { slot: 'hat', strip: $('hatStrip'), none: 'Nothing' },
   { slot: 'body', strip: $('bodyStrip'), none: 'Nothing' },
   { slot: 'face', strip: $('faceStrip'), none: 'No glasses' },
   { slot: 'mouth', strip: $('mouthStrip'), none: 'Nothing' },
   { slot: 'neck', strip: $('neckStrip'), none: 'Bare neck' },
+  { slot: 'hand', strip: $('handStrip'), none: 'Empty paw' },
   { slot: 'feet', strip: $('feetStrip'), none: 'Bare feet' }
 ];
 /** @returns {HTMLButtonElement} A tile for a wardrobe item (or the "none" tile) in a slot. */
@@ -104,7 +112,7 @@ function buildDressView() {
 }
 // the page's tabs: Pet (name, species, skin, personality), then one tab for each kind of outfit
 var dressSearch = $('dressSearch'), dressTabs = $('dressTabs'), dressPanels = $('dressPanels'), nameAtOpen = '';
-/** Shows one tab's panel, from the top. @param {string} tab 'pet', 'hat', 'body', 'face', 'mouth', 'neck' or 'feet'. */
+/** Shows one tab's panel, from the top. @param {string} tab 'pet', 'hat', 'body', 'face', 'neck', 'hand' or 'feet'. */
 function showDressTab(tab) {
   if (tab !== 'search') { dressSearch.value = ''; petFilter(''); }
   dressTabs.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-selected', String(b.dataset.tab === tab)); });
@@ -170,7 +178,7 @@ function dressCheer(happy) {
 }
 WEAR_ROWS.forEach(function (row) { row.strip.addEventListener('click', onWearClick); });
 // search: typing shows every matching outfit from all tabs in one list; clearing it goes back to the last tab
-var SLOT_WORDS = { hat: 'hat cap', body: 'clothes top hoodie', face: 'glasses face', mouth: 'mouth', neck: 'neck scarf', feet: 'shoes feet boots' };
+var SLOT_WORDS = { hat: 'hat cap', body: 'clothes top hoodie', face: 'glasses face', mouth: 'mouth', neck: 'neck scarf', hand: 'hand held holding paw', feet: 'shoes feet boots' };
 var searchStrip = $('searchStrip'), tabBeforeSearch = 'pet';
 /** On the Pet tab the search narrows its own species, skins and personalities. @param {string} q Lower-case search text. */
 function petFilter(q) {

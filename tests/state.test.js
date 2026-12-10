@@ -10,7 +10,7 @@ test('a first launch opens with the sample list and the default pet', () => {
   assert.equal(s.items[0].text, 'Bananas');
   assert.equal(s.items[0].emoji, '🍌');
   assert.ok(s.items.every((i) => !i.done));
-  assert.deepEqual(s.pet, { name: 'Fumu', species: 'birdie', skin: 'pigeon', outfit: { hat: 'none', body: 'none', face: 'none', mouth: 'none', neck: 'none', feet: 'none' }, achievements: {}, room: {}, closet: [], personality: 'foodie', tastes: {}, stamps: {}, gifts: {}, prizes: {}, plant: { water: 0, last: 0 }, favourites: {}, dozing: '', treats: { day: '', used: [] }, guard: { day: '', words: [], lastSeen: 0, trip: '' } });
+  assert.deepEqual(s.pet, { name: 'Fumu', species: 'birdie', skin: 'pigeon', outfit: { hat: 'none', body: 'none', face: 'none', mouth: 'none', neck: 'none', hand: 'none', feet: 'none' }, achievements: {}, room: {}, closet: [], personality: 'foodie', tastes: {}, stamps: {}, gifts: {}, prizes: {}, plant: { water: 0, last: 0 }, favourites: {}, dozing: '', treats: { day: '', used: [] }, guard: { day: '', words: [], lastSeen: 0, trip: '' } });
 });
 
 test('broken saved data falls back to a fresh start', () => {
@@ -27,17 +27,17 @@ test('name, species and hat survive a save and load', () => {
   s.pet.outfit.hat = 'sunhat';
   s.pet.outfit.face = 'shades';
   const back = PetLogic.parseState(JSON.stringify(s), ids());
-  assert.deepEqual(back.pet, { name: 'Mugi', species: 'birdie', skin: 'parrot', outfit: { hat: 'sunhat', body: 'none', face: 'shades', mouth: 'none', neck: 'none', feet: 'none' }, achievements: {}, room: {}, closet: [], personality: 'foodie', tastes: {}, stamps: {}, gifts: {}, prizes: {}, plant: { water: 0, last: 0 }, favourites: {}, dozing: '', treats: { day: '', used: [] }, guard: { day: '', words: [], lastSeen: 0, trip: '' } });
+  assert.deepEqual(back.pet, { name: 'Mugi', species: 'birdie', skin: 'parrot', outfit: { hat: 'sunhat', body: 'none', face: 'shades', mouth: 'none', neck: 'none', hand: 'none', feet: 'none' }, achievements: {}, room: {}, closet: [], personality: 'foodie', tastes: {}, stamps: {}, gifts: {}, prizes: {}, plant: { water: 0, last: 0 }, favourites: {}, dozing: '', treats: { day: '', used: [] }, guard: { day: '', words: [], lastSeen: 0, trip: '' } });
   assert.deepEqual(back.items, s.items);
 });
 
 test('older saves without pet details get the defaults', () => {
   const old = JSON.stringify({ items: [], overrides: {}, quiet: true });
   const s = PetLogic.parseState(old, ids());
-  assert.deepEqual(s.pet, { name: 'Fumu', species: 'birdie', skin: 'pigeon', outfit: { hat: 'none', body: 'none', face: 'none', mouth: 'none', neck: 'none', feet: 'none' }, achievements: {}, room: {}, closet: [], personality: 'foodie', tastes: {}, stamps: {}, gifts: {}, prizes: {}, plant: { water: 0, last: 0 }, favourites: {}, dozing: '', treats: { day: '', used: [] }, guard: { day: '', words: [], lastSeen: 0, trip: '' } });
+  assert.deepEqual(s.pet, { name: 'Fumu', species: 'birdie', skin: 'pigeon', outfit: { hat: 'none', body: 'none', face: 'none', mouth: 'none', neck: 'none', hand: 'none', feet: 'none' }, achievements: {}, room: {}, closet: [], personality: 'foodie', tastes: {}, stamps: {}, gifts: {}, prizes: {}, plant: { water: 0, last: 0 }, favourites: {}, dozing: '', treats: { day: '', used: [] }, guard: { day: '', words: [], lastSeen: 0, trip: '' } });
   assert.equal(s.quiet, true);
   const noHat = PetLogic.parseState(JSON.stringify({ items: [], pet: { name: 'Bo', species: 'cow' } }), ids());
-  assert.deepEqual(noHat.pet, { name: 'Bo', species: 'cow', skin: '', outfit: { hat: 'none', body: 'none', face: 'none', mouth: 'none', neck: 'none', feet: 'none' }, achievements: {}, room: {}, closet: [], personality: 'foodie', tastes: {}, stamps: {}, gifts: {}, prizes: {}, plant: { water: 0, last: 0 }, favourites: {}, dozing: '', treats: { day: '', used: [] }, guard: { day: '', words: [], lastSeen: 0, trip: '' } });
+  assert.deepEqual(noHat.pet, { name: 'Bo', species: 'cow', skin: '', outfit: { hat: 'none', body: 'none', face: 'none', mouth: 'none', neck: 'none', hand: 'none', feet: 'none' }, achievements: {}, room: {}, closet: [], personality: 'foodie', tastes: {}, stamps: {}, gifts: {}, prizes: {}, plant: { water: 0, last: 0 }, favourites: {}, dozing: '', treats: { day: '', used: [] }, guard: { day: '', words: [], lastSeen: 0, trip: '' } });
 });
 
 test('wardrobe hats have unique ids and a drawing', () => {
@@ -135,7 +135,7 @@ test('sunglasses are their own slot, worn alongside a hat', () => {
   s.pet.outfit.hat = 'hardhat';
   s.pet.outfit.face = 'shades';
   const back = PetLogic.parseState(JSON.stringify(s), ids());
-  assert.deepEqual(back.pet.outfit, { hat: 'hardhat', body: 'none', face: 'shades', mouth: 'none', neck: 'none', feet: 'none' });
+  assert.deepEqual(back.pet.outfit, { hat: 'hardhat', body: 'none', face: 'shades', mouth: 'none', neck: 'none', hand: 'none', feet: 'none' });
 });
 
 test('the new hat, bandana, headphones and sunglasses are free', () => {
@@ -145,16 +145,17 @@ test('the new hat, bandana, headphones and sunglasses are free', () => {
 });
 
 test('clothes, mouth, neck and feet are their own slots, worn alongside a hat and glasses', () => {
-  assert.deepEqual(PetLogic.OUTFIT_SLOTS, ['hat', 'body', 'face', 'mouth', 'neck', 'feet']);
+  assert.deepEqual(PetLogic.OUTFIT_SLOTS, ['hat', 'body', 'face', 'mouth', 'neck', 'hand', 'feet']);
   assert.deepEqual(Wardrobe.filter((w) => w.slot === 'body').map((w) => w.id), ['hoodie', 'pighoodie', 'berrydress', 'lilacdress', 'overalls', 'picnicdress', 'sailordress', 'raincoat', 'sweater', 'tuxedo', 'pyjamas', 'aloha', 'beesuit', 'kimono', 'jersey', 'denimjacket', 'duckfloat', 'bathrobe', 'apron', 'ballgown', 'tabard', 'starrobe', 'cocoadress', 'vanilladress', 'leoparddress', 'velour', 'windbreaker', 'flannel', 'galaxyhoodie']);
   const bySlot = (slot) => Wardrobe.filter((w) => w.slot === slot).map((w) => w.id);
-  assert.deepEqual(bySlot('mouth'), ['toast', 'leaf', 'hay', 'mustache', 'lollipop', 'rose', 'pacifier', 'bubblegum', 'fish', 'bone', 'letter', 'toothbrush', 'biscuit', 'toysword', 'beard', 'chocbar', 'icepop', 'photostrip', 'candyring', 'yoyo', 'bubbletea']);
-  assert.deepEqual(bySlot('neck'), ['scarf', 'boa', 'necktie', 'uglytie', 'bowtie', 'bell', 'pearls', 'lei', 'medal', 'ruff', 'neckerchief', 'locket', 'moonnecklace', 'lacecollar', 'gemnecklace', 'shieldcharm', 'decophone', 'tattoochoker', 'pocketpet', 'mixtape', 'discman', 'spinner']);
+  assert.deepEqual(bySlot('mouth'), ['toast', 'leaf', 'hay', 'mustache', 'lollipop', 'rose', 'pacifier', 'bubblegum', 'fish', 'bone', 'letter', 'toothbrush', 'biscuit', 'beard', 'chocbar', 'photostrip', 'yoyo', 'bubbletea']);
+  assert.deepEqual(bySlot('hand'), ['toysword', 'icepop', 'decophone', 'candyring']);
+  assert.deepEqual(bySlot('neck'), ['scarf', 'boa', 'necktie', 'uglytie', 'bowtie', 'bell', 'pearls', 'lei', 'medal', 'ruff', 'neckerchief', 'locket', 'moonnecklace', 'lacecollar', 'gemnecklace', 'shieldcharm', 'tattoochoker', 'pocketpet', 'mixtape', 'discman', 'spinner']);
   assert.deepEqual(bySlot('feet'), ['boots', 'featherslides', 'bunnyslippers', 'cowboyboots', 'clogs', 'clownshoes', 'sneakers', 'wellies', 'maryjanes', 'rollerskates', 'socks', 'flippers', 'bearslippers', 'balletflats', 'glassslippers', 'sabatons', 'curlshoes', 'chocshoes', 'waffleshoes', 'loosesocks', 'platforms', 'legwarmers', 'combatboots', 'checkershoes']);
   const s = PetLogic.parseState(null, ids());
-  Object.assign(s.pet.outfit, { hat: 'chefhat', body: 'none', face: 'nerdspecs', mouth: 'mustache', neck: 'boa', feet: 'featherslides' });
+  Object.assign(s.pet.outfit, { hat: 'chefhat', body: 'none', face: 'nerdspecs', mouth: 'mustache', neck: 'boa', hand: 'none', feet: 'featherslides' });
   const back = PetLogic.parseState(JSON.stringify(s), ids());
-  assert.deepEqual(back.pet.outfit, { hat: 'chefhat', body: 'none', face: 'nerdspecs', mouth: 'mustache', neck: 'boa', feet: 'featherslides' });
+  assert.deepEqual(back.pet.outfit, { hat: 'chefhat', body: 'none', face: 'nerdspecs', mouth: 'mustache', neck: 'boa', hand: 'none', feet: 'featherslides' });
   const { FreeUnlocks } = require('./load');
   for (const id of ['scarf', 'boa', 'boots', 'featherslides', 'bunnyslippers', 'bananapeel', 'trashlid', 'beret', 'roundshades', 'toast', 'necktie', 'uglytie', 'mustache', 'clownwig', 'jestercap', 'cowboyhat', 'sidecap', 'cowboyboots', 'clogs', 'clownshoes', 'sneakers', 'wellies', 'maryjanes', 'rollerskates', 'socks', 'flippers', 'clownnose', 'leaf', 'hay', 'butterflyclip', 'redribbon', 'goggles', 'catfriend', 'overalls', 'bandage', 'beanie', 'mushroom', 'eggshell', 'sprout', 'propeller', 'piratehat', 'nightcap', 'halo', 'daisycrown', 'bowtie', 'bell', 'pearls', 'lollipop', 'rose', 'monocle', 'starshades', 'picnicdress', 'sailordress', 'raincoat', 'sweater', 'tuxedo', 'pyjamas', 'aloha', 'beesuit', 'kimono', 'jersey', 'denimjacket', 'duckfloat', 'rainhat', 'bathrobe', 'teddyfriend', 'moonnecklace', 'toothbrush', 'bearslippers', 'apron', 'teacup', 'biscuit', 'lacecollar', 'balletflats', 'ballgown', 'tiara', 'pillbox', 'gemnecklace', 'masquerade', 'glassslippers']) assert.ok(FreeUnlocks.hat.includes(id), id);
 });
@@ -181,9 +182,56 @@ test('old saves wearing high heels get the feather slides', () => {
 
 test('old saves: toast and mustache move from neck to mouth, the silk scarf is gone', () => {
   const load = (outfit) => PetLogic.parseState(JSON.stringify({ items: [], pet: { outfit } }), () => 'x').pet.outfit;
-  assert.deepEqual(load({ neck: 'toast' }), { hat: 'none', body: 'none', face: 'none', mouth: 'toast', neck: 'none', feet: 'none' });
+  assert.deepEqual(load({ neck: 'toast' }), { hat: 'none', body: 'none', face: 'none', mouth: 'toast', neck: 'none', hand: 'none', feet: 'none' });
   assert.equal(load({ neck: 'silkscarf' }).neck, 'none');
   assert.equal(load({ neck: 'choker' }).neck, 'none');
+});
+
+test('held things saved in the mouth or at the neck move to the hand, one at a time, in outfits and the closet', () => {
+  const load = (outfit) => PetLogic.parseState(JSON.stringify({ items: [], pet: { outfit } }), () => 'x').pet.outfit;
+  assert.deepEqual(load({ mouth: 'toysword' }), { hat: 'none', body: 'none', face: 'none', mouth: 'none', neck: 'none', hand: 'toysword', feet: 'none' });
+  const both = load({ mouth: 'mustache,icepop', neck: 'decophone,scarf' });
+  assert.equal(both.mouth, 'mustache', 'the rest of the mouth stays');
+  assert.equal(both.neck, 'scarf');
+  assert.equal(both.hand, 'icepop', 'one thing in the hand: the first one found');
+  assert.equal(load({ neck: 'decophone', hand: 'candyring' }).hand, 'candyring', 'a thing already in the hand stays');
+  const closet = PetLogic.petProfile({ closet: [{ name: 'Gal', outfit: { neck: 'decophone' } }] }).closet;
+  assert.equal(closet[0].outfit.hand, 'decophone');
+  assert.equal(closet[0].outfit.neck, 'none');
+  for (const id of PetLogic.MOVED_TO_HAND) assert.equal(Wardrobe.find((w) => w.id === id).slot, 'hand', id + ' is a hand thing now');
+});
+
+test('the hand holds one thing at a time', () => {
+  const o = { hand: 'none' };
+  PetLogic.toggleWorn(o, 'hand', 'toysword');
+  PetLogic.toggleWorn(o, 'hand', 'icepop');
+  assert.equal(o.hand, 'icepop');
+  assert.equal(o.order, 'icepop');
+  PetLogic.toggleWorn(o, 'hand', 'icepop');
+  assert.equal(o.hand, 'none');
+});
+
+test('his right hand is busy while he eats, holds, catches, writes, searches or is in bed, and free otherwise', () => {
+  const busy = PetLogic.handBusy;
+  for (const arms of ['nom', 'hold', 'reach', 'carry', 'grab', 'rub', 'listen', 'steal']) assert.ok(busy({ arms }), arms);
+  for (const arms of ['idle', 'rest', 'cheer', 'fan', 'pat', 'disco']) assert.ok(!busy({ arms }), arms);
+  assert.ok(busy({ arms: 'idle', prop: 'pencil' }) && busy({ arms: 'idle', prop: 'glass' }));
+  assert.ok(!busy({ arms: 'idle', prop: 'wand' }), 'the wand is in his left hand on the shopping list');
+  assert.ok(busy({ arms: 'idle', prop: 'wand', todo: true }), '...and in his right on the to-do list');
+  assert.ok(busy({ arms: 'idle', classes: ['tucked'] }), 'tucked in bed');
+  assert.ok(!busy({}));
+  const css = PetLogic.handBusyCss();
+  assert.match(css, /\[data-arms="nom"\]/);
+  assert.match(css, /\.tucked/);
+  assert.match(css, /html\[data-list="todo"\] \.pet:is\(\[data-prop="wand"\]\) \.outfit-hand \{ display: none; \}$/);
+  for (const a of PetLogic.HAND_BUSY.arms) assert.ok(css.includes('[data-arms="' + a + '"]'), a);
+});
+
+test('held things are drawn without ellipses (the arm colours every ellipse in it) and stay inside the picture', () => {
+  for (const w of Wardrobe.filter((x) => x.slot === 'hand')) {
+    assert.ok(!/<ellipse/.test(w.svg), w.id);
+    assert.ok(/^<g class="hand-[a-z]+" transform="translate\([\d.]+ [\d.]+\) rotate\(-?[\d.]+\)">/.test(w.svg), w.id + ' is placed at his paw');
+  }
 });
 
 test('the cow hoodie moved from hats to clothes in old saves', () => {

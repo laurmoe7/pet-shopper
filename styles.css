@@ -2586,6 +2586,16 @@ html[data-list="todo"] #pet.wishing[data-arms="idle"]:not(.desk):not(.tucked) .a
 /* the right hand's props on the to-do list (app-todo.js): a chubby pencil for writing, a magnifying glass for inspecting.
    Both are drawn in the right arm so they move with it; the pet's `desk` pose brings both paws to the clipboard. */
 .arm .pencil, .arm .magnifier, .arm .wand { display: none; }
+/* the held thing (the outfit's hand slot, in .arm-r; when it is put away: PetLogic.HAND_BUSY, a rule app-dress.js adds).
+   The arm turns round its shoulder, worked out from what is drawn in it (fill-box); a held thing would move that point, so while
+   he holds one the shoulder is pinned where it is without it (the pigeon's bigger wing and the frog's webbed hand sit a little differently). */
+.pet.holding .arm-r { transform-box: view-box; transform-origin: 133px 110.2px; }
+.pet.holding[data-skin="pigeon"]:not(.sleeved) .arm-r { transform-origin: 133px 108.6px; }
+.pet.holding[data-species="frog"] .arm-r { transform-origin: 133px 111px; }
+/* it pops back into his paw each time the hand is free again */
+.hand-held { transform-box: view-box; transform-origin: 134px 124px; animation: hand-pop .3s cubic-bezier(.3, 1.6, .5, 1); }
+@keyframes hand-pop { from { scale: .4; opacity: 0; } to { scale: 1; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .hand-held { animation: none; } }
 #pet[data-prop="wand"] .arm-l .wand, html[data-list="todo"] #pet[data-prop="wand"] .arm-r .wand { display: inline; }
 html[data-list="todo"] #pet[data-prop="wand"] .arm-l .wand { display: none; }   /* on the to-do list his left hand holds the clipboard: the wand goes in the right */
 #pet[data-prop="pencil"] .arm-r .pencil, #pet[data-prop="glass"] .arm-r .magnifier { display: inline; }
@@ -4731,15 +4741,15 @@ html:root:root[data-skin="quest"][data-quest="bonfire"] .scene-bar { margin-bloc
 @keyframes wx-heat { 0% { translate: 0 0; opacity: 0; } 25% { opacity: .22; } 75% { opacity: .12; } 100% { translate: 6px -70px; opacity: 0; } }
 .wx-hot { background: linear-gradient(transparent 55%, rgba(255, 170, 90, .08)); }
 /* the fan: held in the spare right hand and waved by the arm */
-#pet[data-arms="idle"]:not(.desk, .tucked, [data-prop], [data-state="sleepy"]) .arm-r .wx-fan { display: inline; }
-#pet[data-arms="idle"]:not(.desk, .tucked, [data-prop], [data-state="sleepy"]):has(.wx-fan) .arm-r { transform-box: view-box; transform-origin: 133px 110.2px; transform: rotate(136deg); animation: wx-fanning .42s ease-in-out infinite alternate; }
+#pet[data-arms="idle"]:not(.desk, .tucked, [data-prop], [data-state="sleepy"], .holding) .arm-r .wx-fan { display: inline; }
+#pet[data-arms="idle"]:not(.desk, .tucked, [data-prop], [data-state="sleepy"], .holding):has(.wx-fan) .arm-r { transform-box: view-box; transform-origin: 133px 110.2px; transform: rotate(136deg); animation: wx-fanning .42s ease-in-out infinite alternate; }
 @keyframes wx-fanning { from { transform: rotate(120deg); } to { transform: rotate(152deg); } }
 .wx-bolt { position: absolute; top: 2%; width: 26px; height: 52px; opacity: 0; filter: drop-shadow(0 0 5px rgba(255, 230, 107, .8)); animation: wx-bolt 6s ease-in-out infinite; }
 @keyframes wx-bolt { 0%, 8%, 100% { opacity: 0; } 2% { opacity: .95; } 4% { opacity: .3; } 6% { opacity: .85; } }
-/* the leaf: held up in the spare right hand (not while it holds a pencil, glass or wand, or the desk pose) */
+/* the leaf: held up in the spare right hand (not while it holds a pencil, glass or wand, or something from the hand slot, or the desk pose) */
 .arm .wx-leaf, .arm .wx-fan { display: none; }
-#pet[data-arms="idle"]:not(.desk, .tucked, [data-prop], [data-state="sleepy"]) .arm-r .wx-leaf { display: inline; }
-#pet[data-arms="idle"]:not(.desk, .tucked, [data-prop], [data-state="sleepy"]):has(.wx-leaf) .arm-r { transform-box: view-box; transform-origin: 133px 110.2px; transform: rotate(10deg); animation: none; }
+#pet[data-arms="idle"]:not(.desk, .tucked, [data-prop], [data-state="sleepy"], .holding) .arm-r .wx-leaf { display: inline; }
+#pet[data-arms="idle"]:not(.desk, .tucked, [data-prop], [data-state="sleepy"], .holding):has(.wx-leaf) .arm-r { transform-box: view-box; transform-origin: 133px 110.2px; transform: rotate(10deg); animation: none; }
 .stage.bedtime .wx-fx, .stage.bedtime .wx-acc { display: none; }
 /* Mini Fumu has no falling rain in the background (build 726); the splashes on his leaf (build 727), the leaf and a storm's thunderbolts stay */
 html.desktop-pet .wx-rain i, html.desktop-pet .wx-storm i { display: none; }

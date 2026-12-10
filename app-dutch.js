@@ -145,7 +145,7 @@ var Dutch = {
 Object.assign(Dutch, {
   'Add a plan…': 'Voeg een plan toe…', 'Bell': 'Bel', 'Teddy': 'Knuffelbeer', 'Night light': 'Nachtlampje', 'Play': 'Spelen', 'Species, skin and persona': 'Soort, uiterlijk en karakter',
   'No skins for this one yet.': 'Hier zijn nog geen uiterlijken voor.', 'Hello': 'Hallo', 'Happy': 'Blij', 'Hearts': 'Hartjes', 'Love': 'Verliefd', 'Shy': 'Verlegen', 'Smile': 'Glimlach', 'Sparkle': 'Fonkelend',
-  'Mouth': 'Mond', 'Glasses': 'Brillen', 'Bare feet': 'Blote voeten', 'Bare neck': 'Blote nek', 'No glasses': 'Geen bril', 'No frame': 'Geen lijst', 'None': 'Geen', 'Nothing': 'Niets', 'Never': 'Nooit', 'Off': 'Uit',
+  'Mouth': 'Mond', 'Glasses': 'Brillen', 'Bare feet': 'Blote voeten', 'Bare neck': 'Blote nek', 'Empty paw': 'Lege poot', 'No glasses': 'Geen bril', 'No frame': 'Geen lijst', 'None': 'Geen', 'Nothing': 'Niets', 'Never': 'Nooit', 'Off': 'Uit',
   'Every day': 'Elke dag', 'Every 3 days': 'Elke 3 dagen', 'Every week': 'Elke week', 'Every month': 'Elke maand', 'Every year': 'Elk jaar', 'Weekdays (Mon to Fri)': 'Doordeweeks (ma t/m vr)', 'Weekends': 'Weekenden',
   'Nothing planned yet.': 'Nog niets gepland.', '0 items': '0 items', 'Show fewer': 'Minder tonen', 'Clear the list': 'Lijst leegmaken', 'Background': 'Achtergrond', 'Polaroid': 'Polaroid',
   'Beach': 'Strand', 'Farm': 'Boerderij', 'Kitchen': 'Keuken', 'Meadow': 'Weide', 'Starry night': 'Sterrennacht', 'Aquarium': 'Aquarium', 'Pantry': 'Voorraadkast', 'Household': 'Huishouden',

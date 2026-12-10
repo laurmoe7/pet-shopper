@@ -2,6 +2,11 @@
 
 What changed in Fumufumu, newest first. Build numbers match the one in Options.
 
+## Build 789
+- New Hand tab: he holds one thing in his right paw
+- Toy sword, vanilla pop, candy ring and deco phone are held now
+- He puts it away while eating, catching, writing or in bed
+
 ## Build 788
 - Galaxy top is now a Galaxy hoodie: rolled hood, cords, pocket, ribbed hem
 

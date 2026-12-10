@@ -56,13 +56,50 @@
    * @property {number} today  How many were counted on that day.
    */
 
-  /** Places on the pet where it can wear something, one item each: head, eyes, neck and feet. */
-  var OUTFIT_SLOTS = ['hat', 'body', 'face', 'mouth', 'neck', 'feet'];
+  /** Places on the pet where it can wear something: head, clothes, eyes, mouth, neck, the right hand (held things) and feet. */
+  var OUTFIT_SLOTS = ['hat', 'body', 'face', 'mouth', 'neck', 'hand', 'feet'];
+  /** Held things that used to be worn in the mouth or at the neck; a saved outfit gets them in the hand instead (parseOutfit). */
+  var MOVED_TO_HAND = ['toysword', 'icepop', 'candyring', 'decophone'];
+
+  /**
+   * When his right hand is busy, so the held thing (the `hand` slot, drawn in `.arm-r`) is put away until it is free again.
+   * Every pose and prop that needs that hand is listed here, nowhere else: `handBusyCss` turns it into the one CSS rule
+   * the page uses (app-dress.js), so it covers every copy of him (the dressing room, the photoshoot, the sneaky snack).
+   *  - arms: the arm poses (`data-arms`) that use the hand: eating, holding, catching, carrying, covering his eyes,
+   *    rubbing, scratching, grabbing the teddy, stealing a snack, the hand at his ear;
+   *  - props: the props drawn in that hand (`data-prop`): the to-do pencil and magnifying glass, the Recipe glass;
+   *  - todoProps: props in that hand only on the to-do list (the wand: his left hand holds the clipboard there);
+   *  - classes: tucked in bed (night-bed), and the desk pose with both paws on the clipboard.
+   */
+  var HAND_BUSY = {
+    arms: ['nom', 'hold', 'reach', 'carry', 'cover', 'eyerub', 'rub', 'scratch', 'grab', 'steal', 'listen'],
+    props: ['pencil', 'glass'],
+    todoProps: ['wand'],
+    classes: ['tucked', 'desk']
+  };
+  /**
+   * Whether his right hand is busy (see HAND_BUSY).
+   * @param {{arms?: string, prop?: string, todo?: boolean, classes?: string[]}} pose
+   * @returns {boolean}
+   */
+  function handBusy(pose) {
+    var p = pose || {};
+    return HAND_BUSY.arms.indexOf(p.arms) !== -1 || HAND_BUSY.props.indexOf(p.prop) !== -1 ||
+      (!!p.todo && HAND_BUSY.todoProps.indexOf(p.prop) !== -1) ||
+      (p.classes || []).some(function (c) { return HAND_BUSY.classes.indexOf(c) !== -1; });
+  }
+  /** @returns {string} The CSS rule that hides the held thing while the hand is busy (the same cases as handBusy). */
+  function handBusyCss() {
+    var on = HAND_BUSY.arms.map(function (a) { return '[data-arms="' + a + '"]'; })
+      .concat(HAND_BUSY.props.map(function (a) { return '[data-prop="' + a + '"]'; }), HAND_BUSY.classes.map(function (c) { return '.' + c; }));
+    return '.pet:is(' + on.join(', ') + ') .outfit-hand, ' +
+      'html[data-list="todo"] .pet:is(' + HAND_BUSY.todoProps.map(function (a) { return '[data-prop="' + a + '"]'; }).join(', ') + ') .outfit-hand { display: none; }';
+  }
 
   /**
    * Reads a saved outfit, updating items that were renamed, moved or removed.
    * @param {Object} saved
-   * @returns {{hat: string, body: string, face: string, mouth: string, neck: string, feet: string}}
+   * @returns {{hat: string, body: string, face: string, mouth: string, neck: string, hand: string, feet: string}}
    */
   function parseOutfit(saved) {
     var o = OUTFIT_SLOTS.reduce(function (out, slot) { out[slot] = saved[slot] || 'none'; return out; }, {});
@@ -75,6 +112,12 @@
       if (o.mouth === 'none') o.mouth = o.neck;
       o.neck = 'none';
     }
+    ['mouth', 'neck'].forEach(function (slot) {                       // held things moved from the mouth and the neck to the hand
+      var ids = wornIds(o, slot), held = ids.filter(function (id) { return MOVED_TO_HAND.indexOf(id) !== -1; });
+      if (!held.length) return;
+      o[slot] = ids.length > held.length ? ids.filter(function (id) { return held.indexOf(id) === -1; }).join(',') : 'none';
+      if (o.hand === 'none') o.hand = held[0];                          // one thing in the hand at a time
+    });
     return o;
   }
   /**
@@ -88,7 +131,7 @@
     return String((outfit && outfit[slot]) || '').split(',').filter(function (id) { return id && id !== 'none'; });
   }
   /**
-   * Puts something on or takes it off in its slot (others in the same slot stay on, except shoes: one pair at a time);
+   * Puts something on or takes it off in its slot (others in the same slot stay on, except shoes and the hand: one at a time);
    * 'none' takes the whole slot off.
    * @param {Object<string, string>} outfit  Changed in place.
    * @param {string} slot
@@ -102,7 +145,7 @@
     if (id === 'none') { wornIds(outfit, slot).forEach(drop); outfit[slot] = 'none'; worn = false; }
     else {
       var ids = wornIds(outfit, slot), at = ids.indexOf(id);
-      if (at === -1) { if (slot === 'feet') { ids.forEach(drop); ids = []; } ids.push(id); order.push(id); }   // one pair of shoes at a time
+      if (at === -1) { if (slot === 'feet' || slot === 'hand') { ids.forEach(drop); ids = []; } ids.push(id); order.push(id); }   // one pair of shoes, and one thing in the hand, at a time
       else { ids.splice(at, 1); drop(id); }
       outfit[slot] = ids.length ? ids.join(',') : 'none';
       worn = at === -1;
@@ -2469,6 +2512,10 @@
     sleepTalk: sleepTalk,
     BIRDS: BIRDS,
     OUTFIT_SLOTS: OUTFIT_SLOTS,
+    MOVED_TO_HAND: MOVED_TO_HAND,
+    HAND_BUSY: HAND_BUSY,
+    handBusy: handBusy,
+    handBusyCss: handBusyCss,
     isNight: isNight,
     restingMood: restingMood,
     isBird: isBird,
