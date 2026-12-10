@@ -258,13 +258,10 @@ test('every pack has a name, a picture and wardrobe items that carry its id, eac
     }
     assert.ok(new Set(p.items.map((id) => Wardrobe.find((x) => x.id === id).slot)).size >= 4, p.id + ' dresses most of him');
     if (!p.themes) continue;
-    // a duo pack: two named themes with a picture each, whose items together are the pack's, and whose extras are free wardrobe items
+    // a duo pack: two named themes with a picture each, whose items together are the pack's
     assert.equal(p.themes.length, 2, p.id);
     assert.deepEqual(p.themes.flatMap((t) => t.items), p.items);
-    for (const t of p.themes) {
-      assert.ok(t.name && t.emoji && t.items.length >= 4, p.id + ' ' + t.name);
-      for (const id of t.extra || []) assert.ok(Wardrobe.find((x) => x.id === id && !x.pack), id + ' is a free item');
-    }
+    for (const t of p.themes) assert.ok(t.name && t.emoji && t.items.length >= 4, p.id + ' ' + t.name);
   }
   assert.ok(WardrobePacks.some((p) => p.themes), 'there is a duo pack');
   assert.equal(Wardrobe.filter((w) => w.pack).length, seen.size);

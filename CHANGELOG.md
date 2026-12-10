@@ -2,6 +2,10 @@
 
 What changed in Fumufumu, newest first. Build numbers match the one in Options.
 
+## Build 779
+- Knight helmet is now part of the Knights & Wizards pack
+- Polish of the duo packs: rose tabard, bigger wizard hat, longer curly toes, custard vanilla dress, bitten vanilla pop, waffle slipper fix
+
 ## Build 778
 - Two duo packs with two themes each: Knights & Wizards, Chocolate & Vanilla
 - Sixteen new cosmetics

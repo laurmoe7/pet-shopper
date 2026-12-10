@@ -1597,14 +1597,14 @@ function boa() {
     {
       id: 'tabard', slot: 'body', label: 'Knight tabard', layer: 'body', sleeves: true, icon: '8 100 144 46',
       lines: ['for the kingdom!', 'sir snacks-a-lot', 'clank clank'],
-      // silver mail with a red tabard down the front, gold stitching and a gold heart for a crest
+      // silver mail with a rose tabard (the colour of the knight helmet's plume) down the front, gold stitching and a gold heart for a crest
       svg: frock('tabard', FR_ROUND, '#cdd5e3', frHem('#aab4c8', 4, 1.02),
         '<path class="fr-mark" stroke="#a9b4c9" stroke-width="1.1" d="' + (function () {
           var d = '';
           [108, 114, 120, 126, 132].forEach(function (y, r) { for (var x = (r % 2 ? 12 : 16); x < 150; x += 8) d += 'M' + x + ' ' + y + ' q2 2.6 4 0 '; });
           return d;
         })() + '"/>' +
-        '<path class="fr-part" fill="#e2574f" d="M56 100 Q51 122 46 142 H114 Q109 122 104 100 Z"/>' +
+        '<path class="fr-part" fill="#ee6b86" d="M56 100 Q51 122 46 142 H114 Q109 122 104 100 Z"/>' +
         '<path class="fr-mark" stroke="#ffd36b" stroke-width="1.3" stroke-dasharray="2.4 2" d="M59.8 104 Q55.6 122 51.8 139 M100.2 104 Q104.4 122 108.2 139"/>',
         '<path class="fr-thin" fill="#ffd36b" d="' + heartPath(80, 124.6, 5.2) + '"/>' +
         '<path class="fr-mark" stroke="#fff3c2" stroke-width="1.1" d="M76.4 122.8 Q77 121 78.6 120.6"/>')
@@ -1639,17 +1639,17 @@ function boa() {
       lines: ['clank! clank!', 'stompy and shiny', 'mind your toes'],
       svg: '<g class="feet-sabaton">' + [58, 102].map(function (x) {
         return '<path class="fr-part" fill="#cdd5e3" d="M' + (x - 8.6) + ' 133.6 H' + (x + 8.6) + ' V140.6 C' + (x + 9.4) + ' 145.6 ' + (x + 5) + ' 146.8 ' + x + ' 146.8 C' + (x - 5) + ' 146.8 ' + (x - 9.4) + ' 145.6 ' + (x - 8.6) + ' 140.6 Z"/>' +
-          '<path class="fr-part" fill="#e2574f" d="M' + (x - 9.4) + ' 132.4 H' + (x + 9.4) + ' V136 H' + (x - 9.4) + ' Z"/>' +
+          '<path class="fr-part" fill="#ee6b86" d="M' + (x - 9.4) + ' 132.4 H' + (x + 9.4) + ' V136 H' + (x - 9.4) + ' Z"/>' +
           '<path class="fr-mark" stroke="#9eabc2" stroke-width="1.1" d="M' + (x - 7.6) + ' 139.6 Q' + x + ' 142.4 ' + (x + 7.6) + ' 139.6 M' + (x - 6.6) + ' 143 Q' + x + ' 145.4 ' + (x + 6.6) + ' 143"/>' +
           '<path class="fr-mark" stroke="#fff" stroke-width="1.3" d="M' + (x - 6.4) + ' 138 v2.4"/>' +
           '<circle class="fr-thin" fill="#ffd36b" cx="' + x + '" cy="134.2" r="1.3"/>';
       }).join('') + '</g>'
     },
     {
-      id: 'wizardhat', slot: 'hat', label: 'Wizard hat', icon: '50 -8 66 56',
+      id: 'wizardhat', slot: 'hat', label: 'Wizard hat', icon: '44 -16 76 66',
       lines: ['abracadabra!', 'a spell for snacks', 'hocus pocus'],
       // a tall blue hat with a bent tip, gold stars and a gold band
-      svg: '<g class="hat-wizard" transform="rotate(-4 80 38)">' +
+      svg: '<g class="hat-wizard" transform="translate(80 41) scale(1.16) translate(-80 -41) rotate(-4 80 38)">' +
         '<path class="fr-part" fill="#6f8fe0" d="M63 37 Q67 18 77 6 Q83 -2 97 -4 Q92 2 92.6 8 Q95.4 22 97 37 Z"/>' +
         '<path class="fr-mark" stroke="#9db5f0" stroke-width="1.6" d="M69.6 29 Q72.6 17.4 80.4 8.6"/>' +
         '<path class="fr-thin" fill="#ffe08a" d="' + starPath(84.6, 18.6, 3.6, 1.5) + '"/>' +
@@ -1679,17 +1679,17 @@ function boa() {
         '</g>'
     },
     {
-      id: 'curlshoes', slot: 'feet', label: 'Curly-toe shoes', icon: '34 126 92 24', mini: '38 130 32 20',
+      id: 'curlshoes', slot: 'feet', label: 'Curly-toe shoes', icon: '30 126 100 24', mini: '35 131 34 20',
       lines: ['jingle jingle', 'toes to the sky', 'a spell on my step'],
       svg: '<g class="feet-curl">' + [58, 102].map(function (x) {
         // a blue shoe whose toe curls up and round to the outside, with a gold bell on the tip
         var o = x < 80 ? -1 : 1;
         function p(dx, y) { return (x + o * dx).toFixed(1) + ' ' + y; }
-        return '<path class="fr-part" fill="#6f8fe0" d="M' + p(-8.6, 141.4) + ' C' + p(-8.6, 136.4) + ' ' + p(3, 136.2) + ' ' + p(8, 140.2) + ' C' + p(11.4, 142.4) + ' ' + p(14.6, 140.6) + ' ' + p(13.4, 136.6) +
-          ' C' + p(18.6, 138.6) + ' ' + p(17.6, 146) + ' ' + p(9, 146.6) + ' C' + p(2, 147.2) + ' ' + p(-8.6, 147.6) + ' ' + p(-8.6, 141.4) + ' Z"/>' +
-          '<path class="fr-mark" stroke="#ffd36b" stroke-width="1.5" d="M' + p(-6.6, 139.4) + ' Q' + p(-1, 137) + ' ' + p(4.6, 139.6) + '"/>' +
-          '<path class="fr-mark" stroke="#9db5f0" stroke-width="1.2" d="M' + p(-5.6, 143.6) + ' Q' + p(-4.6, 145) + ' ' + p(-2.4, 145.4) + '"/>' +
-          '<circle class="fr-thin" fill="#ffd36b" cx="' + (x + o * 12.8) + '" cy="135.4" r="2.2"/>';
+        return '<path class="fr-part" fill="#6f8fe0" d="M' + p(-8.6, 141.6) + ' C' + p(-8.6, 137) + ' ' + p(1, 136.4) + ' ' + p(7, 139.6) + ' C' + p(11, 141.8) + ' ' + p(15, 142.4) + ' ' + p(17.6, 139.4) +
+          ' C' + p(21.4, 143) + ' ' + p(16, 147) + ' ' + p(8, 146.8) + ' C' + p(1, 147.2) + ' ' + p(-8.6, 147.8) + ' ' + p(-8.6, 141.6) + ' Z"/>' +
+          '<path class="fr-mark" stroke="#ffd36b" stroke-width="1.5" d="M' + p(-6.4, 139.8) + ' Q' + p(-1, 137.6) + ' ' + p(4.4, 140) + '"/>' +
+          '<path class="fr-mark" stroke="#9db5f0" stroke-width="1.2" d="M' + p(-5.6, 143.8) + ' Q' + p(-4.6, 145.2) + ' ' + p(-2.4, 145.6) + '"/>' +
+          '<circle class="fr-thin" fill="#ffd36b" cx="' + (x + o * 18.2) + '" cy="138.4" r="2.3"/>';
       }).join('') + '</g>'
     },
     {
@@ -1737,9 +1737,9 @@ function boa() {
       svg: '<g class="feet-choc">' + [58, 102].map(function (x) {
         // a chocolate shoe with cream icing dripping over the toe and a gold bow
         return '<path class="fr-part" fill="#8a5638" d="M' + (x - 9.2) + ' 142 C' + (x - 9.2) + ' 137.6 ' + (x + 9.2) + ' 137.6 ' + (x + 9.2) + ' 142 C' + (x + 9.4) + ' 145.8 ' + (x + 5) + ' 146.8 ' + x + ' 146.8 C' + (x - 5) + ' 146.8 ' + (x - 9.4) + ' 145.8 ' + (x - 9.2) + ' 142 Z"/>' +
-          '<path class="fr-thin" fill="#fff3df" d="M' + (x - 6.4) + ' 139.6 Q' + x + ' 137.4 ' + (x + 6.4) + ' 139.6 Q' + (x + 6.6) + ' 142.6 ' + (x + 4.6) + ' 142.4 Q' + (x + 3.4) + ' 140.8 ' + (x + 2.2) + ' 142.6 Q' + (x + 1) + ' 145 ' + (x - .6) + ' 142.6 Q' + (x - 2) + ' 140.8 ' + (x - 3.4) + ' 142.6 Q' + (x - 5.6) + ' 144 ' + (x - 6.4) + ' 139.6 Z"/>' +
-          '<path class="fr-mark" stroke="#b07a58" stroke-width="1.2" d="M' + (x - 6.6) + ' 144 Q' + (x - 5.4) + ' 145.4 ' + (x - 3.4) + ' 145.6"/>' +
-          '<circle class="fr-thin" fill="#ff8fb0" cx="' + x + '" cy="139.2" r="1.5"/>';
+          '<path class="fr-thin" fill="#fff3df" d="M' + (x - 7.4) + ' 140 Q' + x + ' 137 ' + (x + 7.4) + ' 140 Q' + (x + 7.2) + ' 143.6 ' + (x + 4.9) + ' 143.6 Q' + (x + 2.7) + ' 143.6 ' + (x + 2.5) + ' 142 Q' + (x + 2.3) + ' 144.6 ' + x + ' 144.6 Q' + (x - 2.3) + ' 144.6 ' + (x - 2.5) + ' 142 Q' + (x - 2.7) + ' 143.6 ' + (x - 4.9) + ' 143.6 Q' + (x - 7.2) + ' 143.6 ' + (x - 7.4) + ' 140 Z"/>' +
+          '<path class="fr-mark" stroke="#b07a58" stroke-width="1.2" d="M' + (x - 6.2) + ' 145.2 Q' + (x - 4.6) + ' 146 ' + (x - 2.6) + ' 146"/>' +
+          '<circle class="fr-thin" fill="#ff8fb0" cx="' + x + '" cy="140.4" r="1.4"/>';
       }).join('') + '</g>'
     },
     {
@@ -1760,9 +1760,9 @@ function boa() {
     {
       id: 'vanilladress', slot: 'body', label: 'Vanilla dress', layer: 'body', sleeves: true, icon: '8 100 144 46',
       lines: ['one scoop of me', 'plain? never!', 'smells like custard'],
-      // a cream dress with a soft yellow swirl, vanilla specks, a white frill and a sky-blue bow
-      svg: frock('vanilladress', FR_V, '#fff1cf', frRuffle('#fffaf0', '#ead9b0'),
-        '<path class="fr-mark" stroke="#ffe3a0" stroke-width="5" d="M10 121 Q30 134 52 127 Q66 140 80 131 Q94 140 108 127 Q130 134 150 121"/>' +
+      // a custard-yellow dress with a deeper swirl, vanilla specks, a white frill and a sky-blue bow
+      svg: frock('vanilladress', FR_V, '#ffe7ad', frRuffle('#fffaf0', '#ead9b0'),
+        '<path class="fr-mark" stroke="#ffd684" stroke-width="5" d="M10 121 Q30 134 52 127 Q66 140 80 131 Q94 140 108 127 Q130 134 150 121"/>' +
         '<path class="fr-mark" stroke="#c9a36b" stroke-width="1.5" d="M26 113 h.1 M38 120.4 h.1 M50 117 h.1 M60 122.6 h.1 M100 122.6 h.1 M110 117 h.1 M122 120.4 h.1 M134 113 h.1 M70 127.6 h.1 M90 127.6 h.1 M44 111.6 h.1 M116 111.6 h.1"/>',
         '<path class="fr-mark" stroke="#fffaf0" stroke-width="2.2" d="M17 107.8 Q46 109.4 65.4 113 L80 123.4 L94.6 113 Q114 109.4 143 107.8"/>' + frBow(80, 124, '#a9d4f2'))
     },
@@ -1771,19 +1771,21 @@ function boa() {
       lines: ['drip, drip', 'lick it quick!', 'so cold, so good'],
       svg: '<g class="mouth-pop" transform="rotate(24 80 106)">' +
         '<path class="fr-mark" stroke="var(--pet-ink)" stroke-width="5.2" d="M80 106 H92"/><path class="fr-mark" stroke="#e8c48f" stroke-width="2.8" d="M80 106 H92"/>' +
-        '<path class="fr-part" fill="#fff3d6" d="M91 99.6 H106 Q108.6 99.6 109 102 Q111.6 102.4 111.6 105 Q114 106 113 109 Q112.4 112.4 107 112.4 H91 Q88.6 112.4 88.6 110 V102 Q88.6 99.6 91 99.6 Z"/>' +
-        '<path class="fr-mark" stroke="#fff" stroke-width="1.6" d="M92.6 102.8 H101"/>' +
+        '<path class="fr-part" fill="#fff3d6" d="M93 99.6 H103.6 Q103.6 102.8 106.8 102.6 Q107.2 105.6 110.8 105.2 V108 Q110.8 112.4 106.4 112.4 H93 Q88.6 112.4 88.6 108 V104 Q88.6 99.6 93 99.6 Z"/>' +
+        '<path class="fr-mark" stroke="#fff" stroke-width="1.6" d="M92.6 102.8 H99.6"/>' +
         '<path class="fr-mark" stroke="#e9d3a4" stroke-width="1.2" d="M93 109.6 H104"/>' +
         '</g>'
     },
     {
       id: 'waffleshoes', slot: 'feet', label: 'Waffle slippers', icon: '40 126 80 24', mini: '46 131 24 19',
       lines: ['fresh off the iron', 'syrup not included', 'warm toes'],
-      svg: '<g class="feet-waffle">' + [58, 102].map(function (x, i) {
+      svg: '<g class="feet-waffle">' + [58, 102].map(function (x) {
         // a round waffle slipper with a dollop of cream and a cherry on top
-        return '<clipPath id="waffle' + i + 'Clip"><ellipse cx="' + x + '" cy="141.6" rx="9.6" ry="5.4"/></clipPath>' +
-          '<ellipse fill="#f0c27a" cx="' + x + '" cy="141.6" rx="9.6" ry="5.4"/>' +
-          '<path class="fr-mark" clip-path="url(#waffle' + i + 'Clip)" stroke="#cf9a4e" stroke-width="1.1" d="M' + (x - 6) + ' 135 V148 M' + (x - 2) + ' 135 V148 M' + (x + 2) + ' 135 V148 M' + (x + 6) + ' 135 V148 M' + (x - 10) + ' 140 H' + (x + 10) + ' M' + (x - 10) + ' 144 H' + (x + 10) + '"/>' +
+        var grid = '';
+        [-6, -2, 2, 6].forEach(function (dx) { var h = 5.4 * Math.sqrt(1 - dx * dx / 92.16); grid += 'M' + (x + dx) + ' ' + (141.6 - h).toFixed(1) + ' V' + (141.6 + h).toFixed(1) + ' '; });
+        [-2, 1.6].forEach(function (dy) { var w = 9.6 * Math.sqrt(1 - dy * dy / 29.16); grid += 'M' + (x - w).toFixed(1) + ' ' + (141.6 + dy) + ' H' + (x + w).toFixed(1) + ' '; });
+        return '<ellipse fill="#f0c27a" cx="' + x + '" cy="141.6" rx="9.6" ry="5.4"/>' +
+          '<path class="fr-mark" stroke="#cf9a4e" stroke-width="1.1" d="' + grid + '"/>' +
           '<ellipse class="fr-mark" stroke="var(--pet-ink)" stroke-width="1.5" cx="' + x + '" cy="141.6" rx="9.6" ry="5.4"/>' +
           '<path class="fr-thin" fill="#fffaf0" d="M' + (x - 5) + ' 139.6 C' + (x - 6.4) + ' 136.6 ' + (x - 2.6) + ' 135.6 ' + (x - 1.6) + ' 137 C' + (x - .6) + ' 134.4 ' + (x + 3.4) + ' 135 ' + (x + 3) + ' 137.4 C' + (x + 6.4) + ' 136.6 ' + (x + 6.6) + ' 140.6 ' + (x + 3.6) + ' 140.6 H' + (x - 3) + ' Q' + (x - 4.6) + ' 140.6 ' + (x - 5) + ' 139.6 Z"/>' +
           '<circle class="fr-thin" fill="#e8545f" cx="' + (x + .4) + '" cy="135.2" r="1.9"/>';
@@ -1793,8 +1795,8 @@ function boa() {
 
   /**
    * The cosmetic packs shown in the Shop: themed sets of wardrobe items. Each item gets its pack's id as `pack`. Nothing is locked or sold yet.
-   * A duo pack (build 778) holds two themes: `themes` lists each one's name, picture and items (`extra` names free items its Try on also
-   * puts on), and the pack's `items` are all of them together.
+   * A duo pack (build 778) holds two themes: `themes` lists each one's name, picture and items, and the pack's `items`
+   * are all of them together.
    */
   root.WardrobePacks = [
     { id: 'cosynight', name: 'Cosy Night pack', emoji: '🧸', price: '€1.99', text: 'Robe, teddy and bear slippers', items: ['teddyfriend', 'bathrobe', 'toothbrush', 'moonnecklace', 'bearslippers'] },
@@ -1803,7 +1805,7 @@ function boa() {
     {
       id: 'knightwizard', name: 'Knights & Wizards pack', price: '€3.49', text: 'Armour for one, magic for the other',
       themes: [
-        { name: 'Knights', emoji: '🛡️', items: ['tabard', 'toysword', 'shieldcharm', 'sabatons'], extra: ['knight'] },
+        { name: 'Knights', emoji: '🛡️', items: ['knight', 'tabard', 'toysword', 'shieldcharm', 'sabatons'] },
         { name: 'Wizards', emoji: '🧙', items: ['wizardhat', 'starrobe', 'beard', 'curlshoes'] }
       ]
     },

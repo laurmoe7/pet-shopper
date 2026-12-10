@@ -79,7 +79,7 @@ function shopCard(o) {
 function tryPack(id, theme) {
   var pack = SHOP_PACKS.filter(function (p) { return p.id === id; })[0];
   if (!pack) return;
-  var part = pack.themes && pack.themes[Number(theme) || 0], ids = part ? part.items.concat(part.extra || []) : pack.items;
+  var part = pack.themes && pack.themes[Number(theme) || 0], ids = part ? part.items : pack.items;
   var outfit = state.pet.outfit;
   L.OUTFIT_SLOTS.forEach(function (slot) { L.toggleWorn(outfit, slot, 'none'); });
   ids.map(wardrobeItem).forEach(function (w) { if (!L.wornIds(outfit, w.slot).length) L.toggleWorn(outfit, w.slot, w.id); });
