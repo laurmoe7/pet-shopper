@@ -2,9 +2,10 @@
 
 What changed in Fumufumu, newest first. Build numbers match the one in Options.
 
-## Build 782
+## Build 785
 - 80s pack: sweatband, windbreaker, neon shades, mixtape, leg warmers
-- 90s pack: bucket hat, flannel shirt, tiny shades, pocket pet, platform trainers
+- 90s pack: frosted tips, flannel shirt, guitar pick, CD player, stompy boots
+- Mixtape, CD player and spinner clip on at the hip
 - 2010s pack: flower crown, galaxy top, bubble tea, spinner charm, checker slip-ons
 
 ## Build 781

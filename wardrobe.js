@@ -111,7 +111,7 @@ function boa() {
   /** @returns {string} A heart's d, centred on cx, cy and about 2 * s wide. */
   function heartPath(cx, cy, s) {
     function f(n) { return n.toFixed(1); }
-    return 'M' + f(cx) + ' ' + f(cy + s * .95) + ' C' + f(cx - s * 1.55) + ' ' + f(cy - s * .05) + ' ' + f(cx - s * .9) + ' ' + f(cy - s * 1.25) + ' ' + f(cx) + ' ' + f(cy - s * .42) +
+    return 'M' + f(cx) + ' ' + f(cy + s * .95) + ' C' + f(cx - s * 1.55) + ' ' + f(cy - s * .05) + ' ' + f(cx - s * .9) + ' ' + f(cy - s * 1.25) + ' ' + f(cx) + ' ' + f(cy - s * .55) +
       ' C' + f(cx + s * .9) + ' ' + f(cy - s * 1.25) + ' ' + f(cx + s * 1.55) + ' ' + f(cy - s * .05) + ' ' + f(cx) + ' ' + f(cy + s * .95) + ' Z';
   }
   /** @returns {number[]} The point at t (0 to 1) on the curve neckwear follows across the bottom of the body. */
@@ -1887,18 +1887,20 @@ function boa() {
         '</g>'
     },
     {
-      id: 'mixtape', slot: 'neck', label: 'Mixtape', icon: '44 106 72 36', mini: '64 114 32 26',
+      id: 'mixtape', slot: 'neck', label: 'Mixtape', icon: '98 106 44 40', mini: '104 112 32 30',
       lines: ['I made it for you', 'side A is the best', 'do not tangle it!'],
-      // a yellow cassette on a purple cord: a white label with a pink stripe, two reels and the little window between them
-      svg: '<g class="neck-mixtape">' +
-        '<path class="fr-mark" stroke="#8a63e6" stroke-width="1.9" clip-path="url(#bodyClip)" d="M16 107 Q80 133 144 107"/>' +
+      // a yellow cassette clipped at his hip by a short purple strap: a white label with a pink stripe, two reels and the little window between them
+      svg: '<g class="neck-mixtape" transform="rotate(-7 120 113)">' +
+        '<path class="fr-mark" stroke="var(--pet-ink)" stroke-width="3.2" d="M116.4 112.4 Q120 121.6 123.6 112.4"/><path class="fr-mark" stroke="#8a63e6" stroke-width="1.7" d="M116.4 112.4 Q120 121.6 123.6 112.4"/>' +
+        '<path class="fr-mark" stroke="var(--pet-ink)" stroke-width="2.4" d="M120 117 V122"/>' +
+        '<g transform="translate(40 1.8)">' +
         '<rect class="fr-part" fill="#ffd94d" x="68.4" y="119.6" width="23.2" height="15.4" rx="2.2"/>' +
         '<rect class="fr-thin" fill="#fffaf2" x="70.8" y="121.6" width="18.4" height="8.6" rx="1.2"/>' +
         '<path class="fr-mark" stroke="#ff6fae" stroke-width="1.5" d="M72.4 123.4 H87.6"/>' +
         '<rect fill="var(--pet-ink)" x="76.4" y="125.4" width="7.2" height="3.4" rx="1.4"/>' +
         '<circle class="fr-thin" fill="#fffaf2" cx="75.4" cy="127.1" r="1.9"/><circle class="fr-thin" fill="#fffaf2" cx="84.6" cy="127.1" r="1.9"/>' +
         '<path class="fr-thin" fill="#f0b93a" d="M73.6 135 L75.2 131.8 H84.8 L86.4 135 Z"/>' +
-        '</g>'
+        '</g></g>'
     },
     {
       id: 'legwarmers', slot: 'feet', label: 'Leg warmers', icon: '40 126 80 24', mini: '46 130 24 20',
@@ -1912,20 +1914,6 @@ function boa() {
       }).join('') + '</g>'
     },
     {
-      id: 'buckethat', slot: 'hat', label: 'Bucket hat', icon: '34 12 92 50',
-      lines: ['as if!', 'all that and a bag of chips', 'smile!'],
-      // a denim bucket hat with a stitched brim and a smiley badge
-      svg: '<g class="hat-bucket" transform="rotate(-4 80 40)">' +
-        '<path class="fr-part" fill="#9cc3f0" d="M58 37 Q80 42 102 37 Q112 40 121 48.6 Q80 60 39 48.6 Q48 40 58 37 Z"/>' +
-        '<path class="fr-mark" stroke="#5d8fd0" stroke-width="1" stroke-dasharray="2 1.8" d="M44.6 48.2 Q80 57.8 115.4 48.2 M51.4 43.4 Q80 51 108.6 43.4"/>' +
-        '<path class="fr-part" fill="#86b4e8" d="M58 37 Q57.6 26 62.6 22.6 Q80 17.6 97.4 22.6 Q102.4 26 102 37 Q80 42 58 37 Z"/>' +
-        '<path class="fr-mark" stroke="#5d8fd0" stroke-width="1" stroke-dasharray="2 1.8" d="M63.6 25 Q80 20.4 96.4 25"/>' +
-        '<circle class="fr-thin" fill="#ffd94d" cx="89.6" cy="31" r="4.6"/>' +
-        '<circle fill="var(--pet-ink)" cx="88" cy="29.8" r=".8"/><circle fill="var(--pet-ink)" cx="91.2" cy="29.8" r=".8"/>' +
-        '<path class="fr-mark" stroke="var(--pet-ink)" stroke-width=".9" d="M87 32 Q89.6 34.4 92.2 32"/>' +
-        '</g>'
-    },
-    {
       id: 'flannel', slot: 'body', label: 'Flannel shirt', layer: 'body', sleeves: true, icon: '8 100 144 46',
       lines: ['smells like snacks', 'whatever', 'so grunge'],
       // a red checked flannel shirt with a collar and buttons
@@ -1937,39 +1925,56 @@ function boa() {
         '<circle class="fr-thin" fill="#fffaf2" cx="83.4" cy="127" r="1.3"/><circle class="fr-thin" fill="#fffaf2" cx="83.4" cy="132.4" r="1.3"/>')
     },
     {
-      id: 'tinyshades', slot: 'face', label: 'Tiny shades', icon: '28 78 104 28', mini: '42 80 76 26',
-      lines: ['talk to the wing', 'I can barely see', 'da bomb'],
-      // very small oval sunglasses on a thin gold frame
-      svg: '<g class="face-tiny">' +
-        '<path class="fr-mark" stroke="#d8a93a" stroke-width="1.5" d="M48 91 L31 87.4 M112 91 L129 87.4 M68 91 Q80 87.6 92 91"/>' +
-        '<ellipse class="fr-part" fill="#7a5bd6" cx="58" cy="92.4" rx="10.2" ry="6.2"/><ellipse class="fr-part" fill="#7a5bd6" cx="102" cy="92.4" rx="10.2" ry="6.2"/>' +
-        '<path class="fr-mark" stroke="#fffaf2" stroke-width="1.3" opacity=".8" d="M51.6 91.4 Q53 89.2 56 88.8 M95.6 91.4 Q97 89.2 100 88.8"/>' +
+      id: 'frostedtips', slot: 'hat', label: 'Frosted tips', snug: true, icon: '46 8 68 40',
+      lines: ['bye bye bye', 'boy band ready', 'so much gel'],
+      // spiky gelled hair with bleached tips: brown spikes along the top of his head, each one yellow at the point
+      svg: '<g class="hat-frosted">' + (function () {
+        var p = [[56, 42], [53.6, 30.6], [61.6, 34.6], [62.6, 22], [70.6, 30.6], [75, 16.6], [81.6, 29.6], [88.6, 18], [91.4, 31], [99.6, 23], [99.4, 35], [107, 31.4], [104, 42]];
+        var d = 'M' + p.map(function (q) { return q[0] + ' ' + q[1]; }).join(' L') + ' Q80 34.6 56 42 Z', tips = '';
+        for (var i = 1; i < p.length - 1; i += 2) {
+          var a = p[i - 1], b = p[i], c = p[i + 1];
+          tips += 'M' + (b[0] + (a[0] - b[0]) * .55).toFixed(1) + ' ' + (b[1] + (a[1] - b[1]) * .55).toFixed(1) + ' L' + b[0] + ' ' + b[1] + ' L' + (b[0] + (c[0] - b[0]) * .55).toFixed(1) + ' ' + (b[1] + (c[1] - b[1]) * .55).toFixed(1) + ' Z ';
+        }
+        return '<path fill="#8a5a3c" d="' + d + '"/><path fill="#ffe08a" d="' + tips + '"/><path class="fr-edge" d="' + d + '"/>' +
+          '<path class="fr-mark" stroke="#a9744f" stroke-width="1.2" d="M66 38.6 Q66.6 34 65 30 M77.6 36.6 Q78.6 31 77 25.6 M89.6 37 Q90.6 32 89.6 27 M99.6 39.4 Q100.6 36 100 32.6"/>';
+      })() + '</g>'
+    },
+    {
+      id: 'guitarpick', slot: 'mouth', label: 'Guitar pick', icon: '62 96 36 28',
+      lines: ['one more song!', 'I know three chords', 'unplugged'],
+      // a teal guitar pick held in his mouth, with a white star on it
+      svg: '<g class="mouth-pick">' +
+        '<path class="fr-part" fill="#3fd0c9" d="M72.8 105 Q80 102.4 87.2 105 Q88.6 111 80 119 Q71.4 111 72.8 105 Z"/>' +
+        '<path class="fr-mark" stroke="#b8f1ee" stroke-width="1.3" d="M75.4 107.4 Q75.6 105.8 77.6 105.4"/>' +
+        '<path fill="#fffaf2" d="' + starPath(80, 110.2, 3, 1.3) + '"/>' +
         '</g>'
     },
     {
-      id: 'pocketpet', slot: 'neck', label: 'Pocket pet', icon: '44 106 72 36', mini: '66 114 28 26',
-      lines: ['it needs feeding again', 'beep beep!', 'a pet for the pet'],
-      // an egg-shaped toy on a ball chain: a little screen with a pixel pet and three buttons
-      svg: '<g class="neck-pocketpet">' +
-        '<path class="locket-chain" style="stroke:#aab4cc" clip-path="url(#bodyClip)" d="M16 107 Q80 133 144 107"/>' +
-        '<circle class="locket-ring" style="stroke:#aab4cc" cx="80" cy="119.4" r="1.9"/>' +
-        '<path class="fr-part" fill="#ff8fc7" d="M80 120.6 C85.6 120.6 88.6 125.6 88.6 129.6 C88.6 134 84.8 136.6 80 136.6 C75.2 136.6 71.4 134 71.4 129.6 C71.4 125.6 74.4 120.6 80 120.6 Z"/>' +
-        '<path class="fr-mark" stroke="#ffc4e2" stroke-width="1.2" d="M74.4 126 Q75.2 123.6 77 122.6"/>' +
-        '<rect class="fr-thin" fill="#d8ecc4" x="75.2" y="124.6" width="9.6" height="6.8" rx="1.4"/>' +
-        '<path fill="var(--pet-ink)" d="M78.6 126 h2.8 v.9 h.9 v2.7 h-4.6 v-2.7 h.9 Z"/><path fill="#d8ecc4" d="M78.7 127.5 h.8 v.8 h-.8 Z M80.5 127.5 h.8 v.8 h-.8 Z"/>' +
-        '<circle fill="#ffe14d" stroke="var(--pet-ink)" stroke-width=".6" cx="77" cy="133.4" r="1"/><circle fill="#ffe14d" stroke="var(--pet-ink)" stroke-width=".6" cx="80" cy="134.2" r="1"/><circle fill="#ffe14d" stroke="var(--pet-ink)" stroke-width=".6" cx="83" cy="133.4" r="1"/>' +
+      id: 'discman', slot: 'neck', label: 'CD player', icon: '18 106 44 40', mini: '24 112 32 32',
+      lines: ['do not jog, it skips', 'track three is the one', 'anti-shock, they said'],
+      // a lilac portable CD player clipped at his hip by a short strap: a round window with a shiny disc and two buttons
+      svg: '<g class="neck-discman" transform="rotate(7 40 113)">' +
+        '<path class="fr-mark" stroke="var(--pet-ink)" stroke-width="3.2" d="M36.4 112.4 Q40 121.6 43.6 112.4"/><path class="fr-mark" stroke="#5b4239" stroke-width="1.5" d="M36.4 112.4 Q40 121.6 43.6 112.4"/>' +
+        '<path class="fr-mark" stroke="var(--pet-ink)" stroke-width="2.4" d="M40 117 V121"/>' +
+        '<rect class="fr-part" fill="#b9a7ee" x="30.4" y="120.2" width="19.2" height="19.2" rx="6.4"/>' +
+        '<circle class="fr-thin" fill="#eef4fb" cx="40" cy="128.8" r="6.8"/>' +
+        '<path class="fr-mark" stroke="#ff9ec4" stroke-width="2.2" d="M35.6 126.4 A5 5 0 0 1 39 123.9"/>' +
+        '<path class="fr-mark" stroke="#8fe0d8" stroke-width="2.2" d="M44.4 131.2 A5 5 0 0 1 41 133.7"/>' +
+        '<path class="fr-mark" stroke="#ffe08a" stroke-width="2.2" d="M43.6 125.2 A5 5 0 0 1 45 128"/>' +
+        '<circle class="fr-thin" fill="#fffaf2" cx="40" cy="128.8" r="1.7"/>' +
+        '<circle fill="#ffe14d" stroke="var(--pet-ink)" stroke-width=".6" cx="35.4" cy="136.6" r="1"/><circle fill="#ff6fae" stroke="var(--pet-ink)" stroke-width=".6" cx="44.6" cy="136.6" r="1"/>' +
         '</g>'
     },
     {
-      id: 'platforms', slot: 'feet', label: 'Platform trainers', icon: '40 126 80 24', mini: '46 130 24 20',
-      lines: ['so tall now!', 'zig-a-zig-ah', 'mind the kerb'],
-      svg: '<g class="feet-platform">' + [58, 102].map(function (x) {
-        // a white trainer with a lilac toe and pink laces on a very thick two-tone sole
-        return '<path class="fr-part" fill="#fffaf2" d="M' + (x - 8.2) + ' 133.6 Q' + x + ' 132.2 ' + (x + 8.2) + ' 133.6 L' + (x + 8.8) + ' 140.6 H' + (x - 8.8) + ' Z"/>' +
-          '<path class="fr-thin" fill="#c9b3f5" d="M' + (x - 6.4) + ' 140.4 C' + (x - 6.4) + ' 135.6 ' + (x + 6.4) + ' 135.6 ' + (x + 6.4) + ' 140.4 Z"/>' +
-          '<path class="fr-mark" stroke="#ff6fae" stroke-width="1.1" d="M' + (x - 2.8) + ' 134.2 h5.6 M' + (x - 2.4) + ' 135.8 h4.8"/>' +
-          '<path class="fr-part" fill="#ff8fc7" d="M' + (x - 9.6) + ' 140 H' + (x + 9.6) + ' V145 C' + (x + 9.6) + ' 146.8 ' + (x + 7) + ' 147.2 ' + x + ' 147.2 C' + (x - 7) + ' 147.2 ' + (x - 9.6) + ' 146.8 ' + (x - 9.6) + ' 145 Z"/>' +
-          '<path class="fr-mark" stroke="#fffaf2" stroke-width="1.6" d="M' + (x - 8.4) + ' 143.2 H' + (x + 8.4) + '"/>';
+      id: 'combatboots', slot: 'feet', label: 'Stompy boots', icon: '40 126 80 24', mini: '46 130 24 20',
+      lines: ['stomp stomp', 'laced all the way up', 'puddles fear me'],
+      svg: '<g class="feet-combat">' + [58, 102].map(function (x) {
+        // a dark lace-up boot with a rounded toe, white laces and yellow stitching round a thick sole
+        return '<path class="fr-part" fill="#4d4152" d="M' + (x - 8) + ' 132.6 H' + (x + 8) + ' L' + (x + 9.2) + ' 142.4 H' + (x - 9.2) + ' Z"/>' +
+          '<path class="fr-thin" fill="#62546a" d="M' + (x - 7) + ' 142.4 C' + (x - 7) + ' 137.4 ' + (x + 7) + ' 137.4 ' + (x + 7) + ' 142.4 Z"/>' +
+          '<path class="fr-mark" stroke="#fffaf2" stroke-width="1.1" d="M' + (x - 3) + ' 134.2 h6 M' + (x - 2.8) + ' 136.2 h5.6"/>' +
+          '<path class="fr-part" fill="#33293a" d="M' + (x - 9.8) + ' 142 H' + (x + 9.8) + ' V145.2 C' + (x + 9.8) + ' 146.9 ' + (x + 7) + ' 147.2 ' + x + ' 147.2 C' + (x - 7) + ' 147.2 ' + (x - 9.8) + ' 146.9 ' + (x - 9.8) + ' 145.2 Z"/>' +
+          '<path class="fr-mark" stroke="#ffd94d" stroke-width="1" stroke-dasharray="1.3 1.3" d="M' + (x - 8.4) + ' 143.6 H' + (x + 8.4) + '"/>';
       }).join('') + '</g>'
     },
     {
@@ -1995,7 +2000,7 @@ function boa() {
         '<ellipse fill="#8a4fd0" opacity=".6" cx="96" cy="130" rx="18" ry="5" transform="rotate(8 96 130)"/>' +
         '<ellipse fill="#ffc4e8" opacity=".5" cx="50" cy="125.4" rx="7" ry="2.4" transform="rotate(-18 50 125.4)"/>' +
         '<ellipse fill="#bfe6ff" opacity=".5" cx="116" cy="119.4" rx="8" ry="2.4" transform="rotate(14 116 119.4)"/>' +
-        '<path fill="#fffaf2" d="' + starPath(60, 119, 3, 1.1) + starPath(128, 113, 2.4, .9) + starPath(27, 113.4, 2.2, .8) + '"/>' +
+        '<path fill="#fffaf2" d="' + starPath(72, 126, 3, 1.1) + starPath(128, 113, 2.4, .9) + starPath(27, 113.4, 2.2, .8) + '"/>' +
         '<path class="fr-mark" stroke="#fffaf2" stroke-width="1.3" d="M40 115 h.1 M60 133 h.1 M88 122 h.1 M100 113 h.1 M112 131 h.1 M136 121 h.1 M22 121 h.1 M66 117 h.1 M84 132.6 h.1 M124 126 h.1"/>',
         '<path class="fr-mark" stroke="#6a58c4" stroke-width="2.2" d="M17.4 108.4 Q80 120.4 142.6 108.4"/>')
     },
@@ -2013,14 +2018,15 @@ function boa() {
         '</g>'
     },
     {
-      id: 'spinner', slot: 'neck', label: 'Spinner charm', icon: '44 106 72 36', mini: '66 114 28 26',
+      id: 'spinner', slot: 'neck', label: 'Spinner charm', icon: '98 106 44 40', mini: '104 112 32 30',
       lines: ['wheeee', 'it helps me think', 'everyone had one'],
-      // a three-armed fidget spinner on a cord, each arm with its little weight
-      svg: '<g class="neck-spinner">' +
-        '<path class="fr-mark" stroke="#5b4239" stroke-width="1.7" clip-path="url(#bodyClip)" d="M16 107 Q80 133 144 107"/>' +
+      // a three-armed fidget spinner clipped at his hip by a short strap, each arm with its little weight
+      svg: '<g class="neck-spinner" transform="rotate(-7 120 113)">' +
+        '<path class="fr-mark" stroke="var(--pet-ink)" stroke-width="3.2" d="M116.4 112.4 Q120 121.6 123.6 112.4"/><path class="fr-mark" stroke="#ff8fc7" stroke-width="1.7" d="M116.4 112.4 Q120 121.6 123.6 112.4"/>' +
+        '<path class="fr-mark" stroke="var(--pet-ink)" stroke-width="2.4" d="M120 117 V121"/>' +
         (function () {
-          var pts = [[80, 128.6]], edge = '', fill = '', dots = '';
-          for (var i = 0; i < 3; i++) { var a = -Math.PI / 2 + i * Math.PI * 2 / 3; pts.push([80 + Math.cos(a) * 5.6, 128.6 + Math.sin(a) * 5.6]); }
+          var pts = [[120, 130.2]], edge = '', fill = '', dots = '';
+          for (var i = 0; i < 3; i++) { var a = -Math.PI / 2 + i * Math.PI * 2 / 3; pts.push([120 + Math.cos(a) * 5.6, 130.2 + Math.sin(a) * 5.6]); }
           pts.forEach(function (p, i) {
             var r = i ? 3.5 : 4;
             edge += '<circle fill="var(--pet-ink)" cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="' + (r + .8) + '"/>';
@@ -2077,7 +2083,7 @@ function boa() {
       ]
     },
     { id: 'eighties', name: '80s pack', emoji: '📼', price: '€1.99', text: 'Neon, a mixtape and leg warmers', items: ['sweatband', 'windbreaker', 'neonshades', 'mixtape', 'legwarmers'] },
-    { id: 'nineties', name: '90s pack', emoji: '💾', price: '€1.99', text: 'Flannel, a bucket hat and a pocket pet', items: ['buckethat', 'flannel', 'tinyshades', 'pocketpet', 'platforms'] },
+    { id: 'nineties', name: '90s pack', emoji: '💾', price: '€1.99', text: 'Flannel, frosted tips and stompy boots', items: ['frostedtips', 'flannel', 'guitarpick', 'discman', 'combatboots'] },
     { id: 'twentytens', name: '2010s pack', emoji: '📱', price: '€1.99', text: 'Flower crown, galaxy print and bubble tea', items: ['flowercrown', 'galaxytee', 'bubbletea', 'spinner', 'checkershoes'] }
   ];
   root.WardrobePacks.forEach(function (p) {
