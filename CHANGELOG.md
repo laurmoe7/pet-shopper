@@ -2,6 +2,11 @@
 
 What changed in Fumufumu, newest first. Build numbers match the one in Options.
 
+## Build 823
+- Cocoa dress and Vanilla dress: plain names
+- Bows on both boots and both tea shoes
+- Tidier cocoa bib and vanilla bow
+
 ## Build 822
 - Chocolate set in gothic lolita style: lace headdress, laced dress, lace-up boots
 - Vanilla set in sweet lolita style: bonnet, tiered lace dress, tea shoes

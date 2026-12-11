@@ -158,6 +158,12 @@ function boa() {
   function frBow(x, y, fill) {
     return '<g transform="translate(' + x + ' ' + y + ')"><path class="fr-thin" fill="' + fill + '" d="M0 0 c-3 -3.6 -8 -3.6 -7.4 -.6 c.4 2.2 4.4 2.2 7.4 .6 Z M0 0 c3 -3.6 8 -3.6 7.4 -.6 c-.4 2.2 -4.4 2.2 -7.4 .6 Z"/><circle class="fr-thin" fill="' + fill + '" r="1.6"/></g>';
   }
+  /** A ribbon bow on a shoe, `s` times frBow's size, in the pet's own coordinates (splitShoes sorts parts into left and right by their first x). */
+  function shoeBow(x, y, s, fill) {
+    function n(v) { return (v * s).toFixed(2); }
+    var wing = function (k) { return 'M' + x + ' ' + y + ' c' + n(-3 * k) + ' ' + n(-3.6) + ' ' + n(-8 * k) + ' ' + n(-3.6) + ' ' + n(-7.4 * k) + ' ' + n(-.6) + ' c' + n(.4 * k) + ' ' + n(2.2) + ' ' + n(4.4 * k) + ' ' + n(2.2) + ' ' + n(7.4 * k) + ' ' + n(.6) + ' Z'; };
+    return '<path class="fr-thin" fill="' + fill + '" d="' + wing(1) + ' ' + wing(-1) + '"/><circle class="fr-thin" fill="' + fill + '" cx="' + x + '" cy="' + y + '" r="' + n(1.6) + '"/>';
+  }
   /** A little five-petal flower at (x, y); `eye` is its middle. */
   function frFlower(x, y, fill, eye) {
     var out = '';
@@ -1785,15 +1791,15 @@ function boa() {
         '</g>'
     },
     {
-      id: 'cocoadress', slot: 'body', label: 'Cocoa lolita dress', layer: 'body', sleeves: true, icon: '8 100 144 46',
+      id: 'cocoadress', slot: 'body', label: 'Cocoa dress', layer: 'body', sleeves: true, icon: '8 100 144 46',
       lines: ['bittersweet', 'laced, not iced', 'sweet as a truffle'],
-      // a gothic lolita dress in dark chocolate: a cream lace neckline, a cream bib laced up with pink ribbon, a cream ribbon round the skirt
-      // with little bows, and a cream lace ruffle at the hem
+      // a gothic lolita dress in dark chocolate: a cream lace neckline, a cream ribbon round the skirt with little bows, a cream bib over it
+      // laced up with pink ribbon, and a cream lace ruffle at the hem
       svg: frock('cocoadress', FR_ROUND, '#6f4330', frRuffle('#fff3df', '#e6d3bd'),
+        '<path class="fr-mark" stroke="var(--pet-ink)" stroke-width="3.6" d="M17 119 Q80 141 143 119"/><path class="fr-mark" stroke="#fff3df" stroke-width="1.9" d="M17 119 Q80 141 143 119"/>' +
         '<path fill="#fff3df" stroke="var(--pet-ink)" stroke-width="1" d="M67 108 H93 L89.6 137 H70.4 Z"/>' +
         '<path class="fr-mark" stroke="#e6d3bd" stroke-width="1" d="M70.6 114 V136 M89.4 114 V136"/>' +
         '<path class="fr-mark" stroke="#ff8fb0" stroke-width="1.3" d="M73.6 122.4 L86.4 126.4 L73.8 130.4 L86 134.4 M86.4 122.4 L73.6 126.4 L86.2 130.4 L74 134.4"/>' +
-        '<path class="fr-mark" stroke="var(--pet-ink)" stroke-width="3.6" d="M17 119 Q80 141 143 119"/><path class="fr-mark" stroke="#fff3df" stroke-width="1.9" d="M17 119 Q80 141 143 119"/>' +
         (function () {
           var out = '', pts = [[20, 106.6], [29, 108.6], [38.4, 110.2], [48, 111.6], [58, 112.6], [69, 113.3], [80, 113.6]];
           pts.forEach(function (p, i) { out += '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="3.6"/>' + (i < 6 ? '<circle cx="' + (160 - p[0]) + '" cy="' + p[1] + '" r="3.6"/>' : ''); });
@@ -1825,7 +1831,7 @@ function boa() {
           '<path class="fr-mark" stroke="#fff3df" stroke-width="1" d="M' + (x - 2.6) + ' 136.6 l5.2 2 M' + (x + 2.6) + ' 136.6 l-5.2 2"/>' +
           '<path class="fr-part" fill="#4f2d1f" d="M' + (x - 9.8) + ' 142 H' + (x + 9.8) + ' V145.2 C' + (x + 9.8) + ' 146.9 ' + (x + 7) + ' 147.2 ' + x + ' 147.2 C' + (x - 7) + ' 147.2 ' + (x - 9.8) + ' 146.9 ' + (x - 9.8) + ' 145.2 Z"/>' +
           '<path class="fr-thin" fill="#fff3df" d="M' + (x - 8.6) + ' 132.2 H' + (x + 8.6) + ' V134 a2.15 2.15 0 0 1 -4.3 0 a2.15 2.15 0 0 1 -4.3 0 a2.15 2.15 0 0 1 -4.3 0 a2.15 2.15 0 0 1 -4.3 0 Z"/>' +
-          frBow(x, 135.4, '#ff8fb0').replace('">', ' scale(.62)">');
+          shoeBow(x, 135.4, .66, '#ff8fb0');
       }).join('') + '</g>'
     },
     {
@@ -1862,10 +1868,10 @@ function boa() {
         '</g>'
     },
     {
-      id: 'vanilladress', slot: 'body', label: 'Vanilla lolita dress', layer: 'body', sleeves: true, icon: '8 100 144 46',
+      id: 'vanilladress', slot: 'body', label: 'Vanilla dress', layer: 'body', sleeves: true, icon: '8 100 144 46',
       lines: ['one scoop of me', 'plain? never!', 'smells like custard'],
       // a sweet lolita dress in ivory: two tiers of white lace round the skirt, each under a custard ribbon, a white lace ruffle at the hem,
-      // pearl buttons and a big custard bow with tails at the neck
+      // and a big custard bow at the neck
       svg: frock('vanilladress', FR_ROUND, '#fff3d6', frRuffle('#fffdf6', '#ead9b8'),
         [[113, 14, 16], [121, 14, 24]].map(function (r) {
           // a lace tier that follows the body's curve: a row of scallops hanging under a custard ribbon
@@ -1877,8 +1883,7 @@ function boa() {
             '<path class="fr-mark" stroke="var(--pet-ink)" stroke-width="3.8" d="' + band + '"/><path class="fr-mark" stroke="#ffd98a" stroke-width="2.2" d="' + band + '"/>';
         }).join('') +
         '<path class="fr-mark" stroke="#fffdf6" stroke-width="4.4" d="M12 103.4 Q80 116.4 148 103.4"/>',
-        '<circle class="fr-thin" fill="#fffdf6" cx="80" cy="131.6" r="1.4"/>' +
-        '<g transform="translate(80 116.6)"><path class="fr-thin" fill="#ffd98a" d="M-1.6 1 L-6.4 11.6 L-2.6 10.2 L-.6 13 L.6 1 Z M1.6 1 L6.4 11.6 L2.6 10.2 L.6 13 L-.6 1 Z"/>' +
+        '<g transform="translate(80 116)">' +
         '<g transform="scale(1.7)"><path class="fr-thin" fill="#ffd98a" d="M0 0 c-3 -3.6 -8 -3.6 -7.4 -.6 c.4 2.2 4.4 2.2 7.4 .6 Z M0 0 c3 -3.6 8 -3.6 7.4 -.6 c-.4 2.2 -4.4 2.2 -7.4 .6 Z"/><circle class="fr-thin" fill="#fffdf6" r="1.5"/></g></g>')
     },
     {
@@ -1901,7 +1906,7 @@ function boa() {
           '<path class="fr-part" fill="#fff3d6" d="M' + (x - 9.2) + ' 142 C' + (x - 9.2) + ' 138.2 ' + (x + 9.2) + ' 138.2 ' + (x + 9.2) + ' 142 C' + (x + 9.4) + ' 145.8 ' + (x + 5) + ' 146.8 ' + x + ' 146.8 C' + (x - 5) + ' 146.8 ' + (x - 9.4) + ' 145.8 ' + (x - 9.2) + ' 142 Z"/>' +
           '<path class="fr-mark" stroke="var(--pet-ink)" stroke-width="3.2" d="M' + (x - 7.6) + ' 136.4 Q' + x + ' 137.8 ' + (x + 7.6) + ' 136.4"/><path class="fr-mark" stroke="#fff3d6" stroke-width="1.6" d="M' + (x - 7.6) + ' 136.4 Q' + x + ' 137.8 ' + (x + 7.6) + ' 136.4"/>' +
           '<path class="fr-mark" stroke="#e3c9a8" stroke-width="1.2" d="M' + (x - 6) + ' 144.8 Q' + (x - 4.4) + ' 145.8 ' + (x - 2) + ' 145.8"/>' +
-          frBow(x, 140.6, '#ffd98a').replace('">', ' scale(.7)">');
+          shoeBow(x, 140.4, .72, '#ffd98a');
       }).join('') + '</g>'
     },
     // ---- build 782: the Gyaru pack and the Y2K pack ----
