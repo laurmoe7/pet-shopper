@@ -3779,6 +3779,17 @@ html:root .shop-sheet .shop-card.duo .shop-stage { width: 100%; }
 .shop-card.duo .shop-wear { align-self: stretch; margin-top: auto; }
 .shop-duo { align-self: flex-start; padding: 1px 8px; border-radius: 999px; background: var(--badge); color: #fff; font-style: normal; font-size: .68rem; font-weight: 800; letter-spacing: .02em; }
 .shop-theme { font-size: .86rem; font-weight: 800; color: var(--ink); }
+/* the whole-page Shop (build 825): a striped awning on top, like a shop front */
+.shop-awning { flex: none; margin: calc(-12px - env(safe-area-inset-top, 0px)) -16px -2px; filter: drop-shadow(0 2px 0 var(--shadow)); }
+.shop-awning > i { display: block; height: calc(40px + env(safe-area-inset-top, 0px)); background: repeating-linear-gradient(90deg, var(--hl) 0 25px, var(--paper) 25px 50px);
+  -webkit-mask: radial-gradient(circle at 12.5px 0, #000 12px, transparent 12.6px) 0 100% / 25px 13px repeat-x, linear-gradient(#000, #000) 0 0 / 100% calc(100% - 13px) no-repeat;
+  mask: radial-gradient(circle at 12.5px 0, #000 12px, transparent 12.6px) 0 100% / 25px 13px repeat-x, linear-gradient(#000, #000) 0 0 / 100% calc(100% - 13px) no-repeat; }
+.shop-sheet .shop-head { margin: 4px 2px -2px; }
+/* a single set has the room for bigger pictures of its items */
+.shop-card:not(.duo) .shop-item { width: 42px; height: 42px; border-radius: 14px; }
+.shop-card:not(.duo) .shop-item > svg { width: 35px; height: 35px; }
+.shop-card:not(.duo) .shop-side { align-self: stretch; justify-content: space-between; }
+.shop-card:not(.duo) .shop-wear { align-self: flex-end; }
 /* the slim Plus row on top of the packs */
 html:root .shop-sheet .plus-teaser { display: flex; align-items: center; gap: 10px; width: 100%; padding: 8px 14px; border-radius: 18px; border: 2px solid var(--outline); background: linear-gradient(90deg, color-mix(in srgb, var(--hl) 30%, var(--paper)), var(--paper)); box-shadow: 0 2px 0 var(--shadow); color: var(--ink); font: inherit; text-align: left; cursor: pointer; }
 .plus-teaser > img { width: 30px; height: 30px; flex: none; }

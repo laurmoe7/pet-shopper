@@ -2,6 +2,12 @@
 
 What changed in Fumufumu, newest first. Build numbers match the one in Options.
 
+## Build 825
+- Shop fills the whole page
+- Shop awning
+- Sets and Duo packs headings
+- Bigger item pictures on sets
+
 ## Build 824
 - Shop: Packs, Plus and Gift days tabs
 - Packs show him wearing each set

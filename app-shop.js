@@ -117,12 +117,14 @@ dressSheet.addEventListener('close', function () {
 });
 /** Draws the Packs and Plus tabs. */
 function renderShop() {
-  $('shopList').replaceChildren.apply($('shopList'), [plusTeaser(SHOP_PREMIUM)].concat(SHOP_PACKS.map(shopCard)));
+  var solo = SHOP_PACKS.filter(function (p) { return !p.themes; }), duo = SHOP_PACKS.filter(function (p) { return p.themes; });
+  var head = function (text) { return shopEl('h3', 'shop-head', text); };
+  $('shopList').replaceChildren.apply($('shopList'), [plusTeaser(SHOP_PREMIUM), head('Sets')].concat(solo.map(shopCard), [head('Duo packs')], duo.map(shopCard)));
   $('shopPlusList').replaceChildren(plusCard(SHOP_PREMIUM));
   shopNote.textContent = '';
 }
 $('shopBtn').addEventListener('click', function () {
-  renderShop(); sheetUnderMouth(shopSheet); openDialog(shopSheet);
+  renderShop(); openDialog(shopSheet);
 });
 $('shopPanels').addEventListener('click', function (e) {
   if (e.target.closest('.plus-teaser')) { sound('tap'); showShopTab('plus'); $('shopPanels').scrollTop = 0; return; }
