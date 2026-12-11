@@ -3796,6 +3796,15 @@ html:root .picker.shop-sheet::before, html:root .picker.shop-sheet::after, html:
 .shop-say { position: relative; margin: 0; padding: 6px 11px; border-radius: 14px; background: var(--surface); border: 1.5px solid var(--outline); box-shadow: 0 2px 0 var(--shadow); font-size: .8rem; font-weight: 700; line-height: 1.25; color: var(--ink); max-height: 3.9em; overflow: hidden; }
 .shop-say::before { content: ""; position: absolute; left: -6px; top: 12px; width: 9px; height: 9px; background: inherit; border-left: 1.5px solid var(--outline); border-bottom: 1.5px solid var(--outline); transform: rotate(45deg); }
 .shop-say:empty { display: none; }
+.shop-keeper { cursor: pointer; }
+.shop-keeper.hop { animation: shop-hop .45s ease-out; }
+.shop-say.pop { animation: shop-pop .28s ease-out; transform-origin: 0 60%; }
+@keyframes shop-hop { 0%, 100% { translate: 0 0; } 35% { translate: 0 -9px; } 70% { translate: 0 2px; } }
+@keyframes shop-pop { 0% { scale: .86; opacity: .4; } 70% { scale: 1.03; } 100% { scale: 1; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .shop-keeper.hop, .shop-say.pop { animation: none; } }
+html:root .shop-sheet .shop-item { padding: 0; border: 0; cursor: pointer; font: inherit; transition: transform .12s; }
+html:root .shop-sheet .shop-item:active { transform: scale(.92); }
+.shop-card { transition: box-shadow .15s; }
 .shop-sheet .shop-head { margin: 4px 2px -2px; }
 /* a single set has the room for bigger pictures of its items */
 .shop-card:not(.duo) .shop-item { width: 42px; height: 42px; border-radius: 14px; }

@@ -56,7 +56,7 @@ function shopLook(o, ids, theme, name) {
   var look = shopEl('div', 'shop-look'), stage = shopEl('button', 'shop-stage shop-try'), side = shopEl('div', 'shop-side');
   var items = shopEl('div', 'shop-items'), wear = shopEl('button', 'pill-btn shop-try shop-wear', 'Try on');
   ids.map(wardrobeItem).forEach(function (w) {
-    var tile = shopEl('span', 'shop-item'); tile.title = w.label; tile.setAttribute('aria-label', w.label); tile.setAttribute('role', 'img');
+    var tile = shopEl('button', 'shop-item'); tile.type = 'button'; tile.title = w.label; tile.setAttribute('aria-label', w.label); tile.dataset.label = w.label;
     tile.appendChild(svgIcon(w.mini || w.icon || '32 2 96 60', w.svg));
     items.appendChild(tile);
   });
@@ -115,8 +115,34 @@ dressSheet.addEventListener('close', function () {
   save();
   dressUp(pet, outfit);
 });
+var SHOP_POKES = ['psst, try something on!', 'tap a thing, I\'ll name it', 'best shop in town ♡', 'the till is only for show'];
+var shopFaceTimer = 0, shopBlinkTimer = 0, shopPoke = 0;
+/** Says something from behind the counter: the speech box pops. @param {string} text */
+function shopSay(text) {
+  shopNote.textContent = text;
+  shopNote.classList.remove('pop'); void shopNote.offsetWidth; shopNote.classList.add('pop');
+}
 /** What the pet behind the counter says until something is tapped. */
-function shopHello() { shopNote.textContent = 'Welcome! Have a look: nothing is for sale yet.'; }
+function shopHello() { shopNote.classList.remove('pop'); shopNote.textContent = 'Welcome! Have a look: nothing is for sale yet.'; }
+/** The shopkeeper hops with a face for a moment. @param {string} eyes @param {string} [mouth] */
+function shopReact(eyes, mouth) {
+  var keeper = $('shopKeeper'), mini = keeper.firstChild;
+  if (!mini) return;
+  mini.dataset.eyes = eyes; mini.dataset.mouth = mouth || 'smile';
+  keeper.classList.remove('hop'); void keeper.offsetWidth; keeper.classList.add('hop');
+  clearTimeout(shopFaceTimer);
+  shopFaceTimer = setTimeout(function () { mini.dataset.eyes = 'open'; mini.dataset.mouth = 'smile'; }, 1100);
+}
+/** Blinks now and then while the Shop is open (he is a still copy, so the blink is a face swap). */
+function shopBlink() {
+  clearTimeout(shopBlinkTimer);
+  if (!shopSheet.open) return;
+  shopBlinkTimer = setTimeout(function () {
+    var mini = $('shopKeeper').firstChild;
+    if (mini && mini.dataset.eyes === 'open') { mini.dataset.eyes = 'closed'; setTimeout(function () { if (mini.dataset.eyes === 'closed') mini.dataset.eyes = 'open'; }, 140); }
+    shopBlink();
+  }, 2600 + Math.random() * 2600);
+}
 /** Draws the Packs and Plus tabs. */
 function renderShop() {
   var solo = SHOP_PACKS.filter(function (p) { return !p.themes; }), duo = SHOP_PACKS.filter(function (p) { return p.themes; });
@@ -127,7 +153,7 @@ function renderShop() {
   shopHello();
 }
 $('shopBtn').addEventListener('click', function () {
-  renderShop(); openDialog(shopSheet);
+  renderShop(); openDialog(shopSheet); shopBlink();
 });
 $('shopPanels').addEventListener('click', function (e) {
   if (e.target.closest('.plus-teaser')) { sound('tap'); showShopTab('plus'); $('shopPanels').scrollTop = 0; return; }
@@ -137,10 +163,15 @@ $('shopPanels').addEventListener('click', function (e) {
     [].forEach.call($('shopPlusList').querySelectorAll('.plus-plan'), function (x) { var on = x === pl; x.classList.toggle('on', on); x.setAttribute('aria-checked', String(on)); });
     return;
   }
+  var it = e.target.closest('.shop-item');
+  if (it) { sound('tap'); shopSay(it.dataset.label); shopReact('happy'); return; }   // tapping a small picture: he names the thing
   var t = e.target.closest('.shop-try');
   if (t) { tryPack(t.dataset.pack, t.dataset.theme); return; }
   var b = e.target.closest('.shop-buy');
   if (!b) return;
   sound('tap');
-  shopNote.textContent = b.dataset.name + (b.classList.contains('plus-cta') ? ' (' + (shopPlan === 'year' ? 'yearly' : 'monthly') + ')' : '') + ': not for sale yet.';
+  shopSay(b.dataset.name + (b.classList.contains('plus-cta') ? ' (' + (shopPlan === 'year' ? 'yearly' : 'monthly') + ')' : '') + ': not for sale yet.');
+  shopReact('closed', 'wavy');
 });
+// poking the shopkeeper: a hop and a line
+$('shopKeeper').addEventListener('click', function () { sound('tap'); shopSay(SHOP_POKES[shopPoke++ % SHOP_POKES.length]); shopReact('happy', 'open'); });

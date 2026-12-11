@@ -2,6 +2,11 @@
 
 What changed in Fumufumu, newest first. Build numbers match the one in Options.
 
+## Build 827
+- Shopkeeper blinks and hops
+- Tap a small picture: he names it
+- Poke him for a line
+
 ## Build 826
 - He stands behind a shop counter
 - Shop notes are what he says
