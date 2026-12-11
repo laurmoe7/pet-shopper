@@ -60,22 +60,25 @@ function dressUp(el, outfit) {
 document.head.appendChild(Object.assign(document.createElement('style'), { textContent: L.handBusyCss() }));
 
 var dressSheet = $('dressSheet'), dressPreview = $('dressPreview');
-// one strip per slot: hats, clothes (hoodies), glasses, mouth things, extras (the neck slot: neckwear and things worn at the hip), held things and shoes
+// one strip per slot: hats, clothes (hoodies), glasses, mouth things, extras, held things and shoes; the extras (the neck slot)
+// have two strips, neckwear and the things worn at the hip or on the back (items with spot 'hip'), each with its own Nothing
 var WEAR_ROWS = [
   { slot: 'hat', strip: $('hatStrip'), none: 'Nothing' },
   { slot: 'body', strip: $('bodyStrip'), none: 'Nothing' },
   { slot: 'face', strip: $('faceStrip'), none: 'No glasses' },
   { slot: 'mouth', strip: $('mouthStrip'), none: 'Nothing' },
-  { slot: 'neck', strip: $('neckStrip'), none: 'Nothing' },
+  { slot: 'neck', spot: 'neck', strip: $('neckStrip'), none: 'Nothing' },
+  { slot: 'neck', spot: 'hip', strip: $('hipStrip'), none: 'Nothing' },
   { slot: 'hand', strip: $('handStrip'), none: 'Empty paw' },
   { slot: 'feet', strip: $('feetStrip'), none: 'Bare feet' }
 ];
 /** @returns {HTMLButtonElement} A tile for a wardrobe item (or the "none" tile) in a slot. */
-function wearTile(item, slot) {
+function wearTile(item, slot, spot) {
   var b = document.createElement('button');
   b.type = 'button';
   b.dataset.hat = item.id;
   b.dataset.slot = slot;
+  if (spot) b.dataset.spot = spot;   // (the Extras tab's Nothing tiles: each takes off only its own strip's things)
   var icon = item.id === 'none'
     ? svgIcon('0 0 40 40', '<circle class="hat-none" cx="20" cy="20" r="12"/><path class="hat-none" d="M11.5 28.5 L28.5 11.5"/>')
     : svgIcon(item.icon || '32 2 96 60', item.svg);
@@ -85,16 +88,22 @@ function wearTile(item, slot) {
   return b;
 }
 WEAR_ROWS.forEach(function (row) {
-  [{ id: 'none', label: row.none }].concat(Wardrobe.filter(function (w) { return w.slot === row.slot; })).forEach(function (item) {
-    row.strip.appendChild(wearTile(item, row.slot));
+  [{ id: 'none', label: row.none }].concat(Wardrobe.filter(function (w) { return w.slot === row.slot && (!row.spot || spotOf(w) === row.spot); })).forEach(function (item) {
+    row.strip.appendChild(wearTile(item, row.slot, item.id === 'none' ? row.spot : ''));
   });
 });
+/** @returns {string} Where an extra is worn: 'hip' (at the hip or on the back) or 'neck'. */
+function spotOf(item) { return (item && item.spot) || 'neck'; }
+/** @returns {string[]} The worn ids in a slot, only those of one spot when given. */
+function wornIn(slot, spot) {
+  return L.wornIds(state.pet.outfit, slot).filter(function (id) { return !spot || spotOf(wardrobeItem(id)) === spot; });
+}
 /** Every wardrobe button, in every slot. */
 function wearButtons() { return dressSheet.querySelectorAll('.hat-strip button'); }
 /** Marks what is worn in each slot in the dressing room and updates its preview. */
 function refreshDressRoom() {
   wearButtons().forEach(function (b) {
-    var on = L.wornIds(state.pet.outfit, b.dataset.slot);
+    var on = wornIn(b.dataset.slot, b.dataset.spot);
     b.setAttribute('aria-pressed', (b.dataset.hat === 'none' ? on.length === 0 : on.indexOf(b.dataset.hat) !== -1) ? 'true' : 'false');
   });
   var view = dressPreview.querySelector('.pet');
@@ -154,7 +163,9 @@ function onWearClick(e) {
   lastDressTouch = Date.now();
   if (!unlocked('hat', b.dataset.hat)) { lockHint(hatHint, 'hat', b.dataset.hat); return; }
   hatHint.hidden = true;
-  var wearing = L.toggleWorn(state.pet.outfit, b.dataset.slot, b.dataset.hat);   // several things can be worn in one slot
+  var wearing = b.dataset.spot && b.dataset.hat === 'none'
+    ? (wornIn(b.dataset.slot, b.dataset.spot).forEach(function (id) { L.toggleWorn(state.pet.outfit, b.dataset.slot, id); }), false)   // only this strip's things come off
+    : L.toggleWorn(state.pet.outfit, b.dataset.slot, b.dataset.hat);   // several things can be worn in one slot
   save();
   refreshDressRoom();
   dressUp(pet, state.pet.outfit);
@@ -193,7 +204,7 @@ function packItemsFor(q) {
     return ids;
   }, []);
 }
-var SLOT_WORDS = { hat: 'hat cap', body: 'clothes top hoodie', face: 'glasses face', mouth: 'mouth', neck: 'neck scarf', hand: 'hand held holding paw', feet: 'shoes feet boots' };
+var SLOT_WORDS = { hat: 'hat cap', body: 'clothes top hoodie', face: 'glasses face', mouth: 'mouth', neck: 'neck scarf extras', hip: 'hip back extras', hand: 'hand held holding paw', feet: 'shoes feet boots' };
 var searchStrip = $('searchStrip'), tabBeforeSearch = 'pet';
 /** On the Pet tab the search narrows its own species, skins and personalities. @param {string} q Lower-case search text. */
 function petFilter(q) {
@@ -225,7 +236,7 @@ dressSearch.addEventListener('input', function () {
   dressTabs.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-selected', 'false'); });
   dressPanels.querySelectorAll('.dress-panel').forEach(function (p) { p.hidden = p.dataset.tab !== 'search'; });
   var inPacks = packItemsFor(q);
-  var found = Wardrobe.filter(function (w) { return w.label.toLowerCase().indexOf(q) !== -1 || (SLOT_WORDS[w.slot] || '').indexOf(q) !== -1 || inPacks.indexOf(w.id) !== -1; });
+  var found = Wardrobe.filter(function (w) { return w.label.toLowerCase().indexOf(q) !== -1 || (SLOT_WORDS[w.spot || w.slot] || '').indexOf(q) !== -1 || inPacks.indexOf(w.id) !== -1; });
   searchStrip.replaceChildren.apply(searchStrip, found.map(function (w) { return wearTile(w, w.slot); }));
   $('searchNone').hidden = found.length > 0;
   dressPanels.scrollTop = 0;
