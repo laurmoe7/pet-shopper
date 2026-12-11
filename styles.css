@@ -3759,24 +3759,17 @@ html.desktop-pet.ring-open .stage .bubble.ring-moved { left: var(--rl, 4px) !imp
 .shop-buy { background: var(--surface); white-space: nowrap; }
 html:root .shop-sheet .shop-price { flex: none; background: var(--hl); color: #fff; border-color: var(--hl); font-weight: 800; }
 /* a pack's looks: the pet wearing it, its items and Try on (two side by side in a duo pack) */
-.shop-looks { display: grid; grid-template-columns: 1fr; gap: 10px; }
-.shop-card.duo .shop-looks { grid-template-columns: 1fr 1fr; }
-.shop-look { display: flex; align-items: center; gap: 12px; min-width: 0; }
-.shop-card.duo .shop-look { flex-direction: column; align-items: stretch; gap: 8px; }
+.shop-looks { display: grid; grid-template-columns: 1fr; gap: 14px; }
+.shop-look + .shop-look { padding-top: 14px; border-top: 1.5px dashed var(--line); }
+.shop-look { display: flex; align-items: flex-start; gap: 12px; min-width: 0; }
 html:root .shop-sheet .shop-stage { display: grid; place-items: center; flex: none; width: 124px; height: 112px; padding: 0 0 4px; border-radius: 18px; border: 1.5px solid var(--line); background: radial-gradient(circle at 50% 108%, color-mix(in srgb, var(--hl) 30%, var(--paper)) 0 46%, color-mix(in srgb, var(--hl) 10%, var(--paper)) 47%); box-shadow: none; cursor: pointer; overflow: hidden; }
-html:root .shop-sheet .shop-card.duo .shop-stage { width: 100%; }
 .shop-stage:active { transform: translateY(1px); }
 .shop-stage .pet.mini { width: 92px; height: 84px; }
-.shop-side { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; flex: 1 1 auto; min-width: 0; }
-.shop-card.duo .shop-side { align-items: center; }
+.shop-side { display: flex; flex-direction: column; align-items: flex-start; align-self: stretch; gap: 8px; flex: 1 1 auto; min-width: 0; }
 .shop-items { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
-.shop-card.duo .shop-items { justify-content: center; gap: 4px; }
-.shop-card.duo .shop-item { width: 29px; height: 29px; border-radius: 10px; }
-.shop-card.duo .shop-item > svg { width: 24px; height: 24px; }
-.shop-item { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 12px; background: var(--surface); box-shadow: inset 0 0 0 1.5px var(--line); }
-.shop-item > svg { width: 28px; height: 28px; overflow: hidden; }
-.shop-wear { white-space: nowrap; }
-.shop-card.duo .shop-wear { align-self: stretch; margin-top: auto; }
+.shop-item { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 14px; background: var(--surface); box-shadow: inset 0 0 0 1.5px var(--line); }
+.shop-item > svg { width: 37px; height: 37px; overflow: hidden; }
+.shop-wear { white-space: nowrap; align-self: flex-end; margin-top: auto; }
 .shop-duo { align-self: flex-start; padding: 1px 8px; border-radius: 999px; background: var(--badge); color: #fff; font-style: normal; font-size: .68rem; font-weight: 800; letter-spacing: .02em; }
 .shop-theme { font-size: .86rem; font-weight: 800; color: var(--ink); }
 /* the whole-page Shop (build 825): a striped awning on top, like a shop front */
@@ -3806,11 +3799,18 @@ html:root .shop-sheet .shop-item { padding: 0; border: 0; cursor: pointer; font:
 html:root .shop-sheet .shop-item:active { transform: scale(.92); }
 .shop-card { transition: box-shadow .15s; }
 .shop-sheet .shop-head { margin: 4px 2px -2px; }
-/* a single set has the room for bigger pictures of its items */
-.shop-card:not(.duo) .shop-item { width: 42px; height: 42px; border-radius: 14px; }
-.shop-card:not(.duo) .shop-item > svg { width: 35px; height: 35px; }
-.shop-card:not(.duo) .shop-side { align-self: stretch; justify-content: space-between; }
-.shop-card:not(.duo) .shop-wear { align-self: flex-end; }
+/* the grid of packs (build 828): a tile per pack, two in a row; tapping one opens it */
+.shop-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); gap: 10px; }
+html:root .shop-sheet .shop-tile { display: flex; flex-direction: column; align-items: stretch; gap: 6px; min-width: 0; padding: 8px 8px 9px; border-radius: 20px; background: var(--paper); border: 1.5px solid var(--line); box-shadow: 0 2px 0 var(--shadow); color: var(--ink); font: inherit; text-align: left; cursor: pointer; transition: transform .12s; }
+html:root .shop-sheet .shop-tile:active { transform: translateY(1px) scale(.985); }
+.shop-tile-stage { display: flex; justify-content: center; align-items: center; height: 92px; border-radius: 14px; overflow: hidden; background: radial-gradient(circle at 50% 108%, color-mix(in srgb, var(--hl) 30%, var(--paper)) 0 46%, color-mix(in srgb, var(--hl) 10%, var(--paper)) 47%); box-shadow: inset 0 0 0 1.5px var(--line); }
+.shop-tile-stage .pet.mini { flex: none; width: 88px; height: 81px; }
+.shop-tile.duo .shop-tile-stage .pet.mini { width: 72px; height: 66px; margin: 0 -4px; }
+.shop-tile-name { padding: 0 3px; font-family: var(--font-display); font-weight: 500; font-size: .95rem; line-height: 1.15; overflow-wrap: anywhere; }
+.shop-tile-foot { margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 3px; padding: 0 1px; min-height: 22px; }
+.shop-tile-foot .shop-duo { align-self: center; white-space: nowrap; padding: 1px 6px; font-size: .62rem; }
+.shop-tile-price { margin-left: auto; padding: 1px 9px; border-radius: 999px; background: var(--hl); color: #fff; font-size: .8rem; font-weight: 800; }
+html:root .shop-sheet .shop-back { align-self: flex-start; }
 /* the slim Plus row on top of the packs */
 html:root .shop-sheet .plus-teaser { display: flex; align-items: center; gap: 10px; width: 100%; padding: 8px 14px; border-radius: 18px; border: 2px solid var(--outline); background: linear-gradient(90deg, color-mix(in srgb, var(--hl) 30%, var(--paper)), var(--paper)); box-shadow: 0 2px 0 var(--shadow); color: var(--ink); font: inherit; text-align: left; cursor: pointer; }
 .plus-teaser > img { width: 30px; height: 30px; flex: none; }

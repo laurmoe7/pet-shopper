@@ -79,6 +79,7 @@ if (APK) {
     if (!$('photoResult').hidden) { closePhoto(); return; }
     if (!shootEl.hidden) { closeShoot(); return; }
     if (selectPop) { closeSelectPop(); return; }
+    if (shopSheet.open && shopClosePack()) return;   // an open pack in the Shop: back to the grid
     var open = document.querySelectorAll('dialog[open]');
     if (open.length) {
       var d = open[open.length - 1];   // (the later one in the page is the one on top, like the closet over the dressing room)

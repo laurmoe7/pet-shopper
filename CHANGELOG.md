@@ -2,6 +2,11 @@
 
 What changed in Fumufumu, newest first. Build numbers match the one in Options.
 
+## Build 828
+- Shop packs are a grid of tiles
+- Tap a pack to open it
+- Bigger item pictures in an open pack
+
 ## Build 827
 - Shopkeeper blinks and hops
 - Tap a small picture: he names it

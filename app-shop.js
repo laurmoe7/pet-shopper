@@ -79,10 +79,44 @@ function shopCard(o) {
   top.append(body, buy);
   card.append(top, looks);
   if (!o.themes) { looks.appendChild(shopLook(o, o.items)); return card; }
-  card.classList.add('duo');
   body.insertBefore(shopEl('i', 'shop-duo', '2 themes'), body.firstChild);
   o.themes.forEach(function (t, i) { looks.appendChild(shopLook(o, t.items, i, t.name)); });
   return card;
+}
+/** @returns {HTMLElement} A pack's tile in the grid: the pet wearing it (both looks of a duo pack), its name and its price. Tapping it opens the pack. */
+function shopTile(o) {
+  var tile = shopEl('button', 'shop-tile'), stage = shopEl('span', 'shop-tile-stage'), foot = shopEl('span', 'shop-tile-foot');
+  tile.type = 'button'; tile.dataset.open = o.id;
+  (o.themes || [o]).forEach(function (t) { stage.appendChild(closetMini(setOutfit(t.items))); });
+  if (o.themes) { tile.classList.add('duo'); foot.appendChild(shopEl('i', 'shop-duo', '2 themes')); }
+  foot.appendChild(shopEl('span', 'shop-tile-price', o.price));
+  tile.append(stage, shopEl('b', 'shop-tile-name', o.name.replace(/ pack$/, '')), foot);
+  return tile;
+}
+var shopOpenId = '', shopGridTop = 0;   // the pack that is open (its id), and how far the grid was scrolled when it opened
+/** @returns {Object|undefined} The pack with this id. */
+function shopPack(id) { return SHOP_PACKS.filter(function (p) { return p.id === id; })[0]; }
+/** Draws the Packs tab: the grid of tiles, or the one pack that is open with a way back. */
+function renderPacks() {
+  var list = $('shopList'), o = shopPack(shopOpenId);
+  list.classList.toggle('opened', !!o);
+  if (!o) { list.replaceChildren(plusTeaser(SHOP_PREMIUM), (function (g) { g.append.apply(g, SHOP_PACKS.map(shopTile)); return g; })(shopEl('div', 'shop-grid'))); return; }
+  var back = shopEl('button', 'pill-btn shop-back', '‹ All packs'); back.type = 'button';
+  list.replaceChildren(back, shopCard(o));
+}
+/** Opens a pack from the grid: he says its line. @param {string} id */
+function shopOpenPack(id) {
+  var o = shopPack(id);
+  if (!o) return;
+  shopGridTop = $('shopPanels').scrollTop; shopOpenId = id;
+  renderPacks(); $('shopPanels').scrollTop = 0;
+  shopSay(o.name + ' ♡'); shopReact('sparkle');
+}
+/** Goes back from an open pack to the grid, where it was. @returns {boolean} Whether a pack was open. */
+function shopClosePack() {
+  if (!shopOpenId) return false;
+  shopOpenId = ''; renderPacks(); $('shopPanels').scrollTop = shopGridTop; shopHello();
+  return true;
 }
 /**
  * Dresses the pet in a pack (one thing per slot, the first the pack lists; whatever it wore comes off) and opens the dressing room on it.
@@ -91,7 +125,7 @@ function shopCard(o) {
  * @param {string} [theme] For a duo pack: which of its themes (its place in `themes`).
  */
 function tryPack(id, theme) {
-  var pack = SHOP_PACKS.filter(function (p) { return p.id === id; })[0];
+  var pack = shopPack(id);
   if (!pack) return;
   var part = pack.themes && pack.themes[Number(theme) || 0], ids = part ? part.items : pack.items;
   var outfit = state.pet.outfit;
@@ -145,9 +179,7 @@ function shopBlink() {
 }
 /** Draws the Packs and Plus tabs. */
 function renderShop() {
-  var solo = SHOP_PACKS.filter(function (p) { return !p.themes; }), duo = SHOP_PACKS.filter(function (p) { return p.themes; });
-  var head = function (text) { return shopEl('h3', 'shop-head', text); };
-  $('shopList').replaceChildren.apply($('shopList'), [plusTeaser(SHOP_PREMIUM), head('Sets')].concat(solo.map(shopCard), [head('Duo packs')], duo.map(shopCard)));
+  shopOpenId = ''; shopGridTop = 0; renderPacks();
   $('shopPlusList').replaceChildren(plusCard(SHOP_PREMIUM));
   $('shopKeeper').replaceChildren(closetMini(state.pet.outfit));
   shopHello();
@@ -163,6 +195,9 @@ $('shopPanels').addEventListener('click', function (e) {
     [].forEach.call($('shopPlusList').querySelectorAll('.plus-plan'), function (x) { var on = x === pl; x.classList.toggle('on', on); x.setAttribute('aria-checked', String(on)); });
     return;
   }
+  var tile = e.target.closest('.shop-tile');
+  if (tile) { sound('tap'); shopOpenPack(tile.dataset.open); return; }
+  if (e.target.closest('.shop-back')) { sound('tap'); shopClosePack(); return; }
   var it = e.target.closest('.shop-item');
   if (it) { sound('tap'); shopSay(it.dataset.label); shopReact('happy'); return; }   // tapping a small picture: he names the thing
   var t = e.target.closest('.shop-try');
@@ -175,3 +210,5 @@ $('shopPanels').addEventListener('click', function (e) {
 });
 // poking the shopkeeper: a hop and a line
 $('shopKeeper').addEventListener('click', function () { sound('tap'); shopSay(SHOP_POKES[shopPoke++ % SHOP_POKES.length]); shopReact('happy', 'open'); });
+// the Packs tab always shows the grid when it is picked
+$('shopTabs').addEventListener('click', function (e) { if (e.target.closest('[data-tab="store"]')) shopClosePack(); });
