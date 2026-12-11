@@ -1877,7 +1877,7 @@ function boa() {
           '<circle class="fr-thin" fill="#e8545f" cx="' + (x + .4) + '" cy="135.2" r="1.9"/>';
       }).join('') + '</g>'
     },
-    // ---- build 782: the Gyaru pack and the Y2K pack (the 90s set since build 820) ----
+    // ---- build 782: the Gyaru pack and the Y2K pack ----
     {
       id: 'hibiscus', slot: 'hat', label: 'Hibiscus clips', icon: '80 16 54 46',
       lines: ['aloha, gal!', 'summer all year', 'the bigger the better'],
@@ -2726,9 +2726,9 @@ function boa() {
       ]
     },
     {
-      id: 'noughtiestens', name: '90s & 2010s pack', price: '€3.49', text: 'Velour and a pocket pet, then a flower crown and boba',
+      id: 'noughtiestens', name: '2000s & 2010s pack', price: '€3.49', text: 'Velour and a pocket pet, then a flower crown and boba',
       themes: [
-        { name: '90s', emoji: '💿', items: ['fuzzybucket', 'velour', 'tinytints', 'pocketpet', 'candyring', 'platforms', 'tattoochoker'] },
+        { name: 'Y2K', emoji: '💿', items: ['fuzzybucket', 'velour', 'tinytints', 'pocketpet', 'candyring', 'platforms', 'tattoochoker'] },
         { name: '2010s', emoji: '📱', items: ['flowercrown', 'galaxyhoodie', 'spinner', 'bubbletea', 'checkershoes'] }
       ]
     },

@@ -2,6 +2,9 @@
 
 What changed in Fumufumu, newest first. Build numbers match the one in Options.
 
+## Build 821
+- Y2K set and 2000s & 2010s pack names are back
+
 ## Build 820
 - Neck tab is now Extras: neckwear and hip things
 - Cassette player redrawn: keys, tape door, volume wheel
