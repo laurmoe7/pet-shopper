@@ -63,7 +63,7 @@ function shopLook(o, ids, theme, name) {
   [stage, wear].forEach(function (b) { b.type = 'button'; b.dataset.pack = o.id; if (theme !== undefined) b.dataset.theme = theme; });
   stage.setAttribute('aria-label', 'Try on ' + (name || o.name));
   stage.appendChild(closetMini(setOutfit(ids)));
-  if (name) side.appendChild(shopEl('b', 'shop-theme', name));
+  if (name) look.appendChild(shopEl('b', 'shop-theme', name));
   side.append(items, wear);
   look.append(stage, side);
   return look;

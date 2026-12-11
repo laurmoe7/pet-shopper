@@ -2,6 +2,11 @@
 
 What changed in Fumufumu, newest first. Build numbers match the one in Options.
 
+## Build 829
+- Open pack: big picture, items under it
+- Wide window: a duo's themes side by side
+- Soft fade when a pack opens
+
 ## Build 828
 - Shop packs are a grid of tiles
 - Tap a pack to open it
