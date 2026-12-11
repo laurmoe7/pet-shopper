@@ -3,7 +3,7 @@
 'use strict';
 
 // keep in step with CACHE in sw.js (a test checks); shown in Options so you can tell which build you are on
-var BUILD = '816';
+var BUILD = '817';
 
 var STORE_KEY = 'nibble.v1';
 var reduceMotion = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -126,7 +126,25 @@ function svgIcon(view, inner) {
   svg.setAttribute('viewBox', view);
   svg.setAttribute('aria-hidden', 'true');
   svg.innerHTML = inner;
+  ownClipIds(svg, 'clipPath[id]');
   return svg;
+}
+var clipIdCount = 0;
+/**
+ * Gives a drawing's clip shapes ids of their own. The same wardrobe item is drawn many times on the page (its tile, the pet, the little pets
+ * in the closet), and `url(#id)` finds the first one in the page: when that one sits in a hidden menu, Chrome clips nothing and a print
+ * (a flannel's checks) spills out of its shirt.
+ * @param {Element} root
+ * @param {string} which Selector for the clip shapes to rename (inside `root`).
+ */
+function ownClipIds(root, which) {
+  var names = {};
+  root.querySelectorAll(which).forEach(function (c) { names['url(#' + c.id + ')'] = c.id = c.id + '-' + (++clipIdCount); });
+  if (!Object.keys(names).length) return;
+  root.querySelectorAll('[clip-path]').forEach(function (el) {
+    var to = names[el.getAttribute('clip-path')];
+    if (to) el.setAttribute('clip-path', 'url(#' + to + ')');
+  });
 }
 /**
  * Opens a sheet as a modal, or plainly where <dialog> isn't supported.

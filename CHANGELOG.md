@@ -2,6 +2,9 @@
 
 What changed in Fumufumu, newest first. Build numbers match the one in Options.
 
+## Build 817
+- Prints no longer spill out of clothes in the Closet and Shop pictures
+
 ## Build 816
 - Locked-item hint floats in view, readable, goes away by itself
 

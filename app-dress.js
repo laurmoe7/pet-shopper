@@ -53,6 +53,7 @@ function dressUp(el, outfit) {
   if (back && front) back.replaceChildren.apply(back, [].map.call(front.querySelectorAll('.shoe-l'), function (n) { var par = n.parentNode.cloneNode(false); par.appendChild(n.cloneNode(true)); return par; }));
   var soles = el.querySelector('.outfit-soles'); // the shoes seen from below, for the sitting pose
   if (soles) soles.innerHTML = worn('feet').map(function (w) { return w.sole || ''; }).join('');
+  ownClipIds(el, '[class*="outfit-"] clipPath[id]');   // (only the outfit's own clip shapes: the pet's stay as they are)
 }
 
 // the one rule that puts the held thing away while his right hand is busy, for every copy of him (logic.js, HAND_BUSY)
