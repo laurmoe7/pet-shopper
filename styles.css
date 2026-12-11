@@ -1270,6 +1270,8 @@ html.desktop-list .picker.room-sheet .picker-inner { max-height: calc(var(--shee
 .stars-arm { fill: none; stroke: var(--pet-ink); stroke-width: 2.4; stroke-linecap: round; }
 .stars-shine { fill: none; stroke: #fff6cf; stroke-width: 1.8; stroke-linecap: round; }
 .nmedal-ribbon { fill: #6fa8e8; stroke: var(--pet-ink); stroke-width: 1.6; stroke-linejoin: round; }
+/* the scabbard is empty while he holds the toy sword */
+.pet:has(.hand-toysword) .scab-hilt { display: none; }
 .nmedal-over, .outfit-neck-over .nmedal-under { display: none; }
 .outfit-neck-over .nmedal-over { display: inline; }
 .nmedal-stripe { fill: none; stroke: #fffaf0; stroke-width: 1.8; }

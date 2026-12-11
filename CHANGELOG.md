@@ -2,6 +2,13 @@
 
 What changed in Fumufumu, newest first. Build numbers match the one in Options.
 
+## Build 820
+- Neck tab is now Extras: neckwear and hip things
+- Cassette player redrawn: keys, tape door, volume wheel
+- Pocket pet hangs at his hip
+- Shield charm is now a scabbard on a sword belt
+- Y2K set renamed 90s (90s & 2010s pack)
+
 ## Build 819
 - Mixtape is now a cassette player, clipped at his hip
 - CD player clips at his hip too

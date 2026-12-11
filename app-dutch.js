@@ -145,7 +145,7 @@ var Dutch = {
 Object.assign(Dutch, {
   'Add a plan…': 'Voeg een plan toe…', 'Bell': 'Bel', 'Teddy': 'Knuffelbeer', 'Night light': 'Nachtlampje', 'Play': 'Spelen', 'Species, skin and persona': 'Soort, uiterlijk en karakter',
   'No skins for this one yet.': 'Hier zijn nog geen uiterlijken voor.', 'Hello': 'Hallo', 'Happy': 'Blij', 'Hearts': 'Hartjes', 'Love': 'Verliefd', 'Shy': 'Verlegen', 'Smile': 'Glimlach', 'Sparkle': 'Fonkelend',
-  'Mouth': 'Mond', 'Glasses': 'Brillen', 'Bare feet': 'Blote voeten', 'Bare neck': 'Blote nek', 'Empty paw': 'Lege poot', 'No glasses': 'Geen bril', 'No frame': 'Geen lijst', 'None': 'Geen', 'Nothing': 'Niets', 'Never': 'Nooit', 'Off': 'Uit',
+  'Mouth': 'Mond', 'Glasses': 'Brillen', 'Bare feet': 'Blote voeten', 'Extras': 'Extra\'s', 'Empty paw': 'Lege poot', 'No glasses': 'Geen bril', 'No frame': 'Geen lijst', 'None': 'Geen', 'Nothing': 'Niets', 'Never': 'Nooit', 'Off': 'Uit',
   'Every day': 'Elke dag', 'Every 3 days': 'Elke 3 dagen', 'Every week': 'Elke week', 'Every month': 'Elke maand', 'Every year': 'Elk jaar', 'Weekdays (Mon to Fri)': 'Doordeweeks (ma t/m vr)', 'Weekends': 'Weekenden',
   'Nothing planned yet.': 'Nog niets gepland.', '0 items': '0 items', 'Show fewer': 'Minder tonen', 'Clear the list': 'Lijst leegmaken', 'Background': 'Achtergrond', 'Polaroid': 'Polaroid',
   'Beach': 'Strand', 'Farm': 'Boerderij', 'Kitchen': 'Keuken', 'Meadow': 'Weide', 'Starry night': 'Sterrennacht', 'Aquarium': 'Aquarium', 'Pantry': 'Voorraadkast', 'Household': 'Huishouden',
@@ -159,7 +159,7 @@ Object.assign(Dutch, {
   'Lost Kingdom pack': 'Verloren-koninkrijkpakket', 'A maiden in a green cloak and a knight in dark steel': 'Een maagd in een groene mantel en een ridder in donker staal', 'Green Maiden': 'Groene maagd', 'Lost Knight': 'Verdwaalde ridder',
   'Maiden cloak': 'Maagdenmantel', 'Emerald charm': 'Smaragdhanger', 'Homeward feather': 'Thuisveer', 'Ember flask': 'Gloedflesje', 'Traveller boots': 'Reislaarzen', 'Lost knight helm': 'Verdwaalde helm', 'Lost knight plate': 'Verdwaald harnas', 'Fur mantle': 'Bontkraag', 'Greatsword': 'Groot zwaard', 'Plated greaves': 'Scheenplaten',
   '2 themes': '2 thema\'s', 'Knights': 'Ridders', 'Wizards': 'Tovenaars', 'Chocolate': 'Chocolade', 'Vanilla': 'Vanille',
-  'Knight tabard': 'Riddertuniek', 'Shield charm': 'Schildhanger', 'Toy sword': 'Speelgoedzwaard', 'Armour boots': 'Harnaslaarzen', 'Wizard hat': 'Tovenaarshoed', 'Star robe': 'Sterrenmantel', 'Wizard beard': 'Tovenaarsbaard', 'Curly-toe shoes': 'Krulschoenen',
+  'Knight tabard': 'Riddertuniek', 'Scabbard': 'Zwaardschede', 'Toy sword': 'Speelgoedzwaard', 'Armour boots': 'Harnaslaarzen', 'Wizard hat': 'Tovenaarshoed', 'Star robe': 'Sterrenmantel', 'Wizard beard': 'Tovenaarsbaard', 'Curly-toe shoes': 'Krulschoenen',
   'Wizard specs': 'Tovenaarsbrilletje', 'Chocolate smudge': 'Chocoladeveeg', 'Sprinkle freckles': 'Hagelslagsproetjes',
   'Bonbon': 'Bonbon', 'Cocoa dress': 'Cacaojurk', 'Chocolate bar': 'Chocoladereep', 'Truffle shoes': 'Truffelschoenen', 'Dropped cone': 'Gevallen ijsje', 'Vanilla dress': 'Vanillejurk', 'Vanilla pop': 'Vanille-ijsje', 'Waffle slippers': 'Wafelsloffen',
   '80s pack': 'Jaren-80-pakket', 'Neon, a cassette player and leg warmers': 'Neon, een cassettespeler en beenwarmers', '90s pack': 'Jaren-90-pakket', 'Flannel, a beanie and stompy boots': 'Flanel, een muts en stampschoenen', '2010s pack': 'Jaren-10-pakket', 'Flower crown, galaxy print and bubble tea': 'Bloemenkrans, galaxyprint en bubbelthee',

@@ -60,13 +60,13 @@ function dressUp(el, outfit) {
 document.head.appendChild(Object.assign(document.createElement('style'), { textContent: L.handBusyCss() }));
 
 var dressSheet = $('dressSheet'), dressPreview = $('dressPreview');
-// one strip per slot: hats, clothes (hoodies), glasses, mouth things, neckwear, held things and shoes
+// one strip per slot: hats, clothes (hoodies), glasses, mouth things, extras (the neck slot: neckwear and things worn at the hip), held things and shoes
 var WEAR_ROWS = [
   { slot: 'hat', strip: $('hatStrip'), none: 'Nothing' },
   { slot: 'body', strip: $('bodyStrip'), none: 'Nothing' },
   { slot: 'face', strip: $('faceStrip'), none: 'No glasses' },
   { slot: 'mouth', strip: $('mouthStrip'), none: 'Nothing' },
-  { slot: 'neck', strip: $('neckStrip'), none: 'Bare neck' },
+  { slot: 'neck', strip: $('neckStrip'), none: 'Nothing' },
   { slot: 'hand', strip: $('handStrip'), none: 'Empty paw' },
   { slot: 'feet', strip: $('feetStrip'), none: 'Bare feet' }
 ];

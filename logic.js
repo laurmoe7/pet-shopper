@@ -59,7 +59,7 @@
   /** Places on the pet where it can wear something: head, clothes, eyes, mouth, neck, the right hand (held things) and feet. */
   var OUTFIT_SLOTS = ['hat', 'body', 'face', 'mouth', 'neck', 'hand', 'feet'];
   /** Held things that used to be worn in the mouth or at the neck; a saved outfit gets them in the hand instead (parseOutfit). */
-  var MOVED_TO_HAND = ['toysword', 'icepop', 'decophone', 'photostrip', 'letter', 'lollipop', 'chocbar', 'pocketpet', 'yoyo', 'bubbletea', 'spinner'];
+  var MOVED_TO_HAND = ['toysword', 'icepop', 'decophone', 'photostrip', 'letter', 'lollipop', 'chocbar', 'yoyo', 'bubbletea', 'spinner'];
 
   /**
    * When the hand holding the held thing (the `hand` slot) is busy, so it is put away until that hand is free again.
@@ -124,6 +124,14 @@
     if (o.neck === 'toast' || o.neck === 'mustache') {               // these moved from neck to mouth
       if (o.mouth === 'none') o.mouth = o.neck;
       o.neck = 'none';
+    }
+    if (wornIds(o, 'neck').indexOf('shieldcharm') !== -1) {          // the shield charm became the scabbard
+      o.neck = wornIds(o, 'neck').map(function (id) { return id === 'shieldcharm' ? 'scabbard' : id; }).join(',');
+    }
+    if (o.mouth === 'pocketpet') { o.mouth = 'none'; o.hand = o.hand === 'none' ? 'pocketpet' : o.hand; }
+    if (o.hand === 'pocketpet') {                                     // the pocket pet moved from the hand to the hip (kept with the neck things)
+      o.hand = 'none';
+      if (wornIds(o, 'neck').indexOf('pocketpet') === -1) o.neck = wornIds(o, 'neck').concat('pocketpet').join(',');
     }
     ['mouth', 'neck'].forEach(function (slot) {                       // held things moved from the mouth and the neck to the hand
       var ids = wornIds(o, slot), held = ids.filter(function (id) { return MOVED_TO_HAND.indexOf(id) !== -1; });

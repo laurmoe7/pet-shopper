@@ -1643,16 +1643,22 @@ function boa() {
         '<path class="fr-mark" stroke="#fff3c2" stroke-width="1.1" d="M76.4 122.8 Q77 121 78.6 120.6"/>')
     },
     {
-      id: 'shieldcharm', slot: 'neck', label: 'Shield charm', icon: '44 106 72 36', mini: '66 114 28 26',
-      lines: ['none shall pass!', 'my coat of arms', 'brave and snacky'],
-      svg: '<g class="neck-shield">' +
-        '<path class="locket-chain" clip-path="url(#bodyClip)" d="M16 107 Q80 133 144 107"/>' +
-        '<circle class="locket-ring" cx="80" cy="119.6" r="1.9"/>' +
-        '<path class="fr-part" fill="#7fb2ee" d="M72 121.6 H88 V129 C88 133.6 84.4 136.4 80 138 C75.6 136.4 72 133.6 72 129 Z"/>' +
-        '<path fill="#fffaf2" d="M80 121.6 H88 V128.6 H80 Z M72 128.6 H80 V138 C75.6 136.4 72 133.6 72 129 Z"/>' +
-        '<path class="fr-mark" stroke="var(--pet-ink)" stroke-width="1.5" d="M72 121.6 H88 V129 C88 133.6 84.4 136.4 80 138 C75.6 136.4 72 133.6 72 129 Z"/>' +
-        '<path class="fr-thin" fill="#ffd36b" d="' + starPath(80, 128.6, 3.2, 1.4) + '"/>' +
-        '</g>'
+      id: 'scabbard', slot: 'neck', label: 'Scabbard', icon: '14 104 132 40', mini: '30 108 34 36',
+      lines: ['none shall pass!', 'sheathed and snacky', 'my trusty blade'],
+      // a brown sword belt with a gold buckle and a scabbard at his hip (his right), leaning back: gold throat and tip. His sword's hilt shows
+      // in it, except while he holds the toy sword (styles.css, scab-hilt)
+      svg: '<g class="neck-scabbard">' +
+        '<path class="fr-mark" clip-path="url(#bodyClip)" stroke="var(--pet-ink)" stroke-width="5.2" d="M14 114 Q80 138 146 114"/>' +
+        '<path class="fr-mark" clip-path="url(#bodyClip)" stroke="#8a5a3c" stroke-width="3" d="M14 114 Q80 138 146 114"/>' +
+        '<rect class="fr-thin" fill="#ffd36b" x="76.4" y="122.6" width="7.2" height="6.8" rx="1.4"/><rect fill="#8a5a3c" x="78.4" y="124.6" width="3.2" height="2.8" rx=".5"/>' +
+        '<g transform="translate(47 121.4) rotate(22)">' +
+        '<g class="scab-hilt"><rect class="fr-thin" fill="#a8703f" x="-1.7" y="-10.4" width="3.4" height="7" rx="1"/><circle class="fr-thin" fill="#ffd36b" cx="0" cy="-11.4" r="2.2"/>' +
+        '<rect class="fr-thin" fill="#ffd36b" x="-6" y="-5" width="12" height="3.2" rx="1.4"/></g>' +
+        '<path class="fr-part" fill="#8a5a3c" d="M-3.3 -1 H3.3 L2.7 14.6 Q2.4 19.4 0 20.8 Q-2.4 19.4 -2.7 14.6 Z"/>' +
+        '<path class="fr-mark" stroke="#b98560" stroke-width="1.1" d="M-.9 5 V12.6"/>' +
+        '<path class="fr-thin" fill="#ffd36b" d="M-2.75 15 H2.75 Q2.4 19.4 0 20.8 Q-2.4 19.4 -2.75 15 Z"/>' +
+        '<rect class="fr-thin" fill="#ffd36b" x="-4" y="-2" width="8" height="4.2" rx="1.2"/>' +
+        '</g></g>'
     },
     {
       id: 'toysword', slot: 'hand', label: 'Toy sword', icon: '106.8 76.6 64.1 64.1',
@@ -1871,7 +1877,7 @@ function boa() {
           '<circle class="fr-thin" fill="#e8545f" cx="' + (x + .4) + '" cy="135.2" r="1.9"/>';
       }).join('') + '</g>'
     },
-    // ---- build 782: the Gyaru pack and the Y2K pack ----
+    // ---- build 782: the Gyaru pack and the Y2K pack (the 90s set since build 820) ----
     {
       id: 'hibiscus', slot: 'hat', label: 'Hibiscus clips', icon: '80 16 54 46',
       lines: ['aloha, gal!', 'summer all year', 'the bigger the better'],
@@ -2027,10 +2033,11 @@ function boa() {
         '</g>'
     },
     {
-      id: 'pocketpet', slot: 'hand', label: 'Pocket pet', icon: '115.6 84.7 41.8 41.8',
+      id: 'pocketpet', slot: 'neck', label: 'Pocket pet', icon: '98 104 30 36', mini: '101 107 24 30',
       lines: ['beep beep! feed me', 'a pet for your pet', 'it never sleeps'],
-      // an egg-shaped pocket pet sitting upright in his paw: narrower at the top, where its ball-chain loop is, a screen with a little pixel face and three buttons
-      svg: '<g class="hand-pocketpet" transform="translate(133.4 123.6) rotate(10)">' +
+      // an egg-shaped pocket pet hanging at his hip by its ball chain (his left, the other side from the players): narrower at the top,
+      // a screen with a little pixel face and three buttons
+      svg: '<g class="neck-pocketpet" transform="translate(112.6 137) scale(.76) rotate(7)">' +
         '<path class="fr-mark" stroke="var(--pet-ink)" stroke-width="3" d="M-2.8 -27 Q-4.4 -34.4 0 -35.6 Q4.4 -34.4 2.8 -27"/><path class="fr-mark" stroke="#dfe6f0" stroke-width="1.6" stroke-dasharray=".2 2.6" d="M-2.8 -27 Q-4.4 -34.4 0 -35.6 Q4.4 -34.4 2.8 -27"/>' +
         '<path class="fr-part" fill="#ffe08a" d="M0 -29 C6.4 -29 10.6 -21.4 10.6 -13.4 C10.6 -5.4 6 -1 0 -1 C-6 -1 -10.6 -5.4 -10.6 -13.4 C-10.6 -21.4 -6.4 -29 0 -29 Z"/>' +
         '<rect class="fr-thin" fill="#d3ecc9" x="-6.2" y="-21.6" width="12.4" height="9.4" rx="2"/>' +
@@ -2087,23 +2094,22 @@ function boa() {
         '</g>'
     },
     {
-      id: 'mixtape', slot: 'neck', label: 'Cassette player', icon: '31 105 38 34', mini: '37 109 26 28',
+      id: 'mixtape', slot: 'neck', label: 'Cassette player', icon: '33 102 38 38', mini: '36 106 28 32',
       lines: ['side A is the best', 'be kind, rewind', 'pass me a pencil'],
-      // a yellow cassette player clipped at his hip (his right, clear of the held thing, the backpack and the toy): a belt clip on top, a purple
-      // stripe, a window with the tape's pink label and two reels, three buttons, and an earbud dangling on its wire
-      svg: '<g class="neck-mixtape" transform="translate(1.5 -3.6) rotate(-5 47 127)">' +
-        '<rect class="fr-thin" fill="#8f8799" x="43" y="113.2" width="8" height="5.4" rx="1.6"/>' +
-        '<path class="fr-mark" stroke="var(--pet-ink)" stroke-width="1.2" d="M53.4 116.6 C56 110.6 60.6 113.6 59.6 119.4 C59 122.6 60.6 124 60 126.6"/>' +
-        '<circle class="fr-thin" fill="#ff6fae" cx="60" cy="128.2" r="1.9"/>' +
-        '<rect class="fr-part" fill="#ffd94d" x="38.4" y="116.4" width="17.2" height="21.6" rx="2.8"/>' +
-        '<path class="fr-mark" stroke="#8a63e6" stroke-width="1.5" d="M41 119 H53"/>' +
-        '<rect class="fr-thin" fill="#fffaf2" x="40.6" y="121.4" width="12.8" height="8.4" rx="1.3"/>' +
-        '<path class="fr-mark" stroke="#ff6fae" stroke-width="1.4" d="M42.4 123.4 H51.6"/>' +
-        '<circle fill="var(--pet-ink)" cx="44.2" cy="126.8" r="1.5"/><circle fill="var(--pet-ink)" cx="49.8" cy="126.8" r="1.5"/>' +
-        '<circle fill="#fffaf2" cx="44.2" cy="126.8" r=".5"/><circle fill="#fffaf2" cx="49.8" cy="126.8" r=".5"/>' +
-        '<rect fill="#ff6fae" stroke="var(--pet-ink)" stroke-width=".7" x="40.8" y="132.2" width="3.4" height="2.8" rx=".7"/>' +
-        '<rect fill="#3fd0c9" stroke="var(--pet-ink)" stroke-width=".7" x="45.3" y="132.2" width="3.4" height="2.8" rx=".7"/>' +
-        '<rect fill="#f0b93a" stroke="var(--pet-ink)" stroke-width=".7" x="49.8" y="132.2" width="3.4" height="2.8" rx=".7"/>' +
+      // a yellow cassette player worn at his hip (his right, clear of the held thing, the backpack and the toy): three keys on top, a dark
+      // door with the tape behind it (pink label, two reels), two stripes, an orange volume wheel, and a foam earbud dangling on its wire
+      svg: '<g class="neck-mixtape" transform="translate(1.5 0) rotate(-5 47 124)">' +
+        '<path class="fr-mark" stroke="var(--pet-ink)" stroke-width="1.2" d="M55.4 113.4 C58 107.4 62.8 110.4 61.8 116 C61.2 119.4 62.8 121 62.2 124"/>' +
+        '<circle class="fr-thin" fill="#ff8a5c" cx="62.2" cy="126" r="2.3"/>' +
+        '<rect class="fr-thin" fill="#ff8a5c" x="40" y="109.8" width="4" height="4.6" rx="1"/><rect class="fr-thin" fill="#fffaf2" x="44.8" y="109.8" width="4" height="4.6" rx="1"/><rect class="fr-thin" fill="#fffaf2" x="49.6" y="109.8" width="4" height="4.6" rx="1"/>' +
+        '<rect class="fr-part" fill="#ffd94d" x="37.2" y="112.4" width="19.6" height="24" rx="3"/>' +
+        '<rect class="fr-thin" fill="#5b4a6b" x="39.4" y="115.2" width="15.2" height="11.8" rx="1.8"/>' +
+        '<rect fill="#fffaf2" x="40.9" y="116.8" width="12.2" height="8.6" rx="1.1"/>' +
+        '<path class="fr-mark" stroke="#ff6fae" stroke-width="1.5" d="M42.6 118.7 H51.4"/>' +
+        '<rect fill="#5b4a6b" x="42.6" y="120.6" width="8.8" height="3.8" rx="1.9"/>' +
+        '<circle fill="#fffaf2" cx="44.7" cy="122.5" r="1.15"/><circle fill="#fffaf2" cx="49.3" cy="122.5" r="1.15"/>' +
+        '<path class="fr-mark" stroke="#8a63e6" stroke-width="1.6" d="M40.6 130.2 H49"/><path class="fr-mark" stroke="#3fd0c9" stroke-width="1.6" d="M40.6 133.2 H46.4"/>' +
+        '<circle class="fr-thin" fill="#ff8a5c" cx="52.6" cy="131.8" r="2"/><circle fill="var(--pet-ink)" cx="52.6" cy="131.8" r=".6"/>' +
         '</g>'
     },
     {
@@ -2687,7 +2693,7 @@ function boa() {
     {
       id: 'knightwizard', name: 'Knights & Wizards pack', price: '€3.49', text: 'Armour for one, magic for the other',
       themes: [
-        { name: 'Knights', emoji: '🛡️', items: ['knight', 'tabard', 'toysword', 'shieldcharm', 'sabatons'] },
+        { name: 'Knights', emoji: '🛡️', items: ['knight', 'tabard', 'toysword', 'scabbard', 'sabatons'] },
         { name: 'Wizards', emoji: '🧙', items: ['wizardhat', 'starrobe', 'beard', 'wizardspecs', 'curlshoes'] }
       ]
     },
@@ -2720,9 +2726,9 @@ function boa() {
       ]
     },
     {
-      id: 'noughtiestens', name: '2000s & 2010s pack', price: '€3.49', text: 'Velour and a pocket pet, then a flower crown and boba',
+      id: 'noughtiestens', name: '90s & 2010s pack', price: '€3.49', text: 'Velour and a pocket pet, then a flower crown and boba',
       themes: [
-        { name: 'Y2K', emoji: '💿', items: ['fuzzybucket', 'velour', 'tinytints', 'pocketpet', 'candyring', 'platforms', 'tattoochoker'] },
+        { name: '90s', emoji: '💿', items: ['fuzzybucket', 'velour', 'tinytints', 'pocketpet', 'candyring', 'platforms', 'tattoochoker'] },
         { name: '2010s', emoji: '📱', items: ['flowercrown', 'galaxyhoodie', 'spinner', 'bubbletea', 'checkershoes'] }
       ]
     },
