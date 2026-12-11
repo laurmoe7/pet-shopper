@@ -2,6 +2,10 @@
 
 What changed in Fumufumu, newest first. Build numbers match the one in Options.
 
+## Build 819
+- Mixtape is now a cassette player, clipped at his hip
+- CD player clips at his hip too
+
 ## Build 818
 - Profile: the birthday's Month fits (short month names)
 - Shop: bigger Shop and Gift days tabs

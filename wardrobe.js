@@ -2087,21 +2087,24 @@ function boa() {
         '</g>'
     },
     {
-      id: 'mixtape', slot: 'neck', label: 'Mixtape', icon: '54 108 52 34', mini: '64 114 32 24',
-      lines: ['I made it for you', 'side A is the best', 'do not tangle it!'],
-      // a yellow cassette hanging at the front on a purple cord round his neck: a white label with a pink stripe, two reels and the little window between them
-      svg: '<g class="neck-mixtape">' +
-        '<path class="fr-mark" clip-path="url(#bodyClip)" stroke="var(--pet-ink)" stroke-width="2.8" d="M16 107 Q80 133 144 107"/>' +
-        '<path class="fr-mark" clip-path="url(#bodyClip)" stroke="#8a63e6" stroke-width="1.4" d="M16 107 Q80 133 144 107"/>' +
-        '<circle class="locket-ring" cx="80" cy="120.4" r="1.8"/>' +
-        '<g transform="translate(80 130) scale(1.15) translate(-80 -127.3)">' +
-        '<rect class="fr-part" fill="#ffd94d" x="68.4" y="119.6" width="23.2" height="15.4" rx="2.2"/>' +
-        '<rect class="fr-thin" fill="#fffaf2" x="70.8" y="121.6" width="18.4" height="8.6" rx="1.2"/>' +
-        '<path class="fr-mark" stroke="#ff6fae" stroke-width="1.5" d="M72.4 123.4 H87.6"/>' +
-        '<rect fill="var(--pet-ink)" x="76.4" y="125.4" width="7.2" height="3.4" rx="1.4"/>' +
-        '<circle class="fr-thin" fill="#fffaf2" cx="75.4" cy="127.1" r="1.9"/><circle class="fr-thin" fill="#fffaf2" cx="84.6" cy="127.1" r="1.9"/>' +
-        '<path class="fr-thin" fill="#f0b93a" d="M73.6 135 L75.2 131.8 H84.8 L86.4 135 Z"/>' +
-        '</g></g>'
+      id: 'mixtape', slot: 'neck', label: 'Cassette player', icon: '31 105 38 34', mini: '37 109 26 28',
+      lines: ['side A is the best', 'be kind, rewind', 'pass me a pencil'],
+      // a yellow cassette player clipped at his hip (his right, clear of the held thing, the backpack and the toy): a belt clip on top, a purple
+      // stripe, a window with the tape's pink label and two reels, three buttons, and an earbud dangling on its wire
+      svg: '<g class="neck-mixtape" transform="translate(1.5 -3.6) rotate(-5 47 127)">' +
+        '<rect class="fr-thin" fill="#8f8799" x="43" y="113.2" width="8" height="5.4" rx="1.6"/>' +
+        '<path class="fr-mark" stroke="var(--pet-ink)" stroke-width="1.2" d="M53.4 116.6 C56 110.6 60.6 113.6 59.6 119.4 C59 122.6 60.6 124 60 126.6"/>' +
+        '<circle class="fr-thin" fill="#ff6fae" cx="60" cy="128.2" r="1.9"/>' +
+        '<rect class="fr-part" fill="#ffd94d" x="38.4" y="116.4" width="17.2" height="21.6" rx="2.8"/>' +
+        '<path class="fr-mark" stroke="#8a63e6" stroke-width="1.5" d="M41 119 H53"/>' +
+        '<rect class="fr-thin" fill="#fffaf2" x="40.6" y="121.4" width="12.8" height="8.4" rx="1.3"/>' +
+        '<path class="fr-mark" stroke="#ff6fae" stroke-width="1.4" d="M42.4 123.4 H51.6"/>' +
+        '<circle fill="var(--pet-ink)" cx="44.2" cy="126.8" r="1.5"/><circle fill="var(--pet-ink)" cx="49.8" cy="126.8" r="1.5"/>' +
+        '<circle fill="#fffaf2" cx="44.2" cy="126.8" r=".5"/><circle fill="#fffaf2" cx="49.8" cy="126.8" r=".5"/>' +
+        '<rect fill="#ff6fae" stroke="var(--pet-ink)" stroke-width=".7" x="40.8" y="132.2" width="3.4" height="2.8" rx=".7"/>' +
+        '<rect fill="#3fd0c9" stroke="var(--pet-ink)" stroke-width=".7" x="45.3" y="132.2" width="3.4" height="2.8" rx=".7"/>' +
+        '<rect fill="#f0b93a" stroke="var(--pet-ink)" stroke-width=".7" x="49.8" y="132.2" width="3.4" height="2.8" rx=".7"/>' +
+        '</g>'
     },
     {
       id: 'legwarmers', slot: 'feet', label: 'Leg warmers', icon: '40 126 80 24', mini: '46 130 24 20',
@@ -2152,14 +2155,12 @@ function boa() {
         '</g>'
     },
     {
-      id: 'discman', slot: 'neck', label: 'CD player', icon: '54 108 52 36', mini: '64 114 32 28',
+      id: 'discman', slot: 'neck', label: 'CD player', icon: '31 106 38 34', mini: '37 110 26 28',
       lines: ['do not jog, it skips', 'track three is the one', 'anti-shock, they said'],
-      // a silver portable CD player hanging at the front on a red cord round his neck: a round window with a shiny disc and two buttons
+      // a silver portable CD player clipped at his hip (the same place as the cassette player): a belt clip on top, a round window with a shiny disc and two buttons
       svg: '<g class="neck-discman">' +
-        '<path class="fr-mark" clip-path="url(#bodyClip)" stroke="var(--pet-ink)" stroke-width="2.8" d="M16 107 Q80 133 144 107"/>' +
-        '<path class="fr-mark" clip-path="url(#bodyClip)" stroke="#d9534f" stroke-width="1.4" d="M16 107 Q80 133 144 107"/>' +
-        '<circle class="locket-ring" cx="80" cy="120.4" r="1.8"/>' +
-        '<g transform="translate(40 -.6)">' +
+        '<g transform="translate(8.5 -5.2) rotate(-5 40 129)">' +
+        '<rect class="fr-thin" fill="#8f8799" x="36" y="117" width="8" height="5.4" rx="1.6"/>' +
         '<rect class="fr-part" fill="#cfd3dc" x="30.4" y="120.2" width="19.2" height="19.2" rx="6.4"/>' +
         '<circle class="fr-thin" fill="#eef4fb" cx="40" cy="128.8" r="6.8"/>' +
         '<path class="fr-mark" stroke="#e8b84a" stroke-width="2.2" d="M35.6 126.4 A5 5 0 0 1 39 123.9"/>' +
