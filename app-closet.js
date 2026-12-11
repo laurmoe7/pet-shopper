@@ -2,7 +2,7 @@
 // These files are plain scripts that share one scope, loaded in the order listed in index.html.
 'use strict';
 
-var closetSheet = $('closetSheet'), closetGrid = $('closetGrid'), closetName = $('closetName'), closetNote = $('closetNote');
+var closetSheet = $('closetSheet'), closetGrid = $('closetGrid'), closetName = $('closetName'), closetNote = $('closetNote'), closetSets = $('closetSets');
 var closetDeleteArm = null;   // the outfit whose delete button was tapped once and now asks "Sure?"
 
 /** Opens the closet over the dressing room (not through openDialog, which would close the dressing room). */
@@ -23,7 +23,7 @@ function closetMini(outfit) {
   mini.dataset.eyes = 'open';
   mini.dataset.mouth = 'smile';
   mini.dataset.arms = 'rest';
-  mini.appendChild(petCopy());
+  mini.appendChild(petCopy(state.pet.species, state.pet.skin || ''));   // (the light copy: the Sets add a tile per pack theme)
   dressUp(mini, outfit);
   return mini;
 }
@@ -44,10 +44,75 @@ function renderCloset() {
     tile.append(wear, pen, del);
     return tile;
   }) : [Object.assign(document.createElement('p'), { className: 'decor-hint closet-empty', textContent: 'Nothing saved yet. Dress up, name the outfit and save it here.' })]);
+  closetSets.replaceChildren.apply(closetSets, closetSetList().map(function (set) {
+    var tile = document.createElement('div'), wear = document.createElement('button'), label = document.createElement('span');
+    tile.className = 'closet-item';
+    tile.dataset.set = set.id;
+    wear.type = 'button'; wear.className = 'closet-wear';
+    label.className = 'closet-label'; label.textContent = set.name;
+    wear.append(closetMini(set.outfit), label);
+    tile.append(wear);
+    return tile;
+  }));
   markCloset();
 }
-/** Shows which saved outfit (if any) is being worn now. */
+/**
+ * Every set that can be put on in one tap: each pack, or each theme of a duo pack (wardrobe.js, WardrobePacks).
+ * @returns {{id: string, name: string, outfit: Object}[]}
+ */
+function closetSetList() {
+  var sets = [];
+  WardrobePacks.forEach(function (p) {
+    if (!p.themes) sets.push({ id: p.id, name: p.name.replace(/ pack$/, ''), outfit: setOutfit(p.items) });
+    else p.themes.forEach(function (t, i) { sets.push({ id: p.id + '.' + i, name: t.name, outfit: setOutfit(t.items) }); });
+  });
+  return sets;
+}
+/**
+ * An outfit of only these things: one per slot, the first the list has (two hats of one set would sit in each other).
+ * @param {string[]} ids Wardrobe ids. What is not available is left off.
+ * @returns {Object}
+ */
+function setOutfit(ids) {
+  var outfit = {};
+  L.OUTFIT_SLOTS.forEach(function (slot) { outfit[slot] = 'none'; });
+  ids.map(wardrobeItem).forEach(function (w) {
+    if (w && unlocked('hat', w.id) && !L.wornIds(outfit, w.slot).length) L.toggleWorn(outfit, w.slot, w.id);
+  });
+  return outfit;
+}
+/** Puts an outfit on for good and shows it everywhere. */
+function closetPutOn(outfit) {
+  state.pet.outfit = JSON.parse(JSON.stringify(outfit));
+  save();
+  refreshDressRoom();
+  dressUp(pet, state.pet.outfit);
+}
+/** Puts a whole set on (whatever he wore comes off). */
+function closetWearSet(id) {
+  var set = closetSetList().filter(function (x) { return x.id === id; })[0];
+  if (!set) return;
+  closetPutOn(set.outfit);
+  sound('excited');
+  dressSay(line('look', ['my ' + set.name + ' look!', 'I love it!', 'ta-da!']), 1600, true);
+  dressCheer(true);
+  closetSay('Wearing "' + set.name + '".');
+}
+/** Takes everything off. */
+function closetBare() {
+  if (!L.isDressed(state.pet.outfit)) { closetSay('Nothing on already.'); return; }
+  closetPutOn(setOutfit([]));
+  sound('tap');
+  dressSay('fresh look!', 1600);
+  dressCheer(false);
+  closetSay('Everything is off.');
+}
+/** Shows which saved outfit or set (if any) is being worn now. */
 function markCloset() {
+  closetSets.querySelectorAll('.closet-item').forEach(function (tile) {
+    var set = closetSetList().filter(function (x) { return x.id === tile.dataset.set; })[0];
+    tile.querySelector('.closet-wear').setAttribute('aria-pressed', String(!!set && L.sameOutfit(set.outfit, state.pet.outfit)));
+  });
   closetGrid.querySelectorAll('.closet-item').forEach(function (tile) {
     var o = state.pet.closet.filter(function (x) { return x.id === tile.dataset.id; })[0];
     tile.querySelector('.closet-wear').setAttribute('aria-pressed', String(!!o && L.sameOutfit(o.outfit, state.pet.outfit)));
@@ -133,5 +198,10 @@ closetGrid.addEventListener('click', function (e) {
   else if (e.target.closest('.closet-del')) closetRemove(tile, e.target.closest('.closet-del'));
   else if (e.target.closest('.closet-wear')) closetWear(tile.dataset.id);
 });
+closetSets.addEventListener('click', function (e) {
+  var tile = e.target.closest('.closet-item');
+  if (tile && e.target.closest('.closet-wear')) closetWearSet(tile.dataset.set);
+});
+$('closetBare').addEventListener('click', closetBare);
 // the closet goes when the dressing room does
 dressSheet.addEventListener('close', function () { closetSheet.close(); });

@@ -78,6 +78,16 @@ function buildSpeciesGrid() {
     speciesGrid.appendChild(b);
   });
 }
+var minisStale = true;   // the species and skin tiles do not show what he wears now
+/** Dresses the species and skin tiles in what he wears now (only while they are on show: over twenty little pets to redraw). */
+function dressMinis() {
+  var panel = speciesGrid.closest('.dress-panel');
+  if (!speciesGrid.firstChild || (panel && panel.hidden)) { minisStale = true; return; }
+  minisStale = false;
+  [speciesGrid, skinGrid].forEach(function (grid) {
+    grid.querySelectorAll('.pet.mini').forEach(function (mini) { dressUp(mini, state.pet.outfit); });
+  });
+}
 
 // ---------- skins: a species can wear a skin that changes how it looks ----------
 var skinGrid = $('skinGrid'), skinField = $('skinField');
@@ -106,6 +116,7 @@ function renderSkins() {
     return b;
   }));
   refreshLocks();
+  dressMinis();
 }
 skinGrid.addEventListener('click', function (e) {
   var b = e.target.closest('button');

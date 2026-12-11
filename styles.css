@@ -2791,6 +2791,9 @@ html.typing .page-fade { display: none; }
 .closet-save .pill-btn { flex: none; padding: 6px 12px; }
 .closet-note { min-height: 1.3em; margin: 0; }
 .closet-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 8px; padding: 3px; }
+.closet-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 30px; }
+.closet-head h3 { margin: 0; font-size: .85rem; color: var(--ink-soft, var(--ink)); }
+.closet-head .pill-btn { padding: 4px 12px; font-size: .8rem; }
 .closet-item { position: relative; min-width: 0; }
 .closet-wear {
   width: 100%; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 8px 4px 6px;

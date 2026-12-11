@@ -12,7 +12,7 @@ var Dutch = {
   'Pet and dress-up': 'Huisdier en verkleden', 'Pet and outfits': 'Huisdier en outfits', 'Hats': 'Hoeden', 'Clothes': 'Kleren', 'Face': 'Gezicht', 'Neck': 'Nek', 'Feet': 'Voeten',
   'Species': 'Soort', 'Skin': 'Uiterlijk', 'Persona': 'Karakter', 'Personality': 'Karakter', 'Name': 'Naam', 'Edit': 'Aanpassen', 'Edit name': 'Naam aanpassen',
   'Fumu, your pet': 'Fumu, jouw huisdier', 'Fumufumu': 'Fumufumu', 'Loading': 'Laden', 'Search': 'Zoeken', 'Search results': 'Zoekresultaten',
-  'Closet': 'Kast', 'Closet: saved outfits': 'Kast: opgeslagen outfits', 'Photo': 'Foto', 'Photoshoot': 'Fotoshoot', 'Close the photoshoot': 'Fotoshoot sluiten',
+  'Closet': 'Kast', 'Saved': 'Opgeslagen', 'Sets': 'Sets', 'Take everything off': 'Alles uittrekken', 'Nothing on already.': 'Hij heeft al niets aan.', 'Everything is off.': 'Alles is uit.', 'Closet: saved outfits': 'Kast: opgeslagen outfits', 'Photo': 'Foto', 'Photoshoot': 'Fotoshoot', 'Close the photoshoot': 'Fotoshoot sluiten',
   'Nothing like that here.': 'Zoiets is er niet.', 'Nothing like that in the wardrobe yet.': 'Zoiets zit nog niet in de garderobe.',
   'Earned by what you feed it. Each one has its own favourite foods and way of talking. Tap one to read about it.': 'Verdiend met wat je hem voert. Elk karakter heeft eigen lievelingseten en praat op zijn eigen manier. Tik er een aan om erover te lezen.',
   'Name this outfit': 'Geef deze outfit een naam', 'Name for the outfit you are wearing': 'Naam voor de outfit die je draagt', 'Save what I\'m wearing': 'Bewaar wat ik draag',

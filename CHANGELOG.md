@@ -2,6 +2,11 @@
 
 What changed in Fumufumu, newest first. Build numbers match the one in Options.
 
+## Build 815
+- Species and skin tiles wear his current outfit
+- Closet: Take everything off
+- Closet: Sets, a whole pack look in one tap
+
 ## Build 814
 - Hay in mouth back to the single straw
 

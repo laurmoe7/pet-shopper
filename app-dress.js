@@ -98,6 +98,7 @@ function refreshDressRoom() {
   });
   var view = dressPreview.querySelector('.pet');
   if (view) dressUp(view, state.pet.outfit);
+  dressMinis();   // the species and skin tiles wear it too
   if (typeof markCloset === 'function') markCloset();   // app-closet.js: shows which saved outfit is on
 }
 /** Builds the dressing room's live copy of the pet (to try things on) from the main pet. */
@@ -122,6 +123,7 @@ function showDressTab(tab) {
   dressTabs.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-selected', String(b.dataset.tab === tab)); });
   dressPanels.querySelectorAll('.dress-panel').forEach(function (p) { p.hidden = p.dataset.tab !== tab; });
   dressPanels.scrollTop = 0;
+  if (tab === 'pet' && minisStale) dressMinis();
 }
 dressTabs.addEventListener('click', function (e) {
   var b = e.target.closest('button');
