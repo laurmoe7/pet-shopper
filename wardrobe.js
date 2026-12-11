@@ -2713,6 +2713,29 @@ function boa() {
           '<path class="fr-mark" stroke="#b4bdcc" stroke-width="1.3" d="M' + (x - 6.4) + ' 138 v2.4"/>' +
           '<circle fill="#fff3c2" cx="' + x + '" cy="134.2" r="1"/>';
       }).join('') + '</g>'
+    },
+    {
+      id: 'bobwig', slot: 'hat', snug: true, label: 'Bob wig', icon: '10 8 140 96',
+      lines: ['new hair, who dis', 'the fringe was a choice', 'swish swish'],
+      // a pastel pink bob: a smooth round cap of hair with a blunt scalloped fringe, the sides curling in under his cheeks, a shine band and a star clip
+      svg: '<g class="hat-bobwig">' +
+        '<path class="fr-part" fill="#f7a8c4" d="M24 96 C13 80 14 52 30 35 C44 21 63 18 80 18 C97 18 116 21 130 35 C146 52 147 80 136 96 Q129 100 123 94 C127 84 126 70 121 60 Q112 65 104 60 Q96 66 88 61 Q80 67 72 61 Q64 66 56 60 Q48 65 39 60 C34 70 33 84 37 94 Q31 100 24 96 Z"/>' +
+        '<path class="fr-mark" stroke="#e58aab" stroke-width="1.3" d="M56 60 Q55 52 58 46 M72 61 Q71.4 53 73 47 M88 61 Q88.6 53 87 47 M104 60 Q105 52 102 46 M27 90 Q23 78 25 64 M133 90 Q137 78 135 64"/>' +
+        '<path class="fr-mark" stroke="#fde0ea" stroke-width="3" d="M37 46 C47 35 60 29.6 74 28.4"/><path class="fr-mark" stroke="#fde0ea" stroke-width="3" d="M81 28.2 L85 28.4"/>' +
+        '<path class="fr-thin" fill="#ffe27a" d="' + starPath(113, 50, 5.2, 2.5) + '"/>' +
+        '</g>'
+    },
+    {
+      id: 'twintails', slot: 'hat', snug: true, label: 'Twin tails wig', icon: '0 8 160 96',
+      lines: ['twice the swish', 'ribbons tied tight', 'they bounce when I nod'],
+      // honey blonde hair with a soft fringe and two bouncy tails, one at each side, each tied with a pink ribbon
+      svg: '<g class="hat-twintails">' +
+        '<path class="fr-part" fill="#f4d27a" d="M36 36 C20 28 3 42 3 60 C3 76 9 90 21 99 C18 90 25 84 23 73 C22 60 28 52 38 48 Z"/><path class="fr-mark" stroke="#dcb24e" stroke-width="1.3" d="M28 40 C16 44 10 56 11 70 M33 45 C23 50 17 60 18 74"/><path class="fr-mark" stroke="#fdeeb8" stroke-width="2.2" d="M9 52 C11 44 17 39 24 37.4"/><g transform="translate(160 0) scale(-1 1)"><path class="fr-part" fill="#f4d27a" d="M36 36 C20 28 3 42 3 60 C3 76 9 90 21 99 C18 90 25 84 23 73 C22 60 28 52 38 48 Z"/><path class="fr-mark" stroke="#dcb24e" stroke-width="1.3" d="M28 40 C16 44 10 56 11 70 M33 45 C23 50 17 60 18 74"/><path class="fr-mark" stroke="#fdeeb8" stroke-width="2.2" d="M9 52 C11 44 17 39 24 37.4"/></g>' +
+        '<path class="fr-part" fill="#f4d27a" d="M22 68 C17 44 42 20 80 20 C118 20 143 44 138 68 Q130 70 124 61 Q112 64 102 56 Q92 63 80 55 Q68 63 58 56 Q48 64 36 61 Q30 70 22 68 Z"/>' +
+        '<path class="fr-mark" stroke="#dcb24e" stroke-width="1.3" d="M58 56 Q57 48 60 42 M80 55 Q80 47 80 41 M102 56 Q103 48 100 42"/>' +
+        '<path class="fr-mark" stroke="#fdeeb8" stroke-width="3" d="M48 36 C56 30 66 27 76 26.4"/>' +
+        '<g transform="translate(35 40) rotate(-38)"><path class="fr-thin" fill="#f08a9c" d="M0 0 C-4 -7 -11 -8 -12 -3 C-12.6 1 -8 4 0 0 Z M0 0 C4 -7 11 -8 12 -3 C12.6 1 8 4 0 0 Z M-1 1 L-5 9 L-1.4 7.4 L0 2 Z M1 1 L5 9 L1.4 7.4 L0 2 Z"/><circle class="fr-thin" fill="#f8b4c0" cx="0" cy="0" r="2.6"/></g><g transform="translate(160 0) scale(-1 1)"><g transform="translate(35 40) rotate(-38)"><path class="fr-thin" fill="#f08a9c" d="M0 0 C-4 -7 -11 -8 -12 -3 C-12.6 1 -8 4 0 0 Z M0 0 C4 -7 11 -8 12 -3 C12.6 1 8 4 0 0 Z M-1 1 L-5 9 L-1.4 7.4 L0 2 Z M1 1 L5 9 L1.4 7.4 L0 2 Z"/><circle class="fr-thin" fill="#f8b4c0" cx="0" cy="0" r="2.6"/></g></g>' +
+        '</g>'
     }
   ];
 

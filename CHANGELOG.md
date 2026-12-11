@@ -2,6 +2,9 @@
 
 What changed in Fumufumu, newest first. Build numbers match the one in Options.
 
+## Build 830
+- Two wigs: Bob wig and Twin tails wig
+
 ## Build 829
 - Open pack: big picture, items under it
 - Wide window: a duo's themes side by side

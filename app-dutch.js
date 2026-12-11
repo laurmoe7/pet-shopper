@@ -158,6 +158,8 @@ Object.assign(Dutch, {
   'Knights & Wizards pack': 'Ridders-en-tovenaarspakket', 'Armour for one, magic for the other': 'Harnas voor de een, magie voor de ander', 'Chocolate & Vanilla pack': 'Chocolade-en-vanillepakket', 'Two flavours, one sweet tooth': 'Twee smaken, één zoetekauw',
   'Lost Kingdom pack': 'Verloren-koninkrijkpakket', 'A maiden in a green cloak and a knight in dark steel': 'Een maagd in een groene mantel en een ridder in donker staal', 'Green Maiden': 'Groene maagd', 'Lost Knight': 'Verdwaalde ridder',
   'Maiden cloak': 'Maagdenmantel', 'Emerald charm': 'Smaragdhanger', 'Homeward feather': 'Thuisveer', 'Ember flask': 'Gloedflesje', 'Traveller boots': 'Reislaarzen', 'Lost knight helm': 'Verdwaalde helm', 'Lost knight plate': 'Verdwaald harnas', 'Fur mantle': 'Bontkraag', 'Greatsword': 'Groot zwaard', 'Plated greaves': 'Scheenplaten',
+  'Bob wig': 'Bobpruik', 'Twin tails wig': 'Staartjespruik', 'new hair, who dis': 'nieuw haar, wie dit', 'the fringe was a choice': 'de pony was een keuze', 'swish swish': 'zwiep zwiep',
+  'twice the swish': 'twee keer zwiepen', 'ribbons tied tight': 'strikjes goed vast', 'they bounce when I nod': 'ze wippen als ik knik',
   '2 themes': '2 thema\'s', 'Knights': 'Ridders', 'Wizards': 'Tovenaars', 'Chocolate': 'Chocolade', 'Vanilla': 'Vanille',
   'Knight tabard': 'Riddertuniek', 'Scabbard': 'Zwaardschede', 'Toy sword': 'Speelgoedzwaard', 'Armour boots': 'Harnaslaarzen', 'Wizard hat': 'Tovenaarshoed', 'Star robe': 'Sterrenmantel', 'Wizard beard': 'Tovenaarsbaard', 'Curly-toe shoes': 'Krulschoenen',
   'Wizard specs': 'Tovenaarsbrilletje', 'Chocolate smudge': 'Chocoladeveeg', 'Sprinkle freckles': 'Hagelslagsproetjes',
