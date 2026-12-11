@@ -200,6 +200,14 @@ $('goalsBtn').addEventListener('click', function () {
 });
 goalsSheet.addEventListener('click', function (e) { if (e.target === goalsSheet) goalsSheet.close(); });
 dressSheet.addEventListener('close', function () { hatHint.hidden = true; });
+// a hint goes away by itself a few seconds after it shows (or after its words change)
+[speciesHint, hatHint].forEach(function (el) {
+  var timer;
+  new MutationObserver(function () {
+    clearTimeout(timer);
+    if (!el.hidden) timer = setTimeout(function () { el.hidden = true; }, 5000);
+  }).observe(el, { attributes: true, attributeFilter: ['hidden'], childList: true, characterData: true, subtree: true });
+});
 
 refreshLocks();
 applyPet();

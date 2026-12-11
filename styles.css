@@ -1068,7 +1068,9 @@ html.desktop-list .picker.room-sheet .picker-inner { max-height: calc(var(--shee
   position: absolute; top: 4px; right: 4px; font-size: .66rem; font-weight: 800; color: var(--accent-ink);
   background: var(--accent); border: 1.2px solid var(--outline); border-radius: 999px; padding: 0 5px; line-height: 1.5;
 }
-.lock-hint { margin: 0; font-size: .85rem; font-weight: 700; color: var(--ink); background: var(--butter); border-radius: 14px; padding: 8px 12px; }
+/* floats at the bottom of the scrolling menu, so it shows without scrolling down; the same dark-on-yellow in every theme (app-goals.js hides it after a few seconds) */
+.lock-hint { position: sticky; bottom: 4px; z-index: 3; margin: 0; font-size: .85rem; font-weight: 700; color: #4a3413; background: #ffe9a3; border: 1.5px solid #c9a24a; border-radius: 14px; padding: 8px 12px; box-shadow: 0 3px 8px rgba(0, 0, 0, .3); animation: lock-hint-in .2s ease-out; }
+@keyframes lock-hint-in { from { opacity: 0; translate: 0 8px; } }
 
 .goals-intro { margin: 0; color: var(--muted); font-size: .88rem; }
 .goal-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; overflow-y: auto; min-height: 0; }

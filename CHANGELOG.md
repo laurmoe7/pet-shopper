@@ -2,6 +2,9 @@
 
 What changed in Fumufumu, newest first. Build numbers match the one in Options.
 
+## Build 816
+- Locked-item hint floats in view, readable, goes away by itself
+
 ## Build 815
 - Species and skin tiles wear his current outfit
 - Closet: Take everything off
