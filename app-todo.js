@@ -33,7 +33,7 @@ function applyListMode(animate) {
   $('tabShared').setAttribute('aria-selected', String(shared));
   $('tabShared').hidden = listOrder().indexOf('shared') < 0;
   $('tabTodo').setAttribute('aria-selected', String(todo));
-  addInput.placeholder = todo ? 'Add a to-do, like call mum' : 'Add an item…';
+  addInput.placeholder = todo ? 'Add a to-do…' : 'Add an item…';
   $('addLabel').textContent = todo ? 'Add a to-do' : 'Add an item';
   addForm.querySelector('.add-btn').setAttribute('aria-label', todo ? 'Add to-do' : 'Add item');
   todoEl.setAttribute('aria-label', todo ? 'To do' : 'To buy');

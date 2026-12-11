@@ -2791,7 +2791,8 @@ html.typing .page-fade { display: none; }
 .closet-save { display: flex; gap: 8px; align-items: center; }
 .closet-save input, .closet-rename { flex: 1; min-width: 0; padding: 7px 10px; border-radius: 12px; border: 1.5px solid var(--line); background: var(--surface); color: var(--ink); font: inherit; font-size: .9rem; }
 .closet-save .pill-btn { flex: none; padding: 6px 12px; }
-.closet-note { min-height: 1.3em; margin: 0; }
+.closet-note { margin: 0; }
+.closet-note:empty { display: none; }
 .closet-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 8px; padding: 3px; }
 .closet-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 30px; }
 .closet-head h3 { margin: 0; font-size: .85rem; color: var(--ink-soft, var(--ink)); }
@@ -2995,7 +2996,7 @@ html:root .dock #profileBtn { --tilt: 5deg; --sticker: #d9ccf5; --sticker-ink: #
 @media (prefers-reduced-motion: reduce) { .name-show.unnamed .name-pen { animation: none; } }
 
 /* profile: name and birthday side by side and smaller, so the buttons below get the room */
-.profile-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.profile-fields { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 5fr); gap: 8px; }
 .profile-sheet .profile-fields .field { padding: 6px 8px 8px; gap: 3px; border-radius: 14px; min-width: 0; }
 .profile-sheet .profile-fields .field::before { display: none; }
 .profile-sheet .profile-fields .field-label { font-size: .75rem; }
@@ -4724,6 +4725,7 @@ html:root:root[data-skin="quest"][data-quest="bonfire"] .scene-bar { margin-bloc
 .shop-panels > .shop-panel > * + * { margin-top: 12px; }
 .shop-panels .shop-list { overflow: visible; }
 .dress-tabs.shop-tabs button { flex: 1 1 0; width: auto; min-width: 0; flex-direction: row; justify-content: center; white-space: nowrap; padding: 8px 10px; }
+html:root .dress-tabs.shop-tabs button { padding: 9px 10px; font-size: .9rem; }   /* two tabs with words only: bigger than the dressing room's icon tabs */
 .shop-panel[hidden] { display: none; }
 .sc-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .sc-month { font-family: var(--font-display); font-weight: 500; font-size: 1.05rem; text-transform: capitalize; }
@@ -4902,5 +4904,7 @@ html.desktop-pet:not([class*="al-"]) .stage .inbox-card { bottom: calc(100% - 24
 .bday-pick { display: flex; gap: 8px; }
 .bday-pick[hidden] { display: none; }
 .bday-pick select { flex: 1; min-width: 0; }
+html:root .bday-pick select { padding-left: 10px; padding-right: 24px; font-size: .84rem; }
+.bday-pick #bdayMonth { flex: 1.3; }   /* "Month" has to fit */
 .recipe-list { gap: 4px; }
 .recipe-list label { padding-top: 8px; padding-bottom: 8px; }

@@ -2,6 +2,13 @@
 
 What changed in Fumufumu, newest first. Build numbers match the one in Options.
 
+## Build 818
+- Profile: the birthday's Month fits (short month names)
+- Shop: bigger Shop and Gift days tabs
+- Shorter to-do placeholder that fits
+- Closet: no empty gap under the save row
+- Profile: Goals reads 'your progress'
+
 ## Build 817
 - Prints no longer spill out of clothes in the Closet and Shop pictures
 

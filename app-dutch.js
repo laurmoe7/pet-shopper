@@ -48,7 +48,7 @@ var Dutch = {
   'Hello, friend!': 'Hallo, vriend!', 'Daily gift': 'Dagelijks cadeautje', 'Gift': 'Cadeau', 'Goals': 'Doelen', 'Top 10': 'Top 10', 'Collection': 'Verzameling', 'Receipt': 'Bonnetje',
   'Add your birthday in your profile for extra boxes on the day.': 'Vul je verjaardag in bij je profiel voor extra doosjes op die dag.',
   '✦ a preview, nothing is for sale yet ✦': '✦ een voorproefje, er is nog niets te koop ✦', '✦ little things to work towards ✦': '✦ kleine dingen om naartoe te werken ✦', '✦ the things you love most ✦': '✦ de dingen waar je het meest van houdt ✦',
-  'what you buy most': 'wat je het meest koopt', 'your trips and tasks': 'jouw winkelrondes en taken', 'unlock new pets and hats': 'ontgrendel nieuwe huisdieren en hoeden',
+  'what you buy most': 'wat je het meest koopt', 'your trips and tasks': 'jouw winkelrondes en taken', 'unlock new pets and hats': 'ontgrendel nieuwe huisdieren en hoeden', 'your progress': 'jouw voortgang', 'Add a to-do…': 'Voeg een taak toe…',
   'to unlock new friends and hats. Only a few count each day, so come back tomorrow for more.': 'om nieuwe vriendjes en hoeden te ontgrendelen. Er tellen maar een paar per dag mee, dus kom morgen terug voor meer.',
   'hasn\'t seen you buy anything yet. Tick things off and your favourites show up here.': 'heeft je nog niets zien kopen. Vink dingen af en je favorieten verschijnen hier.',
   'Tap to feed': 'Tik om te voeren', 'Throw the toy': 'Gooi het speeltje', 'Lamp: pull the cord down to switch it': 'Lamp: trek aan het koord om hem aan of uit te doen',
