@@ -1453,15 +1453,21 @@ function boa() {
         '</g>'
     },
     {
-      id: 'moonnecklace', slot: 'neck', label: 'Moon charm', icon: '44 106 72 36', mini: '66 114 28 24',
-      lines: ['goodnight, moon', 'a slice of the sky', 'sweet dreams'],
-      svg: '<g class="neck-moon">' +
-        '<path class="locket-chain" clip-path="url(#bodyClip)" d="M16 107 Q80 133 144 107"/>' +
-        '<circle class="locket-ring" cx="80" cy="119.6" r="1.9"/>' +
-        '<path class="fr-part" fill="#ffe08a" d="M82.6 120.2 A8 8 0 1 0 88.2 131.4 A6.3 6.3 0 1 1 82.6 120.2 Z"/>' +
-        '<path class="fr-mark" stroke="#fff6cf" stroke-width="1.4" d="M74.4 126 Q74.6 123 76.8 121.6"/>' +
-        '<path class="fr-thin" fill="#fff3c2" d="' + starPath(87.6, 124.4, 2.7, 1.2) + '"/>' +
-        '</g>'
+      id: 'fairylights', slot: 'neck', label: 'Fairy lights', icon: '10 100 140 40', mini: '44 112 72 26',
+      lines: ['cosy glow', 'my own night light', 'do not unplug me'],
+      // a string of fairy lights draped round his neck: a dark green wire with seven little bulbs hanging from it, warm yellow, pink and
+      // blue in turn, each with a soft glow and a tiny cap
+      svg: '<g class="neck-fairylights"><g clip-path="url(#bodyClip)">' +
+        '<path class="fr-mark" stroke="var(--pet-ink)" stroke-width="2.6" d="M14 107 Q80 135 146 107"/>' +
+        '<path class="fr-mark" stroke="#5f8f6e" stroke-width="1.2" d="M14 107 Q80 135 146 107"/>' +
+        [.14, .26, .38, .5, .62, .74, .86].map(function (t, i) {
+          var p = neckAt(t), x = p[0].toFixed(1), y = p[1], tone = ['#ffe08a', '#ffb3cf', '#a9d8f5'][i % 3], lean = ((t - .5) * -36).toFixed(0);
+          return '<circle fill="' + tone + '" opacity=".45" cx="' + x + '" cy="' + (y + 6).toFixed(1) + '" r="6.4"/>' +
+            '<g transform="rotate(' + lean + ' ' + x + ' ' + y.toFixed(1) + ') translate(' + x + ' ' + y.toFixed(1) + ') scale(1.35) translate(' + (-p[0]).toFixed(1) + ' ' + (-y).toFixed(1) + ')"><rect class="fr-thin" fill="#5f8f6e" x="' + (p[0] - 1.5).toFixed(1) + '" y="' + (y + .4).toFixed(1) + '" width="3" height="2.4" rx=".6"/>' +
+            '<path class="fr-thin" fill="' + tone + '" d="M' + (p[0] - 1.7).toFixed(1) + ' ' + (y + 2.8).toFixed(1) + ' h3.4 q1.6 2.4 0 4.6 q-1.7 1.7 -3.4 0 q-1.6 -2.2 0 -4.6 Z"/>' +
+            '<path class="fr-mark" stroke="#fffaf2" stroke-width=".9" d="M' + (p[0] - .9).toFixed(1) + ' ' + (y + 4.2).toFixed(1) + ' v1.6"/></g>';
+        }).join('') +
+        '</g></g>'
     },
     {
       id: 'toothbrush', slot: 'mouth', label: 'Toothbrush', icon: '66 94 48 30', mini: '70 98 38 22',
@@ -1745,16 +1751,25 @@ function boa() {
       }).join('') + '</g>'
     },
     {
-      id: 'bonbon', slot: 'hat', label: 'Bonbon', icon: '54 6 52 42',
-      lines: ['do not eat my hat', 'filled with caramel', 'one left in the box'],
-      // a chocolate in its gold paper cup, with a drizzle of white chocolate and a sugar heart
-      svg: '<g class="hat-bonbon" transform="rotate(-4 80 40)">' +
-        '<path class="fr-part" fill="#ffd98a" d="M59.6 29 L64 41.4 Q80 46 96 41.4 L100.4 29 Z"/>' +
-        '<path class="fr-mark" stroke="#e3b25a" stroke-width="1.1" d="M66.6 32 l2 10 M73.4 33.6 l1 10 M80 34 v10 M86.6 33.6 l-1 10 M93.4 32 l-2 10"/>' +
-        '<path class="fr-part" fill="#7d4c33" d="M62 30.6 C62 12.6 98 12.6 98 30.6 Q80 36.6 62 30.6 Z"/>' +
-        '<path class="fr-mark" stroke="#a87052" stroke-width="1.5" d="M67.4 25 Q69.6 19.6 75 17.6"/>' +
-        '<path class="fr-mark" stroke="#fff3df" stroke-width="1.9" d="M68.4 25.4 L75.6 18.6 M73 30.4 L86 18.8 M81.6 31.6 L92.4 22"/>' +
-        '<path class="fr-thin" fill="#ff8fb0" d="' + heartPath(80, 15.4, 3) + '"/>' +
+      id: 'bonbon', slot: 'hat', label: 'Cocoa headdress', icon: '26 24 108 56', mini: '30 26 100 52',
+      lines: ['laced up neat', 'bittersweet', 'tea at three?'],
+      // a gothic lolita headdress: a cocoa band across the top of his head with a cream lace edge, a cream ribbon threaded through it,
+      // a sugar heart in the middle and a bow with hanging tails at each end
+      svg: '<g class="hat-headdress">' +
+        (function () {
+          var pts = [[40.7, 53.6], [46.2, 48.2], [53.3, 43.9], [61.5, 40.9], [70.6, 39.1], [80, 38.5], [89.4, 39.1], [98.5, 40.9], [106.7, 43.9], [113.8, 48.2], [119.3, 53.6]], edge = '', fill = '', holes = '';
+          pts.forEach(function (p) {
+            edge += '<circle cx="' + p[0] + '" cy="' + (p[1] - 1.6) + '" r="5.2"/>'; fill += '<circle cx="' + p[0] + '" cy="' + (p[1] - 1.6) + '" r="4.2"/>';
+            holes += 'M' + p[0] + ' ' + (p[1] - 3.2).toFixed(1) + ' h.1 ';
+          });
+          return '<g fill="var(--pet-ink)">' + edge + '</g><g fill="#fff3df">' + fill + '</g><path class="fr-mark" stroke="#e3c9a8" stroke-width="1.5" d="' + holes + '"/>';
+        })() +
+        '<path class="fr-mark" stroke="var(--pet-ink)" stroke-width="10.6" d="M41 61 C52 35 108 35 119 61"/>' +
+        '<path class="fr-mark" stroke="#6f4330" stroke-width="7.8" d="M41 61 C52 35 108 35 119 61"/>' +
+        '<path class="fr-mark" stroke="#fff3df" stroke-width="1.7" stroke-dasharray="3.4 3" d="M44 57 C54 36.4 106 36.4 116 57"/>' +
+        frBoth('<g transform="translate(42.6 60) rotate(-32)"><path class="fr-thin" fill="#6f4330" d="M-1.6 1 L-5.4 13 L-1.6 11 L.6 14 L1.6 1 Z"/>' +
+          '<g transform="scale(1.75)"><path class="fr-thin" fill="#8a5638" d="M0 0 c-3 -3.6 -8 -3.6 -7.4 -.6 c.4 2.2 4.4 2.2 7.4 .6 Z M0 0 c3 -3.6 8 -3.6 7.4 -.6 c-.4 2.2 -4.4 2.2 -7.4 .6 Z"/><circle class="fr-thin" fill="#fff3df" r="1.5"/></g></g>') +
+        '<path class="fr-thin" fill="#ff8fb0" d="' + heartPath(80, 41.4, 3.2) + '"/>' +
         '</g>'
     },
     {
@@ -1770,16 +1785,23 @@ function boa() {
         '</g>'
     },
     {
-      id: 'cocoadress', slot: 'body', label: 'Cocoa dress', layer: 'body', sleeves: true, icon: '8 100 144 46',
-      lines: ['dipped in chocolate', 'do I smell cocoa?', 'sweet as a truffle'],
-      // a chocolate dress with cream icing dripping from the neckline, a cream frill and a few sprinkles
-      svg: frock('cocoadress', FR_ROUND, '#8a5638', frRuffle('#fff3df', '#e6d3bd'),
-        '<path class="fr-mark" stroke="#fff3df" stroke-width="8" d="M12 104 Q80 117 148 104"/>' +
-        '<path class="fr-mark" stroke="#fff3df" stroke-width="5" d="M26 110 v6 M40 113 v3 M54 115 v8 M68 116.6 v3.4 M80 117 v9 M92 116.6 v3.4 M106 115 v8 M120 113 v3 M134 110 v6"/>' +
-        '<path class="fr-mark" stroke-width="1.7" stroke="#ff8fb0" d="M33 109 l2 1 M61 113.6 l2 .6 M99 113.4 l-2 .8 M127 108.8 l-2 1"/>' +
-        '<path class="fr-mark" stroke-width="1.7" stroke="#8fd3c2" d="M47 111.6 l1.6 1.2 M87 114.6 l2 -.2 M113 111.4 l-1.6 1.4"/>' +
-        '<path class="fr-mark" stroke-width="1.7" stroke="#ffd36b" d="M74 114.6 l2 .4 M20 106.6 l1.6 1.2 M140 106.6 l-1.6 1.2"/>',
-        '')
+      id: 'cocoadress', slot: 'body', label: 'Cocoa lolita dress', layer: 'body', sleeves: true, icon: '8 100 144 46',
+      lines: ['bittersweet', 'laced, not iced', 'sweet as a truffle'],
+      // a gothic lolita dress in dark chocolate: a cream lace neckline, a cream bib laced up with pink ribbon, a cream ribbon round the skirt
+      // with little bows, and a cream lace ruffle at the hem
+      svg: frock('cocoadress', FR_ROUND, '#6f4330', frRuffle('#fff3df', '#e6d3bd'),
+        '<path fill="#fff3df" stroke="var(--pet-ink)" stroke-width="1" d="M67 108 H93 L89.6 137 H70.4 Z"/>' +
+        '<path class="fr-mark" stroke="#e6d3bd" stroke-width="1" d="M70.6 114 V136 M89.4 114 V136"/>' +
+        '<path class="fr-mark" stroke="#ff8fb0" stroke-width="1.3" d="M73.6 122.4 L86.4 126.4 L73.8 130.4 L86 134.4 M86.4 122.4 L73.6 126.4 L86.2 130.4 L74 134.4"/>' +
+        '<path class="fr-mark" stroke="var(--pet-ink)" stroke-width="3.6" d="M17 119 Q80 141 143 119"/><path class="fr-mark" stroke="#fff3df" stroke-width="1.9" d="M17 119 Q80 141 143 119"/>' +
+        (function () {
+          var out = '', pts = [[20, 106.6], [29, 108.6], [38.4, 110.2], [48, 111.6], [58, 112.6], [69, 113.3], [80, 113.6]];
+          pts.forEach(function (p, i) { out += '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="3.6"/>' + (i < 6 ? '<circle cx="' + (160 - p[0]) + '" cy="' + p[1] + '" r="3.6"/>' : ''); });
+          return '<g fill="var(--pet-ink)" transform="translate(0 .9)">' + out + '</g><g fill="#fff3df">' + out + '</g>';
+        })() +
+        '<path class="fr-mark" stroke="#fff3df" stroke-width="5" d="M12 103 Q80 116 148 103"/>',
+        frBow(80, 117.6, '#ff8fb0').replace('<g transform="translate(80 117.6)">', '<g transform="translate(80 117.6) scale(1.35)">') +
+        frBow(40, 126.6, '#fff3df') + frBow(120, 126.6, '#fff3df'))
     },
     {
       id: 'chocbar', slot: 'hand', label: 'Chocolate bar', icon: '119.5 88.6 46.9 46.9',
@@ -1794,29 +1816,39 @@ function boa() {
         '</g>' + '</g>'
     },
     {
-      id: 'chocshoes', slot: 'feet', label: 'Truffle shoes', icon: '40 128 80 22', mini: '47 134 22 16',
-      lines: ['squish squish', 'do not lick them', 'a trail of cocoa'],
+      id: 'chocshoes', slot: 'feet', label: 'Cocoa boots', icon: '40 126 80 24', mini: '46 130 24 20',
+      lines: ['laced to the top', 'click, click', 'a trail of cocoa'],
       svg: '<g class="feet-choc">' + [58, 102].map(function (x) {
-        // a chocolate shoe with cream icing dripping over the toe and a gold bow
-        return '<path class="fr-part" fill="#8a5638" d="M' + (x - 9.2) + ' 142 C' + (x - 9.2) + ' 137.6 ' + (x + 9.2) + ' 137.6 ' + (x + 9.2) + ' 142 C' + (x + 9.4) + ' 145.8 ' + (x + 5) + ' 146.8 ' + x + ' 146.8 C' + (x - 5) + ' 146.8 ' + (x - 9.4) + ' 145.8 ' + (x - 9.2) + ' 142 Z"/>' +
-          '<path class="fr-thin" fill="#fff3df" d="M' + (x - 7.4) + ' 140 Q' + x + ' 137 ' + (x + 7.4) + ' 140 Q' + (x + 7.2) + ' 143.6 ' + (x + 4.9) + ' 143.6 Q' + (x + 2.7) + ' 143.6 ' + (x + 2.5) + ' 142 Q' + (x + 2.3) + ' 144.6 ' + x + ' 144.6 Q' + (x - 2.3) + ' 144.6 ' + (x - 2.5) + ' 142 Q' + (x - 2.7) + ' 143.6 ' + (x - 4.9) + ' 143.6 Q' + (x - 7.2) + ' 143.6 ' + (x - 7.4) + ' 140 Z"/>' +
-          '<path class="fr-mark" stroke="#b07a58" stroke-width="1.2" d="M' + (x - 6.2) + ' 145.2 Q' + (x - 4.6) + ' 146 ' + (x - 2.6) + ' 146"/>' +
-          '<circle class="fr-thin" fill="#ff8fb0" cx="' + x + '" cy="140.4" r="1.4"/>';
+        // a chocolate lace-up ankle boot: a cream lace cuff, cream laces, a pink bow and a darker sole
+        return '<path class="fr-part" fill="#6f4330" d="M' + (x - 7.8) + ' 133.4 H' + (x + 7.8) + ' L' + (x + 9.2) + ' 142.4 H' + (x - 9.2) + ' Z"/>' +
+          '<path class="fr-thin" fill="#8a5638" d="M' + (x - 7) + ' 142.4 C' + (x - 7) + ' 137.8 ' + (x + 7) + ' 137.8 ' + (x + 7) + ' 142.4 Z"/>' +
+          '<path class="fr-mark" stroke="#fff3df" stroke-width="1" d="M' + (x - 2.6) + ' 136.6 l5.2 2 M' + (x + 2.6) + ' 136.6 l-5.2 2"/>' +
+          '<path class="fr-part" fill="#4f2d1f" d="M' + (x - 9.8) + ' 142 H' + (x + 9.8) + ' V145.2 C' + (x + 9.8) + ' 146.9 ' + (x + 7) + ' 147.2 ' + x + ' 147.2 C' + (x - 7) + ' 147.2 ' + (x - 9.8) + ' 146.9 ' + (x - 9.8) + ' 145.2 Z"/>' +
+          '<path class="fr-thin" fill="#fff3df" d="M' + (x - 8.6) + ' 132.2 H' + (x + 8.6) + ' V134 a2.15 2.15 0 0 1 -4.3 0 a2.15 2.15 0 0 1 -4.3 0 a2.15 2.15 0 0 1 -4.3 0 a2.15 2.15 0 0 1 -4.3 0 Z"/>' +
+          frBow(x, 135.4, '#ff8fb0').replace('">', ' scale(.62)">');
       }).join('') + '</g>'
     },
     {
-      id: 'conehat', slot: 'hat', label: 'Dropped cone', icon: '52 -10 58 56',
-      lines: ['oops, my ice cream', 'still good!', 'brain freeze'],
-      // an ice cream dropped on his head: the vanilla scoop melting over it and the waffle cone sticking up
-      svg: '<g class="hat-cone" transform="rotate(9 80 38)">' +
-        '<clipPath id="coneHatClip"><path d="M67.6 27 L80 -6 L92.4 27 Z"/></clipPath>' +
-        '<path fill="#edba72" d="M67.6 27 L80 -6 L92.4 27 Z"/>' +
-        '<path class="fr-mark" clip-path="url(#coneHatClip)" stroke="#cf9648" stroke-width="1.1" d="M66 20 L82 4 M68 28 L88 8 M76 30 L92 14 M94 20 L78 4 M92 28 L72 8 M84 30 L68 14"/>' +
-        '<path class="fr-mark" stroke="var(--pet-ink)" stroke-width="1.5" d="M67.6 27 L80 -6 L92.4 27"/>' +
-        '<path class="fr-part" fill="#fff3d6" d="M59.6 33.6 C58 23.6 70 19.6 80 19.6 C90 19.6 102 23.6 100.4 33.6 C101.6 39 96.4 41 93.6 37.6 C92.4 43.6 86.4 43.6 85.4 38.6 C82.6 42 77.6 42 75.4 38 C73 43.4 66.4 42.6 66.2 37.6 C63.4 40.6 58.6 38.6 59.6 33.6 Z"/>' +
-        '<path class="fr-mark" stroke="#fff" stroke-width="1.7" d="M65.6 29.6 Q68.4 24.6 74.6 23.4"/>' +
-        '<path class="fr-mark" stroke="#e9d3a4" stroke-width="1.2" d="M70 34.4 q2.6 1.6 5 .2 M86 33.6 q3 1.6 6 -.4"/>' +
-        '<path class="fr-mark" stroke-width="1.7" stroke="#ff8fb0" d="M79 25.6 l2 .8 M93 30.4 l1.4 -1.4"/><path class="fr-mark" stroke-width="1.7" stroke="#8fc7f0" d="M86.6 24.6 l1.6 1.4 M72.6 28.6 l2 -.4"/><path class="fr-mark" stroke-width="1.7" stroke="#ffd36b" d="M82.6 31 l2 .2"/>' +
+      id: 'conehat', slot: 'hat', label: 'Cream bonnet', icon: '26 8 108 62', mini: '30 10 100 58',
+      lines: ['prim as a pudding', 'tied with a bow', 'one scoop of me'],
+      // a sweet lolita bonnet seen from the front: a wide ivory brim standing up round the top of his head with a scalloped lace edge and
+      // soft pleats, a custard ribbon along his head and a big custard bow with tails at one side
+      svg: '<g class="hat-bonnet">' +
+        (function () {
+          function at(t, a) { var u = 1 - t; return [a[0] * u * u * u + 3 * a[1] * u * u * t + 3 * a[2] * u * t * t + a[3] * t * t * t, a[4] * u * u * u + 3 * a[5] * u * u * t + 3 * a[6] * u * t * t + a[7] * t * t * t]; }
+          var O = [33, 38, 122, 127, 64, 10, 10, 64], I = [41, 52, 108, 119, 61, 35, 35, 61], edge = '', fill = '', pleats = '';
+          for (var i = 0; i <= 12; i++) { var p = at(i / 12, O); edge += '<circle cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="5"/>'; fill += '<circle cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="4"/>'; }
+          for (var j = 1; j < 12; j++) { var a = at(j / 12, I), b = at(j / 12, O); pleats += 'M' + (a[0] + (b[0] - a[0]) * .3).toFixed(1) + ' ' + (a[1] + (b[1] - a[1]) * .3).toFixed(1) + ' L' + (a[0] + (b[0] - a[0]) * .92).toFixed(1) + ' ' + (a[1] + (b[1] - a[1]) * .92).toFixed(1) + ' '; }
+          return '<g fill="var(--pet-ink)">' + edge + '</g>' +
+            '<path class="fr-part" fill="#fff8e6" d="M33 64 C38 10 122 10 127 64 L119 61 C108 35 52 35 41 61 Z"/>' +
+            '<g fill="#fff8e6">' + fill + '</g>' +
+            '<path class="fr-mark" stroke="#ead9b8" stroke-width="1.1" d="' + pleats + '"/>';
+        })() +
+        '<path class="fr-mark" stroke="var(--pet-ink)" stroke-width="7.6" d="M41 61 C52 35 108 35 119 61"/>' +
+        '<path class="fr-mark" stroke="#ffd98a" stroke-width="5" d="M41 61 C52 35 108 35 119 61"/>' +
+        '<path class="fr-mark" stroke="#fff3c9" stroke-width="1.2" d="M44.6 56 C55 37.4 105 37.4 115.4 56"/>' +
+        '<g transform="translate(108 47) rotate(32)"><path class="fr-thin" fill="#ffd98a" d="M-2 1 L-6 14.6 L-2 12.4 L.4 15.6 L1.6 1 Z M2 1 L7.6 13.6 L3.6 12.6 L2.2 15.8 L-.4 1 Z"/>' +
+        '<g transform="scale(2.3)"><path class="fr-thin" fill="#ffd98a" d="M0 0 c-3 -3.6 -8 -3.6 -7.4 -.6 c.4 2.2 4.4 2.2 7.4 .6 Z M0 0 c3 -3.6 8 -3.6 7.4 -.6 c-.4 2.2 -4.4 2.2 -7.4 .6 Z"/><circle class="fr-thin" fill="#fff8e6" r="1.5"/></g></g>' +
         '</g>'
     },
     {
@@ -1830,26 +1862,24 @@ function boa() {
         '</g>'
     },
     {
-      id: 'vanilladress', slot: 'body', label: 'Vanilla dress', layer: 'body', sleeves: true, icon: '8 100 144 46',
+      id: 'vanilladress', slot: 'body', label: 'Vanilla lolita dress', layer: 'body', sleeves: true, icon: '8 100 144 46',
       lines: ['one scoop of me', 'plain? never!', 'smells like custard'],
-      // a sundae: custard yellow with rows of whipped-cream scallops, vanilla specks, a waffle-cone hem and a cherry (nothing like the cocoa dress's drips and frill)
-      svg: frock('vanilladress', FR_V, '#ffe7ad', (function () {
-        var p = [[17.6, 113.8], [22.7, 120.6], [30.3, 126.1], [40, 130.3], [51.7, 133.3], [65.1, 135], [80, 135.6], [94.9, 135], [108.3, 133.3], [120, 130.3], [129.7, 126.1], [137.3, 120.6], [142.4, 113.8]], grid = '';
-        for (var i = 0; i < p.length - 1; i++) {   // a lattice across the band: each piece of the hem gets a cross
-          grid += 'M' + p[i][0] + ' ' + (p[i][1] + .8).toFixed(1) + ' L' + p[i + 1][0] + ' ' + (p[i + 1][1] + 5.2).toFixed(1) + ' M' + p[i][0] + ' ' + (p[i][1] + 5.2).toFixed(1) + ' L' + p[i + 1][0] + ' ' + (p[i + 1][1] + .8).toFixed(1) + ' ';
-        }
-        return frHem('#edba72', 6, 1.03) + '<g transform="translate(80 0) scale(1.03 1) translate(-80 0)"><path class="fr-mark" stroke="#cf9648" stroke-width="1.1" d="' + grid + '"/></g>';
-      })(),
-        '<path class="fr-mark" stroke="#fffaf0" stroke-width="2.6" d="' + [[116, 12], [124, 12], [131.6, 10]].map(function (r, k) {
-          // a row of scallops that follows the body's curve, lower in the middle
-          var d = '', n = 9 - k, x0 = 14 + k * 9, w = (132 - k * 18) / n;
-          for (var j = 0; j <= n; j++) { var x = x0 + j * w, t = (x - 80) / 66, y = r[0] + r[1] * (1 - t * t) - r[1]; d += (j ? ' Q' + (x - w / 2).toFixed(1) + ' ' + (y + 4.4 + (r[1] * (1 - Math.pow((x - w / 2 - 80) / 66, 2)) - r[1] * (1 - t * t)) * 0).toFixed(1) + ' ' : 'M') + x.toFixed(1) + ' ' + y.toFixed(1); }
-          return d;
-        }).join(' ') + '"/>' +
-        '<path class="fr-mark" stroke="#c9a36b" stroke-width="1.5" d="M26 111 h.1 M40 116 h.1 M54 119.6 h.1 M106 119.6 h.1 M120 116 h.1 M134 111 h.1 M47 124.6 h.1 M113 124.6 h.1 M66 128.6 h.1 M94 128.6 h.1"/>',
-        '<path class="fr-mark" stroke="#fffaf0" stroke-width="2.2" d="M17 107.8 Q46 109.4 65.4 113 L80 123.4 L94.6 113 Q114 109.4 143 107.8"/>' +
-        '<path class="fr-mark" stroke="var(--pet-ink)" stroke-width="1.1" d="M80.6 122.6 Q81.6 119.4 84.6 118.6"/>' +
-        '<circle class="fr-thin" fill="#e8545f" cx="80" cy="125.6" r="3.2"/><path class="fr-mark" stroke="#ffc2c8" stroke-width="1" d="M78.4 124.6 q.4 -1.2 1.6 -1.4"/>')
+      // a sweet lolita dress in ivory: two tiers of white lace round the skirt, each under a custard ribbon, a white lace ruffle at the hem,
+      // pearl buttons and a big custard bow with tails at the neck
+      svg: frock('vanilladress', FR_ROUND, '#fff3d6', frRuffle('#fffdf6', '#ead9b8'),
+        [[113, 14, 16], [121, 14, 24]].map(function (r) {
+          // a lace tier that follows the body's curve: a row of scallops hanging under a custard ribbon
+          var edge = '', fill = '', n = Math.round((160 - 2 * r[2]) / 7.2), w = (160 - 2 * r[2]) / n;
+          function y(x) { var t = (x - 80) / (80 - r[2]); return r[0] + r[1] * (1 - t * t); }
+          for (var j = 0; j <= n; j++) { var x = r[2] + j * w; edge += '<circle cx="' + x.toFixed(1) + '" cy="' + (y(x) + 1.6).toFixed(1) + '" r="4"/>'; fill += '<circle cx="' + x.toFixed(1) + '" cy="' + (y(x) + 1.2).toFixed(1) + '" r="3.2"/>'; }
+          var band = 'M' + r[2] + ' ' + r[0] + ' Q80 ' + (r[0] + 2 * r[1]) + ' ' + (160 - r[2]) + ' ' + r[0];
+          return '<g fill="var(--pet-ink)">' + edge + '</g><g fill="#fffdf6">' + fill + '</g>' +
+            '<path class="fr-mark" stroke="var(--pet-ink)" stroke-width="3.8" d="' + band + '"/><path class="fr-mark" stroke="#ffd98a" stroke-width="2.2" d="' + band + '"/>';
+        }).join('') +
+        '<path class="fr-mark" stroke="#fffdf6" stroke-width="4.4" d="M12 103.4 Q80 116.4 148 103.4"/>',
+        '<circle class="fr-thin" fill="#fffdf6" cx="80" cy="131.6" r="1.4"/>' +
+        '<g transform="translate(80 116.6)"><path class="fr-thin" fill="#ffd98a" d="M-1.6 1 L-6.4 11.6 L-2.6 10.2 L-.6 13 L.6 1 Z M1.6 1 L6.4 11.6 L2.6 10.2 L.6 13 L-.6 1 Z"/>' +
+        '<g transform="scale(1.7)"><path class="fr-thin" fill="#ffd98a" d="M0 0 c-3 -3.6 -8 -3.6 -7.4 -.6 c.4 2.2 4.4 2.2 7.4 .6 Z M0 0 c3 -3.6 8 -3.6 7.4 -.6 c-.4 2.2 -4.4 2.2 -7.4 .6 Z"/><circle class="fr-thin" fill="#fffdf6" r="1.5"/></g></g>')
     },
     {
       id: 'icepop', slot: 'hand', label: 'Vanilla pop', icon: '109.8 82 53.5 53.5',
@@ -1863,18 +1893,15 @@ function boa() {
         '</g>'
     },
     {
-      id: 'waffleshoes', slot: 'feet', label: 'Waffle slippers', icon: '40 126 80 24', mini: '46 131 24 19',
-      lines: ['fresh off the iron', 'syrup not included', 'warm toes'],
-      svg: '<g class="feet-waffle">' + [58, 102].map(function (x) {
-        // a round waffle slipper with a dollop of cream and a cherry on top
-        var grid = '';
-        [-6, -2, 2, 6].forEach(function (dx) { var h = 5.4 * Math.sqrt(1 - dx * dx / 92.16); grid += 'M' + (x + dx) + ' ' + (141.6 - h).toFixed(1) + ' V' + (141.6 + h).toFixed(1) + ' '; });
-        [-2, 1.6].forEach(function (dy) { var w = 9.6 * Math.sqrt(1 - dy * dy / 29.16); grid += 'M' + (x - w).toFixed(1) + ' ' + (141.6 + dy) + ' H' + (x + w).toFixed(1) + ' '; });
-        return '<ellipse fill="#f0c27a" cx="' + x + '" cy="141.6" rx="9.6" ry="5.4"/>' +
-          '<path class="fr-mark" stroke="#cf9a4e" stroke-width="1.1" d="' + grid + '"/>' +
-          '<ellipse class="fr-mark" stroke="var(--pet-ink)" stroke-width="1.5" cx="' + x + '" cy="141.6" rx="9.6" ry="5.4"/>' +
-          '<path class="fr-thin" fill="#fffaf0" d="M' + (x - 5) + ' 139.6 C' + (x - 6.4) + ' 136.6 ' + (x - 2.6) + ' 135.6 ' + (x - 1.6) + ' 137 C' + (x - .6) + ' 134.4 ' + (x + 3.4) + ' 135 ' + (x + 3) + ' 137.4 C' + (x + 6.4) + ' 136.6 ' + (x + 6.6) + ' 140.6 ' + (x + 3.6) + ' 140.6 H' + (x - 3) + ' Q' + (x - 4.6) + ' 140.6 ' + (x - 5) + ' 139.6 Z"/>' +
-          '<circle class="fr-thin" fill="#e8545f" cx="' + (x + .4) + '" cy="135.2" r="1.9"/>';
+      id: 'waffleshoes', slot: 'feet', label: 'Cream tea shoes', icon: '40 126 80 24', mini: '46 130 24 20',
+      lines: ['tea party ready', 'tippy tap', 'not a single scuff'],
+      svg: '<g class="feet-teaparty">' + [58, 102].map(function (x) {
+        // a white lace-topped sock in an ivory tea party shoe: two straps, a custard bow and a soft shine
+        return '<path class="fr-thin" fill="#fffdf6" d="M' + (x - 8) + ' 133.4 a2 2 0 0 1 4 0 a2 2 0 0 1 4 0 a2 2 0 0 1 4 0 a2 2 0 0 1 4 0 V141 H' + (x - 8) + ' Z"/>' +
+          '<path class="fr-part" fill="#fff3d6" d="M' + (x - 9.2) + ' 142 C' + (x - 9.2) + ' 138.2 ' + (x + 9.2) + ' 138.2 ' + (x + 9.2) + ' 142 C' + (x + 9.4) + ' 145.8 ' + (x + 5) + ' 146.8 ' + x + ' 146.8 C' + (x - 5) + ' 146.8 ' + (x - 9.4) + ' 145.8 ' + (x - 9.2) + ' 142 Z"/>' +
+          '<path class="fr-mark" stroke="var(--pet-ink)" stroke-width="3.2" d="M' + (x - 7.6) + ' 136.4 Q' + x + ' 137.8 ' + (x + 7.6) + ' 136.4"/><path class="fr-mark" stroke="#fff3d6" stroke-width="1.6" d="M' + (x - 7.6) + ' 136.4 Q' + x + ' 137.8 ' + (x + 7.6) + ' 136.4"/>' +
+          '<path class="fr-mark" stroke="#e3c9a8" stroke-width="1.2" d="M' + (x - 6) + ' 144.8 Q' + (x - 4.4) + ' 145.8 ' + (x - 2) + ' 145.8"/>' +
+          frBow(x, 140.6, '#ffd98a').replace('">', ' scale(.7)">');
       }).join('') + '</g>'
     },
     // ---- build 782: the Gyaru pack and the Y2K pack ----
@@ -2687,7 +2714,7 @@ function boa() {
    * are all of them together.
    */
   root.WardrobePacks = [
-    { id: 'cosynight', name: 'Cosy Night pack', emoji: '🧸', price: '€1.99', text: 'Robe, teddy and bear slippers', items: ['teddyfriend', 'bathrobe', 'toothbrush', 'moonnecklace', 'bearslippers'] },
+    { id: 'cosynight', name: 'Cosy Night pack', emoji: '🧸', price: '€1.99', text: 'Robe, teddy and bear slippers', items: ['teddyfriend', 'bathrobe', 'toothbrush', 'fairylights', 'bearslippers'] },
     { id: 'teatime', name: 'Tea Time pack', emoji: '☕', price: '€1.99', text: 'Teacup, apron and a biscuit', items: ['teacup', 'apron', 'biscuit', 'lacecollar', 'balletflats'] },
     { id: 'royalball', name: 'Royal Ball pack', emoji: '👑', price: '€2.49', text: 'Tiara, gown and glass slippers', items: ['tiara', 'ballgown', 'masquerade', 'gemnecklace', 'glassslippers', 'pillbox'] },
     {

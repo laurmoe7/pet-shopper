@@ -2,6 +2,11 @@
 
 What changed in Fumufumu, newest first. Build numbers match the one in Options.
 
+## Build 822
+- Chocolate set in gothic lolita style: lace headdress, laced dress, lace-up boots
+- Vanilla set in sweet lolita style: bonnet, tiered lace dress, tea shoes
+- Moon charm replaced by fairy lights (Cosy Night pack)
+
 ## Build 821
 - Y2K set and 2000s & 2010s pack names are back
 

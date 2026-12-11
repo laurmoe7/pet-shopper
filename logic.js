@@ -125,8 +125,8 @@
       if (o.mouth === 'none') o.mouth = o.neck;
       o.neck = 'none';
     }
-    if (wornIds(o, 'neck').indexOf('shieldcharm') !== -1) {          // the shield charm became the scabbard
-      o.neck = wornIds(o, 'neck').map(function (id) { return id === 'shieldcharm' ? 'scabbard' : id; }).join(',');
+    if (/shieldcharm|moonnecklace/.test(o.neck)) {                    // the shield charm became the scabbard, the moon charm the fairy lights
+      o.neck = wornIds(o, 'neck').map(function (id) { return id === 'shieldcharm' ? 'scabbard' : id === 'moonnecklace' ? 'fairylights' : id; }).join(',');
     }
     if (o.mouth === 'pocketpet') { o.mouth = 'none'; o.hand = o.hand === 'none' ? 'pocketpet' : o.hand; }
     if (o.hand === 'pocketpet') {                                     // the pocket pet moved from the hand to the hip (kept with the neck things)
