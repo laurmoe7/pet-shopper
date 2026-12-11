@@ -90,7 +90,7 @@ function showShopTab(tab) {
   $('shopCal').hidden = tab !== 'cal';
   $('shopStore').hidden = tab !== 'store';
   $('shopPlus').hidden = tab !== 'plus';
-  $('shopNote').textContent = '';
+  shopHello();
   if (tab === 'cal') renderShopCal();
 }
 $('shopTabs').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; sound('tap'); showShopTab(b.dataset.tab); });

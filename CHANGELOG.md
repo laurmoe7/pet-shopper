@@ -2,6 +2,11 @@
 
 What changed in Fumufumu, newest first. Build numbers match the one in Options.
 
+## Build 826
+- He stands behind a shop counter
+- Shop notes are what he says
+- No handle or stitching on the Shop page
+
 ## Build 825
 - Shop fills the whole page
 - Shop awning

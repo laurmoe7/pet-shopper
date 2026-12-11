@@ -1175,14 +1175,21 @@ html.desk-boot.booting,html.desk-boot.booting body{background:transparent!import
 <dialog class="picker pet-sheet dress-full shop-sheet" id="shopSheet" aria-labelledby="shopTitle">
   <form method="dialog" class="picker-inner">
     <div class="shop-awning" aria-hidden="true"><i></i></div>
-    <h2 id="shopTitle">Shop</h2>
+    <!-- the pet behind the counter (a still copy in his own outfit); what he says is the Shop's note -->
+    <div class="shop-front">
+      <div class="shop-keeper" id="shopKeeper" aria-hidden="true"></div>
+      <div class="shop-front-side">
+        <h2 id="shopTitle">Shop</h2>
+        <p class="shop-say" id="shopNote" aria-live="polite"></p>
+      </div>
+      <i class="shop-counter" aria-hidden="true"></i>
+    </div>
     <!-- three tabs: the cosmetic packs, the Plus sub and the special-days calendar (app-shopcal.js; a temporary home for it, it will carry the login bonuses and such) and the shop itself -->
     <div class="dress-tabs shop-tabs" id="shopTabs" role="tablist" aria-label="Shop">
       <button type="button" role="tab" data-tab="store" aria-selected="true"><span>Packs</span></button>
       <button type="button" role="tab" data-tab="plus" aria-selected="false"><span>Plus</span></button>
       <button type="button" role="tab" data-tab="cal" aria-selected="false"><span>Gift days</span></button>
     </div>
-    <p class="shop-note" id="shopNote" aria-live="polite"></p>
     <div class="shop-panels" id="shopPanels">
     <div class="shop-panel" id="shopCal" role="tabpanel" hidden>
       <p class="stamp-sub">✦ celebrations and gift hats ✦</p>
@@ -1194,11 +1201,9 @@ html.desk-boot.booting,html.desk-boot.booting body{background:transparent!import
       <div class="sc-up" id="scUp"></div>
     </div>
     <div class="shop-panel" id="shopStore" role="tabpanel">
-      <p class="stamp-sub">✦ a preview, nothing is for sale yet ✦</p>
       <div class="shop-list" id="shopList"></div>
     </div>
     <div class="shop-panel" id="shopPlus" role="tabpanel" hidden>
-      <p class="stamp-sub">✦ a preview, nothing is for sale yet ✦</p>
       <div class="shop-list" id="shopPlusList"></div>
     </div>
     </div>

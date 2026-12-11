@@ -3784,6 +3784,18 @@ html:root .shop-sheet .shop-card.duo .shop-stage { width: 100%; }
 .shop-awning > i { display: block; height: calc(40px + env(safe-area-inset-top, 0px)); background: repeating-linear-gradient(90deg, var(--hl) 0 25px, var(--paper) 25px 50px);
   -webkit-mask: radial-gradient(circle at 12.5px 0, #000 12px, transparent 12.6px) 0 100% / 25px 13px repeat-x, linear-gradient(#000, #000) 0 0 / 100% calc(100% - 13px) no-repeat;
   mask: radial-gradient(circle at 12.5px 0, #000 12px, transparent 12.6px) 0 100% / 25px 13px repeat-x, linear-gradient(#000, #000) 0 0 / 100% calc(100% - 13px) no-repeat; }
+.shop-awning { position: relative; z-index: 3; }
+html:root .picker.shop-sheet::before, html:root .picker.shop-sheet::after, html:root .picker.shop-sheet .sheet-grab::after { display: none; }   /* no sheet handle or stitching on a whole page */
+/* the pet behind his counter, with the sign and what he says beside him (build 826) */
+.shop-front { position: relative; flex: none; display: flex; align-items: flex-start; gap: 10px; height: 124px; margin: -16px -16px 0; padding: 16px 16px 0 14px; box-sizing: border-box; overflow: hidden;
+  background: linear-gradient(color-mix(in srgb, var(--hl) 16%, var(--paper)), color-mix(in srgb, var(--hl) 6%, var(--paper))); border-bottom: 1.5px solid var(--outline); border-radius: 0 0 18px 18px; }
+.shop-keeper { flex: none; width: 112px; margin-top: -7px; display: grid; place-items: start center; }
+.shop-keeper .pet.mini { width: 104px; height: 96px; }
+.shop-counter { position: absolute; z-index: 2; left: 0; right: 0; bottom: 0; height: 28px; background: repeating-linear-gradient(90deg, var(--surface) 0 25px, color-mix(in srgb, var(--hl) 14%, var(--surface)) 25px 50px); border-top: 6px solid color-mix(in srgb, var(--outline) 55%, var(--stage-top)); box-shadow: 0 -1.5px 0 var(--outline), inset 0 1.5px 0 var(--outline); }
+.shop-front-side { position: relative; z-index: 3; flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; margin-top: -6px; }
+.shop-say { position: relative; margin: 0; padding: 6px 11px; border-radius: 14px; background: var(--surface); border: 1.5px solid var(--outline); box-shadow: 0 2px 0 var(--shadow); font-size: .8rem; font-weight: 700; line-height: 1.25; color: var(--ink); max-height: 3.9em; overflow: hidden; }
+.shop-say::before { content: ""; position: absolute; left: -6px; top: 12px; width: 9px; height: 9px; background: inherit; border-left: 1.5px solid var(--outline); border-bottom: 1.5px solid var(--outline); transform: rotate(45deg); }
+.shop-say:empty { display: none; }
 .shop-sheet .shop-head { margin: 4px 2px -2px; }
 /* a single set has the room for bigger pictures of its items */
 .shop-card:not(.duo) .shop-item { width: 42px; height: 42px; border-radius: 14px; }
@@ -3821,8 +3833,6 @@ html:root .shop-sheet .plus-teaser { display: flex; align-items: center; gap: 10
 .plus-price small, .plus-sub { font-size: .72rem; font-weight: 700; color: var(--muted); }
 .plus-ribbon { position: absolute; top: -10px; left: 8px; max-width: calc(100% - 14px); padding: 2px 8px; border-radius: 999px; background: var(--badge); color: #fff; font-style: normal; font-size: .66rem; font-weight: 900; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; box-shadow: 0 1.5px 0 var(--shadow); }
 html:root .shop-sheet .plus-cta { width: 100%; padding: 11px 14px; font-size: 1rem; font-weight: 800; background: var(--hl); color: #fff; border-color: var(--hl); box-shadow: 0 3px 0 var(--shadow), 0 0 14px var(--hl-glow); }
-.shop-note { flex: none; margin: 0; padding: 6px 12px; border-radius: 14px; background: var(--paper); border: 1.5px dashed var(--line); text-align: center; font-size: .86rem; font-weight: 700; color: var(--ink); }
-.shop-note:empty { display: none; }
 
 /* the sneaky snack (app-steal.js): the emoji he took is gone from its row until he spits it back */
 .item.stolen .emoji-btn img { visibility: hidden; }

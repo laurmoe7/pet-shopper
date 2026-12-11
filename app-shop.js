@@ -115,13 +115,16 @@ dressSheet.addEventListener('close', function () {
   save();
   dressUp(pet, outfit);
 });
+/** What the pet behind the counter says until something is tapped. */
+function shopHello() { shopNote.textContent = 'Welcome! Have a look: nothing is for sale yet.'; }
 /** Draws the Packs and Plus tabs. */
 function renderShop() {
   var solo = SHOP_PACKS.filter(function (p) { return !p.themes; }), duo = SHOP_PACKS.filter(function (p) { return p.themes; });
   var head = function (text) { return shopEl('h3', 'shop-head', text); };
   $('shopList').replaceChildren.apply($('shopList'), [plusTeaser(SHOP_PREMIUM), head('Sets')].concat(solo.map(shopCard), [head('Duo packs')], duo.map(shopCard)));
   $('shopPlusList').replaceChildren(plusCard(SHOP_PREMIUM));
-  shopNote.textContent = '';
+  $('shopKeeper').replaceChildren(closetMini(state.pet.outfit));
+  shopHello();
 }
 $('shopBtn').addEventListener('click', function () {
   renderShop(); openDialog(shopSheet);
@@ -139,5 +142,5 @@ $('shopPanels').addEventListener('click', function (e) {
   var b = e.target.closest('.shop-buy');
   if (!b) return;
   sound('tap');
-  shopNote.textContent = b.dataset.name + (b.classList.contains('plus-cta') ? ' (' + (shopPlan === 'year' ? 'yearly' : 'monthly') + ')' : '') + ': not for sale yet. This page is only a preview.';
+  shopNote.textContent = b.dataset.name + (b.classList.contains('plus-cta') ? ' (' + (shopPlan === 'year' ? 'yearly' : 'monthly') + ')' : '') + ': not for sale yet.';
 });
