@@ -32,6 +32,8 @@ What changed in Fumufumu, newest first. Build numbers match the one in Options.
 - Shop: Packs, Plus and Gift days tabs
 - Packs show him wearing each set
 - Tap the picture to try a pack on
+- Extras tab split into Neck and Hip
+- Mini backpack is now Sling backpack: strap with a buckle, all the way round
 
 ## Build 823
 - Cocoa dress and Vanilla dress: plain names

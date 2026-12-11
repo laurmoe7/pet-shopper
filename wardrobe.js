@@ -1655,7 +1655,7 @@ function boa() {
         '<path class="fr-mark" stroke="#fff3c2" stroke-width="1.1" d="M76.4 122.8 Q77 121 78.6 120.6"/>')
     },
     {
-      id: 'scabbard', slot: 'neck', label: 'Scabbard', icon: '14 104 132 40', mini: '30 108 34 36',
+      id: 'scabbard', slot: 'neck', spot: 'hip', label: 'Scabbard', icon: '14 104 132 40', mini: '30 108 34 36',
       lines: ['none shall pass!', 'sheathed and snacky', 'my trusty blade'],
       // a brown sword belt with a gold buckle and a scabbard at his hip (his right), leaning back: gold throat and tip. His sword's hilt shows
       // in it, except while he holds the toy sword (styles.css, scab-hilt)
@@ -2065,7 +2065,7 @@ function boa() {
         '</g>'
     },
     {
-      id: 'pocketpet', slot: 'neck', label: 'Pocket pet', icon: '98 104 30 36', mini: '101 107 24 30',
+      id: 'pocketpet', slot: 'neck', spot: 'hip', label: 'Pocket pet', icon: '98 104 30 36', mini: '101 107 24 30',
       lines: ['beep beep! feed me', 'a pet for your pet', 'it never sleeps'],
       // an egg-shaped pocket pet hanging at his hip by its ball chain (his left, the other side from the players): narrower at the top,
       // a screen with a little pixel face and three buttons
@@ -2126,7 +2126,7 @@ function boa() {
         '</g>'
     },
     {
-      id: 'mixtape', slot: 'neck', label: 'Cassette player', icon: '33 102 38 38', mini: '36 106 28 32',
+      id: 'mixtape', slot: 'neck', spot: 'hip', label: 'Cassette player', icon: '33 102 38 38', mini: '36 106 28 32',
       lines: ['side A is the best', 'be kind, rewind', 'pass me a pencil'],
       // a yellow cassette player worn at his hip (his right, clear of the held thing, the backpack and the toy): three keys on top, a dark
       // door with the tape behind it (pink label, two reels), two stripes, an orange volume wheel, and a foam earbud dangling on its wire
@@ -2193,7 +2193,7 @@ function boa() {
         '</g>'
     },
     {
-      id: 'discman', slot: 'neck', label: 'CD player', icon: '31 106 38 34', mini: '37 110 26 28',
+      id: 'discman', slot: 'neck', spot: 'hip', label: 'CD player', icon: '31 106 38 34', mini: '37 110 26 28',
       lines: ['do not jog, it skips', 'track three is the one', 'anti-shock, they said'],
       // a silver portable CD player clipped at his hip (the same place as the cassette player): a belt clip on top, a round window with a shiny disc and two buttons
       svg: '<g class="neck-discman">' +
@@ -2412,12 +2412,15 @@ function boa() {
         '<circle class="fr-thin" fill="#ffe08a" cx="84" cy="127.6" r="1.5"/><circle class="fr-thin" fill="#ffe08a" cx="84" cy="132.4" r="1.5"/>')
     },
     {
-      id: 'minibackpack', slot: 'neck', label: 'Mini backpack', icon: '14 100 132 44', mini: '90 108 34 32',
+      id: 'minibackpack', slot: 'neck', spot: 'hip', label: 'Sling backpack', icon: '12 96 140 46', mini: '90 108 34 32',
       lines: ['snacks inside', 'off to class!', 'tiny but roomy'],
-      // a tiny backpack worn on one shoulder: the strap across him and the bag at the front of his right side (clear of the held thing and the toy), navy with a yellow pocket
+      // a tiny sling backpack worn across him: the strap over one shoulder with a yellow buckle, running on under the bag round his side,
+      // and the bag at the front of his right side (clear of the held thing and the toy), navy with a yellow pocket
       svg: '<g class="neck-backpack">' +
-        '<path class="fr-mark" clip-path="url(#bodyClip)" stroke="var(--pet-ink)" stroke-width="5.4" d="M14 102 Q64 110 104 120"/>' +
-        '<path class="fr-mark" clip-path="url(#bodyClip)" stroke="#33457a" stroke-width="3.2" d="M14 102 Q64 110 104 120"/>' +
+        '<path class="fr-mark" clip-path="url(#bodyClip)" stroke="var(--pet-ink)" stroke-width="5.4" d="M14 102 Q104 116.4 161.6 137.3"/>' +
+        '<path class="fr-mark" clip-path="url(#bodyClip)" stroke="#33457a" stroke-width="3.2" d="M14 102 Q104 116.4 161.6 137.3"/>' +
+        '<g transform="rotate(10 58 109.6)"><rect class="fr-part" fill="#f2c94c" x="54.6" y="106.4" width="7" height="6.4" rx="1.4"/>' +
+        '<path class="fr-mark" stroke="#33457a" stroke-width="1" d="M58.1 107.8 V111.4"/></g>' +
         '<g transform="translate(70 -3) rotate(-8 37 129)">' +
         '<path class="fr-mark" stroke="var(--pet-ink)" stroke-width="3.6" d="M32.6 119.6 Q37 113.4 41.4 119.6"/><path class="fr-mark" stroke="#33457a" stroke-width="1.8" d="M32.6 119.6 Q37 113.4 41.4 119.6"/>' +
         '<path class="fr-part" fill="#33457a" d="M27.4 125 Q27.4 118.6 37 118.6 Q46.6 118.6 46.6 125 V136.4 Q46.6 139.4 43.6 139.4 H30.4 Q27.4 139.4 27.4 136.4 Z"/>' +
