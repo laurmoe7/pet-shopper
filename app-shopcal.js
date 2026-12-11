@@ -84,11 +84,13 @@ function renderShopCal() {
   scRenderGrid(); scRenderDetail(); scRenderUp();
   $('scLegParty').textContent = scText('celebration', 'viering'); $('scLegGift').textContent = scText('gift hat', 'cadeauhoed');
 }
-/** Shows one of the Shop's two tabs. @param {'cal'|'store'} tab */
+/** Shows one of the Shop's three tabs. @param {'store'|'plus'|'cal'} tab */
 function showShopTab(tab) {
   [].forEach.call($('shopTabs').children, function (b) { b.setAttribute('aria-selected', String(b.dataset.tab === tab)); });
   $('shopCal').hidden = tab !== 'cal';
   $('shopStore').hidden = tab !== 'store';
+  $('shopPlus').hidden = tab !== 'plus';
+  $('shopNote').textContent = '';
   if (tab === 'cal') renderShopCal();
 }
 $('shopTabs').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; sound('tap'); showShopTab(b.dataset.tab); });

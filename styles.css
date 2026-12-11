@@ -3751,24 +3751,42 @@ html.desktop-pet.ring-open .stage .bubble.ring-moved { left: var(--rl, 4px) !imp
 /* the Shop (app-shop.js): a test page, nothing can be bought */
 .shop-list { display: flex; flex-direction: column; gap: 10px; overflow-y: auto; min-height: 0; scrollbar-width: none; }
 .shop-head { margin: 6px 0 0; font-family: var(--font-display); font-size: 1rem; color: var(--ink); }
-.shop-card { display: grid; grid-template-columns: 52px 1fr auto; gap: 12px; align-items: center; padding: 10px 12px; border-radius: 20px; background: var(--paper); border: 1.5px solid var(--line); box-shadow: 0 2px 0 var(--shadow); }
-.shop-pic { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; background: color-mix(in srgb, var(--hl) 26%, var(--paper)); box-shadow: inset 0 0 0 1.5px var(--outline); }
-.shop-pic > img { width: 34px; height: 34px; }
-.shop-body { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
-.shop-body b { color: var(--ink); }
+.shop-card { display: flex; flex-direction: column; gap: 10px; padding: 12px; border-radius: 20px; background: var(--paper); border: 1.5px solid var(--line); box-shadow: 0 2px 0 var(--shadow); }
+.shop-top { display: flex; align-items: center; gap: 10px; }
+.shop-body { display: flex; flex-direction: column; gap: 2px; flex: 1 1 auto; min-width: 0; }
+.shop-body b { color: var(--ink); font-family: var(--font-display); font-size: 1.05rem; line-height: 1.15; }
 .shop-body span { font-size: .8rem; font-weight: 700; color: var(--muted); }
 .shop-buy { background: var(--surface); white-space: nowrap; }
-/* a pack's items (build 774): small pictures of what is in it, then Try on */
-.shop-items { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+html:root .shop-sheet .shop-price { flex: none; background: var(--hl); color: #fff; border-color: var(--hl); font-weight: 800; }
+/* a pack's looks: the pet wearing it, its items and Try on (two side by side in a duo pack) */
+.shop-looks { display: grid; grid-template-columns: 1fr; gap: 10px; }
+.shop-card.duo .shop-looks { grid-template-columns: 1fr 1fr; }
+.shop-look { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.shop-card.duo .shop-look { flex-direction: column; align-items: stretch; gap: 8px; }
+html:root .shop-sheet .shop-stage { display: grid; place-items: center; flex: none; width: 124px; height: 112px; padding: 0 0 4px; border-radius: 18px; border: 1.5px solid var(--line); background: radial-gradient(circle at 50% 108%, color-mix(in srgb, var(--hl) 30%, var(--paper)) 0 46%, color-mix(in srgb, var(--hl) 10%, var(--paper)) 47%); box-shadow: none; cursor: pointer; overflow: hidden; }
+html:root .shop-sheet .shop-card.duo .shop-stage { width: 100%; }
+.shop-stage:active { transform: translateY(1px); }
+.shop-stage .pet.mini { width: 92px; height: 84px; }
+.shop-side { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; flex: 1 1 auto; min-width: 0; }
+.shop-card.duo .shop-side { align-items: center; }
+.shop-items { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
+.shop-card.duo .shop-items { justify-content: center; gap: 4px; }
+.shop-card.duo .shop-item { width: 29px; height: 29px; border-radius: 10px; }
+.shop-card.duo .shop-item > svg { width: 24px; height: 24px; }
 .shop-item { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 12px; background: var(--surface); box-shadow: inset 0 0 0 1.5px var(--line); }
 .shop-item > svg { width: 28px; height: 28px; overflow: hidden; }
-.shop-try { margin-left: auto; white-space: nowrap; }
-/* build 778: a duo pack: both themes' stickers overlapping, a small tag, and a named row of items per theme */
-.shop-pic.duo > img { width: 27px; height: 27px; grid-area: 1 / 1; translate: -8px -6px; }
-.shop-pic.duo > img + img { translate: 8px 7px; }
+.shop-wear { white-space: nowrap; }
+.shop-card.duo .shop-wear { align-self: stretch; margin-top: auto; }
 .shop-duo { align-self: flex-start; padding: 1px 8px; border-radius: 999px; background: var(--badge); color: #fff; font-style: normal; font-size: .68rem; font-weight: 800; letter-spacing: .02em; }
-.shop-theme { grid-column: 1 / -1; margin-bottom: -8px; font-size: .78rem; font-weight: 800; color: var(--muted); }
-/* the Fumufumu Plus card: a soft glow at the top, sparkles, ticked perks and a yearly / monthly pick */
+.shop-theme { font-size: .86rem; font-weight: 800; color: var(--ink); }
+/* the slim Plus row on top of the packs */
+html:root .shop-sheet .plus-teaser { display: flex; align-items: center; gap: 10px; width: 100%; padding: 8px 14px; border-radius: 18px; border: 2px solid var(--outline); background: linear-gradient(90deg, color-mix(in srgb, var(--hl) 30%, var(--paper)), var(--paper)); box-shadow: 0 2px 0 var(--shadow); color: var(--ink); font: inherit; text-align: left; cursor: pointer; }
+.plus-teaser > img { width: 30px; height: 30px; flex: none; }
+.plus-teaser-text { display: flex; flex-direction: column; flex: 1 1 auto; min-width: 0; line-height: 1.2; }
+.plus-teaser-text b { font-family: var(--font-display); }
+.plus-teaser-text span { font-size: .78rem; font-weight: 700; color: var(--muted); }
+.plus-teaser-go { font-style: normal; font-size: 1.3rem; font-weight: 800; color: var(--muted); }
+
 .plus-card { position: relative; display: flex; flex-direction: column; gap: 12px; padding: 14px 14px 12px; border-radius: 24px; border: 2px solid var(--outline); box-shadow: 0 3px 0 var(--shadow); overflow: hidden;
   background: radial-gradient(120% 70% at 85% -10%, var(--hl-glow), transparent 60%), linear-gradient(color-mix(in srgb, var(--hl) 26%, var(--paper)), var(--paper) 62%); }
 .plus-card::before, .plus-card::after { content: "✦"; position: absolute; color: var(--hl); opacity: .55; pointer-events: none; }
@@ -3792,7 +3810,8 @@ html.desktop-pet.ring-open .stage .bubble.ring-moved { left: var(--rl, 4px) !imp
 .plus-price small, .plus-sub { font-size: .72rem; font-weight: 700; color: var(--muted); }
 .plus-ribbon { position: absolute; top: -10px; left: 8px; max-width: calc(100% - 14px); padding: 2px 8px; border-radius: 999px; background: var(--badge); color: #fff; font-style: normal; font-size: .66rem; font-weight: 900; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; box-shadow: 0 1.5px 0 var(--shadow); }
 html:root .shop-sheet .plus-cta { width: 100%; padding: 11px 14px; font-size: 1rem; font-weight: 800; background: var(--hl); color: #fff; border-color: var(--hl); box-shadow: 0 3px 0 var(--shadow), 0 0 14px var(--hl-glow); }
-.shop-note { min-height: 1.2em; margin: 0; text-align: center; }
+.shop-note { flex: none; margin: 0; padding: 6px 12px; border-radius: 14px; background: var(--paper); border: 1.5px dashed var(--line); text-align: center; font-size: .86rem; font-weight: 700; color: var(--ink); }
+.shop-note:empty { display: none; }
 
 /* the sneaky snack (app-steal.js): the emoji he took is gone from its row until he spits it back */
 .item.stolen .emoji-btn img { visibility: hidden; }
@@ -4727,7 +4746,7 @@ html:root:root[data-skin="quest"][data-quest="bonfire"] .scene-bar { margin-bloc
 .shop-panels > .shop-panel > * + * { margin-top: 12px; }
 .shop-panels .shop-list { overflow: visible; }
 .dress-tabs.shop-tabs button { flex: 1 1 0; width: auto; min-width: 0; flex-direction: row; justify-content: center; white-space: nowrap; padding: 8px 10px; }
-html:root .dress-tabs.shop-tabs button { padding: 9px 10px; font-size: .9rem; }   /* two tabs with words only: bigger than the dressing room's icon tabs */
+html:root .dress-tabs.shop-tabs button { padding: 9px 10px; font-size: .9rem; }   /* three tabs with words only: bigger than the dressing room's icon tabs */
 .shop-panel[hidden] { display: none; }
 .sc-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .sc-month { font-family: var(--font-display); font-weight: 500; font-size: 1.05rem; text-transform: capitalize; }

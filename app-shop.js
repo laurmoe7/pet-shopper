@@ -40,35 +40,48 @@ function plusCard(o) {
   card.append(head, perks, plans, cta);
   return card;
 }
-/** @returns {HTMLElement} A row of a pack's items as small pictures, ending in a Try on button (for one theme of a duo pack when `theme` is given). */
-function shopItems(o, ids, theme) {
-  var items = shopEl('div', 'shop-items'), wear = shopEl('button', 'pill-btn shop-try', 'Try on');
+/** @returns {HTMLElement} The slim Plus row on top of the packs: it opens the Plus tab. */
+function plusTeaser(o) {
+  var b = shopEl('button', 'plus-teaser'), words = shopEl('span', 'plus-teaser-text');
+  b.type = 'button';
+  words.append(shopEl('b', '', o.name), shopEl('span', '', 'From ' + o.plans[0].sub));
+  b.append(emojiImg(o.emoji, ''), words, shopEl('i', 'plus-teaser-go', '›'));
+  return b;
+}
+/**
+ * @returns {HTMLElement} One look of a pack: the pet wearing it (tap it to try it on), its items as small pictures and a Try on button.
+ * @param {Object} o The pack. @param {string[]} ids Its wardrobe ids. @param {number} [theme] For a duo pack: which theme. @param {string} [name] The theme's name.
+ */
+function shopLook(o, ids, theme, name) {
+  var look = shopEl('div', 'shop-look'), stage = shopEl('button', 'shop-stage shop-try'), side = shopEl('div', 'shop-side');
+  var items = shopEl('div', 'shop-items'), wear = shopEl('button', 'pill-btn shop-try shop-wear', 'Try on');
   ids.map(wardrobeItem).forEach(function (w) {
     var tile = shopEl('span', 'shop-item'); tile.title = w.label; tile.setAttribute('aria-label', w.label); tile.setAttribute('role', 'img');
     tile.appendChild(svgIcon(w.mini || w.icon || '32 2 96 60', w.svg));
     items.appendChild(tile);
   });
-  wear.type = 'button'; wear.dataset.pack = o.id;
-  if (theme !== undefined) wear.dataset.theme = theme;
-  items.appendChild(wear);
-  return items;
+  [stage, wear].forEach(function (b) { b.type = 'button'; b.dataset.pack = o.id; if (theme !== undefined) b.dataset.theme = theme; });
+  stage.setAttribute('aria-label', 'Try on ' + (name || o.name));
+  stage.appendChild(closetMini(setOutfit(ids)));
+  if (name) side.appendChild(shopEl('b', 'shop-theme', name));
+  side.append(items, wear);
+  look.append(stage, side);
+  return look;
 }
 /**
- * @returns {HTMLElement} A tile for a cosmetic pack: a sticker on a soft round, a name, a line of text and a price button, then its items and Try on.
- * A duo pack shows both themes' stickers and a named row of items, with its own Try on, per theme.
+ * @returns {HTMLElement} A card for a cosmetic pack: its name, a line of text and the price, then the pet wearing it with its items and Try on.
+ * A duo pack shows its two themes side by side, each on the pet with its own Try on.
  */
 function shopCard(o) {
-  var card = shopEl('div', 'shop-card'), body = shopEl('div', 'shop-body'), buy = shopEl('button', 'pill-btn shop-buy', o.price), pic = shopEl('span', 'shop-pic');
+  var card = shopEl('div', 'shop-card'), top = shopEl('div', 'shop-top'), body = shopEl('div', 'shop-body'), buy = shopEl('button', 'pill-btn shop-buy shop-price', o.price), looks = shopEl('div', 'shop-looks');
   buy.type = 'button'; buy.dataset.name = o.name;
   body.append(shopEl('b', '', o.name), shopEl('span', '', o.text));
-  card.append(pic, body, buy);
-  if (!o.themes) { pic.appendChild(emojiImg(o.emoji, '')); card.appendChild(shopItems(o, o.items)); return card; }
-  card.classList.add('duo'); pic.classList.add('duo');
+  top.append(body, buy);
+  card.append(top, looks);
+  if (!o.themes) { looks.appendChild(shopLook(o, o.items)); return card; }
+  card.classList.add('duo');
   body.insertBefore(shopEl('i', 'shop-duo', '2 themes'), body.firstChild);
-  o.themes.forEach(function (t, i) {
-    pic.appendChild(emojiImg(t.emoji, ''));
-    card.append(shopEl('span', 'shop-theme', t.name), shopItems(o, t.items, i));
-  });
+  o.themes.forEach(function (t, i) { looks.appendChild(shopLook(o, t.items, i, t.name)); });
   return card;
 }
 /**
@@ -102,20 +115,21 @@ dressSheet.addEventListener('close', function () {
   save();
   dressUp(pet, outfit);
 });
-/** Draws the page. */
+/** Draws the Packs and Plus tabs. */
 function renderShop() {
-  var head = function (text) { return shopEl('h3', 'shop-head', text); };
-  $('shopList').replaceChildren.apply($('shopList'), [plusCard(SHOP_PREMIUM), head('Cosmetic packs')].concat(SHOP_PACKS.map(shopCard)));
+  $('shopList').replaceChildren.apply($('shopList'), [plusTeaser(SHOP_PREMIUM)].concat(SHOP_PACKS.map(shopCard)));
+  $('shopPlusList').replaceChildren(plusCard(SHOP_PREMIUM));
   shopNote.textContent = '';
 }
 $('shopBtn').addEventListener('click', function () {
   renderShop(); sheetUnderMouth(shopSheet); openDialog(shopSheet);
 });
-$('shopList').addEventListener('click', function (e) {
+$('shopPanels').addEventListener('click', function (e) {
+  if (e.target.closest('.plus-teaser')) { sound('tap'); showShopTab('plus'); $('shopPanels').scrollTop = 0; return; }
   var pl = e.target.closest('.plus-plan');
   if (pl) {   // picking a plan
     sound('tap'); shopPlan = pl.dataset.plan;
-    [].forEach.call($('shopList').querySelectorAll('.plus-plan'), function (x) { var on = x === pl; x.classList.toggle('on', on); x.setAttribute('aria-checked', String(on)); });
+    [].forEach.call($('shopPlusList').querySelectorAll('.plus-plan'), function (x) { var on = x === pl; x.classList.toggle('on', on); x.setAttribute('aria-checked', String(on)); });
     return;
   }
   var t = e.target.closest('.shop-try');
