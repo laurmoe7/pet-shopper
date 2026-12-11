@@ -3,7 +3,8 @@
 What changed in Fumufumu, newest first. Build numbers match the one in Options.
 
 ## Build 824
-- Extras tab split into Neck and Hip & back
+- Extras tab split into Neck and Hip
+- Mini backpack is now a Sling backpack, redrawn
 
 ## Build 823
 - Cocoa dress and Vanilla dress: plain names

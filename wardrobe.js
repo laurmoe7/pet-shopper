@@ -2412,19 +2412,21 @@ function boa() {
         '<circle class="fr-thin" fill="#ffe08a" cx="84" cy="127.6" r="1.5"/><circle class="fr-thin" fill="#ffe08a" cx="84" cy="132.4" r="1.5"/>')
     },
     {
-      id: 'minibackpack', slot: 'neck', spot: 'hip', label: 'Mini backpack', icon: '14 100 132 44', mini: '90 108 34 32',
+      id: 'minibackpack', slot: 'neck', spot: 'hip', label: 'Sling backpack', icon: '12 97 112 44', mini: '90 108 34 32',
       lines: ['snacks inside', 'off to class!', 'tiny but roomy'],
-      // a tiny backpack worn on one shoulder: the strap across him and the bag at the front of his right side (clear of the held thing and the toy), navy with a yellow pocket
+      // a sling backpack worn across him: the strap over one shoulder with a yellow buckle, and a rounded teardrop bag at the
+      // front of his right side (clear of the held thing and the toy), navy with a zip across the top and a yellow front pocket
       svg: '<g class="neck-backpack">' +
-        '<path class="fr-mark" clip-path="url(#bodyClip)" stroke="var(--pet-ink)" stroke-width="5.4" d="M14 102 Q64 110 104 120"/>' +
-        '<path class="fr-mark" clip-path="url(#bodyClip)" stroke="#33457a" stroke-width="3.2" d="M14 102 Q64 110 104 120"/>' +
-        '<g transform="translate(70 -3) rotate(-8 37 129)">' +
-        '<path class="fr-mark" stroke="var(--pet-ink)" stroke-width="3.6" d="M32.6 119.6 Q37 113.4 41.4 119.6"/><path class="fr-mark" stroke="#33457a" stroke-width="1.8" d="M32.6 119.6 Q37 113.4 41.4 119.6"/>' +
-        '<path class="fr-part" fill="#33457a" d="M27.4 125 Q27.4 118.6 37 118.6 Q46.6 118.6 46.6 125 V136.4 Q46.6 139.4 43.6 139.4 H30.4 Q27.4 139.4 27.4 136.4 Z"/>' +
-        '<path class="fr-part" fill="#f2c94c" d="M30.4 129.4 H43.6 V135.6 Q43.6 137.2 42 137.2 H32 Q30.4 137.2 30.4 135.6 Z"/>' +
-        '<path class="fr-mark" stroke="#33457a" stroke-width="1" d="M31.4 131.2 H42.6"/>' +
-        '<path class="fr-mark" stroke="#8fa2d6" stroke-width="1.1" d="M30 123.4 Q37 121.6 44 123.4"/>' +
-        '<circle class="fr-thin" fill="#ffe08a" cx="40.6" cy="123" r="1"/>' +
+        '<path class="fr-mark" clip-path="url(#bodyClip)" stroke="var(--pet-ink)" stroke-width="5.4" d="M14 102 Q64 110 102 117"/>' +
+        '<path class="fr-mark" clip-path="url(#bodyClip)" stroke="#33457a" stroke-width="3.2" d="M14 102 Q64 110 102 117"/>' +
+        '<g transform="rotate(10 58 109.6)"><rect class="fr-part" fill="#f2c94c" x="54.6" y="106.4" width="7" height="6.4" rx="1.4"/>' +
+        '<path class="fr-mark" stroke="#33457a" stroke-width="1" d="M58.1 107.8 V111.4"/></g>' +
+        '<g transform="translate(70 -3) rotate(-14 37 129)">' +
+        '<path class="fr-part" fill="#33457a" d="M27.6 124.4 Q28 117.6 37.6 117.6 Q47.6 117.6 47.4 125 Q47 133.4 40.4 138.6 Q37.4 140.8 34.4 138.6 Q27.2 132.8 27.6 124.4 Z"/>' +
+        '<path class="fr-part" fill="#f2c94c" d="M30.4 129.6 Q38 127 44.6 129.6 Q43.4 134.6 39.4 137 Q37.2 138.4 35 137 Q31 134.4 30.4 129.6 Z"/>' +
+        '<path class="fr-mark" stroke="#8fa2d6" stroke-width="1.2" d="M29.6 123 Q37.8 119.8 45.6 123"/>' +
+        '<path class="fr-mark" stroke="var(--pet-ink)" stroke-width="2.4" d="M43.6 122.4 L45.4 127"/><path class="fr-mark" stroke="#ffe08a" stroke-width="1.2" d="M43.6 122.4 L45.4 127"/>' +
+        '<path class="fr-mark" stroke="#33457a" stroke-width=".9" d="M33 131 Q38 129.4 42.4 131"/>' +
         '</g></g>'
     },
     {

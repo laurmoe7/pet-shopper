@@ -61,7 +61,7 @@ document.head.appendChild(Object.assign(document.createElement('style'), { textC
 
 var dressSheet = $('dressSheet'), dressPreview = $('dressPreview');
 // one strip per slot: hats, clothes (hoodies), glasses, mouth things, extras, held things and shoes; the extras (the neck slot)
-// have two strips, neckwear and the things worn at the hip or on the back (items with spot 'hip'), each with its own Nothing
+// have two strips, neckwear and the things worn at the hip (items with spot 'hip'), each with its own Nothing
 var WEAR_ROWS = [
   { slot: 'hat', strip: $('hatStrip'), none: 'Nothing' },
   { slot: 'body', strip: $('bodyStrip'), none: 'Nothing' },
@@ -92,7 +92,7 @@ WEAR_ROWS.forEach(function (row) {
     row.strip.appendChild(wearTile(item, row.slot, item.id === 'none' ? row.spot : ''));
   });
 });
-/** @returns {string} Where an extra is worn: 'hip' (at the hip or on the back) or 'neck'. */
+/** @returns {string} Where an extra is worn: 'hip' or 'neck'. */
 function spotOf(item) { return (item && item.spot) || 'neck'; }
 /** @returns {string[]} The worn ids in a slot, only those of one spot when given. */
 function wornIn(slot, spot) {
@@ -204,7 +204,7 @@ function packItemsFor(q) {
     return ids;
   }, []);
 }
-var SLOT_WORDS = { hat: 'hat cap', body: 'clothes top hoodie', face: 'glasses face', mouth: 'mouth', neck: 'neck scarf extras', hip: 'hip back extras', hand: 'hand held holding paw', feet: 'shoes feet boots' };
+var SLOT_WORDS = { hat: 'hat cap', body: 'clothes top hoodie', face: 'glasses face', mouth: 'mouth', neck: 'neck scarf extras', hip: 'hip extras', hand: 'hand held holding paw', feet: 'shoes feet boots' };
 var searchStrip = $('searchStrip'), tabBeforeSearch = 'pet';
 /** On the Pet tab the search narrows its own species, skins and personalities. @param {string} q Lower-case search text. */
 function petFilter(q) {
