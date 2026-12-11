@@ -2,6 +2,10 @@
 
 What changed in Fumufumu, newest first. Build numbers match the one in Options.
 
+## Build 831
+- Wigs redrawn in an anime style
+- Ears poke out of the wigs
+
 ## Build 830
 - Two wigs: Bob wig and Twin tails wig
 

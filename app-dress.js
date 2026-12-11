@@ -9,6 +9,28 @@
  */
 function wardrobeItem(id) { return byId(Wardrobe, id); }
 /**
+ * A wig lets his ears poke out: copies of them go into the wig's own layers (`.wig-ears` between the back and the front hair,
+ * `.wig-ears-top` over it all for the hanging ears of the dog and floppy bunny). The hat layer is drawn bigger, so the copies are scaled back.
+ * @param {Element} el The pet.
+ */
+function wigEars(el) {
+  var NS = 'http://www.w3.org/2000/svg';
+  function fill(slot, parts) {
+    var g = document.createElementNS(NS, 'g');
+    g.setAttribute('transform', 'translate(80 40) scale(.76923) translate(-80 -45)');
+    Array.prototype.forEach.call(parts, function (p) { g.appendChild(p.cloneNode(true)); });
+    slot.appendChild(g);
+  }
+  var mid = el.querySelectorAll('.outfit-hat .wig-ears'), top = el.querySelectorAll('.outfit-hat .wig-ears-top');
+  if (!mid.length && !top.length) return;
+  var behind = Array.prototype.filter.call(el.querySelectorAll('.squish > [data-sp]:not(.skin ~ *), .squish > [data-sk]:not(.skin ~ *)'), function (p) {
+    return p.querySelector('.ear-g, .horn, .dragon-horn, .hl-horn');
+  });
+  Array.prototype.forEach.call(mid, function (slot) { fill(slot, behind); });
+  Array.prototype.forEach.call(top, function (slot) { fill(slot, el.querySelectorAll('.ears-over > *')); });
+}
+
+/**
  * Draws an outfit into a pet drawing: hats on the head, clothes (hoodies) over the whole pet,
  * and glasses, mouth things, neckwear and shoes in their own places.
  * @param {Element} el A .pet element.
@@ -20,6 +42,7 @@ function dressUp(el, outfit) {
   var clothes = worn('body'), hats = worn('hat');
   var hood = clothes.filter(function (c) { return c.hood; })[0], last = clothes[clothes.length - 1];
   el.querySelector('.outfit-hat').innerHTML = hats.map(function (h) { return h.svg; }).join(''); // a hat can go on top of a hood
+  wigEars(el);
   el.querySelector('.outfit-body').innerHTML = clothes.map(function (c) { return c.svg; }).join('');
   if (hood) el.dataset.hood = hood.id; else delete el.dataset.hood;
   if (last) el.dataset.clothes = last.id; else delete el.dataset.clothes;
