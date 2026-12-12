@@ -2,6 +2,9 @@
 
 What changed in Fumufumu, newest first. Build numbers match the one in Options.
 
+## Build 833
+- Twin tails: each tail gathered into a band with the bow on it
+
 ## Build 832
 - Wigs: no hair line over the ears, ear tips clear the hair
 
