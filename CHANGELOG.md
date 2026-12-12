@@ -2,6 +2,9 @@
 
 What changed in Fumufumu, newest first. Build numbers match the one in Options.
 
+## Build 832
+- Wigs: no hair line over the ears, ear tips clear the hair
+
 ## Build 831
 - Wigs redrawn in an anime style
 - Ears poke out of the wigs
