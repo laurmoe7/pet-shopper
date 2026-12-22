@@ -2,6 +2,14 @@
 
 What changed in Fumufumu, newest first. Build numbers match the one in Options.
 
+## Build 840
+- Ramen: noodles redrawn as thin curly strands, with swaying locks beside his face
+- Noodle bowl: seaweed and spring onion on top, neater pattern
+- Cook's jacket and split-toe socks redrawn
+- Jellyfish: frilly tentacles, clam slippers; the wand leans clear of his face
+- Mermaid: a shell brooch, coral fins on the shoes
+- Salmon stripes run to the edges
+
 ## Build 839
 - Sushi Bar pack: Nigiri and Ramen
 - Under the Sea pack: Jellyfish and Mermaid

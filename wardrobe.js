@@ -227,6 +227,18 @@ function boa() {
   function frBow(x, y, fill) {
     return '<g transform="translate(' + x + ' ' + y + ')"><path class="fr-thin" fill="' + fill + '" d="M0 0 c-3 -3.6 -8 -3.6 -7.4 -.6 c.4 2.2 4.4 2.2 7.4 .6 Z M0 0 c3 -3.6 8 -3.6 7.4 -.6 c-.4 2.2 -4.4 2.2 -7.4 .6 Z"/><circle class="fr-thin" fill="' + fill + '" r="1.6"/></g>';
   }
+  /** A bunch of noodles: each path in `ds` is one strand, `w` thick; the bunch gets one dark outline and a golden line between the strands. */
+  function noodles(ds, w) {
+    return '<path class="fr-mark" stroke="var(--pet-ink)" stroke-width="' + (w + 3.4).toFixed(1) + '" d="' + ds.join(' ') + '"/><path class="fr-mark" stroke="#e9b548" stroke-width="' + (w + 1.3).toFixed(1) + '" d="' + ds.join(' ') + '"/>' + ds.map(function (d) {
+      return '<path class="fr-mark" stroke="#e9b548" stroke-width="' + (w + .7).toFixed(1) + '" d="' + d + '"/><path class="fr-mark" stroke="#ffe596" stroke-width="' + (w - .5).toFixed(1) + '" d="' + d + '"/>';
+    }).join('');
+  }
+  /** The way down of one curly noodle, from (x, y) to `end` (a y), with a little hook at its tip to the side `k`. */
+  function curly(x, y, end, amp, k) {
+    var d = '', n = Math.max(2, Math.round((end - y) / 5)), h = (end - y) / n;   // one half-wave every 5 units or so
+    for (var i = 0; i < n; i++) d += ' q' + ((i % 2 ? -1 : 1) * amp * 2).toFixed(1) + ' ' + (h / 2).toFixed(1) + ' 0 ' + h.toFixed(1);
+    return d + (k ? ' q0 2.6 ' + (k * 2.4).toFixed(1) + ' 2.2' : '');
+  }
   /** A ribbon bow on a shoe, `s` times frBow's size, in the pet's own coordinates (splitShoes sorts parts into left and right by their first x). */
   function shoeBow(x, y, s, fill) {
     function n(v) { return (v * s).toFixed(2); }
@@ -2971,7 +2983,7 @@ function boa() {
         function low(t) { var u = 1 - t; return [30 * u * u * u + 162 * u * u * t + 318 * u * t * t + 130 * t * t * t, 65 * u * u * u + 102 * u * u * t + 102 * u * t * t + 65 * t * t * t]; }
         var stripes = '', f = function (p) { return p[0].toFixed(1) + ' ' + p[1].toFixed(1); };
         [.05, .15, .26, .37, .53, .64, .75, .86].forEach(function (t) {   // each stripe leans a little and bends in the middle
-          var a = top(t + .06), b = low(t), m = [(a[0] + b[0]) / 2 + 3.4, (a[1] + b[1]) / 2 + 1.2];
+          var a = top(t + .06), b = low(t), m = [(a[0] + b[0]) / 2 + 3.4, (a[1] + b[1]) / 2 + 1.2]; a = [a[0] + (a[0] - m[0]) * .3, a[1] + (a[1] - m[1]) * .3]; b = [b[0] + (b[0] - m[0]) * .4, b[1] + (b[1] - m[1]) * .4];
           stripes += 'M' + f(a) + ' Q' + f(m) + ' ' + f(b) + ' ';
         });
         return '<clipPath id="salmonClip"><path d="M25 65 C17.4 62 19 55.6 24 48 C41 21 60 14.4 80 14.4 C100 14.4 119 21 136 48 C141 55.6 142.6 62 135 65 C128 68 124 62 118 57 C106 43 54 43 42 57 C36 62 32 68 25 65 Z"/></clipPath>' +
@@ -3001,7 +3013,7 @@ function boa() {
         return '<g class="cl fr-riceoutfit"><g fill="var(--pet-ink)">' + edge + '</g><path fill="#fffdf6" d="' + FR_ROUND + '"/><g fill="#fffdf6">' + fill + '</g>' +
           '<g fill="#fffefb" stroke="#dccfb8" stroke-width=".9">' + grains + '</g>' +
           '<path class="fr-edge" d="M11 111.6 L15 106 Q80 118 145 106 L149 111.6"/>' +
-          '<path class="fr-part" fill="#44604f" d="M69 111.8 Q80 112.8 91 111.8 V143 Q80 144.4 69 143 Z"/>' +
+          '<path class="fr-part" fill="#44604f" d="M69 111.8 Q80 112.8 91 111.8 V144.2 Q80 145.6 69 144.2 Z"/>' +
           '<path class="fr-mark" stroke="#6d8c78" stroke-width="1.2" d="M73 126 V133 M73 137 V139.4 M87 124 V126.6 M87 131 V138.6"/></g>';
       })()
     },
@@ -3049,37 +3061,51 @@ function boa() {
     {
       id: 'ramenhat', slot: 'hat', snug: true, tuck: true, label: 'Noodle bowl hat', icon: '20 0 120 82', mini: '26 0 108 78',
       lines: ['oops, soup', 'extra noodles, please', 'slurp from below'],
-      // a red ramen bowl worn upside down: noodles hang out under the rim like a fringe, longer at the sides, and half a jammy egg sits on top
+      // a red ramen bowl worn upside down: loops of noodles hang under the rim like a fringe, with curly locks beside his face that sway (styles.css, noodle-lock),
+      // and half a jammy egg, seaweed and spring onion on top; each noodle is a thin strand (`noodles`): thick single ones read as icing
       svg: '<g class="hat-ramen">' + (function () {
-        var noodles = 'M38 47 C35 55 41 60 37 67 C35.4 71 38 74 40.4 71.6 M43 47 C40.6 54 46 58 43 65 M117 47 C119.4 54 114 58 117 65 M122 47 C125 55 119 60 123 67 C124.6 71 122 74 119.6 71.6';
-        [[47, 9], [54, 11.5], [61, 7.5], [68, 10], [75, 7], [82, 10.5], [89, 7.5], [96, 11], [103, 8.5], [110, 10]].forEach(function (n) { noodles += ' M' + n[0] + ' 44 C' + (n[0] - .6) + ' ' + (44 + n[1] * 1.35).toFixed(1) + ' ' + (n[0] + 5.6) + ' ' + (44 + n[1] * 1.35).toFixed(1) + ' ' + (n[0] + 5) + ' 44'; });
-        var curls = '';
-        [[52, 32.6, -24], [66, 28, -9], [80, 26.6, 0], [94, 28, 9], [108, 32.6, 24]].forEach(function (c) { curls += '<path d="M-4.6 2.6 H3.4 V-2.6 H-2 V.4 H.8" transform="translate(' + c[0] + ' ' + c[1] + ') rotate(' + c[2] + ')"/>'; });
-        return '<path class="fr-mark" stroke="var(--pet-ink)" stroke-width="5" d="' + noodles + '"/><path class="fr-mark" stroke="#ffe08f" stroke-width="2.8" d="' + noodles + '"/>' +
-          '<path class="fr-part" fill="#c23a45" d="M65 20 L67 13.6 H93 L95 20 Z"/>' +
-          '<path class="fr-part" fill="#e8545f" d="M37 46 C38 28 52 17.6 66 17.6 H94 C108 17.6 122 28 123 46 Z"/>' +
-          '<path class="fr-mark" stroke="#ff9a9e" stroke-width="2" d="M44.6 34 C48 27.6 54 23.4 60 21.8"/>' +
-          '<g class="fr-mark" stroke="#ffe9c9" stroke-width="1.5">' + curls + '</g>' +
-          '<path class="fr-part" fill="#fff3df" d="M33.4 43.6 Q80 34.6 126.6 43.6 Q130 47 126.6 50 Q80 41 33.4 50 Q30 47 33.4 43.6 Z"/>' +
-          '<path class="fr-mark" stroke="#e8545f" stroke-width="1.4" d="M37 46.6 Q80 37.8 123 46.6"/>' +
-          // the egg
-          '<g transform="translate(0 3) rotate(-8 80 9)"><path class="fr-part" fill="#fffdf6" d="M69 12.4 C68 5.6 74 1.6 80 1.6 C86.6 1.6 92 6 91 12.4 C90 16.2 70 16.2 69 12.4 Z"/>' +
-          '<path class="fr-thin" fill="#ffb03a" d="M74.4 9.6 C74.4 6 77 4.6 80 4.6 C83.4 4.6 85.8 6.4 85.8 9.6 C85.4 12.6 74.8 12.6 74.4 9.6 Z"/><path class="fr-mark" stroke="#ffe2a0" stroke-width="1.3" d="M77 7.8 Q78 6.6 79.6 6.4"/></g>';
+        // a loop of curly noodles hanging from the rim, strands inside each other
+        function loop(c, y, end) {
+          return noodles([6.9, 4.2, 1.5].map(function (r, k) {
+            var b = end - r * .9, n = Math.max(1, Math.round((b - y) / 5)), h = (b - y) / n, down = '', up = '';
+            for (var i = 0; i < n; i++) { var w = (i % 2 ? -1 : 1) * 2.2; down += ' q' + w + ' ' + (h / 2).toFixed(1) + ' 0 ' + h.toFixed(1); up = ' q' + w + ' ' + (-h / 2).toFixed(1) + ' 0 ' + (-h).toFixed(1) + up; }
+            return 'M' + (c - r).toFixed(1) + ' ' + y + down + ' A' + r + ' ' + (r * .95).toFixed(1) + ' 0 0 0 ' + (c + r).toFixed(1) + ' ' + b.toFixed(1) + up;
+          }), 2.2);
+        }
+        // three loose ends, each with its own length
+        function ends(c, y, end, k) { return noodles([-2.7, 0, 2.7].map(function (dx, i) { return 'M' + (c + dx).toFixed(1) + ' ' + y + curly(c + dx, y, end - [2.6, 0, 4.4][k > 0 ? i : 2 - i], 1.1, i === 1 ? k : i ? 1 : -1); }), 2.2); }
+        // a lock of loose curly noodles beside his face
+        var lock = '<g class="noodle-sway noodle-lock">' + noodles([[41.4, 47, 66, 1], [38.6, 47, 78, 1], [35.8, 48, 72, -1]].map(function (n) { return 'M' + n[0] + ' ' + n[1] + curly(n[0], n[1], n[2], 1.5, n[3]); }), 2.3) + '</g>';
+        var key = [[-31, 35.4, -19], [-19.6, 32.4, -11], [-7.4, 31, -4]].map(function (c) {   // the square spirals round a ramen bowl, mirrored about the middle
+          return '<path d="M-3.8 3 V-3 H3.6 V2 H-.8 V-.4 H.8" transform="translate(' + (80 + c[0]) + ' ' + c[1] + ') rotate(' + c[2] + ')"/>';
+        }).join('');
+        return frBoth(lock) + ends(61.6, 41, 58, -1) + ends(86.4, 41, 56.4, 1) + ends(108.6, 42, 59, 1) + loop(50.6, 43, 60.6) + loop(73.6, 41, 57.6) + loop(98, 41, 59.4) +
+          // what goes on top: a sheet of seaweed, half an egg and two rings of spring onion
+          '<path class="fr-part" fill="#44604f" d="M84 20 L87.4 6.6 Q93.4 5.6 99.4 8.4 L97 22 Z"/><path class="fr-mark" stroke="#6d8c78" stroke-width="1.1" d="M95.6 10.8 L94.8 15.4"/>' +
+          '<path class="fr-part" fill="#c23a45" d="M65 22 L67.4 16 H92.6 L95 22 Z"/>' +
+          '<path class="fr-part" fill="#e8545f" d="M37 46 C38.4 30 52 20.4 66 20.4 H94 C108 20.4 121.6 30 123 46 Z"/>' +
+          '<path class="fr-mark" stroke="#ff9a9e" stroke-width="2.2" d="M44 33.6 C47.4 28.8 52 25.8 57 24.4 M61.6 23.6 h.1"/>' +
+          '<g class="fr-mark" stroke="#fff3df" stroke-width="1.5">' + frBoth(key) + '</g>' +
+          '<path class="fr-part" fill="#fff3df" d="M34.4 43.4 Q80 34.6 125.6 43.4 C129.4 44.4 129.4 49 125.6 50 Q80 41.2 34.4 50 C30.6 49 30.6 44.4 34.4 43.4 Z"/>' +
+          '<path class="fr-mark" stroke="#e8545f" stroke-width="1.4" d="M37 46.8 Q80 38.2 123 46.8"/>' +
+          '<g transform="translate(76.6 13.6) rotate(-10)"><path class="fr-part" fill="#fffdf6" d="M-11.4 1.6 C-11.6 -4.6 -7 -8.2 -1.4 -8 C4.6 -7.8 9.6 -3.4 12.6 2.6 C14 6.4 9.6 7.6 1 7.4 C-7 7.4 -11.2 6.4 -11.4 1.6 Z"/>' +
+          '<path class="fr-thin" fill="#ffab2e" d="M-7.4 1.4 C-7.4 -2.6 -4.4 -4.4 -1 -4.2 C2.8 -4 5.2 -1.2 5 1.8 C4.6 5 -7 5 -7.4 1.4 Z"/><path class="fr-mark" stroke="#ffe2a0" stroke-width="1.4" d="M-4.8 .2 Q-4.4 -1.6 -2.4 -1.9"/></g>' +
+          [[60.6, 22.6], [101.4, 23.2]].map(function (c) { return '<circle class="fr-thin" fill="#8ccf78" cx="' + c[0] + '" cy="' + c[1] + '" r="3.7"/><circle class="fr-mark" stroke="#4f9a55" stroke-width=".7" fill="#ecf9da" cx="' + c[0] + '" cy="' + c[1] + '" r="1.7"/>'; }).join('');
       })() + '</g>'
     },
     {
       id: 'happicoat', slot: 'body', label: 'Cook\'s jacket', layer: 'body', sleeves: true, icon: '8 100 144 46', mini: '46 100 68 44',
       lines: ['welcome, welcome!', 'order up!', 'the broth took all night'],
-      // a short indigo cook's jacket: a wide cream collar band with red bars, a white shirt under it, rolling waves along the hem and a red sash
-      svg: frock('happicoat', FR_V, '#4663a8', '<path class="fr-part" fill="#fffdf6" d="M54 109 Q80 113 106 109 L80 126 Z"/><path class="fr-mark" stroke="#d9cfbf" stroke-width="1.1" d="M80 113 V122"/>' + frHem('#33498a', 4.4, 1.03),
-        '<path class="fr-mark" stroke="#a9c1ee" stroke-width="1.2" d="' + [[24, 116.4], [35.4, 121.6], [47.4, 125.2], [136, 116.4], [124.6, 121.6], [112.6, 125.2]].map(function (p) {
-          return [5.4, 3.2, 1.1].map(function (r) { return 'M' + (p[0] - r).toFixed(1) + ' ' + p[1] + ' a' + r + ' ' + r + ' 0 0 1 ' + (2 * r) + ' 0'; }).join(' ');
-        }).join(' ') + '"/>' +
-        '<path class="fr-mark" stroke="var(--pet-ink)" stroke-width="7.4" d="M2 112 Q80 149.6 158 112"/><path class="fr-mark" stroke="#e8545f" stroke-width="5" d="M2 112 Q80 149.6 158 112"/><path class="fr-mark" stroke="#ff8f95" stroke-width="1.1" d="M2 110.8 Q80 148.4 158 110.8"/>',
-        '<path class="fr-part" fill="#fff3df" d="M145 106 Q114 107.6 94 111.4 L77.6 123 L81.4 127.6 L97 116.6 Q116 112.6 146.6 110.6 Z"/>' +
-        '<path class="fr-part" fill="#fff3df" d="M15 106 Q46 107.6 66 111.4 L85.6 125 L82 129.4 L63 116.6 Q44 112.6 13.4 110.6 Z"/>' +
-        '<path class="fr-mark" stroke="#e8545f" stroke-width="2" d="M42 109.6 L41 112 M51 110.8 L49.8 113.4 M60 112.6 L58.4 115.2 M69 116.4 L67 119 M118 109.6 L119 112 M109 110.8 L110.2 113.4 M100 112.6 L101.6 115.2 M91 116.4 L93 119"/>' +
-        '<g transform="translate(80 131.6) scale(1.35)">' + frBow(0, 0, '#ff7a80') + '</g>')
+      // a short indigo cook's jacket: a wide cream collar with red bars down the front, a white shirt under it, rolling waves along the hem and a red cord tied in a bow
+      svg: frock('happicoat', FR_V, '#4663a8', '<path class="fr-part" fill="#fffdf6" d="M54 109 Q80 113 106 109 L80 126 Z"/>' + frHem('#fff3df', 4.2, 1.03),
+        [-4, -3, -2, -1, 1, 2, 3, 4].map(function (i) {   // one row of big rolling waves along the hem
+          var x = 80 + i * 17.4 - (i < 0 ? -1 : 1) * 1.6, y = 135 - Math.pow((x - 80) / 66, 2) * 19;
+          return [8.2, 5.4, 2.6].map(function (r) { return '<path class="fr-mark" stroke="#b9cdf4" stroke-width="1.5" d="M' + (x - r).toFixed(1) + ' ' + y.toFixed(1) + ' a' + r + ' ' + r + ' 0 0 1 ' + 2 * r + ' 0"/>'; }).join('');
+        }).join(''),
+        // the wide collar runs down both sides of the front to the hem, tied with a red cord
+        frBoth('<path class="fr-part" fill="#fff3df" d="M15 106 Q46 107.6 66 111.4 L74.4 117 Q80 121 80 126 V139.4 H73 V128 Q72.6 123.4 67.6 120 L62 116.4 Q44 112.4 13.6 110.6 Z"/>' +
+          '<path class="fr-mark" stroke="#e8545f" stroke-width="1.9" d="M41.6 109.8 L40.8 111.6 M50.6 111 L49.6 113 M59.6 112.8 L58.2 114.8 M68 116 L66 118"/>') +
+        '<g transform="translate(80 127.4) scale(1.5)"><path class="fr-mark" stroke="var(--pet-ink)" stroke-width="2.6" d="M-1 .6 L-3 5 M1 .6 L3 5"/><path class="fr-mark" stroke="#ff7a80" stroke-width="1.2" d="M-1 .6 L-3 5 M1 .6 L3 5"/>' + frBow(0, 0, '#ff7a80') + '</g>')
     },
     {
       id: 'narutocheeks', slot: 'face', label: 'Fishcake cheeks', icon: '32 92 96 20', mini: '105 91 22 22',
@@ -3088,54 +3114,61 @@ function boa() {
       svg: '<g class="face-naruto">' + [[44, 1], [116, -1]].map(function (c) {
         var edge = '', d = 'M0 0';
         for (var i = 0; i < 10; i++) { var a = i * Math.PI / 5; edge += '<circle cx="' + (Math.cos(a) * 5.8).toFixed(1) + '" cy="' + (Math.sin(a) * 5.8).toFixed(1) + '" r="2.3"/>'; }
-        for (i = 1; i <= 26; i++) { var b = i * .42, r = i * .19; d += ' L' + (Math.cos(b) * r).toFixed(1) + ' ' + (Math.sin(b) * r).toFixed(1); }
+        for (i = 1; i <= 44; i++) { var b = i * .25, r = i * .112; d += ' L' + (Math.cos(b) * r).toFixed(1) + ' ' + (Math.sin(b) * r).toFixed(1); }
         return '<g transform="translate(' + c[0] + ' 102) scale(' + c[1] + ' 1)"><g fill="var(--pet-ink)" stroke="var(--pet-ink)" stroke-width="2">' + edge + '</g><g fill="#fffdf6">' + edge + '<circle r="6"/></g><path class="fr-mark" stroke="#ff7fa3" stroke-width="1.9" d="' + d + '"/></g>';
       }).join('') + '</g>'
     },
     {
       id: 'chopsticks', slot: 'hand', label: 'Noodle chopsticks', icon: '106 70 66 66',
       lines: ['do not let go', 'long noodle, long life', 'sluuuurp'],
-      // two red lacquer chopsticks holding up a bunch of noodles that sways (styles.css, noodle-sway), with a slice of spring onion
-      svg: '<g class="hand-chopsticks" transform="translate(133.4 123.6) rotate(6)">' +
-        '<path class="fr-mark" stroke="var(--pet-ink)" stroke-width="4.8" d="M-4 9 L8 -45"/><path class="fr-mark" stroke="#d9404d" stroke-width="2.8" d="M-4 9 L8 -45"/>' +
-        '<path class="fr-mark" stroke="var(--pet-ink)" stroke-width="4.8" d="M2.6 9 L17 -43.4"/><path class="fr-mark" stroke="#e8545f" stroke-width="2.8" d="M2.6 9 L17 -43.4"/>' +
-        '<path class="fr-mark" stroke="#ffd36b" stroke-width="2.8" d="M3.6 5.6 L4.9 1 M-3.2 5.6 L-2.2 1"/>' +
-        '<g class="noodle-sway">' + (function () {
-          // four long noodles hanging down on the outer side, one curled at its end, bunched together over the sticks
-          var out = '';
-          ['M8.4 -36 C5.4 -29 11.4 -24 8 -16.6 C6.4 -12.6 9.4 -10.4 11 -12.6', 'M12.6 -36.6 C10.4 -28 16.4 -22 12.8 -12 C11 -6.4 13.4 -2.6 16.4 -4.6 C18.6 -6.2 17.4 -9 15.6 -8.2',
-            'M17 -36.4 C15 -28 21.4 -23 18 -14.6 C16.8 -11 18.6 -8.6 20.4 -9.8', 'M20.8 -35 C20 -28 25.6 -25 23 -18.6'].forEach(function (d) {
-            out += '<path class="fr-mark" stroke="var(--pet-ink)" stroke-width="5" d="' + d + '"/><path class="fr-mark" stroke="#ffe08f" stroke-width="3" d="' + d + '"/>';
-          });
-          return out + '<path class="fr-part" fill="#ffe08f" d="M4.6 -35 C5 -40.6 10 -42 14 -41.4 C19.6 -41.8 24 -39.4 23.8 -34.4 C21 -31.8 7.4 -31.8 4.6 -35 Z"/><path class="fr-mark" stroke="#e8b84a" stroke-width="1.1" d="M8.4 -34.6 Q9 -38.4 12 -39.6 M13 -34 Q13.6 -37.6 16 -39.2 M17.8 -34.4 Q18.6 -36.8 20.4 -38"/>';
-        })() + '<circle class="fr-thin" fill="#9ed68a" cx="21.4" cy="-28.6" r="3.1"/><circle fill="#e9f8d4" cx="21.4" cy="-28.6" r="1.4"/></g>' +
+      // two red lacquer chopsticks held up and outwards, a bunch of curly noodles laid over them that swings (styles.css, noodle-sway), with a ring of spring onion
+      svg: '<g class="hand-chopsticks" transform="translate(133.4 123.6)">' + ['M-5.4 8 L25.4 -46', 'M1.4 10 L31 -43'].map(function (d) {
+          return '<path class="fr-mark" stroke="var(--pet-ink)" stroke-width="4.8" d="' + d + '"/><path class="fr-mark" stroke="#e8545f" stroke-width="2.7" d="' + d + '"/>';
+        }).join('') +
+        '<path class="fr-mark" stroke="#ffd36b" stroke-width="2.7" d="M-3.8 5.2 L-1.6 1.4 M3 7.2 L5.2 3.4"/>' +
+        // the noodles laid over both sticks, short on the inside and long on the outside, turned so they hang straight down from his raised paw
+        '<g transform="translate(21.2 -29) rotate(18)"><g class="noodle-sway">' + noodles([[7.3, 15, 25, -1], [4.5, 21, 32, 1], [1.7, 12, 22, 1]].map(function (n) {
+          var r = n[0], n1 = Math.round(n[1] / 5), h = n[1] / n1, up = '';
+          for (var i = 0; i < n1; i++) up = ' q' + (i % 2 ? -2.4 : 2.4) + ' ' + (-h / 2).toFixed(1) + ' 0 ' + (-h).toFixed(1) + up;   // (the inner end, drawn upwards)
+          return 'M' + (-r) + ' ' + n[1] + up + ' A' + r + ' ' + (r * .9).toFixed(1) + ' 0 0 1 ' + r + ' 0' + curly(r, 0, n[2], 1.2, n[3]);
+        }), 2.2) + '<circle class="fr-thin" fill="#8ccf78" cx="4.6" cy="7.6" r="3.5"/><circle class="fr-mark" stroke="#4f9a55" stroke-width=".7" fill="#ecf9da" cx="4.6" cy="7.6" r="1.6"/></g></g>' +
         '</g>'
     },
     {
       id: 'tabi', slot: 'feet', label: 'Split-toe socks', icon: '40 126 80 24', mini: '46 129 24 20',
       lines: ['two toes are plenty', 'quiet as steam', 'sock and a half'],
       svg: '<g class="feet-tabi">' + [58, 102].map(function (x) {
-        // an indigo sock with a cream sole, a split between the toes, white rolling waves over the top and two gold clasps at the ankle
-        var o = x < 80 ? 1 : -1;   // the big toe is on the inner side
-        return '<path class="fr-part" fill="#4663a8" d="M' + (x - 6.6) + ' 131.4 H' + (x + 6.6) + ' L' + (x + 7.6) + ' 137.4 C' + (x + 11) + ' 140 ' + (x + 10.4) + ' 144.6 ' + (x + 8) + ' 145.6 H' + (x - 8) + ' C' + (x - 10.4) + ' 144.6 ' + (x - 11) + ' 140 ' + (x - 7.6) + ' 137.4 Z"/>' +
-          '<path class="fr-part" fill="#fff3df" d="M' + (x - 9) + ' 144.2 H' + (x + 9) + ' Q' + (x + 9.6) + ' 147 ' + (x + 7) + ' 147.2 H' + (x - 7) + ' Q' + (x - 9.6) + ' 147 ' + (x - 9) + ' 144.2 Z"/>' +
-          '<path class="fr-mark" stroke="var(--pet-ink)" stroke-width="1.5" d="M' + (x + o * 2.6) + ' 146.8 V139.8"/>' +
-          '<path class="fr-mark" stroke="#a9c1ee" stroke-width="1.1" d="M' + (x - o * 7) + ' 142.6 a2.6 2.6 0 0 ' + (o > 0 ? 1 : 0) + ' ' + (o * 5.2) + ' 0 M' + (x - o * 5.5) + ' 142.6 a1.1 1.1 0 0 ' + (o > 0 ? 1 : 0) + ' ' + (o * 2.2) + ' 0"/>' +
-          '<path class="fr-mark" stroke="#ffd36b" stroke-width="1.6" d="M' + (x - o * 5.4) + ' 133.8 h' + (o * 2.4) + ' M' + (x - o * 5.6) + ' 136.4 h' + (o * 2.4) + '"/>';
+        // a soft indigo sock: the big toe apart from the rest, a cream cuff, white rolling waves over the toes and two gold clasps at the ankle
+        var o = x < 80 ? 1 : -1, q = function (dx, y) { return (x + o * dx).toFixed(1) + ' ' + y; };   // (the big toe is on the inner side)
+        return '<path class="fr-part" fill="#4663a8" d="M' + q(-6, 132) + ' C' + q(-7, 136) + ' ' + q(-11.4, 137.6) + ' ' + q(-11, 142.6) + ' C' + q(-10.6, 147) + ' ' + q(-6, 147.4) + ' ' + q(-2.4, 147.4) + ' C' + q(.8, 147.4) + ' ' + q(1.8, 146) + ' ' + q(2, 141) +
+          ' C' + q(2.2, 146) + ' ' + q(3.4, 147.4) + ' ' + q(6, 147.4) + ' C' + q(9.4, 147.2) + ' ' + q(10.4, 144.6) + ' ' + q(9.8, 141.4) + ' C' + q(9.4, 138) + ' ' + q(6.8, 136.4) + ' ' + q(6, 132) + ' Z"/>' +
+          '<path class="fr-mark" stroke="#b9cdf4" stroke-width="1.1" d="M' + q(-8.4, 144.6) + ' a3.4 3.4 0 0 ' + (o > 0 ? 1 : 0) + ' ' + (o * 6.8) + ' 0 M' + q(-6.6, 144.6) + ' a1.6 1.6 0 0 ' + (o > 0 ? 1 : 0) + ' ' + (o * 3.2) + ' 0"/>' +
+          '<path class="fr-mark" stroke="#ffd36b" stroke-width="1.6" d="M' + q(-5.4, 137) + ' h' + (o * 2.6) + ' M' + q(-6.4, 139.6) + ' h' + (o * 2.6) + '"/>' +
+          '<path class="fr-part" fill="#fff3df" d="M' + (x - 6.4) + ' 130.4 H' + (x + 6.4) + ' Q' + (x + 8) + ' 132.2 ' + (x + 6.4) + ' 134 H' + (x - 6.4) + ' Q' + (x - 8) + ' 132.2 ' + (x - 6.4) + ' 130.4 Z"/>';
       }).join('') + '</g>'
     },
     // ---- build 839: the Under the Sea duo pack (a jellyfish, a mermaid) ----
     {
       id: 'jellyhat', slot: 'hat', snug: true, tuck: true, label: 'Jellyfish hat', icon: '14 -2 132 96', mini: '16 -2 128 92',
       lines: ['wobble wobble', 'no bones about it', 'boop, but gently'],
-      // a see-through pink jellyfish: his head shows through the dome, four rings on top like a moon jelly, a frilly edge and tentacles that sway beside his face
+      // a see-through pink jellyfish: his head shows through the dome, four rings on top like a moon jelly, a frilly edge and tapering tentacles that sway beside his face
       // (styles.css, jelly-sway) and a soft glow at night (.jelly-glow)
       svg: '<g class="hat-jelly">' +
         '<g class="jelly-glow">' + [34, 24, 14].map(function (w) { return '<path class="fr-mark" stroke="#ffe0f4" stroke-width="' + w + '" opacity=".2" d="M25 54 C22.6 25 50 9 80 9 C110 9 137.4 25 135 54"/>'; }).join('') + '</g>' +
         (function () {
-          function arm(d, w, fill, i) { return '<g class="jelly-arm" style="--i:' + i + '"><path class="fr-mark" stroke="var(--pet-ink)" stroke-width="' + (w + 2.4) + '" d="' + d + '"/><path class="fr-mark" stroke="' + fill + '" stroke-width="' + w + '" d="' + d + '"/></g>'; }
-          var L1 = 'M35 50 C29 58 39 64 33 72 C29 78 34 83 31 88', L2 = 'M27 50 C21 57 30 62 25 69 C22 73 25 77 23 80';
-          var side = arm(L2, 3, '#cfb5f7', 0) + arm(L1, 4.4, '#ffb3d9', 1);
+          // one tentacle: a wavy line down from (x, y) that gets thinner to its tip; `frill` scallops its edges
+          function arm(x, y, len, amp, w, frill, fill, i) {
+            var l = [], r = [], n = 40, mid = '';
+            for (var j = 0; j <= n; j++) {
+              var t = j / n, cx = x + Math.sin(t * 7.6) * amp * Math.min(1, t * 3), hw = w * (1 - t * .5), cy = y + len * t, f = frill * (1 - Math.pow(t, 5));
+              l.push([cx - hw - f * Math.abs(Math.sin(t * 14)), cy]); r.unshift([cx + hw + f * Math.abs(Math.cos(t * 14)), cy]);
+              if (j > 5 && j < 35) mid += (mid ? ' L' : 'M') + cx.toFixed(1) + ' ' + cy.toFixed(1);
+            }
+            var tip = w * .5, d = 'M' + l.map(function (q) { return q[0].toFixed(1) + ' ' + q[1].toFixed(1); }).join(' L') + ' Q' + l[n][0].toFixed(1) + ' ' + (y + len + tip * 1.6).toFixed(1) + ' ' + ((l[n][0] + r[0][0]) / 2).toFixed(1) + ' ' + (y + len + tip * 1.6).toFixed(1) +
+              ' T' + r.map(function (q) { return q[0].toFixed(1) + ' ' + q[1].toFixed(1); }).join(' L') + ' Z';
+            return '<g class="jelly-arm" style="--i:' + i + '"><path class="fr-thin" stroke-linejoin="round" fill="' + fill[0] + '" d="' + d + '"/><path class="fr-mark" stroke="' + fill[1] + '" stroke-width="' + (w * .5).toFixed(1) + '" d="' + mid + '"/></g>';
+          }
+          var side = arm(26, 52, 27, 1.8, 2.3, 0, ['#cdb6f7', '#eadfff'], 0) + arm(35, 50, 33, 2, 3, 1.5, ['#ffb3d9', '#ffdcee'], 1);
           return side + '<g transform="translate(160 0) scale(-1 1)">' + side + '</g>';
         })() +
         '<path fill="#ffacd6" opacity=".5" d="M24.6 55 C22.6 25 50 9 80 9 C110 9 137.4 25 135.4 55 C120 46.4 104 43.6 80 43.6 C56 43.6 40 46.4 24.6 55 Z"/>' +
@@ -3152,7 +3185,7 @@ function boa() {
             var t = i / 12, u = 1 - t, x = (26 * u * u * u + 132 * u * u * t + 348 * u * t * t + 134 * t * t * t).toFixed(1), y = 54.6 * u * u * u + 121.2 * u * u * t + 121.2 * u * t * t + 54.6 * t * t * t;
             edge += '<circle cx="' + x + '" cy="' + (y + 2).toFixed(1) + '" r="6.2"/>'; lilac += '<circle cx="' + x + '" cy="' + (y + 2).toFixed(1) + '" r="4.9"/>'; pink += '<circle cx="' + x + '" cy="' + (y - 1.4).toFixed(1) + '" r="4.9"/>';
           }
-          return '<g fill="var(--pet-ink)">' + edge + '</g><g fill="#d9c4f7">' + lilac + '</g><g fill="#ffd0e8">' + pink + '</g>';
+          return '<g fill="var(--pet-ink)">' + edge + '</g><g fill="#d9c4f7">' + lilac + '</g><g fill="#ffd0e8" stroke="#f9b0d5" stroke-width=".9">' + pink + '</g>';
         })() +
         '</g>'
     },
@@ -3183,11 +3216,11 @@ function boa() {
       id: 'bubblewand', slot: 'hand', label: 'Bubble wand', icon: '104 66 70 70',
       lines: ['one big one…', 'catch it, quick!', 'pop! again!'],
       // a lilac wand with a heart-shaped loop full of soap film; three bubbles drift up from it and fade (styles.css, wand-bubble)
-      svg: '<g class="hand-bubblewand" transform="translate(133.4 123.6) rotate(12)">' +
+      svg: '<g class="hand-bubblewand" transform="translate(133.4 123.6) rotate(32)">' +
         '<path class="fr-mark" stroke="var(--pet-ink)" stroke-width="5.4" d="M0 8 V-19"/><path class="fr-mark" stroke="#b79be8" stroke-width="3.2" d="M0 8 V-19"/><path class="fr-mark" stroke="#e3d4fb" stroke-width="1.1" d="M-.8 4 V-15"/>' +
-        '<path fill="#dff3ff" opacity=".75" d="' + heartPath(0, -29, 9) + '"/><path class="fr-mark" stroke="#ffc3e0" stroke-width="2" opacity=".9" d="M-5 -31 Q-3.6 -26 1 -23.6"/><path class="fr-mark" stroke="#fff" stroke-width="1.8" d="M3 -33.6 Q6 -34.4 7.4 -31.8"/>' +
+        '<path fill="#e4f5ff" d="' + heartPath(0, -29, 9) + '"/><path class="fr-mark" stroke="#ffc3e0" stroke-width="2" opacity=".9" d="M-5 -31 Q-3.6 -26 1 -23.6"/><path class="fr-mark" stroke="#fff" stroke-width="1.8" d="M3 -33.6 Q6 -34.4 7.4 -31.8"/>' +
         '<path class="fr-mark" stroke="var(--pet-ink)" stroke-width="5" d="' + heartPath(0, -29, 9) + '"/><path class="fr-mark" stroke="#b79be8" stroke-width="2.8" d="' + heartPath(0, -29, 9) + '"/>' +
-        [[13, -36, 4.4, 0], [19, -24, 3, 1], [9, -46, 2.6, 2]].map(function (b) {
+        [[-1, -46, 4.2, 0], [9, -44, 2.8, 1], [-9, -42, 2.4, 2]].map(function (b) {
           return '<g class="wand-bubble" style="--i:' + b[3] + '"><circle fill="#e2f4ff" fill-opacity=".8" stroke="#6aaedb" stroke-width="1.2" cx="' + b[0] + '" cy="' + b[1] + '" r="' + b[2] + '"/><circle fill="#fff" cx="' + (b[0] - b[2] * .35).toFixed(1) + '" cy="' + (b[1] - b[2] * .35).toFixed(1) + '" r="' + (b[2] * .27).toFixed(1) + '"/></g>';
         }).join('') +
         '</g>'
@@ -3196,14 +3229,15 @@ function boa() {
       id: 'pearlslippers', slot: 'feet', label: 'Pearl slippers', icon: '40 126 80 24', mini: '46 129 24 20',
       lines: ['found inside a clam', 'soft landing', 'shimmer, step, shimmer'],
       svg: '<g class="feet-pearl">' + [58, 102].map(function (x) {
-        // a round slipper with a mother-of-pearl shimmer, a frilled opening and a pearl on the toe
-        var frill = '', ink = '';
-        for (var i = 0; i < 5; i++) { var c = 'cx="' + (x - 6 + i * 3) + '" cy="' + (134.6 - (i % 4 ? 1 : 0)) + '"'; ink += '<circle ' + c + ' r="3"/>'; frill += '<circle ' + c + ' r="2"/>'; }
-        return '<g fill="var(--pet-ink)">' + ink + '</g><g fill="#ffc3e0">' + frill + '</g>' +
-          '<path class="fr-part" fill="#fdf6ff" d="M' + (x - 9) + ' 137 Q' + x + ' 134.6 ' + (x + 9) + ' 137 C' + (x + 11.4) + ' 140 ' + (x + 11) + ' 145 ' + (x + 7.6) + ' 146.4 Q' + x + ' 147.8 ' + (x - 7.6) + ' 146.4 C' + (x - 11) + ' 145 ' + (x - 11.4) + ' 140 ' + (x - 9) + ' 137 Z"/>' +
-          '<path fill="#e3d4fb" d="M' + (x - 9.4) + ' 142.4 Q' + x + ' 146.4 ' + (x + 9.4) + ' 142.4 Q' + (x + 9) + ' 145.4 ' + (x + 7) + ' 145.8 Q' + x + ' 147 ' + (x - 7) + ' 145.8 Q' + (x - 9) + ' 145.4 ' + (x - 9.4) + ' 142.4 Z"/>' +
-          '<path class="fr-mark" stroke="#bfe0fb" stroke-width="1.6" d="M' + (x - 7.4) + ' 140.8 Q' + (x - 7) + ' 138.8 ' + (x - 5) + ' 138.2"/>' +
-          '<circle class="fr-thin" fill="#fffdfa" cx="' + x + '" cy="140.4" r="2.9"/><circle fill="#ffd9ea" cx="' + (x + .8) + '" cy="141.2" r="1.3"/><circle fill="#fff" cx="' + (x - 1) + '" cy="139.4" r=".8"/>';
+        // a soft round slipper shaped like a little clam: ribs over the toes, a scalloped edge, a pink bow with a pearl
+        var rib = '', o = 'M' + (x - 10.4) + ' 143';
+        for (var i = 0; i < 5; i++) o += ' a2.08 2.3 0 0 0 4.16 0';
+        [-7, -3.6, 0, 3.6, 7].forEach(function (d) { rib += 'M' + (x + d * .42).toFixed(1) + ' 137.6 Q' + (x + d * .95).toFixed(1) + ' 139.4 ' + (x + d) + ' 142.4 '; });
+        return '<path class="fr-part" fill="#d9c4f7" d="M' + (x - 9.6) + ' 142 H' + (x + 9.6) + ' Q' + (x + 11) + ' 147.4 ' + (x + 6.6) + ' 147.4 H' + (x - 6.6) + ' Q' + (x - 11) + ' 147.4 ' + (x - 9.6) + ' 142 Z"/>' +
+          '<path class="fr-part" fill="#fff6fb" d="' + o + ' C' + (x + 11.4) + ' 137.4 ' + (x + 6) + ' 133 ' + x + ' 133 C' + (x - 6) + ' 133 ' + (x - 11.4) + ' 137.4 ' + (x - 10.4) + ' 143 Z"/>' +
+          '<path class="fr-mark" stroke="#f3b9d8" stroke-width="1.2" d="' + rib + '"/>' +
+          '<path class="fr-mark" stroke="#bfe0fb" stroke-width="1.4" d="M' + (x - 8.2) + ' 140 Q' + (x - 7.6) + ' 137.6 ' + (x - 6) + ' 136.2"/>' +
+          shoeBow(x, 135, .95, '#ff9fcb') + '<circle class="fr-thin" fill="#fffdfa" cx="' + x + '" cy="135" r="2.1"/><circle fill="#ffd9ea" cx="' + (x + .5) + '" cy="135.6" r=".9"/>';
       }).join('') + '</g>'
     },
     {
@@ -3229,7 +3263,7 @@ function boa() {
     {
       id: 'scaledress', slot: 'body', label: 'Mermaid scale dress', layer: 'body', sleeves: true, icon: '8 100 144 50', mini: '46 100 68 48',
       lines: ['every scale counted', 'half fish, half snack', 'swish swish'],
-      // rows of round scales from mint to lilac, a cream shell edge at the neckline with a pearl, and a see-through fin for a hem
+      // rows of round scales from mint to lilac, a cream edge at the neckline with a coral shell and a pearl (one shell upright: two halves side by side read as lips), and a see-through fin for a hem
       svg: (function () {
         var scales = '', tones = ['#a5ead6', '#7fdccf', '#74c9dd', '#94b6ee', '#b5a3f0'];
         for (var row = 4; row >= 0; row--) for (var i = -1; i < 12; i++) {   // the lowest row first, so each row overlaps the one under it
@@ -3245,9 +3279,11 @@ function boa() {
           rays += 'M' + mx.toFixed(1) + ' ' + my.toFixed(1) + ' L' + (tip[0] - dx * .2).toFixed(1) + ' ' + (tip[1] - 2.4).toFixed(1) + ' ';
         }
         return frock('scaledress', FR_ROUND, '#b5a3f0', '<path class="fr-part" fill="#cdbdf8" d="' + fin + ' Z"/><path class="fr-mark" stroke="#9a86de" stroke-width="1.1" d="' + rays + '"/>', scales,
-          '<path class="fr-mark" stroke="var(--pet-ink)" stroke-width="4.4" d="M16.6 107.4 Q80 119.4 143.4 107.4"/><path class="fr-mark" stroke="#fff3df" stroke-width="2.4" d="M16.6 107.4 Q80 119.4 143.4 107.4"/>' +
-          frBoth('<path class="fr-part" fill="#ffb3bf" d="M79.6 121 C71 121.4 66.6 117 67 113.4 C68.4 111 71 111.4 71.6 112.4 C73 110.6 75.4 111 76 112.6 C77 111.6 78.8 111.8 79.6 113 Z"/><path class="fr-mark" stroke="#f0728a" stroke-width="1" d="M78 119 C74.6 117.6 72.4 115.6 71.6 114 M79 118.4 C77.4 116.6 76.6 115 76.4 114.4"/>') +
-          '<circle class="fr-thin" fill="#fffdfa" cx="80" cy="120.4" r="2.6"/><circle fill="#ffd9ea" cx="80.6" cy="121" r="1"/>');
+          '<path class="fr-part" fill="#fff3df" d="M15 106 Q80 118 145 106 L147 109.4 Q80 121.8 13 109.4 Z"/>' +
+          // one coral scallop shell in the middle with a pearl under it
+          '<path class="fr-part" fill="#ff9fb0" d="M77.4 121.6 C70.6 119.6 67.4 114.4 69 111 C70 109 72.4 109.2 73 110.2 C73.6 107.6 76.4 107.2 77.4 108.4 C78.4 106.6 81.6 106.6 82.6 108.4 C83.6 107.2 86.4 107.6 87 110.2 C87.6 109.2 90 109 91 111 C92.6 114.4 89.4 119.6 82.6 121.6 Z"/>' +
+          '<path class="fr-mark" stroke="#f0728a" stroke-width="1.1" d="M78.6 119.6 C75 117 73 114 72.4 111.8 M79.4 119 C78 116 77.4 113 77.2 110.4 M80.6 119 C82 116 82.6 113 82.8 110.4 M81.4 119.6 C85 117 87 114 87.6 111.8"/>' +
+          '<circle class="fr-thin" fill="#fffdfa" cx="80" cy="122.4" r="2.7"/><circle fill="#ffd9ea" cx="80.7" cy="123" r="1.1"/>');
       })()
     },
     {
@@ -3265,7 +3301,7 @@ function boa() {
       id: 'shellbag', slot: 'hand', label: 'Shell handbag', icon: '112 108 44 44', mini: '114 110 40 40',
       lines: ['room for one snack', 'clam shut', 'pearls go with everything'],
       // a lilac scallop shell handbag hanging from his paw on a string of pearls, with a gold clasp
-      svg: '<g class="hand-shellbag" transform="translate(133.4 123.6) rotate(-14)">' +
+      svg: '<g class="hand-shellbag" transform="translate(133.4 123.6) rotate(2)">' +
         '<path class="fr-mark" stroke="var(--pet-ink)" stroke-width="4" stroke-dasharray=".1 3" d="M-8 7 Q-7 -2.4 0 -2.4 Q7 -2.4 8 7"/><path class="fr-mark" stroke="#fffdfa" stroke-width="2.5" stroke-dasharray=".1 3" d="M-8 7 Q-7 -2.4 0 -2.4 Q7 -2.4 8 7"/>' +
         '<path class="fr-part" fill="#c9b3f5" d="M-4 6 C-10 5 -14.6 10 -14 14.6 C-13.6 17 -11.6 17.6 -10.4 16.8 C-9.8 20 -6.6 20.6 -5.2 19 C-4 21.8 4 21.8 5.2 19 C6.6 20.6 9.8 20 10.4 16.8 C11.6 17.6 13.6 17 14 14.6 C14.6 10 10 5 4 6 Z"/>' +
         '<path class="fr-mark" stroke="#9a7fdb" stroke-width="1.3" d="M-3 8.6 C-6.6 10 -9.4 12.6 -10.4 15 M-1.2 9.4 C-3 12 -4.6 15 -5 17.4 M1.2 9.4 C3 12 4.6 15 5 17.4 M3 8.6 C6.6 10 9.4 12.6 10.4 15"/>' +
@@ -3277,10 +3313,10 @@ function boa() {
       id: 'finshoes', slot: 'feet', label: 'Fin shoes', icon: '36 126 88 24', mini: '42 129 28 20',
       lines: ['flip flop flip', 'land legs, sea shoes', 'swims in puddles'],
       svg: '<g class="feet-fins">' + [58, 102].map(function (x) {
-        // a mint slipper with two rows of scales, a lilac fin standing out at the ankle and a pearl on the toe
+        // a mint slipper with two rows of scales, a coral fin standing out at the ankle and a pearl on the toe
         var o = x < 80 ? -1 : 1, q = function (dx, y) { return (x + o * dx).toFixed(1) + ' ' + y; };
-        return '<path class="fr-part" fill="#cdbdf8" d="M' + q(5, 137.6) + ' C' + q(9, 131) + ' ' + q(14, 129.6) + ' ' + q(16.6, 130.6) + ' Q' + q(14.6, 133) + ' ' + q(16.6, 135) + ' Q' + q(14, 136.4) + ' ' + q(15.4, 139.6) + ' Q' + q(11, 140.4) + ' ' + q(7, 142) + ' Z"/>' +
-          '<path class="fr-mark" stroke="#9a86de" stroke-width="1.1" d="M' + q(7.6, 137) + ' L' + q(13.6, 132.4) + ' M' + q(8, 139) + ' L' + q(13.4, 137.4) + '"/>' +
+        return '<path class="fr-part" fill="#ffb3bf" d="M' + q(5, 137.6) + ' C' + q(9, 131) + ' ' + q(14, 129.6) + ' ' + q(16.6, 130.6) + ' Q' + q(14.6, 133) + ' ' + q(16.6, 135) + ' Q' + q(14, 136.4) + ' ' + q(15.4, 139.6) + ' Q' + q(11, 140.4) + ' ' + q(7, 142) + ' Z"/>' +
+          '<path class="fr-mark" stroke="#f0728a" stroke-width="1.1" d="M' + q(7.6, 137) + ' L' + q(13.6, 132.4) + ' M' + q(8, 139) + ' L' + q(13.4, 137.4) + '"/>' +
           '<path class="fr-part" fill="#7fdccf" d="M' + (x - 7) + ' 134.4 Q' + x + ' 137.4 ' + (x + 7) + ' 134.4 C' + (x + 10.6) + ' 137.4 ' + (x + 11) + ' 144.6 ' + (x + 7.6) + ' 146.2 Q' + x + ' 147.8 ' + (x - 7.6) + ' 146.2 C' + (x - 11) + ' 144.6 ' + (x - 10.6) + ' 137.4 ' + (x - 7) + ' 134.4 Z"/>' +
           '<path class="fr-mark" stroke="#3f9fa3" stroke-width="1.1" d="M' + (x - 8.4) + ' 139.4 a2.8 2.6 0 0 0 5.6 0 a2.8 2.6 0 0 0 5.6 0 a2.8 2.6 0 0 0 5.6 0 M' + (x - 5.6) + ' 143 a2.8 2.4 0 0 0 5.6 0 a2.8 2.4 0 0 0 5.6 0"/>' +
           '<path class="fr-mark" stroke="#d6f7ee" stroke-width="1.4" d="M' + (x - 7.6) + ' 143.4 Q' + (x - 8.4) + ' 141.6 ' + (x - 8) + ' 140"/>' +

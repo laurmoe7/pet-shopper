@@ -2680,7 +2680,8 @@ html[data-scene="night-bed"] :is(.spin-lobes, .spin-blur), .pet.tucked :is(.spin
 .pet:not(.mini, .tucked) .jelly-arm { animation: jelly-sway 3.2s ease-in-out calc(var(--i, 0) * -.7s) infinite alternate; }
 @keyframes jelly-sway { from { rotate: -5deg; } to { rotate: 7deg; } }
 .pet:not(.mini, .tucked) .noodle-sway { animation: noodle-sway 1.5s ease-in-out infinite alternate; }
-@keyframes noodle-sway { from { rotate: -6deg; } to { rotate: 6deg; } }
+.pet:not(.mini, .tucked) .noodle-lock { animation-duration: 2.4s; }
+@keyframes noodle-sway { from { rotate: -5deg; scale: 1 .98; } 50% { scale: 1 1.05; } to { rotate: 5deg; scale: 1 .98; } }   /* a springy swing: longest in the middle */
 .pet:not(.mini, .tucked) .wand-bubble { animation: wand-bubble 3.6s ease-in calc(var(--i, 0) * -1.2s) infinite; }
 @keyframes wand-bubble { 0% { translate: -4px 9px; opacity: 0; } 18% { opacity: 1; } 80% { opacity: 1; } 100% { translate: 5px -13px; opacity: 0; } }
 html[data-scene="night-bed"] .pet :is(.jelly-arm.jelly-arm, .noodle-sway.noodle-sway, .wand-bubble.wand-bubble) { animation: none; }
