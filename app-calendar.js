@@ -61,7 +61,8 @@ function renderCalDay() {
     text.textContent = t.text + (t.time ? ' · ' + fmtTime(t.time) : '') + (t.repeat ? ' ↻' : '');
     text.className = 'cal-text';
     text.dataset.id = t.id;
-    text.title = 'Tap to edit';
+    text.setAttribute('data-notr', '');   // (typed: never translated)
+    text.title = T('Tap to edit');
     keyTap(text, 'Edit ' + t.text);
     var del = document.createElement('button');
     del.type = 'button'; del.className = 'text-btn cal-del'; del.dataset.id = t.id;

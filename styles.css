@@ -6,7 +6,7 @@
   --surface: #fffaf0;
   --surface-2: #f4e6cb;
   --ink: #523a2b;
-  --muted: #8a6f55;
+  --muted: #735740;
   --line: #d4b68a;
   --outline: #7b5a3d;
   /* outlines of the toy, lamp, bed, quilt, clipboard and teddy: the pet's own dark brown, in light and dark mode */
@@ -705,7 +705,7 @@ html .pet.ears-in :is(g[data-sp="bunny"], g[data-sp="mouse"], .dragon-horn, [dat
 /* ---------- developer tools ---------- */
 .build-label { margin: 8px 0 0; font-size: .75rem; color: var(--muted); text-align: center; }
 .dev-link { font-size: .8rem; color: var(--muted); text-decoration-color: var(--line); }
-.dev-warning { margin: 0; font-size: .85rem; font-weight: 700; color: var(--ink); background: var(--butter); border: 1.5px dashed var(--outline); border-radius: 14px; padding: 8px 12px; }
+.dev-warning { margin: 0; font-size: .85rem; font-weight: 700; color: #523a2b; background: var(--butter); border: 1.5px dashed var(--outline); border-radius: 14px; padding: 8px 12px; }
 .dev-actions { display: flex; flex-direction: column; gap: 8px; }
 .dev-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; padding: 0 8px 10px; }
 /* the developer tools are folded into sections (build 625) */
@@ -986,6 +986,7 @@ html.desktop-list .picker.room-sheet .picker-inner { max-height: calc(var(--shee
   font: inherit; font-size: 1.02rem; padding: 8px 0;
 }
 .add input::placeholder { color: var(--muted); opacity: .85; }
+@media (max-width: 380px) { .add input::placeholder { font-size: .88em; } }   /* (small phones: the whole hint fits, the dots too) */
 .add-preview { width: 30px; height: 30px; flex: none; }
 .add-preview img { width: 100%; height: 100%; display: block; animation: pop .25s cubic-bezier(.3, 1.6, .5, 1); }
 .add-btn { color: var(--accent-ink); font-weight: 800; cursor: pointer; flex: none; }
@@ -1084,7 +1085,7 @@ html.desktop-list .picker.room-sheet .picker-inner { max-height: calc(var(--shee
 }
 .goal > img { width: 40px; height: 40px; grid-row: span 3; }
 .goal-title { font-weight: 800; display: flex; justify-content: space-between; gap: 8px; }
-.goal-reward { font-weight: 700; font-size: .78rem; border-radius: 999px; padding: 0 8px; white-space: nowrap; }
+.goal-reward { align-self: flex-start; font-weight: 700; font-size: .78rem; line-height: 1.6; border-radius: 999px; padding: 1px 9px; white-space: nowrap; }
 .goal-text { font-size: .82rem; color: var(--muted); }
 .goal-bar { height: 10px; border-radius: 999px; background: var(--bg); border: 1.2px solid var(--line); overflow: hidden; }
 .goal-bar span { display: block; height: 100%; background: var(--accent); border-radius: 999px; }
@@ -2546,7 +2547,8 @@ html[data-list="todo"] .item:not(.done) .item-text { cursor: pointer; }
 .task-chips .pill-btn[aria-pressed="true"] { background: var(--accent); color: #fff; border-color: transparent; }
 /* the task sheet's rows (build 730): a label column, then the controls; the four due chips share one line */
 .task-due { flex-wrap: nowrap; gap: 6px; }
-.task-due .pill-btn { flex: 1 1 0; min-width: 0; padding: 7px 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: .8rem; }
+.task-due .pill-btn { flex: 1 1 auto; min-width: 0; padding: 7px 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: .8rem; }
+@media (max-width: 400px) { .task-due { gap: 4px; } .task-due .pill-btn { padding: 7px 2px; font-size: .74rem; letter-spacing: -.01em; } }
 .task-row { display: flex; align-items: center; gap: 6px; min-height: 40px; }
 /* (build 731) Cancel and Save sit by the title, always in view; the rows are in two soft panels, when and repeat */
 .task-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
@@ -2555,14 +2557,14 @@ html[data-list="todo"] .item:not(.done) .item-text { cursor: pointer; }
 .task-card > * + *, #untilField .task-row + .task-row { margin-top: 10px; }
 .pet-sheet .picker-inner > .task-card + .task-card { margin-top: 10px; }
 html:root[data-skin="quest"] .task-card { border-radius: 4px; background: rgba(0, 0, 0, .22); }
-.task-row-label { flex: none; width: 4.2em; font-size: .9rem; font-weight: 800; color: color-mix(in srgb, var(--ink) 70%, transparent); }
+.task-row-label { flex: none; width: 4.6em; font-size: .9rem; font-weight: 800; color: color-mix(in srgb, var(--ink) 70%, transparent); }
 .task-row .task-select { flex: 1; width: auto; min-width: 0; }
 .task-row input.task-date { flex: none; }
 .task-colon { font-weight: 800; color: var(--muted); }
 .task-x { flex: none; width: 30px; height: 30px; margin-left: 2px; padding: 0; border: 0; border-radius: 50%; background: transparent; color: var(--muted); font: inherit; font-size: .9rem; font-weight: 800; cursor: pointer; }
 .task-x:hover, .task-x:focus-visible { background: var(--hl-soft); color: var(--ink); outline: none; }
 .task-x[hidden] { display: none; }
-.task-dow { margin-left: calc(4.2em + 6px); }
+.task-dow { margin-left: calc(4.6em * .9 + 6px); }
 .task-note[hidden] { display: none; }
 .task-card .task-note { margin: 10px 0 0; padding-top: 10px; border-top: 1.5px dashed var(--line); color: var(--ink); opacity: .8; }
 .task-card .task-note:not(.warn)::before { content: "↻ "; font-weight: 800; }
@@ -2675,7 +2677,7 @@ html[data-list="todo"] #pet.wishing[data-arms="idle"]:not(.desk):not(.tucked) .a
 @keyframes spinner-spin { 0% { rotate: 0deg; animation-timing-function: ease-in; } 14% { rotate: 360deg; animation-timing-function: linear; } 46% { rotate: 2160deg; animation-timing-function: ease-out; } 66%, 100% { rotate: 2880deg; } }
 @keyframes spinner-blur { 0%, 14% { opacity: 0; } 22%, 42% { opacity: .55; } 54%, 100% { opacity: 0; } }
 html[data-scene="night-bed"] :is(.spin-lobes, .spin-blur), .pet.tucked :is(.spin-lobes, .spin-blur) { animation: none; }
-/* build 839: the jellyfish hat's tentacles sway, the noodles on the chopsticks and over the rim of the bowl hat swing, bubbles drift up from the wand (not on the small copies in the shop and closet, not in bed) */
+/* build 840: the jellyfish hat's tentacles sway, the noodles on the chopsticks and over the rim of the bowl hat swing, bubbles drift up from the wand (not on the small copies in the shop and closet, not in bed) */
 .jelly-arm, .noodle-sway { transform-box: fill-box; transform-origin: 50% 0; }
 .pet:not(.mini, .tucked) .jelly-arm { animation: jelly-sway 3.2s ease-in-out calc(var(--i, 0) * -.7s) infinite alternate; }
 @keyframes jelly-sway { from { rotate: -5deg; } to { rotate: 7deg; } }
@@ -3118,7 +3120,7 @@ html:root[data-skin="quest"] .task-sheet .task-head .task-confirm .pill-btn.task
 .cal-extra select { max-width: 120px; }
 .cal-extra .cal-add-btn { margin-left: auto; }
 .cal-list li .cal-text { cursor: pointer; }
-.cal-pen { color: var(--muted); font-size: .8rem; flex: none; }
+.cal-list li .cal-pen { color: var(--muted); font-size: .8rem; flex: none; }
 .task-name-input { width: 100%; box-sizing: border-box; font: inherit; font-weight: 800; font-size: 1.05rem; color: var(--ink); background: var(--paper); border: 1.5px solid var(--line); border-radius: 12px; padding: 6px 10px; margin: 0; }
 /* make room for the fuller add form inside the calendar sheet */
 .cal-sheet .cal-cell { height: 33px; min-height: 33px; max-height: 33px; padding-bottom: 3px; }
@@ -3161,6 +3163,8 @@ html:root select:disabled { opacity: .55; }
 .dress-panel .species-grid button, .dress-panel .hat-strip button { border: 2px solid var(--paper-edge); border-radius: 22px; background: var(--paper); box-shadow: 0 3px 0 var(--shadow); padding: 8px 4px 7px; gap: 4px; font-size: .8rem; }
 .dress-panel .species-grid button:active, .dress-panel .hat-strip button:active { translate: 0 2px; box-shadow: 0 1px 0 var(--shadow); }
 .dress-panel .species-grid .pet.mini { background: radial-gradient(circle at 50% 55%, var(--paper-cell) 0 62%, transparent 64%); border-radius: 50%; }
+@media (max-width: 400px) { .dress-panel .hat-strip button { padding-left: 1px; padding-right: 1px; font-size: .72rem; letter-spacing: -.01em; } }
+@media (max-width: 420px) { html:root[data-skin="sweet"] .dress-panel .hat-strip button { padding-left: 1px; padding-right: 1px; font-size: .72rem; letter-spacing: -.01em; } }   /* (its bigger borders leave less room) */
 .dress-panel .hat-strip button > svg { box-sizing: border-box; width: 58px; max-width: none; height: 46px; padding: 3px 6px; border-radius: 16px; background: var(--paper-cell); }
 .dress-panel .species-grid button[aria-pressed="true"], .dress-panel .hat-strip button[aria-pressed="true"] { background: var(--paper-today); border-color: var(--hl); box-shadow: 0 3px 0 rgba(236, 106, 143, .45); }
 .dress-panel .species-grid button[aria-pressed="true"]::after, .dress-panel .hat-strip button[aria-pressed="true"]::after { content: "✓"; position: absolute; right: 6px; top: 5px; left: auto; translate: none; rotate: none; width: 18px; height: 18px; border-radius: 50%; display: grid; place-items: center; background: var(--hl); color: var(--on-hl); font-size: .72rem; font-weight: 800; }
@@ -3304,6 +3308,7 @@ html[data-list="todo"] .recipe-btn { display: none; }
 .recipe-helper summary { cursor: pointer; margin-bottom: 6px; }
 .recipe-note { margin: 6px 0 0; font-size: .78rem; }
 .item-sheet .field-label { display: block; margin-top: 4px; }
+.item-sheet .recipe-input { min-height: 0; padding: 10px 14px; }
 .item-sheet h2 + .field-label { margin-top: 10px; }
 .recipe-units { display: flex; gap: 6px; margin: 0; }
 .recipe-units .pill-btn { flex: 1; justify-content: center; }
@@ -3723,6 +3728,7 @@ html.al-quest .ring-btn[aria-pressed="true"] { background: linear-gradient(180de
 html:root .dress-tabs { gap: 5px; }
 html:root .dress-tabs button { padding: 3px 0 3px; gap: 1px; border-radius: 16px; font-size: .66rem; }
 html:root .dress-tabs button img { width: 16px; height: 16px; padding: 4px; }
+@media (max-width: 380px) { html:root .dress-tabs button { font-size: .6rem; } }
 .dress-panels { padding-bottom: 10px; }
 .dress-search { margin-top: 3px; padding-top: 4px; padding-bottom: 4px; }
 /* bottom bar (build 406): back to the original button size; the label sits up over the bottom of the sticker with a cream outline */
@@ -3785,7 +3791,7 @@ html:root[data-skin="quest"] .cal-sheet .cal-cell.sel { background: linear-gradi
 html:root[data-skin="quest"] .cal-sheet .cal-cell.sel .cal-dots i, html:root[data-skin="quest"] .cal-dots i { background: #ffd100; }
 html:root[data-skin="quest"] .cal-dots i.yearly { background: #e0584a; }
 html:root[data-skin="quest"] .cal-sheet .cal-list li { border-radius: 5px; background: linear-gradient(180deg, #2f2314, #1b140c); border: 1.5px solid #7a5a14; }
-html:root[data-skin="quest"] .cal-month select, html:root[data-skin="quest"] .cal-add input { border-radius: 5px; border: 1.5px solid #c9a227; background: #1b140c; color: #f2e6c4; box-shadow: 0 0 0 1px #000; }
+html:root[data-skin="quest"] .cal-month select, html:root[data-skin="quest"] .cal-add input { border-radius: 5px; border: 1.5px solid #c9a227; background-color: #1b140c; color: #f2e6c4; box-shadow: 0 0 0 1px #000; }
 html:root[data-skin="quest"] .cal-add-btn, html:root[data-skin="quest"] .cal-add .pill-btn[aria-pressed="true"] { background: linear-gradient(180deg, #a52a1f, #5c120d); color: #ffd100; border-radius: 5px; }
 /* Quest: the pink highlight and badge colours become gold and red. NEW THEME CHECKLIST: set --hl, --hl-soft, --hl-glow and --badge, then check the badge by the title, dock badges, calendar, pet menu picks, recipe sheet, profile. */
 :root[data-skin="quest"] { --on-hl: #241a08; --hl: #ffd100; --hl-soft: #3a1a14; --hl-glow: rgba(255, 209, 0, .4); --badge: #8a1f17; }
@@ -3796,7 +3802,16 @@ html:root[data-skin="quest"] .profile-avatar { background: #2a1d10 !important; b
 html:root[data-skin="quest"] .profile-link-icon { color: #ffd100; background: #2a1d10; border: 1.5px solid #c9a227; }
 html:root[data-skin="quest"] :is(.mic-btn, .recipe-btn) { border-color: #c9a227; }
 html:root[data-skin="quest"] .recipe-btn { background: linear-gradient(180deg, #2f2314, #1b140c); color: #ffd100; }
-html:root[data-skin="quest"] .mic-btn.on { background: #c0392b; }
+html:root[data-skin="quest"] #addForm .mic-btn.on { background: #c0392b; }   /* (the id: above the button rules of Quest, Old School and Bonfire, which hid that he is listening) */
+/* goals: reward badges in the theme's own text colour (they were dark brown on dark), a gold plate instead of the pink tape */
+html:root[data-skin="quest"] .goal-reward { color: var(--ink); }
+html:root[data-skin="quest"] #goalsSheet .goal::before { background: linear-gradient(180deg, #f0cf66, #b8891c); border: 1px solid #5a420f; height: 7px; rotate: 0deg; }
+html:root[data-skin="quest"] #goalsSheet .goal-bar { background: rgba(0, 0, 0, .45); }
+html:root[data-skin="quest"] #goalsSheet .goal-bar span { background: var(--hl); }
+html:root[data-skin="quest"] .dev-warning { color: var(--ink); }
+/* date tags: gold on dark, a late one on red (they were the light look's pink and cream) */
+html:root[data-skin="quest"] .due-tag:is(.due-soon, .due-today) { background: #2c2410; color: #ffd100; border-color: #7a5a14; }
+html:root[data-skin="quest"] .due-tag.due-overdue { background: #6b1a14; color: #ffe2a8; border-color: #b0453a; }
 /* the ring menu is open: the speech bubble sits where the ring's buttons are not (app-ring.js placeBubble) */
 html.desktop-pet.ring-open .stage .bubble.ring-moved { left: var(--rl, 4px) !important; right: auto !important; top: var(--rt, 4px) !important; bottom: auto !important; margin: 0 !important; max-width: 42% !important; }
 /* he hits a wall or the ceiling when thrown (app-desktop.js wallHit): a gentle squish into it, a small lean away on the rebound, then back (--squish: how flat) */
@@ -3990,7 +4005,7 @@ html:root[data-skin="quest"][data-quest="slots"] .cal-sheet .cal-cell { backgrou
 html:root[data-skin="quest"][data-quest="slots"] .cal-sheet .cal-cell:nth-child(7n), html:root[data-skin="quest"][data-quest="slots"] .cal-sheet .cal-cell:nth-child(7n-1) { background: linear-gradient(180deg, #221512, #110a08); }
 html:root[data-skin="quest"][data-quest="slots"] .cal-sheet .cal-cell.today, html:root[data-skin="quest"][data-quest="slots"] .cal-sheet .cal-cell.sel { background: linear-gradient(180deg, #4a2a18, #1d0f08); border: 2px solid #ffd100; box-shadow: 0 0 12px rgba(255, 200, 60, .45), inset 0 0 10px rgba(255, 190, 60, .15); }
 html:root[data-skin="quest"][data-quest="slots"] .cal-sheet .cal-list li { background: linear-gradient(180deg, #151311, #0b0a09); border: 1px solid var(--q2-hair); border-radius: 3px; box-shadow: inset 0 2px 6px rgba(0, 0, 0, .85); }
-html:root[data-skin="quest"][data-quest="slots"] :is(.cal-month select, .cal-add input) { background: #0b0a09; border: 1px solid var(--q2-hair); border-radius: 3px; box-shadow: 0 0 0 1px #000, inset 0 2px 5px rgba(0, 0, 0, .85); }
+html:root[data-skin="quest"][data-quest="slots"] :is(.cal-month select, .cal-add input) { background-color: #0b0a09; border: 1px solid var(--q2-hair); border-radius: 3px; box-shadow: 0 0 0 1px #000, inset 0 2px 5px rgba(0, 0, 0, .85); }
 html:root[data-skin="quest"][data-quest="slots"] :is(.profile-avatar, .profile-link-icon) { border: 3px solid #b39447 !important; background: radial-gradient(circle at 50% 28%, #403527, #0e0c0a 75%) !important; }
 
 /* Quest 2: the Pet menu's choices (species, hats, clothes and the like) are square inventory slots: a dark pit with a thin light edge, the picture in the middle */
@@ -4091,7 +4106,7 @@ html:root[data-skin="quest"]:is([data-quest="osrs"], [data-quest="bonfire"]) .ca
 html:root[data-skin="quest"]:is([data-quest="osrs"], [data-quest="bonfire"]) .cal-sheet .cal-cell:nth-child(7n), html:root[data-skin="quest"]:is([data-quest="osrs"], [data-quest="bonfire"]) .cal-sheet .cal-cell:nth-child(7n-1) { background: #43372a; }
 html:root[data-skin="quest"]:is([data-quest="osrs"], [data-quest="bonfire"]) .cal-sheet .cal-cell:is(.today, .sel) { background: var(--os-red); border: 1px solid #000; box-shadow: inset 1px 1px 0 #b8432f, inset -1px -1px 0 #4a130b; }
 html:root[data-skin="quest"]:is([data-quest="osrs"], [data-quest="bonfire"]) .cal-sheet .cal-list li { background: var(--os-dark); border: 1px solid #000; border-radius: 0; box-shadow: inset 1px 1px 0 var(--os-lo), inset -1px -1px 0 var(--os-hi); }
-html:root[data-skin="quest"]:is([data-quest="osrs"], [data-quest="bonfire"]) :is(.cal-month select, .cal-add input) { background: var(--os-pit); border: 1px solid #000; border-radius: 0; box-shadow: none; color: var(--os-yellow); }
+html:root[data-skin="quest"]:is([data-quest="osrs"], [data-quest="bonfire"]) :is(.cal-month select, .cal-add input) { background-color: var(--os-pit); border: 1px solid #000; border-radius: 0; box-shadow: none; color: var(--os-yellow); }
 html:root[data-skin="quest"]:is([data-quest="osrs"], [data-quest="bonfire"]) :is(.profile-avatar, .profile-link-icon) { border: 1px solid #000 !important; border-radius: 0 !important; background: var(--os-pit) !important; }
 html:root[data-skin="quest"]:is([data-quest="osrs"], [data-quest="bonfire"]) :is(.picker .species-grid button, .picker .hat-strip button, .picker-grid button) { aspect-ratio: 1 / 1; background: var(--os-pit); box-shadow: inset 1px 1px 0 var(--os-lo), inset -1px -1px 0 #5b5140; }
 html:root[data-skin="quest"]:is([data-quest="osrs"], [data-quest="bonfire"]) :is(.picker .species-grid button, .picker .hat-strip button, .picker-grid button):hover { background: #3a3226; }
@@ -4101,6 +4116,7 @@ html:root[data-skin="quest"]:is([data-quest="osrs"], [data-quest="bonfire"]) .pi
 html:root[data-skin="quest"]:is([data-quest="osrs"], [data-quest="bonfire"]) .picker-grid button { padding: 3px; }
 html:root[data-skin="quest"]:is([data-quest="osrs"], [data-quest="bonfire"]) .picker-grid button img { width: 100%; height: 100%; }
 html:root[data-skin="quest"]:is([data-quest="osrs"], [data-quest="bonfire"]) .dress-panel .hat-strip button { padding: 5px 2px 3px; gap: 2px; font-size: .68rem; line-height: 1.1; overflow: hidden; justify-content: center; }
+@media (max-width: 400px) { html:root[data-skin="quest"][data-quest="osrs"] .dress-panel .hat-strip button { padding-left: 0; padding-right: 0; font-size: .64rem; letter-spacing: -.02em; } }   /* (the pixel letters are wide) */
 html:root[data-skin="quest"]:is([data-quest="osrs"], [data-quest="bonfire"]) .dress-panel .hat-strip button > svg { width: 100%; max-width: 78px; height: 56px; padding: 0; background: none; border-radius: 0; }
 
 /* Old School for Mini Fumu (alert style "Old School"): the same stone cards and square buttons; his speech is the game's overhead text (yellow, black outline, no box, no fin) */
@@ -4135,6 +4151,7 @@ html:root[data-skin="quest"]:is([data-quest="osrs"], [data-quest="bonfire"]) .na
 html:root[data-skin="quest"]:is([data-quest="osrs"], [data-quest="bonfire"]) .name-edit { background: var(--os-red); color: #fff; border: 1px solid #000; text-shadow: var(--os-text); box-shadow: inset 1px 1px 0 #b8432f, inset -1px -1px 0 #4a130b; }
 html:root[data-skin="quest"]:is([data-quest="osrs"], [data-quest="bonfire"]) .dress-search { background: var(--os-pit); border: 1px solid #000; color: var(--os-yellow); box-shadow: inset 1px 1px 0 var(--os-lo), inset -1px -1px 0 #5b5140; }
 html:root[data-skin="quest"]:is([data-quest="osrs"], [data-quest="bonfire"]) :is(.qty-tag, .due-tag, .who-tag) { background: var(--os-pit); border: 1px solid #000; }
+html:root[data-skin="quest"]:is([data-quest="osrs"], [data-quest="bonfire"]) .due-tag.due-overdue { background: #5a1c12; color: #ffb48a; }
 html:root[data-skin="quest"]:is([data-quest="osrs"], [data-quest="bonfire"]) .gear-btn { border-radius: 0; background: var(--os-stone); border: 1px solid #000; box-shadow: inset 1px 1px 0 var(--os-hi), inset -1px -1px 0 var(--os-lo); }
 html:root[data-skin="quest"]:is([data-quest="osrs"], [data-quest="bonfire"]) :is(.gear-btn, .dock-icon)::before, html:root[data-skin="quest"]:is([data-quest="osrs"], [data-quest="bonfire"]) :is(.gear-btn, .dock-icon)::after { display: none; }
 html:root[data-skin="quest"]:is([data-quest="osrs"], [data-quest="bonfire"]) .stage .bubble:not(.in-sheet) { background: none; border: 0; box-shadow: none; color: var(--os-yellow); text-shadow: -1px 0 #000, 1px 0 #000, 0 -1px #000, 0 1px #000; font-size: 1.05rem; }
@@ -4253,6 +4270,7 @@ html:root[data-skin="quest"][data-quest="bonfire"] .item.done { background: rgba
 html:root[data-skin="quest"][data-quest="bonfire"] .item-text { color: var(--os-yellow); text-shadow: none; font-weight: 500; font-size: 1.06em; }
 html:root[data-skin="quest"][data-quest="bonfire"] .item.done .item-text { color: #857a5c; text-decoration-color: #5b4f33; }
 html:root[data-skin="quest"][data-quest="bonfire"] :is(.qty-tag, .due-tag, .who-tag) { color: var(--os-orange); text-shadow: none; background: #0d0b0a; border: 1px solid #3a3220; border-radius: 2px; }
+html:root[data-skin="quest"][data-quest="bonfire"] .due-tag.due-overdue { background: #3d130c; color: #f0a07a; border-color: #7a3324; }
 html:root[data-skin="quest"][data-quest="bonfire"] :is(.item .emoji-btn, .check) { background: #0d0b0a; border: 1px solid #4a3f28; border-radius: 2px; box-shadow: inset 0 0 0 1px #000; }
 html:root[data-skin="quest"][data-quest="bonfire"] .item:not(.done) .check::before { background: transparent; border: 1.5px solid #8f8059; box-shadow: none; }
 html:root[data-skin="quest"][data-quest="bonfire"] .item.done .check::before { background-color: #b3541d; border: 0; outline: 1px solid #e0a04a; outline-offset: -3px; }
@@ -4291,7 +4309,7 @@ html:root[data-skin="quest"][data-quest="bonfire"] .cal-sheet .cal-cell { backgr
 html:root[data-skin="quest"][data-quest="bonfire"] .cal-sheet .cal-cell:nth-child(7n), html:root[data-skin="quest"][data-quest="bonfire"] .cal-sheet .cal-cell:nth-child(7n-1) { background: #1a1612; }
 html:root[data-skin="quest"][data-quest="bonfire"] .cal-sheet .cal-cell:is(.today, .sel) { background: var(--bf-ember); border: 1px solid #e9a04a; box-shadow: 0 0 10px rgba(217, 130, 43, .45), inset 0 0 0 1px rgba(0, 0, 0, .4); }
 html:root[data-skin="quest"][data-quest="bonfire"] .cal-sheet .cal-list li { background: #14110f; border: 1px solid #2c2619; box-shadow: inset 0 0 0 1px #000; }
-html:root[data-skin="quest"][data-quest="bonfire"] :is(.cal-month select, .cal-add input) { background: #0d0b0a; border: 1px solid #4a3f28; color: var(--os-yellow); }
+html:root[data-skin="quest"][data-quest="bonfire"] :is(.cal-month select, .cal-add input) { background-color: #0d0b0a; border: 1px solid #4a3f28; color: var(--os-yellow); }
 html:root[data-skin="quest"][data-quest="bonfire"] :is(.profile-avatar, .profile-link-icon) { border: 1px solid #5b4f33 !important; background: #0d0b0a !important; }
 html:root[data-skin="quest"][data-quest="bonfire"] .option { border-bottom: 1px solid #2a2519; box-shadow: none; }
 html:root[data-skin="quest"][data-quest="bonfire"] .option-title { color: var(--os-yellow); text-shadow: none; font-weight: 500; }
@@ -4591,28 +4609,13 @@ html:not(.desktop-pet) .list-tabs { margin: 0; }
 html:not(.desktop-pet) .scene-bar { justify-content: space-between; }
 html:root[data-skin="quest"][data-quest="bonfire"] .scene-bar { background: transparent; border: 0; box-shadow: none; padding-left: 0; padding-right: 0; }
 
-/* rows and cards: cream paper, one thin outline, a coloured edge down the left only */
-
-/* buttons: flat pastel fill, thin outline, a small flat shadow */
-
-/* picked: just the crayon colour filling in, one outline */
-
-/* panels and fields */
-
-/* titles and labels: no wavy underlines, a small dot-dash rule instead */
-
-/* the room: a thinner frame, no heavy shadow */
-
-     
-
-
 /* ---------- Sweet (App settings > Appearance > Sweet; also the alert look of the small window: al-sweet) ----------
    Candy and strawberry milk: a pink page with white polka dots, puffy white cards with a pink outline, a thick soft edge underneath and a white ring round it, glossy pill
    buttons with a shine, pastel sticker icons, sprinkles. A light look with its own skin (data-skin="sweet", data-theme="light"). To drop it, delete this block and the
    `sweet` entry in THEMES (app-options.js, desktop/main.js, desktop/panel-ui.js). */
 html:root[data-skin="sweet"] {
   --sw-pink: #ff8fb0; --sw-pink-d: #f06a94; --sw-edge: #f3b9ca; --sw-ink: #7a4a5a; --sw-mint: #bfeed7; --sw-butter: #ffe9a8; --sw-lav: #dccbff; --sw-sky: #bfe3ff;
-  --bg: #ffe6ee; --surface: #fffaf6; --surface-2: #ffeef2; --ink: #7a4a5a; --muted: #b98a98; --line: #f3b9ca; --outline: #eaa3b8;
+  --bg: #ffe6ee; --surface: #fffaf6; --surface-2: #ffeef2; --ink: #7a4a5a; --muted: #a0657a; --line: #f3b9ca; --outline: #eaa3b8;
   --accent: #ff8fb0; --accent-ink: #fff; --mint: #bfeed7; --butter: #ffe9a8; --stage-top: #ffe6ee; --shadow: rgba(235, 150, 175, .3);
   --hl: #ff7fa6; --hl-soft: rgba(255, 127, 166, .18); --hl-glow: rgba(255, 127, 166, .4); --badge: #ff6f9a;
   --cb-edge: #f3b9ca; --cb-edge-strong: #eaa3b8; --cb-done: rgba(255, 250, 246, .7); --cb-dock-a: #fff3f6; --cb-dock-b: #ffe3ec;
@@ -4637,6 +4640,12 @@ html:root[data-skin="sweet"] .item.done .item-text { color: #cfa9b6; text-decora
 html:root[data-skin="sweet"] .check::before { border: 2.5px solid #f3a3bb; background: #fff; box-shadow: inset 0 2px 0 rgba(235, 150, 175, .25); }
 html:root[data-skin="sweet"] .item.done .check::before { background-color: var(--sw-pink); border-color: var(--sw-pink-d); }
 html:root[data-skin="sweet"] :is(.qty-tag, .due-tag, .who-tag) { background: #ffe3ec; color: #b35a78; border: 0; border-radius: 999px; box-shadow: inset 0 0 0 1.5px #f7c0d0; }
+html:root[data-skin="sweet"] .due-tag.due-overdue { background: #ffb8cc; color: #93284c; box-shadow: inset 0 0 0 1.5px #f28fab; }
+/* the add bar's microphone and recipe drawings are white in the other looks: pink here, as the buttons are pale; white on pink while he listens */
+html:root[data-skin="sweet"] :is(.mic-btn, .recipe-btn) svg { stroke: #c0567c; }
+html:root[data-skin="sweet"] .mic-btn svg { fill: #c0567c; }
+html:root[data-skin="sweet"] #addForm .mic-btn.on { background: #ff5f8f; border-color: #e0608a; }
+html:root[data-skin="sweet"] .mic-btn.on svg { stroke: #fff; fill: #fff; }
 /* buttons: glossy pastel pills with a soft edge under them */
 html:root[data-skin="sweet"] :is(.pill-btn, .recipe-btn, .mic-btn, .cal-add-btn, .gear-btn, .dress-tabs button, .picker-grid button, .list-tab, .closet-btn) {
   background: var(--sw-gloss), linear-gradient(180deg, #fffaf6, #ffeaf0); color: #b35a78; border: 2px solid var(--sw-edge); border-radius: 999px; box-shadow: 0 3px 0 var(--sw-edge); text-shadow: none;
@@ -4650,7 +4659,7 @@ html:root[data-skin="sweet"] :is(.picker .species-grid button, .picker .hat-stri
 html:root[data-skin="sweet"] :is(.picker .species-grid button, .picker .hat-strip button) { border-radius: 22px; background: linear-gradient(180deg, #fffdfb, #fff4f6); color: var(--sw-ink); }
 html:root[data-skin="sweet"] .add-btn { background: var(--sw-gloss), linear-gradient(180deg, #ff9fbd, #ff6f9a); color: #fff; border: 2px solid #f06a94; border-radius: 999px; box-shadow: 0 3px 0 #e0608a; text-shadow: 0 1px 0 rgba(180, 40, 80, .4); }
 html:root[data-skin="sweet"] .name-edit { background: var(--sw-gloss), linear-gradient(180deg, #ffb3cb, #ff8fb0); color: #fff; border: 2px solid #f06a94; box-shadow: 0 2px 0 #e0608a; }
-html:root[data-skin="sweet"] :is(.name-show, .dress-search, .cal-month select, .cal-add input) { background: #fff; border: 2px solid var(--sw-edge); border-radius: 999px; color: var(--sw-ink); }
+html:root[data-skin="sweet"] :is(.name-show, .dress-search, .cal-month select, .cal-add input) { background-color: #fff; border: 2px solid var(--sw-edge); border-radius: 999px; color: var(--sw-ink); }
 html:root[data-skin="sweet"] .list-tabs { background: #fff; border: 1.5px solid var(--sw-edge); box-shadow: 0 3px 0 var(--sw-edge); }
 html:root[data-skin="sweet"] .list-tab { background: transparent; border: 0; box-shadow: none; text-shadow: none; }
 html:root[data-skin="sweet"] .list-tab[aria-selected="true"] { background: var(--sw-gloss), linear-gradient(180deg, #ffb3cb, #ff8fb0); color: #fff; border: 0; box-shadow: 0 2px 0 #e0608a; }
@@ -5016,7 +5025,7 @@ html.desktop-pet:not([class*="al-"]) .stage .inbox-card { bottom: calc(100% - 24
 .recipe-or button { font: inherit; font-size: .78rem; font-weight: 800; padding: 4px 10px; border-radius: 999px; border: 1.5px solid var(--paper-edge); background: transparent; color: var(--ink); cursor: pointer; }
 .recipe-or button[aria-pressed="true"] { background: var(--hl-soft); border-color: var(--hl); }
 .recipe-list label:has(input:not(:checked)) + .recipe-or { opacity: .5; }
-.recipe-list label span { flex: 1; min-width: 0; line-height: 1.25; overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow-wrap: anywhere; }   /* up to two lines, then ... */
+.recipe-list label > span { flex: 1; min-width: 0; line-height: 1.25; overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow-wrap: anywhere; }   /* up to two lines, then ... */
 
 /* dark alert cards (Auto, Light and Dark looks): a flat card, no pale gradient at the top and no light edge */
 :root[data-theme="dark"]:not([class*="al-"]) :is(.inbox-card, .remind-card) { background: var(--surface); box-shadow: 0 3px 0 var(--shadow), 0 9px 16px -6px var(--shadow); }

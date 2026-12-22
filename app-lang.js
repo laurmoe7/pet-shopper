@@ -39,7 +39,7 @@ var Lang = (function () {
     if (v !== undefined) return v;
     for (var i = 0; i < holes.length; i++) {
       var m = holes[i].re.exec(s);
-      if (m) return holes[i].out.replace(/\{(\w+)\}/g, function (x, n) { var k = holes[i].names.indexOf(n); return k < 0 ? x : tr(m[k + 1]); });
+      if (m) return holes[i].out.replace(/\{(\w+)\}/g, function (x, n) { var k = holes[i].names.indexOf(n); return k < 0 ? x : n === 'own' ? m[k + 1] : tr(m[k + 1]); });
     }
     return s;
   }

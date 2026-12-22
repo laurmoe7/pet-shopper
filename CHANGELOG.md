@@ -3,24 +3,29 @@
 What changed in Fumufumu, newest first. Build numbers match the one in Options.
 
 ## Build 841
-- Ramen hat: the bowl stands the right way up, full of noodles, a few slipping over the rim
-- Chopsticks: a smooth curtain of noodles
-
-## Build 840
-- Ramen: noodles redrawn as thin curly strands, with swaying locks beside his face
-- Noodle bowl: seaweed and spring onion on top, neater pattern
+- Ramen: the bowl stands the right way up, full of smooth noodles, a few slipping over the rim
+- Chopsticks: a curtain of noodles that always hangs down, also with his arms up
 - Cook's jacket and split-toe socks redrawn
 - Jellyfish: frilly tentacles, clam slippers; the wand leans clear of his face
 - Mermaid: a shell brooch, coral fins on the shoes
 - Salmon stripes run to the edges
 
-## Build 839
+## Build 840
 - Sushi Bar pack: Nigiri and Ramen
 - Under the Sea pack: Jellyfish and Mermaid
 - Dutch Classics pack: Volendam and Orange Fever
 - New moves: swaying tentacles, swinging noodles, bubbles from the wand
 - Jellyfish hat glows softly at night
 - Standing ears and horns tuck away under the lion, sushi, ramen and jellyfish hats
+
+## Build 839
+- Quiet text easier to read (Light, Sweet)
+- Goals, due dates and the listening mic readable in every theme
+- Calendar: plans get the whole row
+- Shop: his words stay in the speech box
+- Date buttons and dressing room names fit on small phones
+- Item sheet: smaller boxes
+- Dutch: missing lines added; what you typed is never translated
 
 ## Build 838
 - Ringlets wig: each curl hangs from a cream bow

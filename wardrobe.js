@@ -2793,7 +2793,7 @@ function boa() {
           '<circle fill="#fff3c2" cx="' + x + '" cy="134.2" r="1"/>';
       }).join('') + '</g>'
     },
-    // ---- build 839: the Dutch Classics duo pack (the Volendam costume, and all in orange) ----
+    // ---- build 840: the Dutch Classics duo pack (the Volendam costume, and all in orange) ----
     {
       id: 'volendamcap', slot: 'hat', snug: true, label: 'Volendam lace cap', icon: '18 -2 124 74', mini: '20 -2 120 72',
       lines: ['starched to the tip', 'mind the wings', 'cheese, please!'],
@@ -2971,7 +2971,7 @@ function boa() {
           '<path class="fr-mark" stroke="#ff9433" stroke-width="1" d="M' + (x - 8) + ' 144.9 Q' + x + ' 145.9 ' + (x + 8) + ' 144.9"/>';
       }).join('') + '</g>'
     },
-    // ---- build 839: the Sushi Bar duo pack (a salmon nigiri, a bowl of ramen) ----
+    // ---- build 840: the Sushi Bar duo pack (a salmon nigiri, a bowl of ramen) ----
     {
       id: 'salmonhat', slot: 'hat', snug: true, tuck: true, label: 'Salmon slice', icon: '14 8 132 62', mini: '18 10 124 58',
       lines: ['fresh today!', 'I am the snack', 'do not eat me'],
@@ -3141,7 +3141,7 @@ function boa() {
           '<path class="fr-part" fill="#fff3df" d="M' + (x - 6.4) + ' 130.4 H' + (x + 6.4) + ' Q' + (x + 8) + ' 132.2 ' + (x + 6.4) + ' 134 H' + (x - 6.4) + ' Q' + (x - 8) + ' 132.2 ' + (x - 6.4) + ' 130.4 Z"/>';
       }).join('') + '</g>'
     },
-    // ---- build 839: the Under the Sea duo pack (a jellyfish, a mermaid) ----
+    // ---- build 840: the Under the Sea duo pack (a jellyfish, a mermaid) ----
     {
       id: 'jellyhat', slot: 'hat', snug: true, tuck: true, label: 'Jellyfish hat', icon: '14 -2 132 96', mini: '16 -2 128 92',
       lines: ['wobble wobble', 'no bones about it', 'boop, but gently'],

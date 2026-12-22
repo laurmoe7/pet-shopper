@@ -130,3 +130,46 @@ test('the page boots and works in Chromium', { skip: !pw && 'Playwright is not i
     server.close();
   }
 });
+
+test('in Dutch the page is translated, but never what the player typed; in the Shop he talks in its own speech box', { skip: !pw && 'Playwright is not installed', timeout: 60000 }, async () => {
+  const { server, base } = await serve();
+  const browser = await pw.chromium.launch();
+  try {
+    const page = await browser.newPage({ viewport: { width: 390, height: 780 } });
+    const errors = [];
+    page.on('pageerror', (e) => errors.push(e.message));
+    await page.addInitScript(() => localStorage.setItem('nibble-lang', 'nl'));
+    await page.goto(base + '/index.html');
+    await page.waitForSelector('#boot', { state: 'detached', timeout: 20000 });
+    // "Fish" and "Halo" have Dutch entries (Vis, Aureool) because the game uses those words itself
+    assert.equal(await page.evaluate(() => T('Fish')), 'Vis');
+    await page.evaluate(() => {
+      state.player.name = 'Fish';
+      addPlan('Fish', todayKey());
+      L.recordFavourite(state.pet, { text: 'Fish', emoji: '🐟', cat: 'protein' }, new Date());
+      L.recordFavourite(state.pet, { text: 'Halo', emoji: '🐟', cat: 'protein' }, new Date());
+      L.toggleWorn(state.pet.outfit, 'hat', 'tophat');
+      L.saveOutfit(state.pet.closet, 'Halo', state.pet.outfit, 'o1');
+      renderFavourites(); renderCloset(); showProfile(); showRecipe('Soup', [{ name: 'Fish', qty: '2' }]);
+      $('calBtn').click();
+    });
+    await page.waitForTimeout(200);   // (the translation follows the page's changes)
+    const said = await page.evaluate(() => {
+      const t = (sel) => document.querySelector(sel).textContent.trim();
+      return [t('#calList .cal-text'), t('.pod-name'), t('.fav-name'), t('#closetGrid .closet-label'), t('#profileNameText'), t('#profileHello'), t('#recipeList label > span')];
+    });
+    assert.deepEqual(said, ['Fish', 'Fish', 'Halo', 'Halo', 'Fish', 'Hoi, Fish!', 'Fish']);
+    // the note after an ingredient is the app's own and is translated
+    assert.equal(await page.evaluate(() => { const s = document.createElement('span'); recipeLabel(s, 'Fish', ' (optional)'); document.body.append(s); return new Promise((ok) => setTimeout(() => { const t = s.textContent; s.remove(); ok(t); }, 50)); }), 'Fish (optioneel)');
+
+    // the Shop hides him behind its counter: his own words go in the Shop's box and no bubble floats over the page
+    await page.evaluate(() => { closeSheets(); $('shopBtn').click(); say('achoo!', 400); });
+    assert.match(await page.textContent('#shopNote'), /hatsjoe/i);
+    assert.equal(await page.evaluate(() => shopSheet.contains(bubble) && !bubble.hidden), false);
+    await page.waitForFunction(() => !/hatsjoe/i.test(document.getElementById('shopNote').textContent), null, { timeout: 5000 });
+    assert.deepEqual(errors, []);
+  } finally {
+    await browser.close();
+    server.close();
+  }
+});
