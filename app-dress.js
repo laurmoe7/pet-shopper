@@ -9,25 +9,18 @@
  */
 function wardrobeItem(id) { return byId(Wardrobe, id); }
 /**
- * A wig lets his ears poke out: copies of them go into the wig's own layers (`.wig-ears` between the back and the front hair,
- * `.wig-ears-top` over it all for the hanging ears of the dog and floppy bunny). The hat layer is drawn bigger, so the copies are scaled back.
- * @param {Element} el The pet.
+ * Puts a wig's layers in place so his ears poke out of it: its back hair goes behind his body and his ears (`.outfit-hat-back`), and the
+ * hanging ears of the dog and floppy bunny are drawn once more over the fringe (`.wig-ears-top`; the hat layer is drawn bigger, so the copy is scaled back).
+ * @param {Element} el The pet, with its hats just drawn.
  */
-function wigEars(el) {
-  var NS = 'http://www.w3.org/2000/svg';
-  function fill(slot, parts) {
-    var g = document.createElementNS(NS, 'g');
-    g.setAttribute('transform', 'translate(80 40) scale(.76923) translate(-80 -45)');
-    Array.prototype.forEach.call(parts, function (p) { g.appendChild(p.cloneNode(true)); });
-    slot.appendChild(g);
-  }
-  var mid = el.querySelectorAll('.outfit-hat .wig-ears'), top = el.querySelectorAll('.outfit-hat .wig-ears-top');
-  if (!mid.length && !top.length) return;
-  var behind = Array.prototype.filter.call(el.querySelectorAll('.squish > [data-sp]:not(.skin ~ *), .squish > [data-sk]:not(.skin ~ *)'), function (p) {
-    return p.querySelector('.ear-g, .horn, .dragon-horn, .hl-horn');
+function wigLayers(el) {
+  var back = el.querySelector('.outfit-hat-back');
+  if (back) back.replaceChildren.apply(back, el.querySelectorAll('.outfit-hat .wig-back'));
+  el.classList.toggle('wigged', !!(back && back.firstChild));   // small ears and horns come up a little, spines tuck in (styles.css)
+  el.querySelectorAll('.outfit-hat .wig-ears-top').forEach(function (slot) {
+    slot.setAttribute('transform', 'translate(80 40) scale(.76923) translate(-80 -45)');
+    el.querySelectorAll('.ears-over > *').forEach(function (p) { slot.appendChild(p.cloneNode(true)); });
   });
-  Array.prototype.forEach.call(mid, function (slot) { fill(slot, behind); });
-  Array.prototype.forEach.call(top, function (slot) { fill(slot, el.querySelectorAll('.ears-over > *')); });
 }
 
 /**
@@ -41,8 +34,9 @@ function dressUp(el, outfit) {
   function worn(slot) { return L.wornIds(outfit, slot).map(wardrobeItem).filter(Boolean); }
   var clothes = worn('body'), hats = worn('hat');
   var hood = clothes.filter(function (c) { return c.hood; })[0], last = clothes[clothes.length - 1];
+  hats.sort(function (a, b) { return (b.wig ? 1 : 0) - (a.wig ? 1 : 0); });   // a hat goes on top of a wig, whichever was put on first
   el.querySelector('.outfit-hat').innerHTML = hats.map(function (h) { return h.svg; }).join(''); // a hat can go on top of a hood
-  wigEars(el);
+  wigLayers(el);
   el.querySelector('.outfit-body').innerHTML = clothes.map(function (c) { return c.svg; }).join('');
   if (hood) el.dataset.hood = hood.id; else delete el.dataset.hood;
   if (last) el.dataset.clothes = last.id; else delete el.dataset.clothes;
@@ -189,6 +183,9 @@ function onWearClick(e) {
   var wearing = b.dataset.spot && b.dataset.hat === 'none'
     ? (wornIn(b.dataset.slot, b.dataset.spot).forEach(function (id) { L.toggleWorn(state.pet.outfit, b.dataset.slot, id); }), false)   // only this strip's things come off
     : L.toggleWorn(state.pet.outfit, b.dataset.slot, b.dataset.hat);   // several things can be worn in one slot
+  if (wearing && wardrobeItem(b.dataset.hat).wig) L.wornIds(state.pet.outfit, 'hat').forEach(function (id) {   // one wig at a time (hats go on top of it)
+    if (id !== b.dataset.hat && (wardrobeItem(id) || {}).wig) L.toggleWorn(state.pet.outfit, 'hat', id);
+  });
   save();
   refreshDressRoom();
   dressUp(pet, state.pet.outfit);

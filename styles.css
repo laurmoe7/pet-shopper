@@ -1112,6 +1112,21 @@ html.desktop-list .picker.room-sheet .picker-inner { max-height: calc(var(--shee
 .stache-line { fill: none; stroke: #a07d6c; stroke-width: 1.1; stroke-linecap: round; }
 
 /* hats and scarves drawn like the reference pictures: flat shapes, no motion */
+.wig-shadow { fill: var(--pet-ink); opacity: .16; }
+/* under a wig: small ears and horns come up so they poke out of the hair, and spines and the highland cow's own fringe tuck in */
+.pet.wigged:not(#x) :is(.hog-spines, .hog-blend, .hog-fill, .hl-fringe) { display: none; }
+.pet.wigged [data-sp="cow"] .ear-l { translate: -12px -7px; }
+.pet.wigged [data-sp="cow"] .ear-r { translate: 12px -7px; }
+.pet.wigged [data-sp="cow"] .horn { translate: 0 -5px; }
+.pet.wigged [data-sp="hamster"] .ear-g { translate: 0 -8px; }
+.pet.wigged .fold-ears .ear-g { translate: 0 -6px; }
+/* a wig's tails swing a little from their ribbon, and the bob's stray strand from its root (not on the small still copies) */
+.wig-tail { transform-box: fill-box; transform-origin: 84% 14%; }
+.wig-ahoge { transform-box: fill-box; transform-origin: 30% 100%; }
+.pet:not(.mini) .wig-tail { animation: wig-sway 2.6s ease-in-out infinite alternate; }
+.pet:not(.mini) .wig-ahoge { animation: wig-sway 1.9s ease-in-out infinite alternate; }
+@keyframes wig-sway { from { rotate: -2deg; } to { rotate: 3deg; } }
+@media (prefers-reduced-motion: reduce) { .pet .wig-tail, .pet .wig-ahoge { animation: none; } }
 .wig-out circle { fill: #2b2230; stroke: var(--pet-ink); stroke-width: 4; }
 .wig-r { fill: #f0291a; } .wig-o { fill: #f58a0a; } .wig-y { fill: #fbe80a; }
 .wig-g { fill: #1c9a2c; } .wig-b { fill: #3374f5; } .wig-p { fill: #9a38a0; }

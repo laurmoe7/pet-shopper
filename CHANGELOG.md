@@ -2,6 +2,13 @@
 
 What changed in Fumufumu, newest first. Build numbers match the one in Options.
 
+## Build 834
+- Three new wigs: Space buns, Princess cut and Spiky
+- Bob and Twin tails redrawn: fuller fringe, soft shadow, real ribbons
+- Long hair hangs behind him; ears poke out on every pet
+- One wig at a time, hats go on top
+- Tails and stray strand sway
+
 ## Build 833
 - Twin tails: each tail gathered into a band with the bow on it
 
