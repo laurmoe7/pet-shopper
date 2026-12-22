@@ -36,7 +36,7 @@ function renderCloset() {
     tile.className = 'closet-item';
     tile.dataset.id = o.id;
     wear.type = 'button'; wear.className = 'closet-wear';
-    label.className = 'closet-label'; label.textContent = o.name;
+    label.className = 'closet-label'; label.textContent = o.name; label.setAttribute('data-notr', '');   // (typed: never translated)
     wear.append(closetMini(o.outfit), label);
     var pen = document.createElement('button'), del = document.createElement('button');
     pen.type = 'button'; pen.className = 'closet-mini-btn closet-pen'; pen.textContent = '✎'; pen.setAttribute('aria-label', 'Rename ' + o.name);
@@ -96,7 +96,7 @@ function closetWearSet(id) {
   sound('excited');
   dressSay(line('look', ['my ' + set.name + ' look!', 'I love it!', 'ta-da!']), 1600, true);
   dressCheer(true);
-  closetSay('Wearing "' + set.name + '".');
+  closetSay('Wearing "' + T(set.name) + '".');
 }
 /** Takes everything off. */
 function closetBare() {

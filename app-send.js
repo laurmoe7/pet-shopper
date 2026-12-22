@@ -143,6 +143,7 @@ function renderRecent() {
     txt.className = 'send-recent-text';
     txt.textContent = m.kind === 'link' ? (pv.title || m.text) : m.text;
     txt.title = m.text;
+    txt.setAttribute('data-notr', '');   // (someone's own words: never translated)
     row.append(img, txt);
     if (m.kind === 'link' && Send.safeToOpen(m.text)) {
       var open = document.createElement('button');
@@ -199,7 +200,8 @@ function showInboxCard(msg, more) {
   var text = document.createElement('div'), t = document.createElement('b'), d = document.createElement('span');
   text.className = 'inbox-text';
   t.textContent = pv.title || (msg.kind === 'link' ? 'a link' : 'a note');
-  d.textContent = (pv.detail || '') + (more ? (pv.detail ? ' · ' : '') + '+' + more + ' more' : '');
+  if (pv.title && msg.from !== 'claude') { t.setAttribute('data-notr', ''); d.setAttribute('data-notr', ''); }   // (someone's own words: never translated)
+  d.textContent = (pv.detail || '') + (more ? (pv.detail ? ' · ' : '') + T('+' + more + ' more') : '');
   text.append(t, d);
   var acts = document.createElement('div');
   acts.className = 'inbox-actions';

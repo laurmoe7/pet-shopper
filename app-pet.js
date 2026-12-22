@@ -234,6 +234,7 @@ function say(text, ms, own) {
   var line = own ? text : L.styleLine(personality(), text);
   var menu = document.querySelector('dialog[open]:not(#roomSheet):not(#devSheet)');
   if (menu && menu.id === 'dressSheet') { dressSay(line, ms, true); return; }
+  if (menu && menu.id === 'shopSheet') { shopAside(line, ms); return; }   // (he is behind the counter there: his words go in the Shop's speech box)
   try {
     if (menu) { menu.appendChild(bubble); bubble.classList.add('in-sheet'); } else bubbleToStage();
   } catch (err) { /* if the bubble cannot move, it still shows where it is */ }
@@ -250,7 +251,10 @@ function say(text, ms, own) {
  * @param {Object<string, string>} [vars]
  * @returns {string}
  */
-function line(key, fallback, vars) { return L.voiceLine(personality(), key, typeof T === 'function' ? fallback.map(T) : fallback, vars); }   // (Dutch: his own lines come from app-nlvoices.js, the fallbacks are translated here)
+function line(key, fallback, vars) {
+  if (typeof T === 'function') fallback = fallback.map(function (f) { var nl = T(f); return nl === f ? f.split('\n').map(T).join('\n') : nl; });   // (Dutch: his own lines come from app-nlvoices.js, the fallbacks are translated here, a two-part line also part by part)
+  return L.voiceLine(personality(), key, fallback, vars);
+}
 /** Says the personality's line for a moment; a two-part line comes in two bubbles. */
 function talk(key, fallback, ms, vars) {
   var parts = line(key, fallback, vars).split('\n');

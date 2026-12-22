@@ -725,6 +725,7 @@
     var text = document.createElement('div'), t = document.createElement('b'), d = document.createElement('span');
     text.className = 'inbox-text';
     t.textContent = item.text;
+    t.setAttribute('data-notr', '');   // (typed: never translated)
     d.textContent = (item.time ? 'at ' + fmtTime(item.time) : 'now') + (remindQueue.length ? ' · +' + remindQueue.length + ' more' : '');
     text.append(t, d);
     var acts = document.createElement('div');

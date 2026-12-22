@@ -168,6 +168,14 @@ function shopSay(text) {
   shopNote.textContent = text;
   shopNote.classList.remove('pop'); void shopNote.offsetWidth; shopNote.classList.add('pop');
 }
+var shopAsideTimer = 0, shopAsideWas = '';
+/** Something he says of his own accord while the Shop is open (`say` in app-pet.js): it takes the speech box for a moment, then the note comes back. @param {string} text @param {number} [ms] */
+function shopAside(text, ms) {
+  if (!shopAsideTimer) shopAsideWas = shopNote.textContent;
+  clearTimeout(shopAsideTimer);
+  shopSay(text);
+  shopAsideTimer = setTimeout(function () { shopAsideTimer = 0; if (shopNote.textContent === text) shopNote.textContent = shopAsideWas; }, ms || 1500);
+}
 /** What the pet behind the counter says until something is tapped. */
 function shopHello() { shopNote.classList.remove('pop'); shopNote.textContent = 'Welcome! Have a look: nothing is for sale yet.'; }
 /** The shopkeeper hops with a face for a moment. @param {string} eyes @param {string} [mouth] */

@@ -81,6 +81,7 @@ function podium(fav) {
   var name = document.createElement('div');
   name.className = 'pod-name';
   name.textContent = fav.label;
+  name.setAttribute('data-notr', '');   // (typed: never translated)
   var count = document.createElement('div');
   count.className = 'pod-count';
   count.textContent = 'bought ' + fav.count + (fav.count === 1 ? ' time' : ' times');
@@ -109,6 +110,7 @@ function renderFavourites() {
     var name = document.createElement('span');
     name.className = 'fav-name';
     name.textContent = fav.label;
+    name.setAttribute('data-notr', '');
     var count = document.createElement('span');
     count.className = 'fav-count';
     count.textContent = '×' + fav.count;

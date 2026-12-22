@@ -887,7 +887,7 @@ html.desk-boot.booting,html.desk-boot.booting body{background:transparent!import
 
 <dialog class="picker" id="picker" aria-labelledby="pickerTitle">
   <form method="dialog" class="picker-inner">
-    <h2 id="pickerTitle">Pick an emoji for <span id="pickerName"></span></h2>
+    <h2 id="pickerTitle">Pick an emoji for <span id="pickerName" data-notr></span></h2>
     <div class="picker-grid" id="pickerGrid"></div>
     <div class="picker-foot">
       <button type="button" class="text-btn danger" id="deleteBtn">Delete item</button>
@@ -1276,7 +1276,7 @@ html.desk-boot.booting,html.desk-boot.booting body{background:transparent!import
     <div class="profile-fields">
     <div class="field">
       <span class="field-label" id="profileNameLabel">Your name</span><button type="button" class="name-edit field-edit" id="profileNameEdit" aria-label="Edit your name" hidden>✎</button>
-      <div class="name-show" id="profileNameShow" hidden><span id="profileNameText"></span></div>
+      <div class="name-show" id="profileNameShow" hidden><span id="profileNameText" data-notr></span></div>
       <input id="profileName" type="text" maxlength="20" placeholder="Your name" enterkeyhint="done" aria-labelledby="profileNameLabel">
     </div>
     <div class="field">

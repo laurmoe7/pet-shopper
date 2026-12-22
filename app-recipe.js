@@ -45,15 +45,15 @@ function showRecipe(title, found) {
   recipeFound.forEach(function (f) { f.pick = 0; });
   var rows = [];
   recipeFound.forEach(function (f, i) {
-    var n = f.name, why = recipeSkipReason(f);
+    var n = f.name, why = recipeSkipReason(f), note = onList[n.toLowerCase()] ? ' (already on your list)' : why === 'optional' ? ' (optional)' : why === 'usual' ? ' (have it?)' : '';
     var label = document.createElement('label'), box = document.createElement('input');
     box.type = 'checkbox'; box.checked = !onList[n.toLowerCase()] && !why; box.dataset.i = i;
     var text = document.createElement('span');
-    text.textContent = n + (onList[n.toLowerCase()] ? ' (already on your list)' : why === 'optional' ? ' (optional)' : why === 'usual' ? ' (have it?)' : '');
+    recipeLabel(text, n, note);
     label.append(box, emojiImg(L.createItem(n, state.overrides, 'x', 0, 'shop').emoji, ''), text);
     if (f.qty) { var q = document.createElement('b'); q.className = 'qty-tag'; q.textContent = Recipe.convertQty(f.qty, recipeUnits, f.name, f.alt); label.append(q); }
     rows.push(label);
-    if (f.or && f.or.length) rows.push(recipeChoices(f, label, onList[n.toLowerCase()] ? ' (already on your list)' : why === 'optional' ? ' (optional)' : why === 'usual' ? ' (have it?)' : ''));
+    if (f.or && f.or.length) rows.push(recipeChoices(f, label, note));
   });
   recipeList.replaceChildren.apply(recipeList, rows);
   $('recipeName').textContent = (title || 'Ingredients') + ' \u00b7 ' + found.length;
@@ -73,6 +73,12 @@ function recipeNames(f) {
 }
 /** @param {string[]} names @returns {string} "Honey or maple syrup": the names with "or" between, lower case after the first. */
 function recipeJoin(names) { return names.map(function (x, k) { return k ? x.charAt(0).toLowerCase() + x.slice(1) : x; }).join(' or '); }
+/** Writes a row's words: the ingredient as the recipe has it (never translated) and the note after it. @param {HTMLElement} span @param {string} name @param {string} note */
+function recipeLabel(span, name, note) {
+  var own = document.createElement('span');
+  own.textContent = name; own.setAttribute('data-notr', '');
+  span.replaceChildren(own, note);
+}
 /** The "or" chips under a row: one per option and Both, to pick what goes on the list. @param {Object} f @param {HTMLElement} label @param {string} note @returns {HTMLElement} */
 function recipeChoices(f, label, note) {
   var all = [f.name].concat(f.or), wrap = document.createElement('div');
@@ -80,11 +86,12 @@ function recipeChoices(f, label, note) {
   all.concat(['Both']).forEach(function (name, k) {
     var b = document.createElement('button'), pick = k === all.length ? -1 : k;
     b.type = 'button'; b.textContent = k === all.length ? (all.length > 2 ? 'All' : 'Both') : name; b.setAttribute('aria-pressed', String(pick === 0));
+    if (k < all.length) b.setAttribute('data-notr', '');
     b.addEventListener('click', function () {
       f.pick = pick;
       wrap.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
       var names = recipeNames(f);
-      label.querySelector('span').textContent = recipeJoin(names) + note;
+      recipeLabel(label.querySelector('span'), recipeJoin(names), note);
       var img = label.querySelector('img');
       if (img) img.replaceWith(emojiImg(L.createItem(names[0], state.overrides, 'x', 0, 'shop').emoji, ''));
       showUnits();

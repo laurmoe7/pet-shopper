@@ -8,6 +8,8 @@ const https = require('https');
 
 const FAMILIES = ['Kiwi+Maru:wght@500', 'EB+Garamond:wght@400;500;600', 'Pixelify+Sans:wght@400;600', 'M+PLUS+Rounded+1c:wght@500;700;800'];
 const SUBSETS = ['latin', 'latin-ext'];
+// the Japanese fonts draw "…" halfway up the line and as wide as a letter: that one sign is left to the next font in the list
+const JAPANESE = ['Kiwi Maru', 'M PLUS Rounded 1c'];
 // a browser's user agent gets woff2 files split by subset (unicode-range), the smallest form
 const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Safari/537.36';
 const root = path.join(__dirname, '..');
@@ -34,7 +36,8 @@ function get(url) {
   for (const [, subset, body] of blocks) {
     if (!SUBSETS.includes(subset)) continue;
     const family = /font-family: '([^']+)'/.exec(body)[1], weight = Number(/font-weight: (\d+)/.exec(body)[1]), url = /url\((https:[^)]+\.woff2)\)/.exec(body)[1];
-    const range = /unicode-range: ([^;]+);/.exec(body)[1];
+    let range = /unicode-range: ([^;]+);/.exec(body)[1];
+    if (JAPANESE.includes(family)) range = range.replace('U+2000-206F', 'U+2000-2025, U+2027-206F');
     if (fonts.has(url)) fonts.get(url).weights.push(weight); else fonts.set(url, { family, subset, range, weights: [weight] });
   }
   let n = 0;
