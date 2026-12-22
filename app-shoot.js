@@ -108,10 +108,15 @@ function shootStep(n) {
   renderShoot();
   renderChips(true);
 }
+/** @returns {{x: number, y: number, s: number, r: number}} Where he starts (and goes back to with a double tap): in the middle, a little smaller when a wig's tails would not fit the picture. */
+function shootHome() {
+  var w = Math.min(innerWidth * .84, innerHeight * .48 * 1.07);   // (his size in styles.css, .shoot-pet)
+  return { x: 0, y: 0, s: Math.min(1, innerWidth * .96 / (w * (1 + 2 * wigReach() / 160))), r: 0 };
+}
 /** Opens the photoshoot. */
 function openShoot() {
   stopCamera();
-  camPos = { x: 0, y: 0, s: 1, r: 0 };
+  camPos = shootHome();
   applyCamPos();
   shootState.night = false;
   var bgs = shootBackgrounds(), at = bgs.findIndex(function (b) { return b.id === shootSaved.bg; });
@@ -247,7 +252,7 @@ shootPet.addEventListener('pointercancel', camPointerEnd);
 shootPet.addEventListener('click', function (e) {
   if (camMoved) { e.stopPropagation(); camMoved = false; return; }
   var now = Date.now();
-  if (now - camLastTap < 350) { camPos = { x: 0, y: 0, s: 1, r: 0 }; applyCamPos(); sound('tap'); }
+  if (now - camLastTap < 350) { camPos = shootHome(); applyCamPos(); sound('tap'); }
   camLastTap = now;
 });
 // the camera never keeps running when you leave

@@ -610,8 +610,8 @@ html:root[data-skin="quest"]:is([data-quest="osrs"], [data-quest="bonfire"]) .sk
 .pet.hooded [data-sp="puppy"] .ear { display: none; }
 /* snug headwear (bandana, headphones) tucks the mochi twist and chick tuft under it */
 .pet.snug .tuft { display: none; }
-/* a big hat (the lion hat, `tuck` in wardrobe.js) hides the ears and horns whose tips would only peek out behind it */
-html .pet.ears-in :is([data-sp="bunny"], [data-sp="mouse"], .dragon-horn, [data-sk="chihuahua"], .up-ears, .hl-horns) { display: none; }
+/* a big hat (`tuck` in wardrobe.js) hides the ears and horns whose tips would only peek out behind it (the g: only the ears, not the mouse's belly and whiskers) */
+html .pet.ears-in :is(g[data-sp="bunny"], g[data-sp="mouse"], .dragon-horn, [data-sk="chihuahua"], .up-ears, .hl-horns) { display: none; }
 .pet.hooded .arm ellipse:not(.arm-hi) { fill: #fffdf9; }
 /* in a hoodie or dress the arms are sleeves: a cuff line and the tip of the hand peeking out */
 .arm-cuff, .arm-hand { display: none; }
@@ -1114,6 +1114,42 @@ html.desktop-list .picker.room-sheet .picker-inner { max-height: calc(var(--shee
 .stache-line { fill: none; stroke: #a07d6c; stroke-width: 1.1; stroke-linecap: round; }
 
 /* hats and scarves drawn like the reference pictures: flat shapes, no motion */
+.wig-shadow { fill: var(--pet-ink); opacity: .16; }
+/* under a wig: small ears and horns come up so they poke out of the hair, and spines, whiskers and the highland cow's own fringe tuck in */
+.pet[data-wig]:not(#x) :is(.hog-spines, .hog-blend, .hog-fill, .hog-edge, .hog-dash, .hog-fleck, .hl-fringe, .toad-bumps, .whiskers) { display: none; }
+.pet[data-wig] [data-sp="cow"] .ear-l { translate: -12px -7px; }
+.pet[data-wig] [data-sp="cow"] .ear-r { translate: 12px -7px; }
+.pet[data-wig] [data-sp="cow"] .horn { translate: 0 -5px; }
+.pet[data-wig] [data-sp="hamster"] .ear-g { translate: 0 -8px; }
+.pet[data-wig] .fold-ears .ear-g { translate: 0 -6px; }
+.pet[data-wig] :is(.fur, .fur-blend) path:is(:nth-child(3), :nth-child(4)) { display: none; }   /* (the fluffy pets' highest tufts would lie over the hair) */
+/* under a hood only the fringe shows, and what hangs or sticks out past the hood */
+.pet.hooded :is(.wig-cap, .wig-ahoge, .wig-clip) { display: none; }
+.pet.hooded .wig-back { scale: .9; transform-origin: 80px 70px; }   /* (close to the hood) */
+/* a clip moves in from under a hanging ear */
+.pet:is([data-skin="floppybunny"], [data-species="puppy"]:not([data-skin="cairn"], [data-skin="shiba"], [data-skin="frenchie"], [data-skin="shepherd"], [data-skin="chihuahua"], [data-skin="pomeranian"], [data-skin="blackpom"])) .wig-clip { translate: -20px -4px; }
+/* and where a ribbon, a bun or a braid would cover them, they come out below or above it */
+.pet[data-wig="twintails"] [data-sp="cow"] .ear-l { translate: -21px 15px; }
+.pet[data-wig="twintails"] [data-sp="cow"] .ear-r { translate: 21px 15px; }
+.pet:is([data-wig="braidswig"], [data-wig="ringletswig"]) [data-sp="cow"] .ear-l { translate: -3px -17px; }
+.pet:is([data-wig="braidswig"], [data-wig="ringletswig"]) [data-sp="cow"] .ear-r { translate: 3px -17px; }
+.pet:is([data-wig="braidswig"], [data-wig="ringletswig"]) [data-sp="mouse"] .ear-l { translate: 5px -7px; }
+.pet:is([data-wig="braidswig"], [data-wig="ringletswig"]) [data-sp="mouse"] .ear-r { translate: -5px -7px; }
+.pet:is([data-wig="braidswig"], [data-wig="ringletswig"]) [data-sp="monkey"] .ear-l { translate: 13px -31px; }
+.pet:is([data-wig="braidswig"], [data-wig="ringletswig"]) [data-sp="monkey"] .ear-r { translate: -13px -31px; }
+.pet:is([data-wig="braidswig"], [data-wig="ringletswig"]) [data-sp="axolotl"] .ear-l { translate: 9px -22px; }
+.pet:is([data-wig="braidswig"], [data-wig="ringletswig"]) [data-sp="axolotl"] .ear-r { translate: -9px -22px; }
+.pet:is([data-wig="braidswig"], [data-wig="ringletswig"]) [data-sp="dragon"] .ear-l { translate: 14px 4px; }   /* (his wings, tucked in) */
+.pet:is([data-wig="braidswig"], [data-wig="ringletswig"]) [data-sp="dragon"] .ear-r { translate: -14px 4px; }
+.pet[data-wig="bunswig"] [data-sp="mouse"] .ear-l { translate: -13px 17px; }
+.pet[data-wig="bunswig"] [data-sp="mouse"] .ear-r { translate: 13px 17px; }
+/* a wig's tails swing a little from their ribbon, and the bob's stray strand from its root (not on the small still copies) */
+.wig-tail { transform-box: fill-box; transform-origin: 84% 14%; }
+.wig-ahoge { transform-box: fill-box; transform-origin: 30% 100%; }
+.pet:not(.mini) .wig-tail { animation: wig-sway 2.6s ease-in-out infinite alternate; }
+.pet:not(.mini) .wig-ahoge { animation: wig-sway 1.9s ease-in-out infinite alternate; }
+@keyframes wig-sway { from { rotate: -2deg; } to { rotate: 3deg; } }
+@media (prefers-reduced-motion: reduce) { .pet .wig-tail, .pet .wig-ahoge { animation: none; } }
 .wig-out circle { fill: #2b2230; stroke: var(--pet-ink); stroke-width: 4; }
 .wig-r { fill: #f0291a; } .wig-o { fill: #f58a0a; } .wig-y { fill: #fbe80a; }
 .wig-g { fill: #1c9a2c; } .wig-b { fill: #3374f5; } .wig-p { fill: #9a38a0; }
@@ -2647,10 +2683,11 @@ html[data-scene="night-bed"] :is(.spin-lobes, .spin-blur), .pet.tucked :is(.spin
 @keyframes noodle-sway { from { rotate: -6deg; } to { rotate: 6deg; } }
 .pet:not(.mini, .tucked) .wand-bubble { animation: wand-bubble 3.6s ease-in calc(var(--i, 0) * -1.2s) infinite; }
 @keyframes wand-bubble { 0% { translate: -4px 9px; opacity: 0; } 18% { opacity: 1; } 80% { opacity: 1; } 100% { translate: 5px -13px; opacity: 0; } }
+html[data-scene="night-bed"] .pet :is(.jelly-arm.jelly-arm, .noodle-sway.noodle-sway, .wand-bubble.wand-bubble) { animation: none; }
 /* the jellyfish hat glows softly at night */
 .jelly-glow { opacity: 0; transition: opacity 1.2s; }
 .stage:is(.night-lamp, .bedtime) .jelly-glow, html[data-scene^="night"] #pet .jelly-glow, .pet.jelly-lit .jelly-glow { opacity: 1; }
-@media (prefers-reduced-motion: reduce) { .hand-held, .yoyo-string, .yoyo-ball, .spin-lobes, .spin-blur, .pet .jelly-arm, .pet .noodle-sway, .pet .wand-bubble { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .hand-held, .yoyo-string, .yoyo-ball, .spin-lobes, .spin-blur { animation: none; } html .pet .jelly-arm.jelly-arm, html .pet .noodle-sway.noodle-sway, html .pet .wand-bubble.wand-bubble { animation: none; } }
 #pet[data-prop="wand"] .arm-l .wand, html[data-list="todo"] #pet[data-prop="wand"] .arm-r .wand { display: inline; }
 html[data-list="todo"] #pet[data-prop="wand"] .arm-l .wand { display: none; }   /* on the to-do list his left hand holds the clipboard: the wand goes in the right */
 #pet[data-prop="pencil"] .arm-r .pencil, #pet[data-prop="glass"] .arm-r .magnifier { display: inline; }

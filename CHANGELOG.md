@@ -5,21 +5,51 @@ What changed in Fumufumu, newest first. Build numbers match the one in Options.
 ## Build 839
 - Sushi Bar pack: Nigiri and Ramen
 - Under the Sea pack: Jellyfish and Mermaid
+- Dutch Classics pack: Volendam and Orange Fever
 - New moves: swaying tentacles, swinging noodles, bubbles from the wand
 - Jellyfish hat glows softly at night
+- Standing ears and horns tuck away under the lion, sushi, ramen and jellyfish hats
+
+## Build 838
+- Ringlets wig: each curl hangs from a cream bow
+- Ringlets wig: ears stick out above the bows
+- Braids and Ringlets: neater under a hood
+
+## Build 837
+- Braids wig: the braids start from a hair tie
+- Braids wig: ears stick out above the braids
+
+## Build 836
+- New: Braids, Ringlets and Cloud curls wigs
+- Bob wig: lilac ends and a second star
+- Wig pictures: a dark inside, nothing cut off
+- Wigs under a hood: no stray bits beside it
+- Hair clips no longer hidden by hanging ears
+- Photoshoot: every wig fits
+
+## Build 835
+- Space buns, Princess cut and Spiky wigs polished
+- Wigs under a hood: only the fringe shows
+- Cow and mouse ears no longer hidden by ribbons and buns
+- Photoshoot: wide wigs fit the picture
+
+## Build 834
+- Three new wigs: Space buns, Princess cut and Spiky
+- Bob and Twin tails redrawn: fuller fringe, soft shadow, real ribbons
+- Long hair hangs behind him; ears poke out on every pet
+- One wig at a time, hats go on top
+- Tails and stray strand sway
+
+## Build 833
+- Twin tails: each tail gathered into a band with the bow on it
 
 ## Build 832
-- Dutch Classics polish: lace edge and flowers on the cap, beads hang like a necklace
-- Striped skirt fans out; pleated apron
-- Clogs and trainers shaped like shoes
-- Lion hat: curls in the mane, a proper lion face
-- Suit pocket and bow tie, tompouce with cream and a waving flag
+- Wigs: no hair line over the ears, ear tips clear the hair
 
 ## Build 831
-- Dutch Classics pack (duo): Volendam and Orange Fever
-- Volendam: lace cap, striped dress, coral beads, tulips, Delft blue clogs
-- Orange Fever: lion hat, party suit, flag cheeks, tompouce, trainers
-- Standing ears and horns tuck under the lion hat
+- Two wigs: Bob wig and Twin tails wig
+- Wigs redrawn in an anime style
+- Ears poke out of the wigs
 
 ## Build 830
 - Closing the app while trying on a pack keeps his own outfit
