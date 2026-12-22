@@ -514,7 +514,7 @@ Object.assign(Dutch, {
   'is getting sleepy. Pull the lamp cord to switch it off, and tap to tuck it in.': 'wordt slaperig. Trek aan het lampkoord om het licht uit te doen en tik om in te stoppen.'
 });
 
-// the laser dot, reminders, the Top 10 and the labels a screen reader says, which had no Dutch yet (build 831)
+// the laser dot, reminders, the Top 10 and the labels a screen reader says, which had no Dutch yet (build 839)
 Object.assign(Dutch, {
   'the red dot! …I\'ll just watch it~': 'het rode stipje! …ik kijk alleen even~', 'ooh, shiny dot~': 'ooh, glimmend stipje~', 'the red dot! tap it~': 'het rode stipje! tik erop~', 'ooh, the laser!': 'ooh, de laser!',
   'where did it go?': 'waar is het heen?', 'huh? it vanished…': 'huh? het is weg…', 'come back, dot~': 'kom terug, stipje~', 'the red dot!!': 'het rode stipje!!', 'I\'ll get it!': 'ik pak het!',

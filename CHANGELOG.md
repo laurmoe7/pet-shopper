@@ -2,6 +2,15 @@
 
 What changed in Fumufumu, newest first. Build numbers match the one in Options.
 
+## Build 839
+- Quiet text easier to read (Light, Sweet)
+- Goals, due dates and the listening mic readable in every theme
+- Calendar: plans get the whole row
+- Shop: his words stay in the speech box
+- Date buttons and dressing room names fit on small phones
+- Item sheet: smaller boxes
+- Dutch: missing lines added; what you typed is never translated
+
 ## Build 838
 - Ringlets wig: each curl hangs from a cream bow
 - Ringlets wig: ears stick out above the bows
