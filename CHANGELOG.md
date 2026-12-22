@@ -2,6 +2,12 @@
 
 What changed in Fumufumu, newest first. Build numbers match the one in Options.
 
+## Build 835
+- Space buns, Princess cut and Spiky wigs polished
+- Wigs under a hood: only the fringe shows
+- Cow and mouse ears no longer hidden by ribbons and buns
+- Photoshoot: wide wigs fit the picture
+
 ## Build 834
 - Three new wigs: Space buns, Princess cut and Spiky
 - Bob and Twin tails redrawn: fuller fringe, soft shadow, real ribbons

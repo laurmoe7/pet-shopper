@@ -168,11 +168,11 @@ function boa() {
     var edge = o.over + ' ' + o.fringe + ' ' + o.under, tip = o.over.match(/(\S+ \S+)$/)[1];
     var left = o.under.match(/(\S+ \S+)$/)[1], right = o.over.match(/^M(\S+ \S+)/)[1];
     return '<g class="hat-' + id + '"><g class="wig-back">' + (o.back || '') +
-      '<path ' + (o.bare ? '' : 'class="fr-part" ') + 'fill="' + o.fill + '" d="' + edge + ' ' + o.top + ' Z"/>' + (o.behind || '') + '</g>' +
+      '<path class="wig-cap' + (o.bare ? '' : ' fr-part') + '" fill="' + o.fill + '" d="' + edge + ' ' + o.top + ' Z"/>' + (o.behind || '') + '</g>' +
       '<g class="wig-front">' +
       // the fringe's soft shadow on his forehead, then the hair (up to the edge of his head, where the ears come out), its shine and its lines
       '<path class="wig-shadow" transform="translate(0 2.6)" d="M' + tip + ' ' + o.fringe + ' C44 60 60 44 80 44 C100 44 116 60 ' + tip + ' Z"/>' +
-      '<path fill="' + o.fill + '" d="' + edge + ' L27.4 74 C27.8 57 46 32.6 80 32.6 C114 32.6 132.2 57 132.6 74 L' + right + ' Z"/>' +
+      '<path fill="' + o.fill + '" d="' + edge + ' L27.4 ' + left.split(' ')[1] + ' C27.8 57 46 32.6 80 32.6 C114 32.6 132.2 57 132.6 ' + right.split(' ')[1] + ' L' + right + ' Z"/>' +
       '<path fill="' + o.light + '" stroke="' + o.light + '" stroke-width="1.5" stroke-linejoin="round" d="' + WIG_SHINE + '"/>' +
       '<path class="fr-mark" stroke="' + o.shade + '" stroke-width="1.3" d="' + o.strands + '"/>' +
       '<path class="fr-mark" stroke="var(--pet-ink)" stroke-width="1.5" d="' + edge + '"/>' + (o.ends || '') + '</g>' +
@@ -2760,11 +2760,11 @@ function boa() {
         top: 'C20.2 44 44 24 80 24 C116 24 139.8 44 139.4 74',
         behind: '<g class="wig-ahoge"><path fill="#f9a9c6" d="M74.6 27.4 C70.6 15 77.4 5.4 91.6 9 C84.6 11.6 81.6 17.6 83.6 27.4 Z"/><path class="fr-mark" stroke="var(--pet-ink)" stroke-width="1.5" d="M73.8 23.4 C71.4 13 78 5.6 91.6 9 C84.8 11.6 82 16.6 82.6 23.4"/></g>',
         strands: 'M102.6 57 Q102.6 51 100 46 M89 56 Q89.4 50 88 45 M71.6 56 Q71.2 50 72.6 45 M57.8 57 Q58 51 60.6 46 M32 88 Q28.4 78 30 67 M128 88 Q131.6 78 130 67',
-        ends: '<path class="fr-thin" fill="#ffe27a" d="' + starPath(115, 49, 5.6, 2.8) + '"/>'
+        ends: '<path class="fr-thin wig-clip" fill="#ffe27a" d="' + starPath(115, 49, 5.6, 2.8) + '"/>'
       })
     },
     {
-      id: 'twintails', slot: 'hat', wig: true, snug: true, reach: 26, label: 'Twin tails wig', icon: '-4 10 168 104',
+      id: 'twintails', slot: 'hat', wig: true, snug: true, reach: 36, label: 'Twin tails wig', icon: '-4 10 168 104',
       lines: ['twice the swish', 'ribbons tied tight', 'they bounce when I nod'],
       // honey blonde: a parted fringe with one lock down the middle, long sidelocks, and two swishing tails, each pinched in by a pink ribbon at the side of his head
       svg: wig('twintails', {
@@ -2783,52 +2783,53 @@ function boa() {
     {
       id: 'bunswig', slot: 'hat', wig: true, snug: true, label: 'Space buns wig', icon: '10 8 140 100',
       lines: ['double bun energy', 'to the moon!', 'please do not squish the buns'],
-      // mint green: a fringe swept over from one side, thin face-framing sidelocks, and two round buns, each held by a hair tie with two peach beads
+      // mint green: a fringe swept over from one side, sidelocks that flick out at the ends, and two round buns, each held by a hair tie with two peach beads
       svg: wig('bunswig', {
         fill: '#a8e2cd', shade: '#5fb399', light: '#e6fbf3',
-        over: 'M135.6 70 C136 82 134 95 129.6 105',
-        fringe: 'C124 96 121.4 86 120.6 76 C120 70 119 65 117 61 Q117.4 69 113.6 75 C105 68 99 58 97 47 C95.4 56 91 64 83 69.4 Q76.4 66 75.4 58.6 Q72.4 67.6 65 73 Q58.4 68.6 57.8 61 Q55.4 70.6 48.6 76.4 Q43 70.6 43.4 61 C41 65 40 70 39.4 76 C38.6 86 36 96 30.4 105',
-        under: 'C26 95 24 82 24.4 70',
+        over: 'M135.6 70 C136 82 134.6 92 138.4 103.6 C132.4 102 128.4 98.6 126.4 94.6 Q125.6 99.4 122.6 102.6',
+        fringe: 'C119.4 94 120 84 119.6 76 C119.2 70 118.6 65 117 60 Q117.6 69.6 112.8 75.6 C105.6 70 100.6 61 98.4 51 C96.6 59.4 91.4 66.4 83 70.6 Q76.8 66.6 75.8 58.6 Q72.4 68.4 64.4 73.4 Q58.4 68.6 58 60.6 Q55.4 70.6 48.4 76 Q43 70.6 43.4 60.6 C41.4 65 40.8 70 40.4 76 C40 84 40.6 94 37.4 102.6',
+        under: 'Q34.4 99.4 33.6 94.6 C31.6 98.6 27.6 102 21.6 103.6 C25.4 92 24 82 24.4 70',
         top: 'C24.4 43 47 25.4 80 25.4 C113 25.4 135.6 43 135.6 70',
         back: frBoth('<circle class="fr-part" fill="#a8e2cd" cx="33.6" cy="28.6" r="15"/>' +
           '<path class="fr-mark" stroke="#5fb399" stroke-width="1.3" d="M42 40 C45 31 41 20.6 32 18.4 M37.6 41.6 C38.6 33 34.6 25.6 27.4 24.6 M33 42 C32.6 36.6 29.6 32.6 24.6 32"/>' +
           '<path class="fr-mark" stroke="#e6fbf3" stroke-width="2.4" d="M21.8 26.4 Q22.8 20 28 17.2"/>'),
-        strands: 'M97 47 Q97.4 42 95.4 38.6 M75.4 58.6 Q79 52 87 46.6 M57.8 61 Q61.6 51 71 44.6',
-        behind: frBoth('<circle class="fr-thin" fill="#ffb48f" cx="33.6" cy="44.6" r="4.1"/><circle class="fr-thin" fill="#ffb48f" cx="41.4" cy="39" r="4.1"/><path class="fr-mark" stroke="#fff0e6" stroke-width="1.5" d="M31.6 43.6 q.4 -1.2 1.5 -1.5 M39.4 38 q.4 -1.2 1.5 -1.5"/>')
+        strands: 'M98.4 51 Q98.4 45 95.6 41 M75.8 58.6 Q79 52 87 46.6 M58 60.6 Q61.6 51 71 44.6 M33 90 C31.6 82 31 74 33 65 M127 90 C128.4 82 129 74 127 65',
+        behind: frBoth('<circle class="fr-thin" fill="#ffb48f" cx="33.6" cy="44.6" r="4.1"/><circle class="fr-thin" fill="#ffb48f" cx="41.4" cy="39" r="4.1"/><path class="fr-mark" stroke="#fff0e6" stroke-width="1.5" d="M31.6 43.6 q.4 -1.2 1.5 -1.5 M39.4 38 q.4 -1.2 1.5 -1.5"/>'),
+        ends: '<path class="fr-thin wig-clip" fill="#ff9fb8" d="' + heartPath(112.4, 54, 4) + '"/><path class="fr-mark wig-clip" stroke="#ffe3ed" stroke-width="1.1" d="M109.6 52.6 q.2 -1.2 1.2 -1.4"/>'
       })
     },
     {
-      id: 'himewig', slot: 'hat', wig: true, snug: true, reach: 14, label: 'Princess cut wig', icon: '2 12 156 108',
+      id: 'himewig', slot: 'hat', wig: true, snug: true, reach: 15, label: 'Princess cut wig', icon: '2 14 156 108',
       lines: ['a hundred strokes a night', 'do not step on my hair', 'so silky, so dramatic'],
-      // very long, dark plum and dead straight, falling behind his back: a blunt fringe, cheek-length sidelocks cut straight across, and a pink blossom clip with two petals dangling
+      // very long, plum and dead straight, a shade darker where it falls behind his back: a blunt fringe, cheek-length sidelocks cut straight across, and a pink blossom clip with two petals dangling
       svg: wig('himewig', {
-        bare: true, fill: '#6d5a94', shade: '#4a3b6e', light: '#b9a6e3',
-        over: 'M136 66 C136.6 76 136 84 135 92',
-        fringe: 'Q128 95.4 120.4 93.6 C120 84 119.6 72 117 62 L116.4 68.6 Q110.6 70.6 104.6 70.8 L103.4 62 L102 71 Q95 71.8 88.6 71.8 L87.4 62 L86 72 Q79 72.2 73 71.8 L71.6 62 L70 71.8 Q63.6 71.6 57.6 71 L56.4 62 L55 70.8 Q49 70.2 43.6 68.6 L43 62 C40.4 72 40 84 39.6 93.6',
-        under: 'Q32 95.4 25 92 C24 84 23.4 76 24 66',
-        top: 'C24 40 48 25 80 25 C112 25 136 40 136 66',
-        back: '<path class="fr-part" fill="#6d5a94" d="M80 25 C40 25 21 44 19 70 C17.6 88 15 102 10 115 Q17.4 117.4 23.4 115 L25.4 110 L27 115.6 Q35 117 43 114.6 V60 H117 V114.6 Q125 117 133 115.6 L134.6 110 L136.6 115 Q142.6 117.4 150 115 C145 102 142.4 88 141 70 C139 44 120 25 80 25 Z"/>' +
-          frBoth('<path class="fr-mark" stroke="#4a3b6e" stroke-width="1.3" d="M23.4 74 C22.4 88 20.6 98 17.4 109"/>'),
-        strands: 'M103.4 62 Q103 54 100 48 M87.4 62 Q87.4 54 86 48 M71.6 62 Q71.8 54 73.4 48 M56.4 62 Q57 54 60 48 M33 88 Q31.6 78 32.4 68 M127 88 Q128.4 78 127.6 68',
-        ends: '<g transform="translate(119 53)"><path class="fr-mark" stroke="var(--pet-ink)" stroke-width="1" d="M2 4 Q4.4 9 4 13 M5 3 Q9.4 8 9.6 11"/><path class="fr-thin" fill="#ffc3d6" d="M4 12 q-3 3.4 0 6 q3 -2.6 0 -6 Z M9.6 10.4 q-3 3.4 0 6 q3 -2.6 0 -6 Z"/>' +
-          [0, 72, 144, 216, 288].map(function (a) { return '<path class="fr-thin" fill="#ffb0c8" transform="rotate(' + a + ')" d="M0 0 C-5 -3 -4.6 -8.4 -1.4 -8.6 L0 -7.2 L1.4 -8.6 C4.6 -8.4 5 -3 0 0 Z"/>'; }).join('') +
-          '<circle class="fr-thin" fill="#ffe27a" r="2"/></g>'
+        fill: '#7460a0', shade: '#4f3f78', light: '#c9b8f0',
+        over: 'M136.4 66 C137 76 136.6 84 135.6 92',
+        fringe: 'Q128 95.6 120.4 93.8 C120 84 119.6 72 117 62 L116.4 68.6 Q110.6 70.6 104.6 70.8 L103.4 62 L102 71 Q95 71.8 88.6 71.8 L87.4 62 L86 72 Q79 72.2 73 71.8 L71.6 62 L70 71.8 Q63.6 71.6 57.6 71 L56.4 62 L55 70.8 Q49 70.2 43.6 68.6 L43 62 C40.4 72 40 84 39.6 93.8',
+        under: 'Q32 95.6 24.4 92 C23.4 84 23 76 23.6 66',
+        top: 'C24 41 48 24.6 80 24.6 C112 24.6 136 41 136.4 66',
+        back: frBoth('<path class="fr-part" fill="#594980" d="M34 50 C21 60 18.6 74 17.4 87 C16.4 98 13.4 106 8.4 113.4 C13.6 117.6 20 118 24.4 115.4 C25.6 113.4 26.2 111.4 26.4 109.4 C27 112.4 28 115 29.6 117.2 C38 118.6 47 115.4 55 107 V60 Z"/>' +
+          '<path class="fr-mark" stroke="#41336a" stroke-width="1.3" d="M23.6 97 C22.6 103 20.6 108.4 17.6 112.6 M33 99 C33 104.6 33.6 109 35 112.6"/><path class="fr-mark" stroke="#8c79ba" stroke-width="1.8" d="M20.8 80 C20 89 18.8 96.4 16.8 102.6"/>'),
+        strands: 'M103.4 62 Q103 54 100 48 M87.4 62 Q87.4 54 86 48 M71.6 62 Q71.8 54 73.4 48 M56.4 62 Q57 54 60 48 M31.6 88 Q30.4 78 31.4 67 M128.4 88 Q129.6 78 128.6 67',
+        ends: '<g class="wig-clip" transform="translate(118.6 52)"><path class="fr-mark" stroke="var(--pet-ink)" stroke-width="1" d="M1.6 5 Q4 10 3.4 14.6 M5 3.6 Q9.4 8.6 9.4 12"/><path class="fr-thin" fill="#ffc3d6" d="M3.4 13.6 q-3.4 3.8 0 6.8 q3.4 -3 0 -6.8 Z M9.4 11 q-3.4 3.8 0 6.8 q3.4 -3 0 -6.8 Z"/>' +
+          [0, 72, 144, 216, 288].map(function (a) { return '<path class="fr-thin" fill="#ffb0c8" transform="rotate(' + a + ')" d="M0 0 C-5.6 -3.4 -5.2 -9.2 -1.6 -9.4 L0 -7.9 L1.6 -9.4 C5.2 -9.2 5.6 -3.4 0 0 Z"/>'; }).join('') +
+          '<path class="fr-mark" stroke="#f27f9b" stroke-width=".9" d="M0 -2.6 V-5 M2.5 -.8 L4.8 -1.5 M1.5 2.1 L2.9 4 M-1.5 2.1 L-2.9 4 M-2.5 -.8 L-4.8 -1.5"/><circle class="fr-thin" fill="#ffe27a" r="2"/></g>'
       })
     },
     {
-      id: 'spikywig', slot: 'hat', wig: true, snug: true, label: 'Spiky wig', icon: '8 8 144 90',
+      id: 'spikywig', slot: 'hat', wig: true, snug: true, label: 'Spiky wig', icon: '6 0 148 100',
       lines: ['main character hair', 'no comb can stop me', 'it woke up like this'],
-      // messy ginger hero hair: big soft spikes swept to one side, a choppy fringe and two mint hairpins crossed over it
+      // fluffy apricot hero hair: big soft tufts that fall in layers down the sides, a cowlick on top, a choppy fringe, two mint hairpins crossed over it
       svg: wig('spikywig', {
-        bare: true, fill: '#f6955f', shade: '#cf6434', light: '#ffd9b8',
+        bare: true, fill: '#fbab7c', shade: '#dd7647', light: '#ffe4cf',
         over: 'M133.6 79 Q132.4 85.6 129 91',
-        fringe: 'C124.6 84 122.4 76 120.6 67 L117.6 60 Q117.6 70 111.4 77 C106.6 71 104.4 65 103.4 57 Q101 64.6 94 69 C90.4 64 89.4 60 89 54.6 C86.4 64 80 71 70.6 74.4 C70.4 68 71.4 63 73.4 57 C69 63 63.6 66.6 57 68.4 L57.6 60.6 Q54.4 70 46.6 76 Q42.6 69 43.4 60 L40 67 C38.4 76 36 84 31 91',
+        fringe: 'C124.4 84 121.6 77 120 69 L117.6 60 Q117.8 70 111.8 76.6 Q105.6 71 104 59.4 Q101.6 66 95.4 70.4 Q90 66 89.2 56.6 C87 66 80.4 72.6 71.6 75 C70.6 69 71 64 72.8 58.6 Q68.4 66.6 60 70.4 Q57.4 66.6 57.4 61 Q54.6 70.6 47.4 76 Q42.8 69.6 43.4 60 L40.4 69 C38.6 77 35.8 84 31 91',
         under: 'Q27.6 85.6 26.4 79',
         top: 'C24 44 50 28 80 28 C110 28 136 44 133.6 79',
-        back: '<path class="fr-part" fill="#f6955f" d="M30 91 C28 93 26 93 22.6 90.9 C26.1 88.9 27.8 85 27.8 80.8 C22.6 80.8 17.9 79.1 13.9 75.8 C19.1 73.7 23.5 69.9 24.8 64.8 C20 62.8 15.6 58.1 14.4 51.4 C20 53.6 26.9 52.2 30.9 48 C28.3 40.5 29.2 32.1 33 24.5 C36.5 30.1 41.7 33.4 47.8 33.4 C50.4 24.5 57.4 16.6 67.8 12.8 C67 18.6 70.4 24.2 77 26.5 C83.5 19.1 93 14.9 104.4 15.3 C101.4 20 102.3 26.2 107 30.7 C115.7 27.9 125.2 28.7 133.1 33.8 C128.4 36.3 125.2 41.3 125.8 47.7 C133.9 49.4 140.9 54.8 144.9 62.3 C139.7 62 134.8 64.5 132.7 68.7 C137.9 72.1 141.8 77.4 142.6 84.2 C138.8 81.6 134.5 81.6 131.7 83.8 C133.1 86.7 133.6 90 132.7 93.4 C133 92.8 131 92.4 130 91 L124 70 L114 50 H46 L36 70 Z"/>' +
-          '<path class="fr-mark" stroke="#cf6434" stroke-width="1.3" d="M47.8 33.4 Q48.3 38 51.3 40.8 M77 26.5 Q76.5 31.2 78.8 35.4 M107 30.7 Q104 32.9 103.1 37.1 M30.9 48 Q32.1 52.2 35.3 54.3 M125.8 47.7 Q122.6 49.4 121.8 53.1"/>',
-        strands: 'M103.4 57 Q102.6 50 98 44.6 M89 54.6 Q88.6 48.6 84.6 44 M73.4 57 Q77.4 50.6 77.4 45 M57.6 60.6 Q58.4 53 64 47',
-        ends: '<g transform="translate(112.6 53) rotate(14)"><path class="fr-mark" stroke="var(--pet-ink)" stroke-width="4.4" d="M-5.4 -5.4 L5.4 5.4 M5.4 -5.4 L-5.4 5.4"/><path class="fr-mark" stroke="#8fe0cb" stroke-width="2.4" d="M-5.4 -5.4 L5.4 5.4"/><path class="fr-mark" stroke="var(--pet-ink)" stroke-width="4.4" d="M3 -3 L-3 3"/><path class="fr-mark" stroke="#8fe0cb" stroke-width="2.4" d="M5.4 -5.4 L-5.4 5.4"/></g>'
+        back: '<g class="wig-cap"><path class="fr-part" fill="#fbab7c" d="M30 91 C27.6 95.4 22 97 16.4 94.6 C20.2 91.6 22 87.6 21.6 82.6 C18.4 84.6 14.6 84.8 10.6 83 C14.2 79.6 13 74 13.6 69 C14.4 62 17 57 20.4 52.4 C17 53.8 13.6 53.4 10.4 51.4 C14.6 48 15.8 43 19 38 C23.4 31.6 29 28 35.6 26 C33.2 24.4 31.2 22 30.6 18.8 C36.4 20.2 41 19.6 46 18.8 C52.4 17.6 58 17.6 63.6 19.4 C62.6 11 68.4 4.6 78 4 C74.8 7.8 75.2 12.4 78.8 15.8 C82.6 10.6 89.4 8.4 97 10 C93.8 12.4 92.8 15.6 94.6 19.4 C102 18.2 109.4 19.6 115.4 22.4 C120 23.4 125 22.8 129.4 20.4 C128.8 23.8 127.4 26.4 125 28.2 C132 30.6 137.6 35.4 141.4 41.4 C144.4 46.4 146 49.8 150.2 52.2 C147 54.6 143.4 54.8 140 53.6 C143.6 58.2 145.6 63.8 146 70 C146.2 75 145.8 80 149.4 83.4 C145.6 85.4 141.8 85.4 138.4 83.4 C138 88 139.6 92 143.6 95 C138 97.4 132.4 95.4 130 91 L124 70 L114 50 H46 L36 70 Z"/>' +
+          '<path class="fr-mark" stroke="#dd7647" stroke-width="1.3" d="M35.6 26 Q41 25 46.6 25.8 M20.4 52.4 Q22.6 49.6 25.6 47.6 M21.6 82.6 Q23.6 80 24.6 76.6 M63.6 19.4 Q65 23.6 69 26 M94.6 19.4 Q93.6 23.6 90.4 26.4 M125 28.2 Q120 27 114.6 27.6 M140 53.6 Q137.6 50.6 134.8 48.6 M138.4 83.4 Q136.4 80.6 135.6 77"/></g>',
+        strands: 'M104 59.4 Q103.4 51.6 99 45.6 M89.2 56.6 Q89 50 85.6 45 M72.8 58.6 Q77 51.6 77.4 45.6 M57.4 61 Q58.4 53 64 47',
+        ends: '<g class="wig-clip" transform="translate(112.6 53) rotate(14)"><path class="fr-mark" stroke="var(--pet-ink)" stroke-width="4.4" d="M-5.4 -5.4 L5.4 5.4 M5.4 -5.4 L-5.4 5.4"/><path class="fr-mark" stroke="#8fe0cb" stroke-width="2.4" d="M-5.4 -5.4 L5.4 5.4"/><path class="fr-mark" stroke="var(--pet-ink)" stroke-width="4.4" d="M3 -3 L-3 3"/><path class="fr-mark" stroke="#8fe0cb" stroke-width="2.4" d="M5.4 -5.4 L-5.4 5.4"/></g>'
       })
     }
   ];
