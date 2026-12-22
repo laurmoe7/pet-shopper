@@ -191,15 +191,15 @@ function boa() {
       '<path class="fr-mark" stroke="' + fold + '" stroke-width="1.1" d="M-3.4 -.6 Q-6.6 -2.6 -9 -2.4 M-3.6 .8 Q-6 1.6 -7.6 1.4 M3.4 -.6 Q6.6 -2.6 9 -2.4 M3.6 .8 Q6 1.6 7.6 1.4"/>' +
       '<rect class="fr-thin" fill="' + fill + '" x="-2.8" y="-3" width="5.6" height="6" rx="2.2"/></g>';
   }
-  /** A braid: plump locks laid over each other from side to side, down the points. @param {number[][]} at The middle of each pair of locks, top to bottom. */
+  /** A braid: plump locks laid over each other from side to side, down the points. @param {number[][]} at The middle of each pair of locks, top to bottom, and its turn in degrees. */
   function wigPlait(at, fill, shade, light) {
     return at.map(function (p, i) {
       var s = 1 - i * .05;
       function lock(side, y) {
-        return '<g transform="translate(' + p[0] + ' ' + (p[1] + y) + ') scale(' + (side * s).toFixed(2) + ' ' + s.toFixed(2) + ')"><path class="fr-part" fill="' + fill + '" d="M-3.6 7.4 C-9.6 6 -12.4 -.6 -9.4 -5 C-6.4 -8.6 1.4 -5.6 4.2 .4 C5.6 4.4 1.6 8.4 -3.6 7.4 Z"/>' +
+        return '<g transform="translate(0 ' + y + ') scale(' + (side * s).toFixed(2) + ' ' + s.toFixed(2) + ')"><path class="fr-part" fill="' + fill + '" d="M-3.6 7.4 C-9.6 6 -12.4 -.6 -9.4 -5 C-6.4 -8.6 1.4 -5.6 4.2 .4 C5.6 4.4 1.6 8.4 -3.6 7.4 Z"/>' +
           '<path class="fr-mark" stroke="' + shade + '" stroke-width="1.1" d="M-6.6 -2 C-3.4 -1.6 -.6 1 .4 4"/>' + (side > 0 ? '<path class="fr-mark" stroke="' + light + '" stroke-width="1.6" d="M-8.6 .6 Q-8.4 3 -7 4.4"/>' : '') + '</g>';
       }
-      return lock(1, 0) + lock(-1, 3.6);
+      return '<g transform="translate(' + p[0] + ' ' + p[1] + ') rotate(' + (p[2] || 0) + ')">' + lock(1, 0) + lock(-1, 3.6) + '</g>';
     }).join('');
   }
   /** A ringlet hanging from (x, y): fat slanting turns, each over the one below it, narrowing to a point. @param {number} w Half its width. @param {number} h Its length. @param {number} n Turns. */
@@ -2880,10 +2880,15 @@ function boa() {
         under: 'C25.4 88 23 78 24 67',
         top: 'C24 42 47 25 80 25 C113 25 136 42 136 67',
         shine: 'M42 56.6 C46 48.6 52.6 43 61.6 40.2 L60.4 44.4 L58 43.4 L54.8 48.6 L52.2 47 L48.4 52.8 L46 51.6 Z M92.6 39 Q97.6 40 102 42 L98.6 44.8 L93.8 43 Z',
-        back: frBoth('<g class="wig-tail">' + wigPlait([[21.6, 62], [16.4, 68.6], [13.4, 76], [9.2, 82.6], [6.6, 90]], '#b87b58', '#855037', '#eec9a6') +
-          '<path class="fr-part" fill="#b87b58" d="M1.4 97 C-3 103 -5.6 109 -5 116 Q-1.4 114.4 .2 111.6 Q1.4 116 4.4 118.6 Q7 114.6 7 110.6 Q9.8 112.6 12.6 112.6 C12.6 106 10.6 101 7.4 97 Z"/>' +
-          '<path class="fr-mark" stroke="#855037" stroke-width="1.2" d="M1.6 104 Q.4 107 .2 110 M6.2 103.6 Q7 106.6 7 109.4"/>' +
-          wigBow(4.4, 97, -8, .8, '#9ad0f5', '#5f9fd6') + '</g>'),
+        // the side hair gathers into a blue tie, and the braid starts there (drawn over the hair, so nothing cuts it off; only the gathered hair's outline stays behind his ears)
+        behind: '<g class="wig-cap">' + frBoth('<path fill="#b87b58" d="M34.2 41.4 C30.6 45.6 23.4 51.4 20.2 57.8 L26.8 66.4 L38 59 Z"/><path class="fr-mark" stroke="var(--pet-ink)" stroke-width="1.5" d="M34.2 41.4 C30.6 45.6 23.4 51.4 20.2 57.8"/><path class="fr-mark" stroke="#855037" stroke-width="1.3" d="M36.6 47 Q29.6 52 25.4 58.4"/>') + '</g>',
+        ties: frBoth('<g class="wig-tail">' + wigPlait([[18, 66.6, 40], [13.8, 73.6, 26], [10.6, 81.2, 18], [7.6, 89, 12]], '#b87b58', '#855037', '#eec9a6') +
+          '<path class="fr-part" fill="#b87b58" d="M1.8 97 C-2.6 103 -5.2 109 -4.6 116 Q-1 114.4 .6 111.6 Q1.8 116 4.8 118.6 Q7.4 114.6 7.4 110.6 Q10.2 112.6 13 112.6 C13 106 11 101 7.8 97 Z"/>' +
+          '<path class="fr-mark" stroke="#855037" stroke-width="1.2" d="M2 104 Q.8 107 .6 110 M6.6 103.6 Q7.4 106.6 7.4 109.4"/>' +
+          wigBow(4.8, 97, -4, .8, '#9ad0f5', '#5f9fd6') + '</g>' +
+          '<path fill="#b87b58" d="M37 50 C31.4 51.2 25.6 53.8 21 58.4 L26.8 66.4 C30.4 65 34.4 62.6 38 59 Z"/>' +
+          '<path class="fr-mark" stroke="#855037" stroke-width="1.3" d="M38.6 55.4 Q32.6 58.4 28 62.8"/>' +
+          '<rect class="fr-thin" fill="#9ad0f5" x="-6.6" y="-2.6" width="13.2" height="5.2" rx="2.6" transform="translate(23.2 62.4) rotate(52)"/><path class="fr-mark" stroke="#e2f3ff" stroke-width="1.3" d="M20.6 57.8 L22.4 60.1"/>'),
         strands: 'M80 46.6 Q80.6 40.6 79.6 35.6 M89 57 Q88 50 84.6 44.6 M101.6 66 Q96.6 59 94.6 50.6 M71 57 Q72.6 51 75.6 44.6 M58.6 67 Q63.6 60 65.6 52 M32 88 Q29.6 78 31 67 M128 88 Q130.4 78 129 67',
         ends: '<g class="wig-clip" transform="translate(112.6 53)">' + [0, 45, 90, 135, 180, 225, 270, 315].map(function (a) {
           return '<path class="fr-thin" fill="#fffdf6" transform="rotate(' + a + ')" d="M0 -1 C-2.6 -3.4 -2.4 -7.4 0 -7.4 C2.4 -7.4 2.6 -3.4 0 -1 Z"/>'; }).join('') + '<circle class="fr-thin" fill="#ffd75e" r="2.5"/></g>'

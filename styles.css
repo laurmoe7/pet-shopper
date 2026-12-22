@@ -1126,9 +1126,19 @@ html.desktop-list .picker.room-sheet .picker-inner { max-height: calc(var(--shee
 .pet.hooded .wig-back { scale: .9; transform-origin: 80px 70px; }   /* (close to the hood) */
 /* a clip moves in from under a hanging ear */
 .pet:is([data-skin="floppybunny"], [data-species="puppy"]:not([data-skin="cairn"], [data-skin="shiba"], [data-skin="frenchie"], [data-skin="shepherd"], [data-skin="chihuahua"], [data-skin="pomeranian"], [data-skin="blackpom"])) .wig-clip { translate: -20px -4px; }
-/* and where a ribbon or a bun would cover them, they come out below it */
+/* and where a ribbon, a bun or a braid would cover them, they come out below or above it */
 .pet[data-wig="twintails"] [data-sp="cow"] .ear-l { translate: -21px 15px; }
 .pet[data-wig="twintails"] [data-sp="cow"] .ear-r { translate: 21px 15px; }
+.pet[data-wig="braidswig"] [data-sp="cow"] .ear-l { translate: -3px -17px; }
+.pet[data-wig="braidswig"] [data-sp="cow"] .ear-r { translate: 3px -17px; }
+.pet[data-wig="braidswig"] [data-sp="mouse"] .ear-l { translate: 5px -7px; }
+.pet[data-wig="braidswig"] [data-sp="mouse"] .ear-r { translate: -5px -7px; }
+.pet[data-wig="braidswig"] [data-sp="monkey"] .ear-l { translate: 13px -31px; }
+.pet[data-wig="braidswig"] [data-sp="monkey"] .ear-r { translate: -13px -31px; }
+.pet[data-wig="braidswig"] [data-sp="axolotl"] .ear-l { translate: 9px -22px; }
+.pet[data-wig="braidswig"] [data-sp="axolotl"] .ear-r { translate: -9px -22px; }
+.pet[data-wig="braidswig"] [data-sp="dragon"] .ear-l { translate: 14px 4px; }   /* (his wings, tucked in) */
+.pet[data-wig="braidswig"] [data-sp="dragon"] .ear-r { translate: -14px 4px; }
 .pet[data-wig="bunswig"] [data-sp="mouse"] .ear-l { translate: -13px 17px; }
 .pet[data-wig="bunswig"] [data-sp="mouse"] .ear-r { translate: 13px 17px; }
 /* a wig's tails swing a little from their ribbon, and the bob's stray strand from its root (not on the small still copies) */

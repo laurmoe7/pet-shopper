@@ -2,6 +2,10 @@
 
 What changed in Fumufumu, newest first. Build numbers match the one in Options.
 
+## Build 837
+- Braids wig: the braids start from a hair tie
+- Braids wig: ears stick out above the braids
+
 ## Build 836
 - New: Braids, Ringlets and Cloud curls wigs
 - Bob wig: lilac ends and a second star
