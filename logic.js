@@ -2585,7 +2585,7 @@
     isDressed: isDressed,
     sameOutfit: sameOutfit,
     saveOutfit: saveOutfit,
-    parseState: parseState,
+    parseState: parseState, parseOutfit: parseOutfit,
     mood: mood,
     addToList: addToList,
     toggleDone: toggleDone,

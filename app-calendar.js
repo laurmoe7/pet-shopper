@@ -52,7 +52,7 @@ function renderCalendar() {
 }
 /** Shows the chosen day's plans, and the box to add one (not for days that are over). */
 function renderCalDay() {
-  $('calDayTitle').textContent = calDayName(calSel) + (calSel === todayKey() ? ' (today)' : '');
+  $('calDayTitle').textContent = calDayName(calSel) + (calSel === todayKey() ? ' ' + T('(today)') : '');
   var tasks = L.tasksOn(planList(), calSel);
   calList.replaceChildren.apply(calList, tasks.length ? tasks.map(function (t) {
     var li = document.createElement('li');
