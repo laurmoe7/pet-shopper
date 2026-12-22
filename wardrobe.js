@@ -2716,83 +2716,96 @@ function boa() {
     },
     // ---- build 831: the Dutch duo pack (the Volendam costume, and all in orange) ----
     {
-      id: 'volendamcap', slot: 'hat', snug: true, label: 'Volendam lace cap', icon: '18 0 124 70', mini: '22 0 116 70',
+      id: 'volendamcap', slot: 'hat', snug: true, label: 'Volendam lace cap', icon: '18 -2 124 74', mini: '20 -2 120 72',
       lines: ['starched to the tip', 'mind the wings', 'cheese, please!'],
-      // the pointed white lace cap of Volendam (the hul): a tall peak, two wings that curl out by his cheeks, lace flowers and a scalloped edge along his forehead
-      svg: '<g class="hat-volendam">' +
-        '<path class="fr-part" fill="#fffdf6" d="M80 4 C84 20 99 24 109 36 C116 45 122 52 134 45 C135 58 128 67.4 116.6 64.6 C108 42.6 52 42.6 43.4 64.6 C32 67.4 25 58 26 45 C38 52 44 45 51 36 C61 24 76 20 80 4 Z"/>' +
-        '<path fill="#e3ecf8" d="M133 46.6 C133 57.6 126.6 65.6 117.2 63.6 C115.4 60 112.8 57 109.6 54.6 C118 59 128 57 133 46.6 Z M27 46.6 C27 57.6 33.4 65.6 42.8 63.6 C44.6 60 47.2 57 50.4 54.6 C42 59 32 57 27 46.6 Z"/>' +
-        '<path class="fr-mark" stroke="#b9cbe6" stroke-width="1.2" d="M80 13 V19.6 M59.4 34 C65 29.4 72 27 75.6 21.4 M100.6 34 C95 29.4 88 27 84.4 21.4"/>' +
-        '<path class="fr-mark" stroke="#a9c1e4" stroke-width="1.8" stroke-dasharray=".1 3.5" d="M31.6 51.8 C39.6 55.4 46.4 51.6 51.4 47.4 C64 39.4 96 39.4 108.6 47.4 C113.6 51.6 120.4 55.4 128.4 51.8"/>' +
-        [[80, 29.6, 1.5], [67, 35, 1.1], [93, 35, 1.1]].map(function (f) {
-          return '<g transform="translate(' + f[0] + ' ' + f[1] + ') scale(' + f[2] + ')">' + frFlower(0, 0, '#9db8e0', '#fffdf6') + '</g>';
-        }).join('') +
-        '</g>'
+      // the pointed white lace cap of Volendam (the hul): a tall peak, two wings that curl out by his cheeks, a spray of lace flowers and a scalloped lace edge along his forehead
+      svg: '<g class="hat-volendam">' + (function () {
+        var edge = '', fill = '', holes = '';
+        for (var i = 1; i < 14; i++) {   // the lace edge: scallops along the curve over his forehead
+          var t = i / 14, u = 1 - t, x = (43.8 * u * u * u + 156 * u * u * t + 324 * u * t * t + 116.2 * t * t * t).toFixed(1), y = 64 * u * u * u + 124.5 * u * u * t + 124.5 * u * t * t + 64 * t * t * t;
+          edge += '<circle cx="' + x + '" cy="' + (y + 1).toFixed(1) + '" r="4.3"/>'; fill += '<circle cx="' + x + '" cy="' + (y + 1).toFixed(1) + '" r="3.1"/>';
+          holes += 'M' + x + ' ' + (y + 1.2).toFixed(1) + ' h.1 ';
+        }
+        return '<g fill="var(--pet-ink)">' + edge + '</g>' +
+          '<path fill="#fffdf6" d="M80 3 C83.4 19 98 24 108 36.4 C115.4 45.6 121.6 52 134.6 43 C137 56.6 129.6 67 116.2 64 C108 41.5 52 41.5 43.8 64 C30.4 67 23 56.6 25.4 43 C38.4 52 44.6 45.6 52 36.4 C62 24 76.6 19 80 3 Z"/>' +
+          '<g fill="#fffdf6">' + fill + '</g>' +
+          '<path fill="#dfe9f7" d="M133.6 45.4 C134.4 56.4 127.6 64.6 117 62.6 C115 58.6 112.4 55.6 109.4 53.2 C118 57.6 128.6 55.6 133.6 45.4 Z M26.4 45.4 C25.6 56.4 32.4 64.6 43 62.6 C45 58.6 47.6 55.6 50.6 53.2 C42 57.6 31.4 55.6 26.4 45.4 Z"/>' +
+          '<path class="fr-mark" stroke="var(--pet-ink)" stroke-width="1.5" d="M116.2 64 C129.6 67 137 56.6 134.6 43 C121.6 52 115.4 45.6 108 36.4 C98 24 83.4 19 80 3 C76.6 19 62 24 52 36.4 C44.6 45.6 38.4 52 25.4 43 C23 56.6 30.4 67 43.8 64"/>' +
+          '<path class="fr-mark" stroke="#b4c9e8" stroke-width="1.5" d="' + holes + '"/>' +
+          '<path class="fr-mark" stroke="#b4c9e8" stroke-width="1.1" d="M51.6 51.2 C62 43 98 43 108.4 51.2 M80 11 V16.6"/>' +
+          frBoth('<path class="fr-mark" stroke="#b4c9e8" stroke-width="1.2" d="M75 33.4 C71 31.4 67 33.6 63.4 39 M71.6 32.2 C71.6 29.4 73.4 27.4 75.6 26.4"/>' +
+            '<path fill="#c6d7ef" d="M67.8 34.2 c-1.2 -2.6 -.6 -4.6 1.2 -5.8 c1.4 2 1 4.2 -1.2 5.8 Z M66.8 36.4 c.8 2.4 2.6 3.2 4.8 2.6 c-.6 -2.2 -2.4 -3.2 -4.8 -2.6 Z"/>' + frFlower(61.4, 40.4, '#9db8e0', '#fffdf6')) +
+          '<path fill="#c6d7ef" d="M80 27.4 c-2 -2.4 -2 -4.6 0 -6.8 c2 2.2 2 4.4 0 6.8 Z"/><g transform="translate(80 33.4) scale(1.5)">' + frFlower(0, 0, '#9db8e0', '#fffdf6') + '</g>';
+      })() + '</g>'
     },
     {
       id: 'coralbeads', slot: 'neck', label: 'Coral beads', icon: '30 100 100 34', mini: '58 102 44 26',
       lines: ['from grandma', 'gold clasp and all', 'red goes with everything'],
-      // two close strings of red coral with a square gold clasp in the middle, as worn with the costume
-      svg: '<g class="neck-coral"><g clip-path="url(#bodyClip)">' + (function () {
+      // two strings of red coral, biggest in the middle, hanging from his shoulders with a round gold clasp in front
+      svg: '<g class="neck-coral">' + (function () {
         var edge = '', fill = '', shine = '';
-        [0, 4].forEach(function (dy) {
-          for (var i = 0; i <= 26; i++) {
-            var t = i / 26, u = 1 - t, x = 12 * u * u + 160 * u * t + 148 * t * t, y = 106.6 * u * u + 240 * u * t + 106.6 * t * t + dy;
-            if (Math.abs(x - 80) < 5) continue;
-            edge += '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="2.9"/>';
-            fill += '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="2.1"/>';
-            shine += 'M' + (x - .8).toFixed(1) + ' ' + (y - .8).toFixed(1) + ' h.1 ';
+        [[132.4, 23], [119, 21]].forEach(function (row) {   // the lower string first: how far down it is pulled, and how many beads
+          for (var i = 0; i < row[1]; i++) {
+            var t = i / (row[1] - 1), u = 1 - t, x = 40 * u * u + 160 * u * t + 120 * t * t, y = 110.2 * u * u + 2 * row[0] * u * t + 110.2 * t * t, r = 1.4 + Math.sin(t * Math.PI) * .8;
+            edge += '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="' + (r + .9).toFixed(1) + '"/>';
+            fill += '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="' + r.toFixed(1) + '"/>';
+            shine += 'M' + (x - r * .3).toFixed(1) + ' ' + (y - r * .35).toFixed(1) + ' h.1 ';
           }
         });
-        return '<g fill="var(--pet-ink)">' + edge + '</g><g fill="#e2534a">' + fill + '</g><path class="fr-mark" stroke="#ffb3a6" stroke-width="1.1" d="' + shine + '"/>';
-      })() + '</g>' +
-        '<rect class="fr-part" fill="#f2c14e" x="74.6" y="109.6" width="10.8" height="11" rx="2.2"/>' +
-        '<path class="fr-mark" stroke="#b9832a" stroke-width=".9" d="M77.2 112.2 H82.8 V118 H77.2 Z"/><circle fill="#fff3c2" cx="80" cy="115.1" r="1.4"/>' +
+        return '<g fill="var(--pet-ink)">' + edge + '</g><g fill="#e2534a">' + fill + '</g><path class="fr-mark" stroke="#ffb3a6" stroke-width="1" d="' + shine + '"/>';
+      })() +
+        '<circle class="fr-thin" fill="#f2c14e" cx="80" cy="117.6" r="4.4"/><path class="fr-mark" stroke="#b9832a" stroke-width="1.1" stroke-dasharray=".1 2.02" d="M83 117.6 a3 3 0 1 1 -6 0 a3 3 0 1 1 6 0"/><circle fill="#fff3c2" cx="80" cy="117.6" r="1.3"/>' +
         '</g>'
     },
     {
       id: 'volendamdress', slot: 'body', label: 'Volendam dress', layer: 'body', sleeves: true, icon: '8 100 144 46', mini: '46 100 68 44',
       lines: ['seventeen stripes!', 'say cheese', 'market day best'],
-      // the festive costume: a dark bodice with a flowered yoke, a skirt striped in many colours and a dark apron with a flowered band along its top
+      // the festive costume: a dark bodice with cream piping, a skirt in many colours whose stripes fan out, and a dark pleated apron with a flowered band along its top
       svg: frock('volendamdress', FR_ROUND, '#fff3d6', frHem('#e2534a', 4.6, 1.03),
         (function () {
           var c = ['#e2534a', '#fff3d6', '#4f7fc9', '#ffd36b', '#5fae7b', '#fff3d6', '#f28aa8', '#4f7fc9', '#fff3d6'], out = '';
-          for (var i = 0; i < 36; i++) out += '<rect x="' + (8 + i * 4) + '" y="104" width="4.1" height="34" fill="' + c[i % c.length] + '"/>';
+          function at(x) { return (80 + (x - 80) * .74).toFixed(1); }   // (narrower at the waist)
+          for (var i = 0; i < 40; i++) out += '<path fill="' + c[i % c.length] + '" d="M' + at(-20 + i * 5) + ' 106 H' + at(-14.6 + i * 5) + ' L' + (-14.6 + i * 5).toFixed(1) + ' 142 H' + (-20 + i * 5) + ' Z"/>';
           return out;
         })() +
-        '<path fill="#3d4468" stroke="var(--pet-ink)" stroke-width="1.4" d="M6 100 H154 V108 Q80 139 6 108 Z"/>' +
-        '<path fill="#3d4468" stroke="var(--pet-ink)" stroke-width="1.3" d="M56 119 Q80 125.6 104 119 L108 142 H52 Z"/>' +
-        '<path fill="#fff3d6" stroke="var(--pet-ink)" stroke-width="1" d="M55.4 119.4 Q80 126 104.6 119.4 L105.4 125.6 Q80 131.6 54.6 125.6 Z"/>' +
-        [[61, 124.6, '#e2534a'], [68.6, 126.2, '#4f7fc9'], [76.2, 127, '#f28aa8'], [83.8, 127, '#e2534a'], [91.4, 126.2, '#4f7fc9'], [99, 124.6, '#f28aa8']].map(function (f) { return frFlower(f[0], f[1], f[2]); }).join(''),
+        '<path fill="#3d4468" stroke="var(--pet-ink)" stroke-width="1.4" d="M6 98 H154 V106 Q80 141 6 106 Z"/>' +
+        '<path class="fr-mark" stroke="#fff3d6" stroke-width="1.2" d="M6 103.6 Q80 138.6 154 103.6"/>' +
+        '<path fill="#3d4468" stroke="var(--pet-ink)" stroke-width="1.3" d="M57 122 H103 L108.6 142 H51.4 Z"/>' +
+        '<path class="fr-mark" stroke="#5b649a" stroke-width="1.3" d="M62 131.4 L59.6 140 M71 132.6 L70 140 M80 133 V140 M89 132.6 L90 140 M98 131.4 L100.4 140"/>' +
+        '<path fill="#fff3d6" stroke="var(--pet-ink)" stroke-width="1.1" d="M56.4 121 Q80 125.4 103.6 121 L105.2 128.4 Q80 133.4 54.8 128.4 Z"/>' +
+        '<path class="fr-mark" stroke="#5fae7b" stroke-width="1.1" d="M58.6 126.4 Q80 130.6 101.4 126.4"/>' +
+        [[61.4, 125.4, '#e2534a'], [70.7, 127, '#4f7fc9'], [80, 127.6, '#e2534a'], [89.3, 127, '#4f7fc9'], [98.6, 125.4, '#e2534a']].map(function (f) { return frFlower(f[0], f[1], f[2]); }).join(''),
         '')
     },
     {
       id: 'tulips', slot: 'hand', label: 'Bunch of tulips', icon: '104 66 74 74',
       lines: ['fresh from the field', 'for you ♡', 'ten for a fiver'],
       // three plump tulips, yellow, pink and red, with long leaves, wrapped in kraft paper with a ribbon
-      svg: '<g class="hand-tulips" transform="translate(133.4 123.6) rotate(14)">' +
+      svg: '<g class="hand-tulips" transform="translate(133.4 123.6) rotate(14)"><g transform="scale(.94)">' +
         '<path class="fr-part" fill="#7fc48a" d="M-4 -8 C-15 -14 -18 -24 -16 -33 C-8 -29 -3 -20 -1 -9 Z M4 -8 C15 -14 18 -24 16 -33 C8 -29 3 -20 1 -9 Z"/>' +
         '<path class="fr-mark" stroke="#4fa566" stroke-width="1.1" d="M-13.6 -28 Q-10 -18 -4 -12 M13.6 -28 Q10 -18 4 -12"/>' +
         '<path class="fr-mark" stroke="var(--pet-ink)" stroke-width="4.2" d="M0 -8 L-8 -30 M0 -8 L8 -30 M0 -8 V-36"/><path class="fr-mark" stroke="#7fc48a" stroke-width="2.2" d="M0 -8 L-8 -30 M0 -8 L8 -30 M0 -8 V-36"/>' +
         [[-9.6, -34, -18, '#ffd34d', '#e9ae1f'], [9.6, -34, 18, '#f28aa8', '#d9618a'], [0, -41, 0, '#e8545f', '#bf3644']].map(function (f) {
           return '<g transform="translate(' + f[0] + ' ' + f[1] + ') rotate(' + f[2] + ')"><path class="fr-part" fill="' + f[3] + '" d="M-6 -6.6 L-2.8 -3.4 L0 -8 L2.8 -3.4 L6 -6.6 C7.8 .6 5.6 6.6 0 6.6 C-5.6 6.6 -7.8 .6 -6 -6.6 Z"/>' +
-            '<path class="fr-mark" stroke="' + f[4] + '" stroke-width="1.2" d="M-2.6 -2.6 Q-3.6 2 -1.6 4.6 M2.6 -2.6 Q3.6 2 1.6 4.6"/></g>';
+            '<path class="fr-mark" stroke="' + f[4] + '" stroke-width="1.2" d="M-2.6 -2.6 Q-3.6 2 -1.6 4.6 M2.6 -2.6 Q3.6 2 1.6 4.6"/><path class="fr-mark" stroke="#fff" stroke-width="1.3" opacity=".75" d="M-5 -3 Q-5.4 0 -4.4 2.4"/></g>';
         }).join('') +
         '<path class="fr-part" fill="#e8c79a" d="M-11.6 -17 L-5.6 -14.6 L0 -17.6 L5.6 -14.6 L11.6 -17 L4.6 7 H-4.6 Z"/>' +
         '<path class="fr-mark" stroke="#c79a6b" stroke-width="1.1" d="M-5.4 -13 L-1.6 5 M5.4 -13 L1.6 5"/>' +
-        '<path class="fr-part" fill="#4f7fc9" d="M-7.6 -5 Q0 -2.6 7.6 -5 L6.8 -1.4 Q0 .8 -6.8 -1.4 Z"/>' +
-        '</g>'
+        '<path class="fr-part" fill="#4f7fc9" d="M-7.6 -5.4 Q0 -3 7.6 -5.4 L6.6 -2 Q0 .2 -6.6 -2 Z"/><g transform="translate(0 -2.6) scale(.95)">' + frBow(0, 0, '#6f9be0') + '</g>' +
+        '</g></g>'
     },
     {
       id: 'delftclogs', slot: 'feet', label: 'Delft blue clogs', icon: '40 124 80 26', mini: '45 128 26 22',
       lines: ['hand-painted, honest', 'clip clop, very posh', 'do not chip them'],
       svg: '<g class="feet-delft">' + [58, 102].map(function (x) {
-        // a white clog with an upturned nose, painted with a Delft blue flower, two leaves and a blue rim
-        return '<path class="fr-part" fill="#fffdf6" d="M' + (x - 10) + ' 140.6 C' + (x - 10.6) + ' 134.6 ' + (x - 5.6) + ' 131.6 ' + x + ' 131.6 C' + (x + 5.6) + ' 131.6 ' + (x + 10.6) + ' 134.6 ' + (x + 10) + ' 140.6 C' + (x + 10) + ' 145.6 ' + (x + 5) + ' 146.8 ' + x + ' 146.8 C' + (x - 5) + ' 146.8 ' + (x - 10) + ' 145.6 ' + (x - 10) + ' 140.6 Z"/>' +
-          '<path class="fr-mark" stroke="#3f6fbf" stroke-width="1.2" d="M' + (x - 8) + ' 143 Q' + x + ' 146.6 ' + (x + 8) + ' 143"/>' +
-          '<path fill="#3f6fbf" d="M' + (x - 3) + ' 139.4 q-3.6 -2.8 -5 .2 q2.2 2.4 5 -.2 Z M' + (x + 3) + ' 139.4 q3.6 -2.8 5 .2 q-2.2 2.4 -5 -.2 Z"/>' +
-          [0, 1, 2, 3, 4].map(function (i) { var a = -Math.PI / 2 + i * Math.PI * 2 / 5; return '<circle fill="#5b8bd8" cx="' + (x + Math.cos(a) * 2.2).toFixed(1) + '" cy="' + (138.4 + Math.sin(a) * 2.2).toFixed(1) + '" r="1.7"/>'; }).join('') +
-          '<circle fill="#fffdf6" cx="' + x + '" cy="138.4" r="1.2"/>';
+        // a white clog, wide and low: a narrow opening at the back, a blue rim, a painted Delft blue flower with two leaves on the toe and a flat carved sole
+        return '<path class="fr-part" fill="#4a5a8c" d="M' + (x - 6.6) + ' 135 C' + (x - 5) + ' 132.2 ' + (x + 5) + ' 132.2 ' + (x + 6.6) + ' 135 L' + x + ' 138 Z"/>' +
+          '<path class="fr-part" fill="#fffdf6" d="M' + (x - 6.8) + ' 134.6 Q' + x + ' 137.2 ' + (x + 6.8) + ' 134.6 C' + (x + 9.6) + ' 136 ' + (x + 12.2) + ' 140.4 ' + (x + 11.2) + ' 143.6 H' + (x - 11.2) + ' C' + (x - 12.2) + ' 140.4 ' + (x - 9.6) + ' 136 ' + (x - 6.8) + ' 134.6 Z"/>' +
+          '<path class="fr-part" fill="#dfe9f7" d="M' + (x - 11.2) + ' 143.4 Q' + x + ' 145.4 ' + (x + 11.2) + ' 143.4 L' + (x + 9.8) + ' 146.2 Q' + x + ' 147.8 ' + (x - 9.8) + ' 146.2 Z"/>' +
+          '<path class="fr-mark" stroke="#3f6fbf" stroke-width="1.1" d="M' + (x - 6.8) + ' 136.4 Q' + x + ' 139 ' + (x + 6.8) + ' 136.4"/>' +
+          '<path fill="#3f6fbf" d="M' + (x - 2.8) + ' 141.4 q-3.4 -2.6 -5.4 -.2 q2.2 2.4 5.4 .2 Z M' + (x + 2.8) + ' 141.4 q3.4 -2.6 5.4 -.2 q-2.2 2.4 -5.4 .2 Z"/>' +
+          [0, 1, 2, 3, 4].map(function (i) { var a = -Math.PI / 2 + i * Math.PI * 2 / 5; return '<circle fill="#5b8bd8" cx="' + (x + Math.cos(a) * 1.7).toFixed(1) + '" cy="' + (141.2 + Math.sin(a) * 1.7).toFixed(1) + '" r="1.4"/>'; }).join('') +
+          '<circle fill="#fffdf6" cx="' + x + '" cy="141.2" r=".9"/>';
       }).join('') + '</g>'
     },
     {
@@ -2800,32 +2813,37 @@ function boa() {
       lines: ['rawr!', 'hup, Fumu, hup!', 'king of the couch'],
       // a plush supporter's hat: a two-tone orange mane round the top of his head, a soft cap and two round ears
       svg: '<g class="hat-lion">' + (function () {
-        // a fluffy arch from cheek to cheek: round tufts along an ellipse, outlined underneath and filled on top so they read as one mane
-        function arch(n, rx, ry, r, fill) {
+        // a fluffy arch from cheek to cheek: round tufts along an ellipse, outlined underneath and filled on top so they read as one mane, each with a curl
+        function arch(n, rx, ry, r, fill, curl, ends) {
           var edge = '', out = '', lock = '';
-          for (var i = 0; i < n; i++) {
-            var a = Math.PI * (1 - i / (n - 1)) , x = 80 + Math.cos(a) * rx, y = 62 - Math.sin(a) * ry;
+          for (var i = ends ? 0 : 1; i < (ends ? n : n - 1); i++) {
+            var a = Math.PI * (1 - i / (n - 1)), x = 80 + Math.cos(a) * rx, y = 62 - Math.sin(a) * ry, turn = 90 - a * 180 / Math.PI;
             edge += '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="' + (r + 1.3) + '"/>';
             out += '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="' + r + '"/>';
+            lock += '<path d="M-3.4 .6 C-3.6 -4.6 3 -5.4 3.2 -1" transform="translate(' + x.toFixed(1) + ' ' + y.toFixed(1) + ') rotate(' + turn.toFixed(0) + ')"/>';
           }
-          return '<g fill="var(--pet-ink)">' + edge + '</g><g fill="' + fill + '">' + out + '</g>';
+          return '<g fill="var(--pet-ink)">' + edge + '</g><g fill="' + fill + '">' + out + '</g><g class="fr-mark" stroke="' + curl + '" stroke-width="1.4">' + lock + '</g>';
         }
-        return arch(12, 50, 47, 8.4, '#e8741c') + arch(11, 43, 38, 7, '#ff9433');
+        return arch(12, 49, 46, 8.2, '#e8741c', '#c95c0e', true) + arch(11, 42.6, 38, 7, '#ff9433', '#e8741c');
       })() +
-        '<path fill="#ff9433" d="M36 62 C40 24 120 24 124 62 L118.4 60 C108 38.6 52 38.6 41.6 60 Z"/>' +
-        '<path class="fr-part" fill="#ffb866" d="M41.6 60 C46 35 60 25 80 25 C100 25 114 35 118.4 60 C108 40.6 52 40.6 41.6 60 Z"/>' +
-        frBoth('<circle class="fr-part" fill="#ffb866" cx="54.6" cy="26.6" r="7.4"/><circle fill="#ffe0b8" cx="55.2" cy="27.6" r="4"/>') +
-        frBoth('<circle fill="var(--pet-ink)" cx="70" cy="34.4" r="1.7"/><circle fill="#fff" cx="69.5" cy="33.8" r=".6"/>') +
-        '<path fill="#fff0da" d="M80 36.4 C84 33.6 88.6 36.6 87 40.4 Q80 38.8 73 40.4 C71.4 36.6 76 33.6 80 36.4 Z"/>' +
-        '<path class="fr-thin" fill="#8a4a2c" d="M77.6 34.6 H82.4 L80 37.2 Z"/>' +
+        '<path fill="#ff9433" d="M38 60 C42 26 118 26 122 60 L117 58 C107 38.6 53 38.6 43 58 Z"/>' +
+        '<path class="fr-part" fill="#ffbe70" d="M44 57 C48 33 61 24 80 24 C99 24 112 33 116 57 C106 39.4 54 39.4 44 57 Z"/>' +
+        '<g fill="var(--pet-ink)"><circle cx="38.6" cy="61" r="8.1"/><circle cx="121.4" cy="61" r="8.1"/></g><g fill="#ff9433"><circle cx="38.6" cy="61" r="6.8"/><circle cx="121.4" cy="61" r="6.8"/></g>' +
+        frBoth('<path class="fr-mark" stroke="#e8741c" stroke-width="1.4" d="M35.4 62 C34.8 56.8 42 56 42 60.6"/>' +
+          '<circle class="fr-part" fill="#ffbe70" cx="56" cy="24.6" r="7.4"/><circle fill="#ffe3c0" cx="56.6" cy="25.4" r="4"/>' +
+          '<ellipse fill="#ff9d7a" opacity=".7" cx="63.8" cy="37" rx="2.9" ry="1.7"/>' +
+          '<circle fill="var(--pet-ink)" cx="70" cy="32.8" r="2"/><circle fill="#fff" cx="69.4" cy="32" r=".75"/>') +
+        '<ellipse fill="#fff0da" cx="80" cy="37" rx="6.4" ry="4.2"/>' +
+        '<path class="fr-mark" stroke="var(--pet-ink)" stroke-width="1.2" d="M80 36 V37.6 M76.8 37.8 Q78.6 39.8 80 37.8 Q81.4 39.8 83.2 37.8"/>' +
+        '<path fill="#8a4a2c" d="M77.4 33.6 Q80 32.6 82.6 33.6 Q82 36.2 80 36.6 Q78 36.2 77.4 33.6 Z"/>' +
         '</g>'
     },
     {
       id: 'flagcheeks', slot: 'face', label: 'Flag cheeks', icon: '32 92 96 20', mini: '104 91 24 22',
       lines: ['match day face', 'red, white and blue', 'do not smudge it'],
       // three strokes of face paint on each cheek: red, white and blue
-      svg: '<g class="face-flag">' + frBoth('<g transform="rotate(-10 44 102)">' +
-        '<path class="fr-mark" stroke="#e8545f" stroke-width="3.6" d="M38 98.4 Q44 97.2 50.4 98"/><path class="fr-mark" stroke="#fffdf6" stroke-width="3.6" d="M37.4 102 Q44 100.8 50.8 101.6"/><path class="fr-mark" stroke="#4f7fc9" stroke-width="3.6" d="M38 105.6 Q44 104.4 50.2 105.2"/>' +
+      svg: '<g class="face-flag">' + frBoth('<g transform="rotate(-9 45 101)">' +
+        '<path class="fr-mark" stroke="#e8545f" stroke-width="3.3" d="M39.6 97.6 Q43 96.2 46 97.2 T51 96.8"/><path class="fr-mark" stroke="#fffdf6" stroke-width="3.3" d="M39 101 Q42.6 99.6 45.8 100.6 T51.4 100.2"/><path class="fr-mark" stroke="#4f7fc9" stroke-width="3.3" d="M39.6 104.4 Q43 103 46 104 T51 103.6"/>' +
         '</g>') + '</g>'
     },
     {
@@ -2834,36 +2852,44 @@ function boa() {
       // a loud orange suit: pale pinstripes, wide lapels, a white shirt, a red, white and blue bow tie and a pocket square
       svg: frock('orangesuit', FR_ROUND, '#ff9433', frHem('#e8741c', 4, 1.02),
         frStripes(12, 150, 6, 1.3, '#ffc68a', .9) +
-        '<path fill="#fffaf2" d="M58 104 H102 L80 137 Z"/><path class="fr-mark" stroke="var(--pet-ink)" stroke-width="2" d="M80 124.6 h.1 M80 129.6 h.1"/>',
-        frBoth('<path class="fr-part" fill="#ffab57" d="M57.4 110 L80 135.6 L71.6 120.6 L76.6 118.4 L66.4 111.2 Z"/>') +
-        '<path class="fr-thin" fill="#fffdf6" d="M103.6 123 L105 117.6 L107.8 120 L110.4 116.4 L112.2 121.6 Z"/><path class="fr-mark" stroke="var(--pet-ink)" stroke-width="1.4" d="M102 123.6 Q108 123 113.6 121.6"/>' +
-        '<g transform="translate(80 117) scale(1.55)"><path class="fr-thin" fill="#fffdf6" d="M0 0 L-8.4 -4 V4 Z M0 0 L8.4 -4 V4 Z"/><path fill="#e8545f" d="M-8 -3.6 L-5.4 -2.4 V2.4 L-8 3.6 Z M8 -3.6 L5.4 -2.4 V2.4 L8 3.6 Z"/><path fill="#4f7fc9" d="M0 0 L-3 -1.4 V1.4 Z M0 0 L3 -1.4 V1.4 Z"/><circle class="fr-thin" fill="#4f7fc9" r="1.7"/></g>')
+        '<path fill="#fffaf2" d="M58 104 H102 L80 137 Z"/><path class="fr-mark" stroke="#d9cfbf" stroke-width="1" d="M80 122 V136"/><path class="fr-mark" stroke="var(--pet-ink)" stroke-width="2" d="M80 125 h.1 M80 130 h.1"/>',
+        frBoth('<path class="fr-part" fill="#ffab57" d="M57.4 110 L80 135.6 L71.6 120.6 L76.6 118.4 L66.4 111.2 Z"/><path class="fr-mark" stroke="#ffd2a1" stroke-width="1.2" d="M62.6 113.4 L70.4 122.4"/>') +
+        // the breast pocket with a folded white handkerchief
+        '<path class="fr-thin" fill="#fffdf6" d="M103.4 121.8 L104.6 116.4 L107.4 118.8 L109.6 115.2 L112 119.8 Z"/><path class="fr-thin" fill="#ffab57" d="M102 121.4 L113.2 119.2 L113.6 122 L102.6 124.2 Z"/>' +
+        '<circle class="fr-thin" fill="#ffd36b" cx="87.4" cy="131.6" r="1.4"/>' +
+        '<g transform="translate(80 116.8) scale(1.6)"><path fill="#fffdf6" d="M0 0 L-8.4 -4 V4 Z M0 0 L8.4 -4 V4 Z"/><path fill="#e8545f" d="M-8.4 -4 L-5.4 -2.57 V2.57 L-8.4 4 Z M8.4 -4 L5.4 -2.57 V2.57 L8.4 4 Z"/><path fill="#4f7fc9" d="M0 0 L-3.4 -1.6 V1.6 Z M0 0 L3.4 -1.6 V1.6 Z"/><path class="fr-thin" fill="none" d="M0 0 L-8.4 -4 V4 Z M0 0 L8.4 -4 V4 Z"/><rect class="fr-thin" fill="#4f7fc9" x="-1.7" y="-2" width="3.4" height="4" rx="1.2"/></g>')
     },
     {
       id: 'tompouce', slot: 'hand', label: 'Orange tompouce', icon: '106 74 66 66',
       lines: ['how do you even eat it?', 'cream everywhere', 'once a year!'],
       // the King's Day pastry: two crisp layers with a thick slab of custard between them, orange icing, a dab of cream and a paper flag
       svg: '<g class="hand-tompouce" transform="translate(133.4 123.6) rotate(8)"><g transform="scale(.9)">' +
-        '<path class="fr-mark" stroke="var(--pet-ink)" stroke-width="2.2" d="M4 -26 V-46"/>' +
-        '<path class="fr-thin" fill="#e8545f" d="M4 -46 h13 v3.2 h-13 Z"/><path class="fr-thin" fill="#fffdf6" d="M4 -42.8 h13 v3.2 h-13 Z"/><path class="fr-thin" fill="#4f7fc9" d="M4 -39.6 h13 v3.2 h-13 Z"/>' +
-        '<path class="fr-part" fill="#e0a45e" d="M-16 -3.6 H16 V2.6 Q16 4.4 14.2 4.4 H-14.2 Q-16 4.4 -16 2.6 Z"/>' +
-        '<path class="fr-part" fill="#ffe9a6" d="M-15 -15.6 H15 Q16.8 -9.4 15 -3.4 H-15 Q-16.8 -9.4 -15 -15.6 Z"/>' +
-        '<path class="fr-part" fill="#e0a45e" d="M-16 -20.4 H16 V-15.2 H-16 Z"/>' +
+        '<path class="fr-mark" stroke="var(--pet-ink)" stroke-width="3" d="M4 -26 V-46.6"/><path class="fr-mark" stroke="#e8c48f" stroke-width="1.2" d="M4 -26 V-46.4"/>' +
+        '<path fill="#e8545f" d="M4.8 -46 q3.4 -1.6 6.6 0 t6.6 0 v3.4 H4.8 Z"/><path fill="#fffdf6" d="M4.8 -42.8 H18 v3.2 H4.8 Z"/><path fill="#4f7fc9" d="M4.8 -39.8 H18 v3.2 q-3.4 1.6 -6.6 0 t-6.6 0 Z"/>' +
+        '<path class="fr-thin" fill="none" d="M4.8 -46 q3.4 -1.6 6.6 0 t6.6 0 v9.4 q-3.4 1.6 -6.6 0 t-6.6 0 Z"/>' +
+        // the bottom layer of puff pastry, the custard, the top layer, the icing with its drips and a swirl of cream
+        '<path class="fr-part" fill="#e0a45e" d="M-16 -4 H16 Q17.4 -2.6 16.2 -1 Q17.2 .8 16 2.4 Q15.6 4.6 13.6 4.6 H-13.6 Q-15.6 4.6 -16 2.4 Q-17.2 .8 -16.2 -1 Q-17.4 -2.6 -16 -4 Z"/>' +
+        '<path class="fr-mark" stroke="#b9793a" stroke-width="1" d="M-13 -.8 H-3 M1 -.8 H13 M-12 2 H-7 M-3 2 H8"/>' +
+        '<path class="fr-part" fill="#ffe9a6" d="M-15 -15.6 H15 Q17.4 -9.4 15 -3.6 H-15 Q-17.4 -9.4 -15 -15.6 Z"/>' +
+        '<path class="fr-mark" stroke="#f3cf73" stroke-width="1.5" d="M-12 -5.8 H12"/><path class="fr-mark" stroke="#fffbe6" stroke-width="1.8" d="M-12 -12 V-9"/>' +
+        '<path class="fr-part" fill="#e0a45e" d="M-16 -20.4 H16 Q17.2 -18 16 -15.2 H-16 Q-17.2 -18 -16 -20.4 Z"/>' +
         '<path class="fr-part" fill="#ff9433" d="M-16.4 -20 V-23.6 Q-16.4 -26.6 -13.4 -26.6 H13.4 Q16.4 -26.6 16.4 -23.6 V-20 q-2 2.6 -4 0 q-3 3.4 -6 0 q-2.6 2 -5 0 q-3 3 -6 0 q-2.6 2.4 -5.4 0 q-3 2.6 -6.4 0 Z"/>' +
-        '<path class="fr-mark" stroke="#ffc68a" stroke-width="1.5" d="M-12.4 -23.8 H-3"/>' +
-        '<path class="fr-mark" stroke="#b9793a" stroke-width="1" d="M-12 .6 H-4 M1 .6 H11"/><path class="fr-mark" stroke="#fff7d6" stroke-width="1.6" d="M-11.6 -11.6 V-7"/>' +
+        '<path class="fr-mark" stroke="#ffd2a1" stroke-width="1.6" d="M-12.6 -23.8 H-9.4 M-6.4 -23.8 h.1"/>' +
+        '<path class="fr-thin" fill="#fffdf6" d="M-3 -26 C-6 -28.6 -3.4 -31.2 -1.4 -30.6 C-1.6 -33 2.4 -34 2.2 -31 C5.4 -31 6.2 -28 3.6 -26 Z"/>' +
         '</g></g>'
     },
     {
       id: 'orangetrainers', slot: 'feet', label: 'Orange trainers', icon: '40 126 80 24', mini: '45 128 26 22',
       lines: ['warm-up done', 'left foot, goal foot', 'squeaky new'],
       svg: '<g class="feet-oranje">' + [58, 102].map(function (x) {
-        // a white sock with red, white and blue rings in an orange trainer with a white toe, laces and a thick white sole
-        return '<path class="fr-thin" fill="#fffdf6" d="M' + (x - 7) + ' 131.8 H' + (x + 7) + ' V139 H' + (x - 7) + ' Z"/>' +
-          '<path class="fr-mark" stroke-width="1.3" stroke="#e8545f" d="M' + (x - 5.8) + ' 133.6 H' + (x + 5.8) + '"/><path class="fr-mark" stroke-width="1.3" stroke="#4f7fc9" d="M' + (x - 5.8) + ' 135.8 H' + (x + 5.8) + '"/>' +
-          '<path class="fr-part" fill="#ff9433" d="M' + (x - 8.6) + ' 137.4 Q' + x + ' 139 ' + (x + 8.6) + ' 137.4 L' + (x + 9.4) + ' 143.4 H' + (x - 9.4) + ' Z"/>' +
-          '<path class="fr-mark" stroke="#fffdf6" stroke-width="1.3" d="M' + (x - 3) + ' 140 h6"/>' +
-          '<path class="fr-part" fill="#fffdf6" d="M' + (x - 9.8) + ' 142.8 H' + (x + 9.8) + ' V144.8 C' + (x + 9.8) + ' 146.7 ' + (x + 7) + ' 147.2 ' + x + ' 147.2 C' + (x - 7) + ' 147.2 ' + (x - 9.8) + ' 146.7 ' + (x - 9.8) + ' 144.8 Z"/>';
+        // a white sock with a red and a blue ring in a rounded orange trainer: a white toe cap, laces and a thick white sole with an orange line
+        return '<path class="fr-thin" fill="#fffdf6" d="M' + (x - 6.4) + ' 130.4 H' + (x + 6.4) + ' V138 H' + (x - 6.4) + ' Z"/>' +
+          '<path class="fr-mark" stroke-width="1.4" stroke="#e8545f" d="M' + (x - 5.2) + ' 132.4 H' + (x + 5.2) + '"/><path class="fr-mark" stroke-width="1.4" stroke="#4f7fc9" d="M' + (x - 5.2) + ' 134.8 H' + (x + 5.2) + '"/>' +
+          '<path class="fr-part" fill="#ff9433" d="M' + (x - 7.4) + ' 136 Q' + x + ' 138.4 ' + (x + 7.4) + ' 136 C' + (x + 9.6) + ' 137.8 ' + (x + 10) + ' 141 ' + (x + 9.8) + ' 143.6 H' + (x - 9.8) + ' C' + (x - 10) + ' 141 ' + (x - 9.6) + ' 137.8 ' + (x - 7.4) + ' 136 Z"/>' +
+          '<path class="fr-thin" fill="#fffdf6" d="M' + (x - 6.2) + ' 143.6 C' + (x - 6) + ' 139.8 ' + (x + 6) + ' 139.8 ' + (x + 6.2) + ' 143.6 Z"/>' +
+          '<path class="fr-mark" stroke="#fffdf6" stroke-width="1.2" d="M' + (x - 2.8) + ' 138.8 h5.6"/>' +
+          '<path class="fr-part" fill="#fffdf6" d="M' + (x - 9.6) + ' 142.8 H' + (x + 9.6) + ' Q' + (x + 11) + ' 145 ' + (x + 9) + ' 146.4 Q' + x + ' 148 ' + (x - 9) + ' 146.4 Q' + (x - 11) + ' 145 ' + (x - 9.6) + ' 142.8 Z"/>' +
+          '<path class="fr-mark" stroke="#ff9433" stroke-width="1" d="M' + (x - 8) + ' 144.9 Q' + x + ' 145.9 ' + (x + 8) + ' 144.9"/>';
       }).join('') + '</g>'
     }
   ];

@@ -2,6 +2,13 @@
 
 What changed in Fumufumu, newest first. Build numbers match the one in Options.
 
+## Build 832
+- Dutch Classics polish: lace edge and flowers on the cap, beads hang like a necklace
+- Striped skirt fans out; pleated apron
+- Clogs and trainers shaped like shoes
+- Lion hat: curls in the mane, a proper lion face
+- Suit pocket and bow tie, tompouce with cream and a waving flag
+
 ## Build 831
 - Dutch Classics pack (duo): Volendam and Orange Fever
 - Volendam: lace cap, striped dress, coral beads, tulips, Delft blue clogs
