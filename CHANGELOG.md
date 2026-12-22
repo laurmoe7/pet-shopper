@@ -2,6 +2,12 @@
 
 What changed in Fumufumu, newest first. Build numbers match the one in Options.
 
+## Build 839
+- Sushi Bar pack: Nigiri and Ramen
+- Under the Sea pack: Jellyfish and Mermaid
+- New moves: swaying tentacles, swinging noodles, bubbles from the wand
+- Jellyfish hat glows softly at night
+
 ## Build 832
 - Dutch Classics polish: lace edge and flowers on the cap, beads hang like a necklace
 - Striped skirt fans out; pleated apron

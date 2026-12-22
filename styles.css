@@ -1380,6 +1380,10 @@ html.desktop-list .picker.room-sheet .picker-inner { max-height: calc(var(--shee
 .pet[data-clothes="lostplate"] .arm ellipse:not(.arm-hi) { fill: #7d8799; }
 .pet[data-clothes="volendamdress"] .arm ellipse:not(.arm-hi) { fill: #3d4468; }
 .pet[data-clothes="orangesuit"] .arm ellipse:not(.arm-hi) { fill: #ff9433; }
+.pet[data-clothes="riceoutfit"] .arm ellipse:not(.arm-hi) { fill: #fffdf6; }
+.pet[data-clothes="happicoat"] .arm ellipse:not(.arm-hi) { fill: #4663a8; }
+.pet[data-clothes="jellydress"] .arm ellipse:not(.arm-hi) { fill: #ffc3e0; }
+.pet[data-clothes="scaledress"] .arm ellipse:not(.arm-hi) { fill: #a5ead6; }
 .pet[data-hood="maidencloak"] .arm ellipse:not(.arm-hi) { fill: #7fb58a; }
 .pet[data-clothes="pinkjumpsuit"] .arm ellipse:not(.arm-hi) { fill: #ff9ec7; }
 /* build 762: more shoes (and their undersides for the sitting pose) and outfits */
@@ -2635,7 +2639,18 @@ html[data-list="todo"] #pet.wishing[data-arms="idle"]:not(.desk):not(.tucked) .a
 @keyframes spinner-spin { 0% { rotate: 0deg; animation-timing-function: ease-in; } 14% { rotate: 360deg; animation-timing-function: linear; } 46% { rotate: 2160deg; animation-timing-function: ease-out; } 66%, 100% { rotate: 2880deg; } }
 @keyframes spinner-blur { 0%, 14% { opacity: 0; } 22%, 42% { opacity: .55; } 54%, 100% { opacity: 0; } }
 html[data-scene="night-bed"] :is(.spin-lobes, .spin-blur), .pet.tucked :is(.spin-lobes, .spin-blur) { animation: none; }
-@media (prefers-reduced-motion: reduce) { .hand-held, .yoyo-string, .yoyo-ball, .spin-lobes, .spin-blur { animation: none; } }
+/* build 839: the jellyfish hat's tentacles sway, the noodles on the chopsticks swing, bubbles drift up from the wand (not on the small copies in the shop and closet, not in bed) */
+.jelly-arm, .noodle-sway { transform-box: fill-box; transform-origin: 50% 0; }
+.pet:not(.mini, .tucked) .jelly-arm { animation: jelly-sway 3.2s ease-in-out calc(var(--i, 0) * -.7s) infinite alternate; }
+@keyframes jelly-sway { from { rotate: -5deg; } to { rotate: 7deg; } }
+.pet:not(.mini, .tucked) .noodle-sway { animation: noodle-sway 1.5s ease-in-out infinite alternate; }
+@keyframes noodle-sway { from { rotate: -6deg; } to { rotate: 6deg; } }
+.pet:not(.mini, .tucked) .wand-bubble { animation: wand-bubble 3.6s ease-in calc(var(--i, 0) * -1.2s) infinite; }
+@keyframes wand-bubble { 0% { translate: -4px 9px; opacity: 0; } 18% { opacity: 1; } 80% { opacity: 1; } 100% { translate: 5px -13px; opacity: 0; } }
+/* the jellyfish hat glows softly at night */
+.jelly-glow { opacity: 0; transition: opacity 1.2s; }
+.stage:is(.night-lamp, .bedtime) .jelly-glow, html[data-scene^="night"] #pet .jelly-glow, .pet.jelly-lit .jelly-glow { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .hand-held, .yoyo-string, .yoyo-ball, .spin-lobes, .spin-blur, .pet .jelly-arm, .pet .noodle-sway, .pet .wand-bubble { animation: none; } }
 #pet[data-prop="wand"] .arm-l .wand, html[data-list="todo"] #pet[data-prop="wand"] .arm-r .wand { display: inline; }
 html[data-list="todo"] #pet[data-prop="wand"] .arm-l .wand { display: none; }   /* on the to-do list his left hand holds the clipboard: the wand goes in the right */
 #pet[data-prop="pencil"] .arm-r .pencil, #pet[data-prop="glass"] .arm-r .magnifier { display: inline; }

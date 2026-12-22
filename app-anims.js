@@ -69,6 +69,14 @@ function animCatalogue() {
     setTimeout(function () { outfit.hand = before; dressUp(pet, outfit); }, 4200);
     return 4400;
   });
+  [['jellyfish hat (the tentacles sway, a soft glow as at night)', 'hat', 'jellyhat'], ['noodle swing (the noodles on the chopsticks in his paw)', 'hand', 'chopsticks'], ['bubble wand (bubbles drift up and fade)', 'hand', 'bubblewand']].forEach(function (m) {
+    add('Specials', m[0], function () {
+      var outfit = state.pet.outfit, before = outfit[m[1]];
+      outfit[m[1]] = m[2]; dressUp(pet, outfit); pet.classList.add('jelly-lit');
+      setTimeout(function () { outfit[m[1]] = before; dressUp(pet, outfit); pet.classList.remove('jelly-lit'); }, 5200);
+      return 5400;
+    });
+  });
   add('Specials', 'held thing: put away while eating, then pops back into his paw', function () {
     if (!pet.classList.contains('holding')) { say('put something in his hand first', 1800); return 1200; }
     setFace({ eyes: 'happy', mouth: 'chew', arms: 'nom', x: ['cheeks'] });
