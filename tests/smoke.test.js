@@ -80,6 +80,19 @@ test('the page boots and works in Chromium', { skip: !pw && 'Playwright is not i
     await page.evaluate(() => switchList());
     await page.waitForFunction(() => !isTodo(), null, { timeout: 5000 });
 
+    // trying on a Shop pack is only for a look: his own outfit is back after the dressing room closes, and also when the app is closed in the middle of it
+    const own = await page.evaluate(() => { L.toggleWorn(state.pet.outfit, 'hat', 'tophat'); save(); return JSON.stringify(state.pet.outfit); });
+    const outfitNow = () => page.evaluate(() => JSON.stringify(state.pet.outfit));
+    await page.evaluate(() => { document.getElementById('shopBtn').click(); tryPack(SHOP_PACKS[0].id); });
+    assert.notEqual(await outfitNow(), own);
+    await page.evaluate(() => dressSheet.close());
+    await page.waitForFunction((o) => JSON.stringify(state.pet.outfit) === o, own, { timeout: 5000 });
+    await page.evaluate(() => { document.getElementById('shopBtn').click(); tryPack(SHOP_PACKS[0].id); });
+    await page.reload();
+    await page.waitForSelector('#boot', { state: 'detached', timeout: 20000 });
+    assert.equal(await outfitNow(), own);
+    assert.equal(await page.evaluate(() => localStorage.getItem('nibble-tryon')), null);
+
     // the error catcher (index.html) keeps an uncaught error for Developer tools, and Clear empties it
     await page.evaluate(() => setTimeout(() => { smokeTestMissingFunction(); }, 0));
     await page.waitForFunction(() => Errors.fresh.length === 1, null, { timeout: 5000 });

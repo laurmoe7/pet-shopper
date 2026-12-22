@@ -10,7 +10,7 @@ var SHOP_PREMIUM = {
   name: 'Fumufumu Plus', emoji: '🌙', tag: 'Little extras for you and Fumu',
   perks: ['Mini Fumu on your desktop', 'Syncing between your phone and computer', 'Household syncing', 'Extra goals and rewards'],
   plans: [
-    { id: 'year', label: 'Yearly', price: '€14.99', per: '/ year', sub: '€1.25 a month', ribbon: 'Best value · save 58%' },
+    { id: 'year', label: 'Yearly', price: '€14.99', per: '/ year', sub: '€1.25 a month', ribbon: 'Save 58%' },
     { id: 'month', label: 'Monthly', price: '€2.99', per: '/ month', sub: 'Pay as you go', ribbon: '' }
   ]
 };
@@ -110,7 +110,7 @@ function shopOpenPack(id) {
   if (!o) return;
   shopGridTop = $('shopPanels').scrollTop; shopOpenId = id;
   renderPacks(); $('shopPanels').scrollTop = 0;
-  shopSay(o.name + ' ♡'); shopReact('sparkle');
+  shopSay(T(o.name) + ' ♡'); shopReact('sparkle');
 }
 /** Goes back from an open pack to the grid, where it was. @returns {boolean} Whether a pack was open. */
 function shopClosePack() {
@@ -129,7 +129,7 @@ function tryPack(id, theme) {
   if (!pack) return;
   var part = pack.themes && pack.themes[Number(theme) || 0], ids = part ? part.items : pack.items;
   var outfit = state.pet.outfit;
-  if (!tryBefore) tryBefore = JSON.stringify(outfit);
+  if (!tryBefore) keepTry(JSON.stringify(outfit));
   L.OUTFIT_SLOTS.forEach(function (slot) { L.toggleWorn(outfit, slot, 'none'); });
   ids.map(wardrobeItem).forEach(function (w) { if (!L.wornIds(outfit, w.slot).length) L.toggleWorn(outfit, w.slot, w.id); });
   save();
@@ -138,17 +138,29 @@ function tryPack(id, theme) {
   shopSheet.close();
   $('dressBtn').click();
 }
-var tryBefore = '';   // his own outfit (as JSON) while a pack is being tried on
-// leaving the dressing room ends a try-on: the pack comes off and his own outfit goes back on
-dressSheet.addEventListener('close', function () {
+var TRY_KEY = 'nibble-tryon', tryBefore = '';   // his own outfit (as JSON) while a pack is being tried on; also kept on the device, so closing the app during a try-on does not lose it
+/** Remembers his own outfit for the end of a try-on ('' forgets it). @param {string} json */
+function keepTry(json) {
+  tryBefore = json;
+  try { if (json) localStorage.setItem(TRY_KEY, json); else localStorage.removeItem(TRY_KEY); } catch (e) { /* storage blocked */ }
+}
+/** Ends a try-on: the pack comes off and his own outfit goes back on. */
+function endTry() {
   if (!tryBefore) return;
-  var outfit = state.pet.outfit, own = JSON.parse(tryBefore);
-  tryBefore = '';
+  var outfit = state.pet.outfit, own = null;
+  try { own = L.parseOutfit(JSON.parse(tryBefore)); } catch (e) { /* not readable: he keeps what he wears */ }
+  keepTry('');
+  if (!own) return;
   Object.keys(outfit).forEach(function (k) { delete outfit[k]; });
-  Object.keys(own).forEach(function (k) { outfit[k] = own[k]; });
+  Object.assign(outfit, own);
   save();
   dressUp(pet, outfit);
-});
+}
+// leaving the dressing room ends a try-on: the pack comes off and his own outfit goes back on
+dressSheet.addEventListener('close', endTry);
+// the app was closed during a try-on: his own outfit goes back on now
+try { tryBefore = localStorage.getItem(TRY_KEY) || ''; } catch (e) { /* storage blocked */ }
+endTry();
 var SHOP_POKES = ['psst, try something on!', 'tap a thing, I\'ll name it', 'best shop in town ♡', 'the till is only for show'];
 var shopFaceTimer = 0, shopBlinkTimer = 0, shopPoke = 0;
 /** Says something from behind the counter: the speech box pops. @param {string} text */

@@ -2,6 +2,14 @@
 
 What changed in Fumufumu, newest first. Build numbers match the one in Options.
 
+## Build 830
+- Closing the app while trying on a pack keeps his own outfit
+- Quest and Old School: readable prices, ticks and list tab
+- Tall hats fit in an open pack; duo pets fit their tile
+- Dressing room: his words no longer sit under the gear
+- Calendar: add button fits on narrow phones
+- Dutch: outfit, pack and furniture names; long names stay on their tile
+
 ## Build 829
 - Open pack: big picture, items under it
 - Wide window: a duo's themes side by side
