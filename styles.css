@@ -610,6 +610,8 @@ html:root[data-skin="quest"]:is([data-quest="osrs"], [data-quest="bonfire"]) .sk
 .pet.hooded [data-sp="puppy"] .ear { display: none; }
 /* snug headwear (bandana, headphones) tucks the mochi twist and chick tuft under it */
 .pet.snug .tuft { display: none; }
+/* a big hat (the lion hat, `tuck` in wardrobe.js) hides the ears and horns whose tips would only peek out behind it */
+html .pet.ears-in :is([data-sp="bunny"], [data-sp="mouse"], .dragon-horn, [data-sk="chihuahua"], .up-ears, .hl-horns) { display: none; }
 .pet.hooded .arm ellipse:not(.arm-hi) { fill: #fffdf9; }
 /* in a hoodie or dress the arms are sleeves: a cuff line and the tip of the hand peeking out */
 .arm-cuff, .arm-hand { display: none; }
@@ -1376,6 +1378,8 @@ html.desktop-list .picker.room-sheet .picker-inner { max-height: calc(var(--shee
 .pet[data-clothes="plaiddress"] .arm ellipse:not(.arm-hi) { fill: #f2c94c; }
 .pet[data-clothes="kogalvest"] .arm ellipse:not(.arm-hi) { fill: #fffaf2; }
 .pet[data-clothes="lostplate"] .arm ellipse:not(.arm-hi) { fill: #7d8799; }
+.pet[data-clothes="volendamdress"] .arm ellipse:not(.arm-hi) { fill: #3d4468; }
+.pet[data-clothes="orangesuit"] .arm ellipse:not(.arm-hi) { fill: #ff9433; }
 .pet[data-hood="maidencloak"] .arm ellipse:not(.arm-hi) { fill: #7fb58a; }
 .pet[data-clothes="pinkjumpsuit"] .arm ellipse:not(.arm-hi) { fill: #ff9ec7; }
 /* build 762: more shoes (and their undersides for the sitting pose) and outfits */

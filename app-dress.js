@@ -47,6 +47,7 @@ function dressUp(el, outfit) {
   el.classList.toggle('hooded', !!hood);
   el.classList.toggle('eyewear', worn('face').length > 0); // hanging ears are drawn again over glasses (.ears-over)
   el.classList.toggle('snug', hats.some(function (h) { return h.snug; }));
+  el.classList.toggle('ears-in', hats.some(function (h) { return h.tuck; }));   // a big hat that standing ears and horns would only peek out of
   el.classList.toggle('shod', worn('feet').length > 0); // shoes replace the pet's own feet
   // a copy of the left shoe drawn behind the body: the hand dance slides that foot across behind him and his other foot (styles.css), and swaps to this copy while it goes
   var back = el.querySelector('.outfit-feet-back'), front = el.querySelector('.outfit-feet');

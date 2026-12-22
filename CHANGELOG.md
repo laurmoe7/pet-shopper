@@ -2,6 +2,12 @@
 
 What changed in Fumufumu, newest first. Build numbers match the one in Options.
 
+## Build 831
+- Dutch Classics pack (duo): Volendam and Orange Fever
+- Volendam: lace cap, striped dress, coral beads, tulips, Delft blue clogs
+- Orange Fever: lion hat, party suit, flag cheeks, tompouce, trainers
+- Standing ears and horns tuck under the lion hat
+
 ## Build 830
 - Closing the app while trying on a pack keeps his own outfit
 - Quest and Old School: readable prices, ticks and list tab
