@@ -2,6 +2,14 @@
 
 What changed in Fumufumu, newest first. Build numbers match the one in Options.
 
+## Build 836
+- New: Braids, Ringlets and Cloud curls wigs
+- Bob wig: lilac ends and a second star
+- Wig pictures: a dark inside, nothing cut off
+- Wigs under a hood: no stray bits beside it
+- Hair clips no longer hidden by hanging ears
+- Photoshoot: every wig fits
+
 ## Build 835
 - Space buns, Princess cut and Spiky wigs polished
 - Wigs under a hood: only the fringe shows

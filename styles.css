@@ -1113,15 +1113,19 @@ html.desktop-list .picker.room-sheet .picker-inner { max-height: calc(var(--shee
 
 /* hats and scarves drawn like the reference pictures: flat shapes, no motion */
 .wig-shadow { fill: var(--pet-ink); opacity: .16; }
-/* under a wig: small ears and horns come up so they poke out of the hair, and spines and the highland cow's own fringe tuck in */
-.pet[data-wig]:not(#x) :is(.hog-spines, .hog-blend, .hog-fill, .hl-fringe, .toad-bumps) { display: none; }
+/* under a wig: small ears and horns come up so they poke out of the hair, and spines, whiskers and the highland cow's own fringe tuck in */
+.pet[data-wig]:not(#x) :is(.hog-spines, .hog-blend, .hog-fill, .hog-edge, .hog-dash, .hog-fleck, .hl-fringe, .toad-bumps, .whiskers) { display: none; }
 .pet[data-wig] [data-sp="cow"] .ear-l { translate: -12px -7px; }
 .pet[data-wig] [data-sp="cow"] .ear-r { translate: 12px -7px; }
 .pet[data-wig] [data-sp="cow"] .horn { translate: 0 -5px; }
 .pet[data-wig] [data-sp="hamster"] .ear-g { translate: 0 -8px; }
 .pet[data-wig] .fold-ears .ear-g { translate: 0 -6px; }
+.pet[data-wig] :is(.fur, .fur-blend) path:is(:nth-child(3), :nth-child(4)) { display: none; }   /* (the fluffy pets' highest tufts would lie over the hair) */
 /* under a hood only the fringe shows, and what hangs or sticks out past the hood */
 .pet.hooded :is(.wig-cap, .wig-ahoge, .wig-clip) { display: none; }
+.pet.hooded .wig-back { scale: .9; transform-origin: 80px 70px; }   /* (close to the hood) */
+/* a clip moves in from under a hanging ear */
+.pet:is([data-skin="floppybunny"], [data-species="puppy"]:not([data-skin="cairn"], [data-skin="shiba"], [data-skin="frenchie"], [data-skin="shepherd"], [data-skin="chihuahua"], [data-skin="pomeranian"], [data-skin="blackpom"])) .wig-clip { translate: -20px -4px; }
 /* and where a ribbon or a bun would cover them, they come out below it */
 .pet[data-wig="twintails"] [data-sp="cow"] .ear-l { translate: -21px 15px; }
 .pet[data-wig="twintails"] [data-sp="cow"] .ear-r { translate: 21px 15px; }

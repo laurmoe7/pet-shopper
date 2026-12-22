@@ -15,7 +15,7 @@ function wigReach() {
 /**
  * Puts a wig's layers in place so his ears poke out of it: its back hair goes behind his body and his ears (`.outfit-hat-back`), and the
  * hanging ears of the dog and floppy bunny are drawn once more over the fringe (`.wig-ears-top`; the hat layer is drawn bigger, so the copy is scaled back).
- * Under a hood the fringe goes behind the hood's edge, so it shows in the opening.
+ * Under a hood the fringe goes behind the hood's edge, so it shows in the opening, cut to his outline so nothing of it sticks out beside the hood.
  * @param {Element} el The pet, with its hats and clothes just drawn.
  * @param {string} wig The id of the wig he wears, or ''. @param {boolean} hood Whether he wears a hood.
  */
@@ -25,7 +25,10 @@ function wigLayers(el, wig, hood) {
   if (wig) el.dataset.wig = wig; else delete el.dataset.wig;   // small ears and horns come up a little, spines tuck in (styles.css)
   if (hood) el.querySelectorAll('.outfit-hat .wig-front').forEach(function (front) {
     front.setAttribute('transform', 'translate(80 45) scale(1.3) translate(-80 -40)');   // (the hat layer's own size and place)
-    el.querySelector('.outfit-body').prepend(front);
+    var cut = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+    cut.setAttribute('clip-path', 'url(#bodyClip)');
+    cut.appendChild(front);
+    el.querySelector('.outfit-body').prepend(cut);
   });
   el.querySelectorAll('.outfit-hat .wig-ears-top').forEach(function (slot) {
     slot.setAttribute('transform', 'translate(80 40) scale(.76923) translate(-80 -45)');
