@@ -163,7 +163,7 @@ Object.assign(Dutch, {
   'Orange lion hat': 'Oranje leeuwenmuts', 'Orange party suit': 'Oranje feestpak', 'Flag cheeks': 'Vlaggenwangen', 'Orange tompouce': 'Oranje tompouce', 'Orange trainers': 'Oranje sneakers',
   'Sushi Bar pack': 'Sushibarpakket', 'Sushi Bar': 'Sushibar', 'Wrapped up as salmon sushi, or a bowl of ramen to go': 'Ingepakt als zalmsushi, of als kom ramen om mee te nemen', 'Nigiri': 'Nigiri', 'Ramen': 'Ramen',
   'Salmon slice': 'Plak zalm', 'Rice ball outfit': 'Rijstpakje', 'Pickled ginger bow': 'Gemberstrik', 'Soy sauce fish': 'Sojavisje', 'Wooden sandals': 'Houten sandalen',
-  'Noodle bowl hat': 'Noedelkomhoed', 'Cook\'s jacket': 'Koksjasje', 'Fishcake cheeks': 'Viskoekwangen', 'Noodle chopsticks': 'Stokjes met noedels', 'Split-toe socks': 'Teensokken',
+  'Noodle bowl hat': 'Noedelkomhoed', 'Cook\'s jacket': 'Koksjasje', 'Fishcake cheeks': 'Viskoekwangen', 'Noodle chopsticks': 'Stokjes met noedels', 'Dumpling slippers': 'Gyozasloffen',
   'Under the Sea pack': 'Onder-de-zeepakket', 'Under the Sea': 'Onder de zee', 'A wobbly jellyfish and a mermaid with a shell handbag': 'Een wiebelige kwal en een zeemeermin met een schelpentasje', 'Jellyfish': 'Kwal', 'Mermaid': 'Zeemeermin',
   'Jellyfish hat': 'Kwallenhoed', 'Jelly ruffle dress': 'Kwallenjurk', 'Bubble necklace': 'Bellenketting', 'Bubble wand': 'Bellenblaas', 'Pearl slippers': 'Parelslofjes',
   'Shell and starfish clip': 'Schelp met zeester', 'Mermaid scale dress': 'Schubbenjurk', 'Scale freckles': 'Schubbensproeten', 'Shell handbag': 'Schelpentasje', 'Fin shoes': 'Vinschoenen',

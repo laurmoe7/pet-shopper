@@ -3129,16 +3129,25 @@ function boa() {
       })() + '</g></g>'
     },
     {
-      id: 'tabi', slot: 'feet', label: 'Split-toe socks', icon: '40 126 80 24', mini: '46 129 24 20',
-      lines: ['two toes are plenty', 'quiet as steam', 'sock and a half'],
-      svg: '<g class="feet-tabi">' + [58, 102].map(function (x) {
-        // a soft indigo sock: the big toe apart from the rest, a cream cuff, white rolling waves over the toes and two gold clasps at the ankle
-        var o = x < 80 ? 1 : -1, q = function (dx, y) { return (x + o * dx).toFixed(1) + ' ' + y; };   // (the big toe is on the inner side)
-        return '<path class="fr-part" fill="#4663a8" d="M' + q(-6, 132) + ' C' + q(-7, 136) + ' ' + q(-11.4, 137.6) + ' ' + q(-11, 142.6) + ' C' + q(-10.6, 147) + ' ' + q(-6, 147.4) + ' ' + q(-2.4, 147.4) + ' C' + q(.8, 147.4) + ' ' + q(1.8, 146) + ' ' + q(2, 141) +
-          ' C' + q(2.2, 146) + ' ' + q(3.4, 147.4) + ' ' + q(6, 147.4) + ' C' + q(9.4, 147.2) + ' ' + q(10.4, 144.6) + ' ' + q(9.8, 141.4) + ' C' + q(9.4, 138) + ' ' + q(6.8, 136.4) + ' ' + q(6, 132) + ' Z"/>' +
-          '<path class="fr-mark" stroke="#b9cdf4" stroke-width="1.1" d="M' + q(-8.4, 144.6) + ' a3.4 3.4 0 0 ' + (o > 0 ? 1 : 0) + ' ' + (o * 6.8) + ' 0 M' + q(-6.6, 144.6) + ' a1.6 1.6 0 0 ' + (o > 0 ? 1 : 0) + ' ' + (o * 3.2) + ' 0"/>' +
-          '<path class="fr-mark" stroke="#ffd36b" stroke-width="1.6" d="M' + q(-5.4, 137) + ' h' + (o * 2.6) + ' M' + q(-6.4, 139.6) + ' h' + (o * 2.6) + '"/>' +
-          '<path class="fr-part" fill="#fff3df" d="M' + (x - 6.4) + ' 130.4 H' + (x + 6.4) + ' Q' + (x + 8) + ' 132.2 ' + (x + 6.4) + ' 134 H' + (x - 6.4) + ' Q' + (x - 8) + ' 132.2 ' + (x - 6.4) + ' 130.4 Z"/>';
+      id: 'gyozaslippers', slot: 'feet', label: 'Dumpling slippers', icon: '40 126 80 24', mini: '45 128 26 21',
+      lines: ['six more on the side', 'crispy on one side', 'do not dip'],
+      svg: '<g class="feet-gyoza">' + [58, 102].map(function (x) {
+        // a plump gyoza: a pinched, pleated edge over the top, a crispy golden bottom and a tiny sleepy face
+        var f = function (n) { return n.toFixed(1); }, bumps = '', pleats = '';
+        [-60, -37, -12.5, 12.5, 37, 60].forEach(function (a) {
+          var r = a * Math.PI / 180;
+          bumps += '<circle cx="' + f(x + Math.sin(r) * 9.2) + '" cy="' + f(143 - Math.cos(r) * 9.6) + '" r="2.3"/>';
+        });
+        [-49, -25, 0, 25, 49].forEach(function (a) {
+          var r = a * Math.PI / 180, sx = Math.sin(r), cy = Math.cos(r);
+          pleats += 'M' + f(x + sx * 9.6) + ' ' + f(143 - cy * 10) + ' Q' + f(x + sx * 8.4 + .5) + ' ' + f(143 - cy * 8.2) + ' ' + f(x + sx * 6.6) + ' ' + f(143 - cy * 6.9) + ' ';
+        });
+        return '<g fill="var(--pet-ink)" stroke="var(--pet-ink)" stroke-width="3">' + bumps + '</g>' +
+          '<path class="fr-part" fill="#fff0cf" d="M' + f(x - 11.8) + ' 144.6 C' + f(x - 11.4) + ' 138 ' + f(x - 6.2) + ' 134 ' + x + ' 134 C' + f(x + 6.2) + ' 134 ' + f(x + 11.4) + ' 138 ' + f(x + 11.8) + ' 144.6 Q' + f(x + 11.8) + ' 147.4 ' + f(x + 9) + ' 147.4 H' + f(x - 9) + ' Q' + f(x - 11.8) + ' 147.4 ' + f(x - 11.8) + ' 144.6 Z"/>' +
+          '<g fill="#fff0cf">' + bumps + '</g><path class="fr-mark" stroke="#dfae68" stroke-width="1.1" d="' + pleats + '"/>' +
+          '<path fill="#e9a94e" d="M' + f(x - 11) + ' 144.8 Q' + f(x - 8.4) + ' 143.8 ' + f(x - 5.6) + ' 144.8 T' + x + ' 144.8 T' + f(x + 5.6) + ' 144.8 T' + f(x + 11) + ' 144.6 Q' + f(x + 11) + ' 146.7 ' + f(x + 8.8) + ' 146.7 H' + f(x - 8.8) + ' Q' + f(x - 11) + ' 146.7 ' + f(x - 11) + ' 144.8 Z"/>' +
+          '<path class="fr-mark" stroke="var(--pet-ink)" stroke-width="1" d="M' + f(x - 4.4) + ' 140.8 q1.1 1.2 2.2 0 M' + f(x + 2.2) + ' 140.8 q1.1 1.2 2.2 0"/>' +
+          '<circle fill="#ffb0b8" cx="' + f(x - 6.2) + '" cy="142.5" r="1.2"/><circle fill="#ffb0b8" cx="' + f(x + 6.2) + '" cy="142.5" r="1.2"/>';
       }).join('') + '</g>'
     },
     // ---- build 840: the Under the Sea duo pack (a jellyfish, a mermaid) ----
@@ -3536,7 +3545,7 @@ function boa() {
       id: 'sushibar', name: 'Sushi Bar pack', price: '€3.49', text: 'Wrapped up as salmon sushi, or a bowl of ramen to go',
       themes: [
         { name: 'Nigiri', emoji: '🍣', items: ['salmonhat', 'riceoutfit', 'gingerbow', 'soyfish', 'geta'] },
-        { name: 'Ramen', emoji: '🍜', items: ['ramenhat', 'happicoat', 'narutocheeks', 'chopsticks', 'tabi'] }
+        { name: 'Ramen', emoji: '🍜', items: ['ramenhat', 'happicoat', 'narutocheeks', 'chopsticks', 'gyozaslippers'] }
       ]
     },
     {
@@ -3717,10 +3726,10 @@ function boa() {
         '<rect class="fr-thin" fill="#a8703f" x="-7" y="-4.4" width="14" height="3.8" rx="1"/><rect class="fr-thin" fill="#a8703f" x="-7" y="3" width="14" height="3.8" rx="1"/>' +
         '<circle class="fr-thin" fill="#e8545f" cx="0" cy="-6.6" r="1.2"/><circle class="fr-thin" fill="#e8545f" cx="-4.4" cy="1.2" r="1.2"/><circle class="fr-thin" fill="#e8545f" cx="4.4" cy="1.2" r="1.2"/>';
     },
-    tabi: function () {   // a cream split-toe sole with grip lines, the indigo sock round it
-      return '<path class="fr-part" fill="#4663a8" transform="scale(1.06 1.04)" d="' + SOLE + '"/><path fill="#fff3df" transform="scale(.84 .87)" d="' + SOLE + '"/>' +
-        '<path class="fr-mark" stroke="var(--pet-ink)" stroke-width="1.5" d="M1.8 -8.6 V-3.6"/>' +
-        '<path class="fr-mark" stroke="#cdb893" stroke-width="1.2" d="M-4 -.6 H4 M-3.8 1.8 H3.8 M-2.6 5.4 H2.6"/>';
+    gyozaslippers: function () {   // the crispy side: toasted gold, darker in the middle, a pale rim of dough and three grill lines
+      return '<path class="fr-part" fill="#fff0cf" d="M-7.6 2 C-8.6 -5 -4.6 -8.4 0 -8.4 C4.6 -8.4 8.6 -5 7.6 2 C7 7 4 8.6 0 8.6 C-4 8.6 -7 7 -7.6 2 Z"/>' +
+        '<path fill="#e9a94e" d="M-5.6 1.6 C-6.4 -3.8 -3.4 -6.2 0 -6.2 C3.4 -6.2 6.4 -3.8 5.6 1.6 C5 5.4 3 6.6 0 6.6 C-3 6.6 -5 5.4 -5.6 1.6 Z"/>' +
+        '<path class="fr-mark" stroke="#c27f33" stroke-width="1.3" d="M-3 -2.6 H3 M-3.6 .4 H3.6 M-2.8 3.4 H2.8"/>';
     },
     pearlslippers: function () {   // a lilac sole with a shell pressed into it and a pearl at the heel
       return '<path class="fr-part" fill="#fdf6ff" transform="scale(1.06 1.04)" d="' + SOLE + '"/><path fill="#e3d4fb" transform="scale(.82 .85)" d="' + SOLE + '"/>' +

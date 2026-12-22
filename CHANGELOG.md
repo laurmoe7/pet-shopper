@@ -2,10 +2,13 @@
 
 What changed in Fumufumu, newest first. Build numbers match the one in Options.
 
+## Build 842
+- Ramen: gyoza dumpling slippers instead of the split-toe socks
+
 ## Build 841
 - Ramen: the bowl stands the right way up, full of smooth noodles, a few slipping over the rim
 - Chopsticks: a curtain of noodles that always hangs down, also with his arms up
-- Cook's jacket and split-toe socks redrawn
+- Cook's jacket redrawn
 - Jellyfish: frilly tentacles, clam slippers; the wand leans clear of his face
 - Mermaid: a shell brooch, coral fins on the shoes
 - Salmon stripes run to the edges
