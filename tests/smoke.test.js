@@ -17,12 +17,16 @@ function playwright() {
 const pw = playwright();
 
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.webmanifest': 'application/manifest+json', '.json': 'application/json' };
-/** Serves the repository's files, like Pages does (a file:// page has no localStorage in Chromium). */
-function serve() {
+/**
+ * Serves the repository's files, like Pages does (a file:// page has no localStorage in Chromium).
+ * @param {function(string): string} [edit]  Changes index.html before it is sent.
+ */
+function serve(edit) {
   const server = http.createServer((req, res) => {
     const file = path.join(root, decodeURIComponent(req.url.split('?')[0]).replace(/^\/+/, '') || 'index.html');
     if (!file.startsWith(root) || !fs.existsSync(file) || fs.statSync(file).isDirectory()) { res.writeHead(404); res.end(); return; }
     res.writeHead(200, { 'Content-Type': TYPES[path.extname(file)] || 'application/octet-stream' });
+    if (edit && path.basename(file) === 'index.html') { res.end(edit(fs.readFileSync(file, 'utf8'))); return; }
     fs.createReadStream(file).pipe(res);
   });
   return new Promise((ok) => server.listen(0, '127.0.0.1', () => ok({ server, base: 'http://127.0.0.1:' + server.address().port })));
@@ -125,6 +129,36 @@ test('the page boots and works in Chromium', { skip: !pw && 'Playwright is not i
     }), false);
 
     assert.deepEqual(errors, []);
+  } finally {
+    await browser.close();
+    server.close();
+  }
+});
+
+// a timer or a light/dark switch can redraw the list while the later scripts are still loading (build 831: walkHome was not defined yet), so here it is redrawn after every single one
+test('the list can be redrawn while the scripts are still loading', { skip: !pw && 'Playwright is not installed', timeout: 60000 }, async () => {
+  const { server, base } = await serve((html) => html.replace(/<script src="([^"]+)"><\/script>/g, (tag, file) => tag + '<script>redrawAfter("' + file + '")</script>'));
+  const browser = await pw.chromium.launch();
+  try {
+    for (const mode of ['shop', 'todo']) {
+      const page = await browser.newPage({ viewport: { width: 390, height: 780 } });
+      await page.addInitScript((mode) => {
+        const item = (id, more) => Object.assign({ id, text: id, emoji: '\u{1F34E}', cat: 'fruit', done: false }, more);
+        localStorage.setItem('nibble.v1', JSON.stringify({ mode, items: [item('a', { due: '2026-01-02' }), item('b', { done: true, doneAt: Date.now() })], stash: [] }));
+        window.redraws = 0; window.early = [];
+        window.redrawAfter = (file) => {
+          if (typeof refreshStickers !== 'function') return;
+          redraws++;
+          try { refreshStickers(); } catch (e) { early.push(file + ': ' + e.message); }
+        };
+      }, mode);
+      await page.goto(base + '/index.html');
+      await page.waitForSelector('#boot', { state: 'detached', timeout: 20000 });
+      assert.deepEqual(await page.evaluate(() => early), [], mode);
+      assert.ok(await page.evaluate(() => redraws) > 50);
+      assert.deepEqual(await page.evaluate(() => [state.mode, document.querySelectorAll('#todo .item').length, document.querySelectorAll('#done .item').length, walkX, Errors.fresh.length]), [mode, 1, 1, 0, 0]);
+      await page.close();
+    }
   } finally {
     await browser.close();
     server.close();

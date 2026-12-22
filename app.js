@@ -3,7 +3,7 @@
 'use strict';
 
 // keep in step with CACHE in sw.js (a test checks); shown in Options so you can tell which build you are on
-var BUILD = '830';
+var BUILD = '831';
 
 var STORE_KEY = 'nibble.v1';
 var reduceMotion = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -67,8 +67,8 @@ function stickerLook() {
   var cs = getComputedStyle(document.documentElement);
   return cs.getPropertyValue('--cb-edge-strong').trim() + '|' + cs.getPropertyValue('--shadow').trim();
 }
-/** The colours changed (light or dark): draw the list's stickers again. */
-function refreshStickers() { rows = {}; if (typeof render === 'function' && typeof state !== 'undefined') render(); }
+/** The colours changed (light or dark): draw the list's stickers again. (Before app-todo.js has loaded there is nothing to redraw: app-start.js draws the list once everything is there.) */
+function refreshStickers() { rows = {}; if (typeof updateTodoExtras === 'function') render(); }
 if (window.matchMedia) matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function () { setTimeout(refreshStickers, 50); });
 /**
  * Swaps a list emoji picture for its sticker version (it stays the plain picture until the sticker is drawn).
@@ -378,7 +378,7 @@ function renderNow() {
   updateTodoExtras();
   freshIds = {};
   if (!busy) settle();
-  walkHome();
+  if (typeof walkHome === 'function') walkHome();   // (a redraw can come before app-idle.js has loaded; he starts in the middle anyway)
   if (typeof refreshBedtime === 'function') refreshBedtime();   // (a redraw can come before app-bedtime.js has loaded; it draws the bedtime itself when it loads)
 }
 

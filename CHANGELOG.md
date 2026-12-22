@@ -2,6 +2,9 @@
 
 What changed in Fumufumu, newest first. Build numbers match the one in Options.
 
+## Build 831
+- Fixed a start-up error when the list redrew too early
+
 ## Build 830
 - Closing the app while trying on a pack keeps his own outfit
 - Quest and Old School: readable prices, ticks and list tab
