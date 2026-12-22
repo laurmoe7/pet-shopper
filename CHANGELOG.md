@@ -2,6 +2,11 @@
 
 What changed in Fumufumu, newest first. Build numbers match the one in Options.
 
+## Build 838
+- Ringlets wig: each curl hangs from a cream bow
+- Ringlets wig: ears stick out above the bows
+- Braids and Ringlets: neater under a hood
+
 ## Build 837
 - Braids wig: the braids start from a hair tie
 - Braids wig: ears stick out above the braids

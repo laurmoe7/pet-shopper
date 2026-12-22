@@ -2881,13 +2881,13 @@ function boa() {
         top: 'C24 42 47 25 80 25 C113 25 136 42 136 67',
         shine: 'M42 56.6 C46 48.6 52.6 43 61.6 40.2 L60.4 44.4 L58 43.4 L54.8 48.6 L52.2 47 L48.4 52.8 L46 51.6 Z M92.6 39 Q97.6 40 102 42 L98.6 44.8 L93.8 43 Z',
         // the side hair gathers into a blue tie, and the braid starts there (drawn over the hair, so nothing cuts it off; only the gathered hair's outline stays behind his ears)
-        behind: '<g class="wig-cap">' + frBoth('<path fill="#b87b58" d="M34.2 41.4 C30.6 45.6 23.4 51.4 20.2 57.8 L26.8 66.4 L38 59 Z"/><path class="fr-mark" stroke="var(--pet-ink)" stroke-width="1.5" d="M34.2 41.4 C30.6 45.6 23.4 51.4 20.2 57.8"/><path class="fr-mark" stroke="#855037" stroke-width="1.3" d="M36.6 47 Q29.6 52 25.4 58.4"/>') + '</g>',
+        behind: '<g class="wig-cap">' + frBoth('<path fill="#b87b58" d="M34.2 41.4 C30.6 45.6 23.4 51.4 20.2 57.8 L26.8 66.4 L38 59 Z"/><path class="fr-mark" stroke="var(--pet-ink)" stroke-width="1.5" d="M34.2 41.4 C30.6 45.6 23.4 51.4 20.2 57.8"/><path class="fr-mark" stroke="#855037" stroke-width="1.3" d="M37 46 Q33.8 48 31.4 50.2"/>') + '</g>',
         ties: frBoth('<g class="wig-tail">' + wigPlait([[18, 66.6, 40], [13.8, 73.6, 26], [10.6, 81.2, 18], [7.6, 89, 12]], '#b87b58', '#855037', '#eec9a6') +
           '<path class="fr-part" fill="#b87b58" d="M1.8 97 C-2.6 103 -5.2 109 -4.6 116 Q-1 114.4 .6 111.6 Q1.8 116 4.8 118.6 Q7.4 114.6 7.4 110.6 Q10.2 112.6 13 112.6 C13 106 11 101 7.8 97 Z"/>' +
           '<path class="fr-mark" stroke="#855037" stroke-width="1.2" d="M2 104 Q.8 107 .6 110 M6.6 103.6 Q7.4 106.6 7.4 109.4"/>' +
           wigBow(4.8, 97, -4, .8, '#9ad0f5', '#5f9fd6') + '</g>' +
-          '<path fill="#b87b58" d="M37 50 C31.4 51.2 25.6 53.8 21 58.4 L26.8 66.4 C30.4 65 34.4 62.6 38 59 Z"/>' +
-          '<path class="fr-mark" stroke="#855037" stroke-width="1.3" d="M38.6 55.4 Q32.6 58.4 28 62.8"/>' +
+          '<g class="wig-cap"><path fill="#b87b58" d="M37 50 C31.4 51.2 25.6 53.8 21 58.4 L26.8 66.4 C30.4 65 34.4 62.6 38 59 Z"/>' +
+          '<path class="fr-mark" stroke="#855037" stroke-width="1.3" d="M38.6 55.4 Q32.6 58.4 28 62.8"/></g>' +
           '<rect class="fr-thin" fill="#9ad0f5" x="-6.6" y="-2.6" width="13.2" height="5.2" rx="2.6" transform="translate(23.2 62.4) rotate(52)"/><path class="fr-mark" stroke="#e2f3ff" stroke-width="1.3" d="M20.6 57.8 L22.4 60.1"/>'),
         strands: 'M80 46.6 Q80.6 40.6 79.6 35.6 M89 57 Q88 50 84.6 44.6 M101.6 66 Q96.6 59 94.6 50.6 M71 57 Q72.6 51 75.6 44.6 M58.6 67 Q63.6 60 65.6 52 M32 88 Q29.6 78 31 67 M128 88 Q130.4 78 129 67',
         ends: '<g class="wig-clip" transform="translate(112.6 53)">' + [0, 45, 90, 135, 180, 225, 270, 315].map(function (a) {
@@ -2897,7 +2897,7 @@ function boa() {
     {
       id: 'ringletswig', slot: 'hat', wig: true, snug: true, reach: 25, label: 'Ringlets wig', icon: '-2 14 164 108',
       lines: ['ohoho~!', 'boing boing boing', 'I am a lady, you know'],
-      // lilac: a fringe swept to both sides in big soft waves, and grand fat ringlets hanging down beside him, with a cream bow
+      // lilac: a fringe swept to both sides in big soft waves, and grand fat ringlets hanging down beside him, each from a cream bow
       svg: wig('ringletswig', {
         fill: '#d2b8f0', shade: '#9b7ac6', light: '#f6edff', inside: '#8467ad',
         shine: 'M41.6 56.6 C45 48.8 51 43.4 59.6 40.6 L58.4 44.8 L56 43.8 L53 49 L50.4 47.4 L47 53 L44.8 51.8 Z M76.6 38.6 Q82 38 87.6 39 L84.6 42.8 L78.6 42.2 Z',
@@ -2905,9 +2905,12 @@ function boa() {
         fringe: 'C118.6 85 119.4 78 118.6 72 C118 67.6 117 64 115 61 Q115.4 70 110 76 C102 73.4 96.6 67.6 94 60 Q93.4 68 88 73.6 C76.6 69 68.6 59.6 65.6 46.6 C63 58.6 57 68.6 48 75 Q43 69.4 43.4 61 C42 64 41.6 67.6 41.4 72 C40.6 78 41.4 85 37.4 90',
         under: 'Q33 92 28.4 90.6 C24.4 84 23 76 24 67',
         top: 'C24 42 47 25 80 25 C113 25 136 42 136 67',
-        back: frBoth('<g class="wig-tail">' + wigRinglet(16.6, 49, 10.6, 68, 6, '#d2b8f0', '#9b7ac6', '#f6edff') + '</g>'),
-        strands: 'M94 60 Q91.6 52 85.6 45 M81 63.6 Q74.6 55 72.6 45.6 M104 69 Q101.6 60 95.6 52 M56.4 63 Q58.6 57 59.4 50.6 M32.4 84 Q29.8 76 31 67 M127.6 84 Q130.2 76 129 67',
-        ends: '<g class="wig-clip">' + wigBow(112.4, 50.6, 24, .78, '#fff6e4', '#e6c79c') + '</g>'
+        // like the braids: the side hair gathers into a bow and the curl hangs from it, over the hair; the gathered hair's outline stays behind his ears
+        behind: '<g class="wig-cap">' + frBoth('<path fill="#d2b8f0" d="M34.2 41.4 C30 46.2 23.6 48.4 19 53.6 L25.6 62 L38 56 Z"/><path class="fr-mark" stroke="var(--pet-ink)" stroke-width="1.5" d="M34.2 41.4 C30 46.2 23.6 48.4 19 53.6"/><path class="fr-mark" stroke="#9b7ac6" stroke-width="1.3" d="M37 44.4 Q33.4 46.2 30.6 48.4"/>') + '</g>',
+        ties: frBoth('<g class="wig-tail">' + wigRinglet(15.2, 56.4, 10.4, 60.6, 6, '#d2b8f0', '#9b7ac6', '#f6edff') + '</g>' +
+          '<g class="wig-cap"><path fill="#d2b8f0" d="M37 49.8 C31.4 49.8 26.4 49.4 22.2 50.5 L20 54.4 L25.6 62 C30 61.4 34.6 60 38 57.6 Z"/><path class="fr-mark" stroke="#9b7ac6" stroke-width="1.3" d="M38.4 54.6 Q32 55.8 26.6 58.6"/></g>' +
+          wigBow(22, 57, 34, .84, '#fff6e4', '#e6c79c')),
+        strands: 'M94 60 Q91.6 52 85.6 45 M81 63.6 Q74.6 55 72.6 45.6 M104 69 Q101.6 60 95.6 52 M56.4 63 Q58.6 57 59.4 50.6 M32.4 84 Q29.8 76 31 67 M127.6 84 Q130.2 76 129 67'
       })
     },
     {

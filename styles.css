@@ -1129,16 +1129,16 @@ html.desktop-list .picker.room-sheet .picker-inner { max-height: calc(var(--shee
 /* and where a ribbon, a bun or a braid would cover them, they come out below or above it */
 .pet[data-wig="twintails"] [data-sp="cow"] .ear-l { translate: -21px 15px; }
 .pet[data-wig="twintails"] [data-sp="cow"] .ear-r { translate: 21px 15px; }
-.pet[data-wig="braidswig"] [data-sp="cow"] .ear-l { translate: -3px -17px; }
-.pet[data-wig="braidswig"] [data-sp="cow"] .ear-r { translate: 3px -17px; }
-.pet[data-wig="braidswig"] [data-sp="mouse"] .ear-l { translate: 5px -7px; }
-.pet[data-wig="braidswig"] [data-sp="mouse"] .ear-r { translate: -5px -7px; }
-.pet[data-wig="braidswig"] [data-sp="monkey"] .ear-l { translate: 13px -31px; }
-.pet[data-wig="braidswig"] [data-sp="monkey"] .ear-r { translate: -13px -31px; }
-.pet[data-wig="braidswig"] [data-sp="axolotl"] .ear-l { translate: 9px -22px; }
-.pet[data-wig="braidswig"] [data-sp="axolotl"] .ear-r { translate: -9px -22px; }
-.pet[data-wig="braidswig"] [data-sp="dragon"] .ear-l { translate: 14px 4px; }   /* (his wings, tucked in) */
-.pet[data-wig="braidswig"] [data-sp="dragon"] .ear-r { translate: -14px 4px; }
+.pet:is([data-wig="braidswig"], [data-wig="ringletswig"]) [data-sp="cow"] .ear-l { translate: -3px -17px; }
+.pet:is([data-wig="braidswig"], [data-wig="ringletswig"]) [data-sp="cow"] .ear-r { translate: 3px -17px; }
+.pet:is([data-wig="braidswig"], [data-wig="ringletswig"]) [data-sp="mouse"] .ear-l { translate: 5px -7px; }
+.pet:is([data-wig="braidswig"], [data-wig="ringletswig"]) [data-sp="mouse"] .ear-r { translate: -5px -7px; }
+.pet:is([data-wig="braidswig"], [data-wig="ringletswig"]) [data-sp="monkey"] .ear-l { translate: 13px -31px; }
+.pet:is([data-wig="braidswig"], [data-wig="ringletswig"]) [data-sp="monkey"] .ear-r { translate: -13px -31px; }
+.pet:is([data-wig="braidswig"], [data-wig="ringletswig"]) [data-sp="axolotl"] .ear-l { translate: 9px -22px; }
+.pet:is([data-wig="braidswig"], [data-wig="ringletswig"]) [data-sp="axolotl"] .ear-r { translate: -9px -22px; }
+.pet:is([data-wig="braidswig"], [data-wig="ringletswig"]) [data-sp="dragon"] .ear-l { translate: 14px 4px; }   /* (his wings, tucked in) */
+.pet:is([data-wig="braidswig"], [data-wig="ringletswig"]) [data-sp="dragon"] .ear-r { translate: -14px 4px; }
 .pet[data-wig="bunswig"] [data-sp="mouse"] .ear-l { translate: -13px 17px; }
 .pet[data-wig="bunswig"] [data-sp="mouse"] .ear-r { translate: 13px 17px; }
 /* a wig's tails swing a little from their ribbon, and the bob's stray strand from its root (not on the small still copies) */
