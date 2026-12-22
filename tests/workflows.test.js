@@ -56,3 +56,16 @@ test('the site publishes only the commits tested in the same run, for both branc
   assert.doesNotMatch(d, /origin\/stable/);
   assert.match(job(t, 'other'), /npm test/);
 });
+
+test('a failed publish can be rerun: the upload is named per attempt, every publish step asks for that name, and only the last one may fail the job', () => {
+  const steps = job(wf('pages.yml'), 'deploy').split(/\n {6}- /).slice(1);
+  const name = 'github-pages-${{ github.run_attempt }}';
+  const up = steps.filter((s) => s.includes('actions/upload-pages-artifact@')), out = steps.filter((s) => s.includes('actions/deploy-pages@'));
+  assert.equal(up.length, 1);
+  assert.ok(up[0].split('\n').includes('          name: ' + name));
+  assert.equal(out.length, 2);
+  for (const s of out) assert.ok(s.split('\n').includes('          artifact_name: ' + name), s);
+  assert.match(out[0], /^id: deployment\n {8}continue-on-error: true\n/);
+  assert.match(out[1], /if: steps\.deployment\.outcome == 'failure'/);
+  assert.doesNotMatch(out[1], /continue-on-error/);
+});

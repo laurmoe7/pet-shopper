@@ -74,7 +74,7 @@ jobs:
       cancel-in-progress: false
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      url: ${{ steps.deployment.outputs.page_url || steps.again.outputs.page_url }}
     steps:
       # the site is built from both branches at the commits tested above (the `other` job), so a push to either one gives the complete site
       - uses: actions/checkout@v4
@@ -96,8 +96,21 @@ jobs:
             git archive "$STABLE" | tar -x -C _stable
             (cd _stable && cp *.html *.js *.css *.webmanifest *.svg *.png ../_site/stable/ && cp -r emoji ../_site/stable/ && { [ -d fonts ] && cp -r fonts ../_site/stable/ || true; })
           fi
+      # the upload has the attempt's number in its name: with one fixed name a rerun found two copies of the site and always failed
       - uses: actions/upload-pages-artifact@v3
         with:
+          name: github-pages-${{ github.run_attempt }}
           path: _site
+      # GitHub sometimes cannot find the upload right after it was made, so a failed publish waits a moment and is tried once more
       - id: deployment
+        continue-on-error: true
         uses: actions/deploy-pages@v4
+        with:
+          artifact_name: github-pages-${{ github.run_attempt }}
+      - if: steps.deployment.outcome == 'failure'
+        run: sleep 20
+      - id: again
+        if: steps.deployment.outcome == 'failure'
+        uses: actions/deploy-pages@v4
+        with:
+          artifact_name: github-pages-${{ github.run_attempt }}
