@@ -2,6 +2,10 @@
 
 What changed in Fumufumu, newest first. Build numbers match the one in Options.
 
+## Build 841
+- Ramen hat: the bowl stands the right way up, full of noodles, a few slipping over the rim
+- Chopsticks: a smooth curtain of noodles
+
 ## Build 840
 - Ramen: noodles redrawn as thin curly strands, with swaying locks beside his face
 - Noodle bowl: seaweed and spring onion on top, neater pattern

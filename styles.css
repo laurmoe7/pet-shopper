@@ -2675,12 +2675,20 @@ html[data-list="todo"] #pet.wishing[data-arms="idle"]:not(.desk):not(.tucked) .a
 @keyframes spinner-spin { 0% { rotate: 0deg; animation-timing-function: ease-in; } 14% { rotate: 360deg; animation-timing-function: linear; } 46% { rotate: 2160deg; animation-timing-function: ease-out; } 66%, 100% { rotate: 2880deg; } }
 @keyframes spinner-blur { 0%, 14% { opacity: 0; } 22%, 42% { opacity: .55; } 54%, 100% { opacity: 0; } }
 html[data-scene="night-bed"] :is(.spin-lobes, .spin-blur), .pet.tucked :is(.spin-lobes, .spin-blur) { animation: none; }
-/* build 839: the jellyfish hat's tentacles sway, the noodles on the chopsticks swing, bubbles drift up from the wand (not on the small copies in the shop and closet, not in bed) */
+/* build 839: the jellyfish hat's tentacles sway, the noodles on the chopsticks and over the rim of the bowl hat swing, bubbles drift up from the wand (not on the small copies in the shop and closet, not in bed) */
 .jelly-arm, .noodle-sway { transform-box: fill-box; transform-origin: 50% 0; }
 .pet:not(.mini, .tucked) .jelly-arm { animation: jelly-sway 3.2s ease-in-out calc(var(--i, 0) * -.7s) infinite alternate; }
 @keyframes jelly-sway { from { rotate: -5deg; } to { rotate: 7deg; } }
 .pet:not(.mini, .tucked) .noodle-sway { animation: noodle-sway 1.5s ease-in-out infinite alternate; }
 .pet:not(.mini, .tucked) .noodle-lock { animation-duration: 2.4s; }
+/* the chopsticks stay level when he raises that arm (his wrist turns back as far as the arm turned), so the noodles always hang down; in the dances, where the arm swings right round, the sticks are empty */
+.pet:is([data-arms="cheer"], [data-arms="pat"]) .hand-level { rotate: 140deg; }
+.pet[data-arms="pat"] .outfit-hand-r .hand-level { rotate: -73deg; }
+.pet[data-arms="fan"] .hand-level { rotate: -143deg; }
+.pet[data-arms="royal"] .outfit-hand-r .hand-level { rotate: 117deg; }
+.pet:is(.carried, .falling) .hand-level { rotate: 50deg; }
+@media (prefers-reduced-motion: reduce) { .pet:is(.carried, .falling) .hand-level { rotate: none; } }
+.pet:is(.exercise, .handdance, .chorus, [data-arms="disco"]) .hand-level .noodle-sway { display: none; }
 @keyframes noodle-sway { from { rotate: -5deg; scale: 1 .98; } 50% { scale: 1 1.05; } to { rotate: 5deg; scale: 1 .98; } }   /* a springy swing: longest in the middle */
 .pet:not(.mini, .tucked) .wand-bubble { animation: wand-bubble 3.6s ease-in calc(var(--i, 0) * -1.2s) infinite; }
 @keyframes wand-bubble { 0% { translate: -4px 9px; opacity: 0; } 18% { opacity: 1; } 80% { opacity: 1; } 100% { translate: 5px -13px; opacity: 0; } }

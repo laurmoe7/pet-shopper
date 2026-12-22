@@ -227,17 +227,15 @@ function boa() {
   function frBow(x, y, fill) {
     return '<g transform="translate(' + x + ' ' + y + ')"><path class="fr-thin" fill="' + fill + '" d="M0 0 c-3 -3.6 -8 -3.6 -7.4 -.6 c.4 2.2 4.4 2.2 7.4 .6 Z M0 0 c3 -3.6 8 -3.6 7.4 -.6 c-.4 2.2 -4.4 2.2 -7.4 .6 Z"/><circle class="fr-thin" fill="' + fill + '" r="1.6"/></g>';
   }
-  /** A bunch of noodles: each path in `ds` is one strand, `w` thick; the bunch gets one dark outline and a golden line between the strands. */
-  function noodles(ds, w) {
-    return '<path class="fr-mark" stroke="var(--pet-ink)" stroke-width="' + (w + 3.4).toFixed(1) + '" d="' + ds.join(' ') + '"/><path class="fr-mark" stroke="#e9b548" stroke-width="' + (w + 1.3).toFixed(1) + '" d="' + ds.join(' ') + '"/>' + ds.map(function (d) {
-      return '<path class="fr-mark" stroke="#e9b548" stroke-width="' + (w + .7).toFixed(1) + '" d="' + d + '"/><path class="fr-mark" stroke="#ffe596" stroke-width="' + (w - .5).toFixed(1) + '" d="' + d + '"/>';
+  /**
+   * Noodles lying side by side: each path in `ds` is one smooth strand, `w` thick; one dark outline round them all and a soft golden line between them.
+   * `from`: starts for strands that lie in a heap of noodles, drawn without the dark outline so they flow out of it.
+   */
+  function noodles(ds, w, from) {
+    return '<path class="fr-mark" stroke="var(--pet-ink)" stroke-width="' + (w + 3).toFixed(1) + '" d="' + ds.join(' ') + '"/>' + ds.map(function (d, i) {
+      if (from) d = from[i] + d.slice(1).replace(/^\S+ \S+/, '');
+      return '<path class="fr-mark" stroke="#dfa94c" stroke-width="' + (w + .6).toFixed(1) + '" d="' + d + '"/><path class="fr-mark" stroke="#ffecb3" stroke-width="' + (w - .5).toFixed(1) + '" d="' + d + '"/>';
     }).join('');
-  }
-  /** The way down of one curly noodle, from (x, y) to `end` (a y), with a little hook at its tip to the side `k`. */
-  function curly(x, y, end, amp, k) {
-    var d = '', n = Math.max(2, Math.round((end - y) / 5)), h = (end - y) / n;   // one half-wave every 5 units or so
-    for (var i = 0; i < n; i++) d += ' q' + ((i % 2 ? -1 : 1) * amp * 2).toFixed(1) + ' ' + (h / 2).toFixed(1) + ' 0 ' + h.toFixed(1);
-    return d + (k ? ' q0 2.6 ' + (k * 2.4).toFixed(1) + ' 2.2' : '');
   }
   /** A ribbon bow on a shoe, `s` times frBow's size, in the pet's own coordinates (splitShoes sorts parts into left and right by their first x). */
   function shoeBow(x, y, s, fill) {
@@ -3059,39 +3057,37 @@ function boa() {
       }).join('') + '</g>'
     },
     {
-      id: 'ramenhat', slot: 'hat', snug: true, tuck: true, label: 'Noodle bowl hat', icon: '20 0 120 82', mini: '26 0 108 78',
-      lines: ['oops, soup', 'extra noodles, please', 'slurp from below'],
-      // a red ramen bowl worn upside down: loops of noodles hang under the rim like a fringe, with curly locks beside his face that sway (styles.css, noodle-lock),
-      // and half a jammy egg, seaweed and spring onion on top; each noodle is a thin strand (`noodles`): thick single ones read as icing
-      svg: '<g class="hat-ramen">' + (function () {
-        // a loop of curly noodles hanging from the rim, strands inside each other
-        function loop(c, y, end) {
-          return noodles([6.9, 4.2, 1.5].map(function (r, k) {
-            var b = end - r * .9, n = Math.max(1, Math.round((b - y) / 5)), h = (b - y) / n, down = '', up = '';
-            for (var i = 0; i < n; i++) { var w = (i % 2 ? -1 : 1) * 2.2; down += ' q' + w + ' ' + (h / 2).toFixed(1) + ' 0 ' + h.toFixed(1); up = ' q' + w + ' ' + (-h / 2).toFixed(1) + ' 0 ' + (-h).toFixed(1) + up; }
-            return 'M' + (c - r).toFixed(1) + ' ' + y + down + ' A' + r + ' ' + (r * .95).toFixed(1) + ' 0 0 0 ' + (c + r).toFixed(1) + ' ' + b.toFixed(1) + up;
-          }), 2.2);
-        }
-        // three loose ends, each with its own length
-        function ends(c, y, end, k) { return noodles([-2.7, 0, 2.7].map(function (dx, i) { return 'M' + (c + dx).toFixed(1) + ' ' + y + curly(c + dx, y, end - [2.6, 0, 4.4][k > 0 ? i : 2 - i], 1.1, i === 1 ? k : i ? 1 : -1); }), 2.2); }
-        // a lock of loose curly noodles beside his face
-        var lock = '<g class="noodle-sway noodle-lock">' + noodles([[41.4, 47, 66, 1], [38.6, 47, 78, 1], [35.8, 48, 72, -1]].map(function (n) { return 'M' + n[0] + ' ' + n[1] + curly(n[0], n[1], n[2], 1.5, n[3]); }), 2.3) + '</g>';
-        var key = [[-31, 35.4, -19], [-19.6, 32.4, -11], [-7.4, 31, -4]].map(function (c) {   // the square spirals round a ramen bowl, mirrored about the middle
-          return '<path d="M-3.8 3 V-3 H3.6 V2 H-.8 V-.4 H.8" transform="translate(' + (80 + c[0]) + ' ' + c[1] + ') rotate(' + c[2] + ')"/>';
-        }).join('');
-        return frBoth(lock) + ends(61.6, 41, 58, -1) + ends(86.4, 41, 56.4, 1) + ends(108.6, 42, 59, 1) + loop(50.6, 43, 60.6) + loop(73.6, 41, 57.6) + loop(98, 41, 59.4) +
-          // what goes on top: a sheet of seaweed, half an egg and two rings of spring onion
-          '<path class="fr-part" fill="#44604f" d="M84 20 L87.4 6.6 Q93.4 5.6 99.4 8.4 L97 22 Z"/><path class="fr-mark" stroke="#6d8c78" stroke-width="1.1" d="M95.6 10.8 L94.8 15.4"/>' +
-          '<path class="fr-part" fill="#c23a45" d="M65 22 L67.4 16 H92.6 L95 22 Z"/>' +
-          '<path class="fr-part" fill="#e8545f" d="M37 46 C38.4 30 52 20.4 66 20.4 H94 C108 20.4 121.6 30 123 46 Z"/>' +
-          '<path class="fr-mark" stroke="#ff9a9e" stroke-width="2.2" d="M44 33.6 C47.4 28.8 52 25.8 57 24.4 M61.6 23.6 h.1"/>' +
-          '<g class="fr-mark" stroke="#fff3df" stroke-width="1.5">' + frBoth(key) + '</g>' +
-          '<path class="fr-part" fill="#fff3df" d="M34.4 43.4 Q80 34.6 125.6 43.4 C129.4 44.4 129.4 49 125.6 50 Q80 41.2 34.4 50 C30.6 49 30.6 44.4 34.4 43.4 Z"/>' +
-          '<path class="fr-mark" stroke="#e8545f" stroke-width="1.4" d="M37 46.8 Q80 38.2 123 46.8"/>' +
-          '<g transform="translate(76.6 13.6) rotate(-10)"><path class="fr-part" fill="#fffdf6" d="M-11.4 1.6 C-11.6 -4.6 -7 -8.2 -1.4 -8 C4.6 -7.8 9.6 -3.4 12.6 2.6 C14 6.4 9.6 7.6 1 7.4 C-7 7.4 -11.2 6.4 -11.4 1.6 Z"/>' +
-          '<path class="fr-thin" fill="#ffab2e" d="M-7.4 1.4 C-7.4 -2.6 -4.4 -4.4 -1 -4.2 C2.8 -4 5.2 -1.2 5 1.8 C4.6 5 -7 5 -7.4 1.4 Z"/><path class="fr-mark" stroke="#ffe2a0" stroke-width="1.4" d="M-4.8 .2 Q-4.4 -1.6 -2.4 -1.9"/></g>' +
-          [[60.6, 22.6], [101.4, 23.2]].map(function (c) { return '<circle class="fr-thin" fill="#8ccf78" cx="' + c[0] + '" cy="' + c[1] + '" r="3.7"/><circle class="fr-mark" stroke="#4f9a55" stroke-width=".7" fill="#ecf9da" cx="' + c[0] + '" cy="' + c[1] + '" r="1.7"/>'; }).join('');
-      })() + '</g>'
+      id: 'ramenhat', slot: 'hat', snug: true, tuck: true, label: 'Noodle bowl hat', icon: '30 -2 100 64', mini: '33 0 94 60',
+      lines: ['oops, soup', 'extra noodles, please', 'must not tilt…'],
+      // a red bowl of ramen on his head: a heap of smooth noodles with half an egg, a fishcake, seaweed and spring onion, and a few noodles slipping over the rim that
+      // sway (styles.css, noodle-lock). It stands the right way up: noodles hanging out from under a bowl read as a blonde wig
+      svg: '<g class="hat-ramen">' +
+        '<path class="fr-part" fill="#c23a45" d="M63 50 L65.4 55.6 Q80 58.4 94.6 55.6 L97 50 Z"/>' +
+        // the far side of the rim, the soup, and the seaweed standing at the back
+        '<ellipse class="fr-part" fill="#fff3df" cx="80" cy="26" rx="42" ry="9.6"/><ellipse class="fr-thin" fill="#e99a45" cx="80" cy="26.4" rx="38" ry="7.4"/>' +
+        '<path class="fr-part" fill="#44604f" d="M92 22 L93.6 3.6 Q99.6 2.4 105 5 L105.6 24 Z"/><path class="fr-part" fill="#527260" d="M100.4 23 L104.6 7.4 Q110 7.6 114 11 L111 25 Z"/>' +
+        // the heap of noodles
+        '<path class="fr-part" fill="#ffecb3" d="M44.6 27 C44 18.6 54 11.4 66 11 C84 8.6 106 13 114.6 26.4 C110 32 96 33.6 80 33.6 C62 33.6 48 32.4 44.6 27 Z"/>' +
+        '<path class="fr-mark" stroke="#dfa94c" stroke-width="1.3" d="M48.4 26.6 C49.6 20 57 16 66 15.4 M52.4 28.4 C54 22.6 60 19.6 68 19.2 M57.4 29.8 C59 25.4 64 23.4 70 23.2 M112 27.4 C108 20.6 100 17.4 92 16.8 M107.4 29.4 C104 23.8 98 21.2 90.6 20.8 M102 30.8 C99.4 26.8 95 25 90 24.8 M64.6 30.8 C70 24.6 86 23.6 94.6 30.6 M70 31.4 C74.6 27.8 84.4 27.4 89.4 31.2"/>' +
+        // the bowl itself with its cream lip and a wave of square spirals
+        '<path class="fr-part" fill="#e8545f" d="M38 26 C40 41 52 52 64 52 H96 C108 52 120 41 122 26 C118 32.6 101 35.6 80 35.6 C59 35.6 42 32.6 38 26 Z"/>' +
+        '<path class="fr-part" fill="#fff3df" d="M38 26 C42 31.4 59 33.8 80 33.8 C101 33.8 118 31.4 122 26 Q123 29 121.4 31.6 C114 36.6 98 38.8 80 38.8 C62 38.8 46 36.6 38.6 31.6 Q37 29 38 26 Z"/>' +
+        '<path class="fr-mark" stroke="#ff9a9e" stroke-width="2" d="M44.6 39 C47 43 50.6 46 54.6 47.6"/>' +
+        '<g class="fr-mark" stroke="#fff3df" stroke-width="1.4">' + frBoth([[-19.4, 44.2, 9], [-7, 45.4, 3]].map(function (c) { return '<path d="M-3.4 2.8 V-2.8 H3.4 V1.9 H-.7 V-.4 H.8" transform="translate(' + (80 + c[0]) + ' ' + c[1] + ') rotate(' + c[2] + ')"/>'; }).join('')) + '</g>' +
+        // the noodles that slipped over the rim
+        '<g class="noodle-sway noodle-lock">' + noodles(['M48 32.6 C46.4 36 47.2 40 46.8 44 C46.6 47 45.6 48.6 46.4 51', 'M51 33 C49.4 37 50.4 42 50 47 C49.8 51 48.6 53.4 49.8 57', 'M54 33.6 C52.4 37 53.2 41 53 44.6 C53 47 52 48.6 52.8 50.6'], 2.7, ['M60 20.6 C53 22 49.4 26.6 48 32.6', 'M62.6 22.6 C56 23.8 52.4 27.6 51 33', 'M65 25 C59 26 55.4 29 54 33.6']) + '</g>' +
+        '<g class="noodle-sway noodle-lock">' + noodles(['M109 33 C110.6 37 109.6 41 110 44.6 C110.2 47 111 48 110.4 50', 'M112 32.2 C113.6 36 112.8 41 113 45.6 C113.2 49 114.2 51 113.2 54'], 2.7, ['M99.4 24 C104.6 25.2 107.6 28.4 109 33', 'M101 21.6 C107.4 23 110.6 27 112 32.2']) + '</g>' +
+        // half a jammy egg, a slice of fishcake and spring onion, over the noodles' ends
+        '<g transform="translate(64.4 13.2) rotate(-14)"><path class="fr-part" fill="#fffdf6" d="M-11.4 1.6 C-11.6 -4.6 -7 -8.2 -1.4 -8 C4.6 -7.8 9.6 -3.4 12.6 2.6 C14 6.4 9.6 7.6 1 7.4 C-7 7.4 -11.2 6.4 -11.4 1.6 Z"/>' +
+        '<path class="fr-thin" fill="#ffab2e" d="M-7.4 1.4 C-7.4 -2.6 -4.4 -4.4 -1 -4.2 C2.8 -4 5.2 -1.2 5 1.8 C4.6 5 -7 5 -7.4 1.4 Z"/><path class="fr-mark" stroke="#ffe2a0" stroke-width="1.4" d="M-4.8 .2 Q-4.4 -1.6 -2.4 -1.9"/></g>' +
+        (function () {
+          var edge = '', d = 'M0 0';
+          for (var i = 0; i < 9; i++) { var a = i * Math.PI * 2 / 9; edge += '<circle cx="' + (Math.cos(a) * 5).toFixed(1) + '" cy="' + (Math.sin(a) * 5).toFixed(1) + '" r="2.2"/>'; }
+          for (i = 1; i <= 36; i++) { var b = i * .27, r = i * .115; d += ' L' + (Math.cos(b) * r).toFixed(1) + ' ' + (Math.sin(b) * r).toFixed(1); }
+          return '<g transform="translate(86 15)"><g fill="var(--pet-ink)" stroke="var(--pet-ink)" stroke-width="2.4">' + edge + '</g><g fill="#fffdf6">' + edge + '<circle r="5"/></g><path class="fr-mark" stroke="#ff7fa3" stroke-width="1.7" d="' + d + '"/></g>';
+        })() +
+        [[76, 25.4], [99.4, 23.4], [63.6, 25]].map(function (c) { return '<circle class="fr-thin" fill="#8ccf78" cx="' + c[0] + '" cy="' + c[1] + '" r="2.9"/><circle class="fr-mark" stroke="#4f9a55" stroke-width=".7" fill="#ecf9da" cx="' + c[0] + '" cy="' + c[1] + '" r="1.2"/>'; }).join('') +
+        '</g>'
     },
     {
       id: 'happicoat', slot: 'body', label: 'Cook\'s jacket', layer: 'body', sleeves: true, icon: '8 100 144 46', mini: '46 100 68 44',
@@ -3119,20 +3115,18 @@ function boa() {
       }).join('') + '</g>'
     },
     {
-      id: 'chopsticks', slot: 'hand', label: 'Noodle chopsticks', icon: '106 70 66 66',
+      id: 'chopsticks', slot: 'hand', label: 'Noodle chopsticks', icon: '110 98 62 62',
       lines: ['do not let go', 'long noodle, long life', 'sluuuurp'],
-      // two red lacquer chopsticks held up and outwards, a bunch of curly noodles laid over them that swings (styles.css, noodle-sway), with a ring of spring onion
-      svg: '<g class="hand-chopsticks" transform="translate(133.4 123.6)">' + ['M-5.4 8 L25.4 -46', 'M1.4 10 L31 -43'].map(function (d) {
-          return '<path class="fr-mark" stroke="var(--pet-ink)" stroke-width="4.8" d="' + d + '"/><path class="fr-mark" stroke="#e8545f" stroke-width="2.7" d="' + d + '"/>';
-        }).join('') +
-        '<path class="fr-mark" stroke="#ffd36b" stroke-width="2.7" d="M-3.8 5.2 L-1.6 1.4 M3 7.2 L5.2 3.4"/>' +
-        // the noodles laid over both sticks, short on the inside and long on the outside, turned so they hang straight down from his raised paw
-        '<g transform="translate(21.2 -29) rotate(18)"><g class="noodle-sway">' + noodles([[7.3, 15, 25, -1], [4.5, 21, 32, 1], [1.7, 12, 22, 1]].map(function (n) {
-          var r = n[0], n1 = Math.round(n[1] / 5), h = n[1] / n1, up = '';
-          for (var i = 0; i < n1; i++) up = ' q' + (i % 2 ? -2.4 : 2.4) + ' ' + (-h / 2).toFixed(1) + ' 0 ' + (-h).toFixed(1) + up;   // (the inner end, drawn upwards)
-          return 'M' + (-r) + ' ' + n[1] + up + ' A' + r + ' ' + (r * .9).toFixed(1) + ' 0 0 1 ' + r + ' 0' + curly(r, 0, n[2], 1.2, n[3]);
-        }), 2.2) + '<circle class="fr-thin" fill="#8ccf78" cx="4.6" cy="7.6" r="3.5"/><circle class="fr-mark" stroke="#4f9a55" stroke-width=".7" fill="#ecf9da" cx="4.6" cy="7.6" r="1.6"/></g></g>' +
-        '</g>'
+      // two red lacquer chopsticks held out to the side, a smooth curtain of noodles folded over them: the strands lie side by side along the stick and hang straight down
+      // (turned 18 degrees against his raised paw), swinging a little (styles.css, noodle-sway); his wrist keeps them level when the arm goes up (hand-level)
+      svg: '<g class="hand-chopsticks" transform="translate(133.4 123.6)"><g class="hand-level">' + (function () {
+        function stick(d) { return '<path class="fr-mark" stroke="var(--pet-ink)" stroke-width="4.8" d="' + d + '"/><path class="fr-mark" stroke="#e8545f" stroke-width="2.7" d="' + d + '"/>'; }
+        var ds = [];
+        [25, 31, 28, 35, 31].forEach(function (len, i) { var x = i * 3, y = -i * 3.2; ds.push('M' + x.toFixed(1) + ' ' + y.toFixed(1) + ' C' + (x + .8).toFixed(1) + ' ' + (y + len * .35).toFixed(1) + ' ' + (x - 2.4).toFixed(1) + ' ' + (y + len * .6).toFixed(1) + ' ' + (x - .6 + (i % 2) * .6).toFixed(1) + ' ' + (y + len).toFixed(1)); });
+        return stick('M-11 2.8 L23.4 -17.4') +
+          '<g transform="translate(5 -5.4) rotate(18)"><g class="noodle-sway">' + noodles(ds, 2.7) + '</g></g>' +
+          stick('M-8.4 8.4 L27 -12.3') + '<path class="fr-mark" stroke="#ffd36b" stroke-width="2.7" d="M-8 .8 L-4.6 -1.2 M-5.4 6.6 L-2 4.6"/>';
+      })() + '</g></g>'
     },
     {
       id: 'tabi', slot: 'feet', label: 'Split-toe socks', icon: '40 126 80 24', mini: '46 129 24 20',
